@@ -1,0 +1,39 @@
+# The comic look
+
+The target is the "living comic" look from the Shamble look brief: ink lines, flat colour, a little hand-drawn life. Source of truth for the art direction: [Shamble LOOK_V2](https://github.com/Mergincanli/Shamble-Frontlines/blob/main/docs/LOOK_V2.md).
+
+## The recipe in Unreal
+
+1. **Ink lines.** A post-process material finds edges on screen: jumps in depth give the silhouette, changes in surface angle (normals) give inner lines. The colour is dark brown rather than black, to match the warm ink in the concept art.
+   - The Shamble brief's line weights: silhouette about 5.5 px and inner lines about 2.4 px at 1080p, with units thicker than buildings. Not yet tried in Unreal.
+2. **Cel shading.** Light is flattened into 2–3 flat bands. Bands only darken the base colour, never brighten it or blend it toward white.
+3. **Hatching.** Parallel diagonal strokes only inside cast shadows on the ground. They are fixed to the world so they don't slide, densest near the object casting the shadow, and fade out before the shadow's edge. No hatching on lit surfaces, object sides or characters.
+4. **Wobble.** Environment lines wobble slightly (0.23) with no boil. Characters will be excluded (see `OPEN.md`).
+5. **Colour fidelity.** The tonemapper stays in place but neutral, so painted colours survive (see `STATE.md`).
+
+## Exceptions
+
+- **Vegetation gets no black ink line.** This is a Shamble decision from 2026-11-11. Foliage is to be excluded from the ink using a custom stencil value.
+- **Characters (stencil 2):** no hatching. Their textures already carry painted shading and ink, so engine shading on them should stay simple. Whether engine inner lines are switched off on painted units is the Shamble brief's open PAINT-TEST question, and the conscript is the live test for it.
+
+## What we learned (pitfalls)
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| AI misses the look with "make it look like this" | No technique named | Name it: "dark ink outlines from depth and normal edge detection, 2–3 cel bands" |
+| Lines jitter and flicker | Line boil on, or wobble noise fixed to the screen | Boil off. Exclude characters. If lines still crawl, anchor the wobble noise to the world. |
+| Hatching slides across surfaces | Hatching drawn in screen space | Project it in world space (triplanar from world position) |
+| Hatching looks like a spiky black fringe | Density from short-range ambient occlusion only | Two masks: the real shadow decides *where*, distance from the caster decides *how dense* |
+| Shadows look short and cramped | Sun nearly overhead | Lower the DirectionalLight pitch to about −40° |
+| Character comes out pink and washed out | Post-process lifting colours, plus the filmic tonemapper | Colour Fidelity plus the neutral tonemapper |
+| Editor crashes when Play stops | "Replacing the Tonemapper" post-process slot | Don't use that slot |
+| Outlines smear when running | Motion blur | Motion blur off |
+| Shadows on the character fight each other | Painted shading plus real-time self-shadows, made worse by hard sun shadows on small parts | For characters, base cel bands on the light direction (pending) |
+| Distant lines flicker | Thin edges at a distance (aliasing) | Fade or thin outlines with distance |
+| Green tint on the character | Light bouncing off the bright green floor | Judge colours on a neutral floor |
+| Doubled lines | Painted ink in the texture plus engine inner lines | Reduce engine inner lines on painted units |
+
+## Checking cost
+
+- Shader Complexity only shows material cost on objects. The post-process cost shows up with `stat gpu` in the console.
+- Red in Shader Complexity on the crates came from procedural noise materials. Baking them into textures fixed it.
