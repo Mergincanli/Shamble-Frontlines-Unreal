@@ -1,2 +1,32 @@
-# Shamble-Frontlines-Unreal
-Shamble Frontlines build in Unreal Engine 5.9
+# Shamble Frontlines Unreal Engine 5.9 version — docs
+
+The game files themselves live in the Unreal project **TestSlop** and are versioned with **Lore** (see `docs/LORE.md`). This repo holds no binaries.
+
+## Start here
+
+| File | What's in it |
+| --- | --- |
+| `docs/STATE.md` | Where the project stands right now: assets, settings, tools |
+| `docs/OPEN.md` | Next steps and prompts not yet sent |
+| `docs/LOOK.md` | The comic look recipe, its parameters and the pitfalls we hit |
+| `docs/DECISIONS.md` | Dated decisions |
+| `docs/PIPELINE.md` | Concept art → Blender → FBX → Unreal, and how to prompt each tool |
+| `docs/KIT_SPEC.md` | Rules for modular building kits: grid, budgets, collision, naming |
+| `docs/LORE.md` | The local Lore version-control setup and how to run it |
+| `prompts/` | Ready-to-paste prompts, by tool |
+| `research/` | The four Fable research runs and the reference-library workflow |
+
+## Tool split
+
+| Job | Tool |
+| --- | --- |
+| Anything inside Unreal (materials, post-process, Blueprints, levels, import) | Unreal Assistant (local Claude Code) |
+| Modelling, texturing, mesh audits in Blender | Astra (ChatGPT / Codex) |
+| Concept art and style sheets | Nano Banana (Gemini) |
+| Local setup on the PC (servers, installs, scripts) | Claude Code CLI |
+| Deep research | Claude Research mode |
+
+## Related
+
+- Shamble Frontlines repo (look brief, rendering plan, unit docs): https://github.com/Mergincanli/Shamble-Frontlines
+- Look brief: https://github.com/Mergincanli/Shamble-Frontlines/blob/main/docs/LOOK_V2.md
