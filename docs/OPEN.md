@@ -13,7 +13,7 @@ Status as of 13 December 2026, 17:35. "Prompt written" means Claude wrote it in 
 
 ## Waiting for a decision
 
-The list is in `DECISIONS.md` under Pending: the leaf rim, detail levels made in Blender, the Hornet's size and gun, motion blur, and Unreal or browser.
+The questions are in `QUESTIONS.md`. Q01 (the leaf rim) blocks the foliage roll-out. Q03 (the Hornet's gun) blocks the driving feel.
 
 ## Small fixes
 
@@ -55,4 +55,4 @@ These were open on 12 December. Nobody has confirmed since whether they were don
 
 ## Bigger decision pending
 
-- Unreal or browser for Shamble Frontlines: see the pending note in `DECISIONS.md`.
+- Unreal or browser for Shamble Frontlines: Q09 in `QUESTIONS.md`.

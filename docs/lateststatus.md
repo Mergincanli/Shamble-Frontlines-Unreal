@@ -1,15 +1,15 @@
 # Latest status
 
-**Written: Sunday 13 December 2026, 17:35 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Sunday 13 December 2026, 17:45 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
-This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps) and `DECISIONS.md` (decisions). Numbers are starting points that Mustafa tunes.
+This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions and their answers) and `DECISIONS.md` (decisions). Numbers are starting points that Mustafa tunes.
 
 ## In short
 
 - The comic look, the game camera, a test street with the Townhouse Quarter kit and one soldier (the conscript) work in Unreal Engine 5.9.
 - Today the camera was written up, the foliage popping was fixed, and the Hornet (the Empire's first vehicle) got its colour, size and rig sorted in Blender.
 - Two things are ready but not in Unreal yet: the Hornet and the rebuilt foliage.
-- One art question is open and blocks the foliage: do leaves get a dark rim or not.
+- One art question is open and blocks the foliage: do leaves get a dark rim or not (Q01 in `QUESTIONS.md`).
 - Whether the game moves to Unreal or stays in the browser is still open (`DECISIONS.md`, Pending).
 
 ## What the project is
@@ -94,7 +94,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Hornet | Ready in Blender, FBX exported | Import prompt written, not confirmed sent | Unreal Assistant |
 | Conscript | Fixed in Blender | Reimport and measure his colours | Unreal Assistant |
 | Half-timbered kit | Ready in Blender | Import and test under the comic look | Unreal Assistant |
-| This repo | Updated 13 December, 17:35 | Mustafa says "update the repo" when there is news | Claude |
+| This repo | Updated 13 December, 17:45 | Mustafa says "update the repo" when there is news | Claude |
 
 ## Decisions Mustafa made today
 
@@ -105,17 +105,23 @@ Recorded in `DECISIONS.md`.
 - The Hornet is bigger: 1.5 times, as a starting point.
 - Asset work follows "never trade an approved look for a budget without showing both".
 - "Update the repo" means: add the recent, useful project information to `docs/`, neat and without bloat.
+- Open questions live in `QUESTIONS.md`. Every repo update adds the new ones, and answers go under their question with the date.
 
-## Open questions, good to talk through
+## Open questions
 
-1. **Leaf rim.** No rim, a dark green rim, or a near-black rim like the first kit? A near-black rim breaks the rule "vegetation gets no black outline". How much ink can the world carry and still be the calmest layer?
-2. **Hornet size and pilot.** At 1.5 times a pilot almost fits. A believable cockpit needs a hull of about 60 cm, which means about 1.9 times or a wider hull. Should the model show that someone is inside, for example with a hatch?
-3. **Hornet gun.** Does the gun turn separately from the wheel, like a tank turret, or does the whole unit face where it aims? This decides how the lean and the tip-back work.
-4. **Empire read.** About 10% of the Hornet is purple from above and from the side, and the plum is quieter than the Soviet red and the Allied blue. Is cream plus plum enough to read as the Empire from the game camera?
-5. **Detail levels.** `DECISIONS.md` says "Generate LODs in Unreal, not in Blender" (12 December). The Hornet has four levels made in Blender. One of the two has to give.
-6. **Motion blur.** It is on. A frame taken while the camera turns is about half as sharp, with anti-aliasing playing a part. `LOOK.md` already says motion blur off.
-7. **Foliage colour.** The leaves are yellower and stronger (about #6F833C) than the world palette's foliage (#7A9A62).
-8. **Unreal or browser.** Still pending.
+The full questions, with background and options, are in `QUESTIONS.md`. Answers go there too. Open right now:
+
+- Q01 Do leaves get a dark rim?
+- Q02 Should the foliage colour move to the world palette?
+- Q03 Does the Hornet's gun turn separately from the wheel?
+- Q04 Is the Hornet the right size, and should it show a pilot?
+- Q05 Does the Hornet read as Empire from the game camera?
+- Q06 Who makes the detail levels for units?
+- Q07 How does the comic filter treat units with painted lines?
+- Q08 Motion blur off?
+- Q09 Unreal or browser?
+- Q10 May this repo hold small images?
+- Q11 Should the prompts that worked be saved in this repo?
 
 ## To do, in order
 
