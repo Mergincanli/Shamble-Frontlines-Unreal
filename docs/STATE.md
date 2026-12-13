@@ -65,7 +65,7 @@ Last updated: 13 December 2026, 19:55. Facts come from the files and reports che
 - **Half-timbered kit and corner breach**, by Astra: 68 meshes on a 4K atlas. Ready in Blender, not imported.
 - **Foliage in the level:** 10 placed pieces (four moss bushes, six vines) and 183 painted pieces (94 moss clumps, 89 leaves).
 - Painted foliage has had no cull distance since 13 December. Before that the leaves never showed at the default camera. Write-up: `unreal-project/FOLIAGE_POPPING.md`.
-- **Foliage look:** Astra rebuilt the five vine pieces with solid lumps on 13 December (673 to 1,420 triangles each). Unreal still has the older flat-card versions. The wall ivy, ground moss and loose clumps read flat since their dark leaf rim was removed. See `OPEN.md`.
+- **Foliage look:** Astra rebuilt the five vine pieces with solid lumps on 13 December (673 to 1,420 triangles each). Unreal still has the older flat-card versions. The look was settled that evening (`LOOK.md`): a painted green-brown leaf edge and leafy ground moss. Astra's proof pictures are in `D:\ChetGTP\outputs\Environment\Foliage_Proof`, the chosen version in its `GreenBrown` folder. Astra applies it to the kit; the foliage in Unreal does not have it yet.
 - `SupplyCrateStack`: blocked out from cubes in Unreal, textures baked, merged into one mesh (stencil 1). The editable source pieces are saved separately.
 
 ## Astra's setup

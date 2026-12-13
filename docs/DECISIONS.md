@@ -46,6 +46,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-13: The first weapon is the AMK rifle (AMK-9 v4 from the web game). (Q20)
 - 2026-12-13: The Hornet's gun tilts about 65° in total, starting at 25° down and 40° up, and Astra changes the mount where the model can't do it. The ten barrels of the artwork stay for now. (Q19)
 - 2026-12-13: Whether motion matching fits the movement feel is decided by trying it. (Q21)
+- 2026-12-13: **Foliage look SETTLED.** Vegetation gets no engine-drawn ink outline. Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: colour #383D24, about 1.3 cm wide in the world (about 1.5 px at the game camera). Ground moss uses the upright leafy cards from the earlier proof. The five rebuilt vine overlays keep their solid shapes and their look. Chosen after comparing versions with Astra from the game camera, also at reduced texture sizes. Don't reopen this unless Mustafa asks for a change. Astra handles the production work. (Q22)
 
 ## Pending
 

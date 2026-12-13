@@ -19,12 +19,12 @@
 | Window wall, door wall, ruined wall | under 3,000 |
 | Rubble pile | under 1,500 |
 | Vine overlay (solid moss lumps; cards only for single leaves and stems) | under 2,000 |
-| Moss clump (shape under review), single leaf (card) | under 300 |
+| Moss clump, single leaf (card) | under 300 |
 
 ## Collision, materials, textures
 - Kit pieces: simple boxes named `UCX_<MeshName>_00` and up, with at most two material slots, shared across the kit.
-- Leaves may carry a painted dark edge in a deep green-brown, never near-black. The engine draws no ink on foliage (decided 13 December).
-- Foliage: no collision. Single leaves and stems are alpha-cut cards. Moss lumps are solid: flat cards wider than about 25 cm read as crumpled paper from the game camera (found 13 December).
+- Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: #383D24, about 1.3 cm wide (about 1.5 px at the game camera). The engine draws no ink on foliage. Settled 13 December, see `LOOK.md`.
+- Foliage: no collision. Single leaves and stems are alpha-cut cards. Ground moss is built from upright leafy cards. The moss lumps on the vine overlays are solid: there, flat cards wider than about 25 cm read as crumpled paper from the game camera (found 13 December).
 - Atlases: about 5 px per cm, at least 16 px of padding between elements, real transparent alpha with colour dilated into the clear areas.
 
 ## Ruins and breaks
@@ -47,7 +47,7 @@ Decided 13 December 2026.
 
 ## Townhouse Quarter kit (done)
 - Location: `D:\ChetGTP\outputs\Quarter_UE` (`Audit.html`, the `.blend`, an FBX folder, a Textures folder).
-- 43 assets passed the audit. The original 16 meshes went from 66,260 to 9,578 triangles. That pass turned the vines into leaf cards on stem strips. On 13 December the five vine overlays were rebuilt with solid lumps (673 to 1,420 triangles each), see `Foliage_Audit.html` in the same folder. The wall ivy, ground moss and loose clumps are under review (`OPEN.md`).
+- 43 assets passed the audit. The original 16 meshes went from 66,260 to 9,578 triangles. That pass turned the vines into leaf cards on stem strips. On 13 December the five vine overlays were rebuilt with solid lumps (673 to 1,420 triangles each), see `Foliage_Audit.html` in the same folder. The foliage look was settled that evening (`LOOK.md`), and Astra applies it to the kit.
 - Textures: `T_Kit_Quarter` (8192 × 8192, one opaque slot, baked unique panels), `T_Kit_Ivy` and `T_Kit_VinedMoss` (2048 × 2048, real alpha).
 - Open variants (brick and plaster): `SM_Kit_Wall_DoorOpen`, 596 triangles with a 140 × 250 cm opening, and `SM_Kit_Wall_WindowOpen`, 1,478 triangles with a 128 × 160 cm opening. Astra reports they passed Unreal 5.9 collision tests.
 - Known limits: every brick wall is the same painting (hence per-instance variation and mirroring), and baked details can look flat at grazing angles.

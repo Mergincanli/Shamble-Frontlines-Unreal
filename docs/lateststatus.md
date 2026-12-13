@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Sunday 13 December 2026, 20:05 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Sunday 13 December 2026, 20:45 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions and their answers) and `DECISIONS.md` (decisions). Numbers are starting points that Mustafa tunes.
 
@@ -34,7 +34,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Camera | Works, written down in `unreal-project/CAMERA_BUILD.md` | None |
 | Comic look | Works. Motion blur off since 13 December | Q14 to Q17: brick, doors, hatching, outline weight |
 | Foliage popping | Fixed and verified | None |
-| Foliage look | Vines rebuilt and good. Ivy, ground moss and clumps flat | Astra's proof with painted deep green-brown edges, then the roll-out |
+| Foliage look | Settled: painted green-brown leaf edge (#383D24), leafy ground moss, vines as rebuilt | Astra applies it, then the import into Unreal |
 | First gun | Not started. The weapon is the AMK rifle | Mustafa builds it in Blueprints. Q20 decides how version one behaves |
 | Rifle model | The web game's AMK-9 exists as a GLB | Straight into Unreal, or through Astra first (Q23) |
 | Hornet | Ready in Blender, files in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet` | Astra's gun mount pass (tilt 25° down, 40° up), then the import |
@@ -47,7 +47,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 1. **Camera written down.** 24.5 m up, 34.7 m back, 30.7 degrees down, 13 degree vertical lens. A 1.8 m soldier is about 169 px tall at 1920 x 1080.
 2. **Foliage popping fixed.** The painted foliage was cut by distance at 20 and 40 m, and the camera is 42.5 m away. The cull distance is now 0, and all 183 painted pieces draw.
-3. **Foliage look reviewed.** Astra rebuilt the five vine pieces with solid lumps. The ivy, ground moss and clumps lost their dark leaf rim in an earlier pass and read flat.
+3. **Foliage look reviewed and settled.** Astra rebuilt the five vine pieces with solid lumps. The ivy and ground moss had lost their dark leaf rim and read flat. After Astra's proofs Mustafa chose a painted deep green-brown edge. The look is final, see `LOOK.md`.
 4. **Hornet sorted in Blender.** Plum purple (#993486) in place of a blue-violet, scaled up 1.5 times to 3.05 m long, rig tested, four FBX files exported and checked.
 5. **The Unreal project documents itself.** A change log, level notes, a how-to-measure file and the camera write-up, copied to `unreal-project/` here.
 6. **Voice brainstorm, about 17:40 to 19:20.** Answers to Q01, Q03, Q04, Q05, Q06, Q08 and Q09, two new rules for ruins, and several new decisions.
@@ -57,7 +57,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 The full, dated list is in `DECISIONS.md`.
 
-- **Leaves** get painted dark edges in a deep green-brown, never near-black. The engine draws no ink on vegetation.
+- **Leaves** get painted dark edges in a deep green-brown, never near-black. The engine draws no ink on vegetation. Settled later that evening with the colour #383D24 and leafy ground moss. Don't reopen it unless Mustafa asks.
 - **Hornet gun:** a turret with a limited arc, about 45 to 60° to each side. It fires a shotgun shell that spreads vertically, and holding fire charges a beam.
 - **Hornet driving:** it leans forward when driving forward and back when reversing, goofy but light. The lean is a spring on the chassis bone, not physics.
 - **Hornet size stays.** The soldier disappears into it when he gets in.
@@ -78,9 +78,7 @@ The full questions, with background and options, are in `QUESTIONS.md`. Open rig
 - Q15 How do open doors and windows read as a way in?
 - Q16 Does the hatching come back?
 - Q17 How heavy is the outline on units?
-- Q22 Is this the foliage rule you mean?
 - Q07 How does the comic filter treat units with painted lines?
-- Q02 Should the foliage colour move to the world palette?
 - Q20 What is in version one of the first gun? (the weapon is settled: the AMK rifle)
 - Q23 Does the rifle go into Unreal straight from the web game's file?
 - Q18 How high is a ledge the soldier can get over?
@@ -92,7 +90,7 @@ The full questions, with background and options, are in `QUESTIONS.md`. Open rig
 The full list is in `OPEN.md`.
 
 1. The first gun, in Blueprints (Mustafa), with the rifle model from Astra.
-2. Foliage: Astra's proof with the painted edge, then the roll-out and the import.
+2. Foliage: the look is settled. Astra applies it, then the import into Unreal.
 3. Hornet: Astra's gun mount pass, then the import, then turret and driving feel.
 4. Move the content to `/Game/Shamble/` and write `docs/FOLDERS.md` in the project.
 5. Bring in the Game Animation Sample.
