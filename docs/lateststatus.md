@@ -1,8 +1,8 @@
 # Latest status
 
-**Written: Sunday 13 December 2026, 17:15 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Sunday 13 December 2026, 17:35 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
-This is a snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. Numbers are starting points that Mustafa tunes. `STATE.md` and `OPEN.md` are from 12 December. Where they disagree with this file, this file is newer.
+This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps) and `DECISIONS.md` (decisions). Numbers are starting points that Mustafa tunes.
 
 ## In short
 
@@ -30,7 +30,7 @@ This is a snapshot for a new chat that needs the context: what has been done, wh
 
 - **Comic look:** one post-process (`M_PP_ComicLook`) with ink lines, cel bands and hatching. Details in `LOOK.md`.
 - **Conscript:** the Soviet tier-one soldier, built by Astra on Manny's skeleton. Fixed in Blender on 13 December, not reimported yet.
-- **Townhouse Quarter kit:** imported and standing in the test street (`Lvl_ThirdPerson`). `STATE.md` still says otherwise.
+- **Townhouse Quarter kit:** imported and standing in the test street (`Lvl_ThirdPerson`).
 - **Half-timbered kit:** 68 meshes, ready in Blender, not imported.
 - **Camera:** built by the Unreal Assistant and finished on 13 December.
 - **Setup:** Lore, and the project rename from TestSlop to ShambleFrontlinesUnreal on 12 December.
@@ -39,7 +39,7 @@ This is a snapshot for a new chat that needs the context: what has been done, wh
 
 ### 1. The camera is written down
 
-- File: `docs/CAMERA_BUILD.md` in the Unreal project folder. It is not in this repo yet.
+- File: `unreal-project/CAMERA_BUILD.md`.
 - It was written from the project files, because the chat that built the camera is gone.
 - The camera hangs 24.5 m up and 34.7 m back, looks down 30.7 degrees and uses a 13 degree vertical lens. At 1920 x 1080 a 1.8 m soldier is about 169 px tall and 1 m is about 112 px.
 - Right mouse aims, middle mouse turns the camera, F6 opens the tuning panel. Five presets exist: Classic, Tactical, Iso, IsoPlus and Foxhole.
@@ -49,9 +49,9 @@ This is a snapshot for a new chat that needs the context: what has been done, wh
 - **Cause:** the 27 painted foliage types had a cull distance of 25 to 40 m (moss clumps) and 12 to 20 m (leaves). The camera is 42.5 m from the soldier, so leaves were never drawn and clumps flickered at the bottom edge of the picture.
 - **Fix:** cull distance set to 0 on all 27 types. All 183 painted pieces (94 clumps, 89 leaves) now draw.
 - **Checked:** the report matches the files. Exactly 31 files changed: the 27 types and 4 foliage actors.
-- **Report:** `docs/FOLIAGE_POPPING.md` in the Unreal project folder.
+- **Report:** `unreal-project/FOLIAGE_POPPING.md`. Its "doorway" rows were taken with the soldier 3 m too high. The cause and the fix do not depend on them.
 - **Side findings:** motion blur is on in Play, although `LOOK.md` lists it as off. At the default camera the game never showed a single painted leaf until today, so earlier opinions about the foliage in game were based on the 10 placed pieces only.
-- `PIPELINE.md` still says "cull distances set" for foliage. That line caused this bug.
+- The import rule that set those cull distances is corrected in `PIPELINE.md`.
 
 ### 3. Foliage look
 
@@ -75,30 +75,36 @@ This is a snapshot for a new chat that needs the context: what has been done, wh
 ### 5. Astra's setup
 
 - Two skills: `senior-tech-artist` for units and `environment-tech-artist` for the world.
-- One project file, `AGENTS.md` in `D:\ChetGTP\outputs`, holds the game camera, the look order, the faction palette, the world palette and the construction rules.
+- One project file, `AGENTS.md` in `D:\ChetGTP\outputs`, holds the game camera, the look order, the faction palette, the world palette and the construction rules. Copy here: `ART_DIRECTION.md`.
 - New standing rule in that file: never trade an approved look for a budget without showing both.
+
+### 6. The Unreal project documents itself
+
+- The Unreal Assistant wrote down what it learned: a change log, level notes (what the level contains and what the camera shows at three spots) and a how-to-measure file with 12 pitfalls.
+- The level notes carry a "valid while unchanged" table of file dates, so a new chat only looks again at what changed.
+- All of it is copied to `unreal-project/` in this repo, as text.
 
 ## Where each thing stands
 
 | Item | Status | Next step | Tool |
 | --- | --- | --- | --- |
-| Camera | Works, written down | Copy `CAMERA_BUILD.md` into this repo | Claude |
+| Camera | Works, written down | None | |
 | Foliage popping | Fixed and verified | Check in to Lore | Mustafa |
-| What the Unreal Assistant learned | Prompt written, not confirmed sent | It writes a change log, level notes and a how-to-measure file | Unreal Assistant |
 | Foliage look | Vines good, ivy and moss flat | Proof with three rim versions, then Mustafa picks | Astra |
 | Hornet | Ready in Blender, FBX exported | Import prompt written, not confirmed sent | Unreal Assistant |
 | Conscript | Fixed in Blender | Reimport and measure his colours | Unreal Assistant |
 | Half-timbered kit | Ready in Blender | Import and test under the comic look | Unreal Assistant |
-| This repo | Behind the project | Bring `STATE.md`, `OPEN.md` and `DECISIONS.md` up to date | Claude |
+| This repo | Updated 13 December, 17:35 | Mustafa says "update the repo" when there is news | Claude |
 
 ## Decisions Mustafa made today
 
-These are not in `DECISIONS.md` yet.
+Recorded in `DECISIONS.md`.
 
 - The Unreal version has its own art rules and direction, separate from the browser game.
 - The Empire purple in the Unreal version follows the Empire artworks. Starting value #993486, to be tuned in Unreal.
 - The Hornet is bigger: 1.5 times, as a starting point.
 - Asset work follows "never trade an approved look for a budget without showing both".
+- "Update the repo" means: add the recent, useful project information to `docs/`, neat and without bloat.
 
 ## Open questions, good to talk through
 
@@ -113,18 +119,18 @@ These are not in `DECISIONS.md` yet.
 
 ## To do, in order
 
+The full list is in `OPEN.md`.
+
 1. Check in to Lore: the 31 foliage files and the new docs.
-2. Unreal Assistant: write down what it learned (prompt written).
-3. Astra: foliage look proof on the wall ivy and the ground moss. Mustafa picks a rim. Then the roll-out: the rim on both leaf textures, the ground moss back to its leafy shape, and real depth for the loose clumps.
-4. Unreal Assistant: import the Hornet and show it next to the conscript from the game camera (prompt written). After that, the driving feel.
-5. Unreal Assistant: reimport the fixed conscript and measure his colours.
-6. Unreal Assistant: import the half-timbered kit.
-7. Later: the cut-away for the building the soldier is in, an aging material for buildings, the vision cone, and the next kit pass.
+2. Unreal Assistant: import the Hornet and show it next to the conscript from the game camera (prompt written). After that, the driving feel.
+3. Astra: foliage look proof on the wall ivy and the ground moss (prompt written). Mustafa picks a rim. Then the roll-out: the rim on both leaf textures, the ground moss back to its leafy shape, and real depth for the loose clumps.
+4. Unreal Assistant: reimport the fixed conscript and measure his colours.
+5. Unreal Assistant: import the half-timbered kit.
+6. Later: the cut-away for the building the soldier is in, an aging material for buildings, the vision cone, and the next kit pass.
 
 Housekeeping, any time:
 
 - Move the Hornet files out of the Downloads folder to a fixed place next to Astra's other outputs.
-- Copy the project's `docs` folder into this repo, or decide that this repo is the only home for docs.
 - Back up the Lore store to another drive. It only exists on the PC.
 - Build scripts sit in the project's `Saved` folder, which Lore does not track and which was wiped once.
 
@@ -148,7 +154,7 @@ Housekeeping, any time:
 
 ## Where things live
 
-- Unreal project: `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal`. Its `docs` folder has `CAMERA_BUILD.md`, `FOLIAGE_POPPING.md` and the `foliage_popping` tables and images.
+- Unreal project: `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal`. Its `docs` folder is copied to `unreal-project/` here as text. The images, raw tables and the label mask stay in the project.
 - Astra's outputs: `D:\ChetGTP\outputs`, with the environment kits in `Environment` and the project rules in `AGENTS.md`.
 - Hornet: two folders in Downloads for now (the review package with the FBX files, and the production package with the textures).
 - Look brief for the browser game: `docs/LOOK_V2.md` in the Shamble-Frontlines repo.

@@ -1,17 +1,20 @@
 # Shamble Frontlines Unreal Engine 5.9 version — docs
 
-The game files themselves live in the Unreal project **TestSlop** and are versioned with **Lore** (see `docs/LORE.md`). This repo holds no binaries.
+The game files themselves live in the Unreal project **ShambleFrontlinesUnreal** (called TestSlop until 12 December 2026) and are versioned with **Lore** (see `docs/LORE.md`). This repo holds text only: no binaries, so no images.
 
 ## Start here
 
 | File | What's in it |
 | --- | --- |
+| `docs/lateststatus.md` | One-page snapshot for a new chat: what was done, where things stand, open questions. Rewritten at every repo update |
 | `docs/STATE.md` | Where the project stands right now: assets, settings, tools |
 | `docs/OPEN.md` | Next steps and prompts not yet sent |
 | `docs/LOOK.md` | The comic look recipe, its parameters and the pitfalls we hit |
 | `docs/DECISIONS.md` | Dated decisions |
 | `docs/PIPELINE.md` | Concept art → Blender → FBX → Unreal, and how to prompt each tool |
 | `docs/KIT_SPEC.md` | Rules for modular building kits: grid, budgets, collision, naming |
+| `docs/ART_DIRECTION.md` | Copy of the art rules Astra works from: game camera, look order, palettes, budgets |
+| `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: camera build, level notes, how to measure, foliage popping, change log. Edit those in the project, not here. The images and raw tables they link to stay in the project |
 | `docs/LORE.md` | The local Lore version-control setup and how to run it |
 | `prompts/` | Ready-to-paste prompts, by tool |
 | `research/` | The four Fable research runs and the reference-library workflow |
