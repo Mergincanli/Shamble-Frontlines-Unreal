@@ -1,4 +1,6 @@
 > Copy of Astra's project file `D:\ChetGTP\outputs\AGENTS.md`, taken 13 December 2026, 16:57. Astra reads the file on the PC, so change it there and copy it here again.
+>
+> Out of date in one place: the vegetation rule was changed on the PC that evening. The settled rule is in `LOOK.md` under "Foliage look".
 
 # Shamble Frontlines · Art direction
 

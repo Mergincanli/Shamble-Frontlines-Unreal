@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 13 December 2026, 20:05.
+Last updated: 13 December 2026, 20:45.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -38,21 +38,10 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 - **Ties in with:** Q07 and Q14.
 - **Answer:** open.
 
-**Q22. Is this the foliage rule you mean?** Asked 13 December 2026.
-- **Background:** Mustafa wants an outline on foliage, but not the one the comic filter draws. A page shows each kind on his own ivy: https://claude.ai/artifact/3aNgdTFuf48ZNkMmDvgYpi (opens for Mustafa only).
-- **Proposed wording:** "Foliage gets no engine ink line. Leaves carry a painted edge in a deep green-brown, never near-black." It would replace "Trees and vegetation have no black outline" in Astra's rules.
-- **Answer:** open.
-
 **Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.
 - **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`).
 - **Options:** stencil 2 (full ink rules, as for characters), stencil 4 (outer outline only, as for the kit), or a new value for painted units with a heavy outer line and no inner lines.
 - **Best answered:** after the Hornet import, which captures stencil 2 and stencil 4 side by side.
-- **Answer:** open.
-
-**Q02. Should the foliage colour move to the world palette?** Asked 13 December 2026.
-- **Background:** the leaves are yellower and stronger (about #6F833C) than the palette's foliage (#7A9A62).
-- **Options:** keep the current greens, pull them to the palette, or change the palette entry.
-- **Best answered:** in Unreal, once the leaves have their painted edge (Q01).
 - **Answer:** open.
 
 ### Gameplay
@@ -88,6 +77,20 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 ## Answered
 
 Newest on top.
+
+**Q22. What is the foliage look?** Asked 13 December 2026 (as "Is this the foliage rule you mean?"). Answered 13 December 2026, 20:39. **SETTLED.**
+- **Answer:** the foliage look is final. Mustafa compared versions with Astra from the game camera, also at reduced texture sizes, and chose:
+  - Vegetation gets no engine-drawn ink outline.
+  - Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black. The colour is #383D24.
+  - The edge is about 1.3 cm wide in the world, about 1.5 px at the game camera.
+  - Ground moss uses the upright leafy cards from the earlier proof.
+  - The five rebuilt vine overlays keep their solid shapes and their look.
+- **Why:** the green-brown edge gives the richer, lusher comic look, and the foliage still stays apart from units and buildings.
+- **Status:** do not reopen this unless Mustafa asks for a change. Astra handles the production work. Astra's `AGENTS.md` already has the rule.
+- **Proof pictures:** `D:\ChetGTP\outputs\Environment\Foliage_Proof`, the chosen version in its `GreenBrown` folder.
+
+**Q02. Should the foliage colour move to the world palette?** Asked 13 December 2026. Closed 13 December 2026.
+- **Closed by the foliage decision (Q22):** the chosen look is final and the proof left the leaf colours unchanged, so the greens stay as they are. Mustafa did not answer this one separately. The world palette's foliage entry (#7A9A62) still differs from the leaves (about #6F833C).
 
 **Q21. Does motion matching fit the movement feel?** Asked 13 December 2026. Answered 13 December 2026.
 - **Answer:** only one way to find out. Bring the Game Animation Sample in and judge by feel.
@@ -127,4 +130,4 @@ The answers below are from the voice brainstorm of Sunday 13 December 2026, abou
 
 **Q01. Do leaves get a dark rim?** Asked 13 December 2026. Answered 13 December 2026.
 - **Answer:** yes, as painted dark edges on the leaves in a deep green-brown, never near-black. The engine draws no ink lines on foliage. The rule becomes: "no engine ink on vegetation; painted dark edges allowed". Astra's proof shows the deep green-brown version before the roll-out.
-- **Examples:** a page shows each kind of outline on the ivy, see Q22.
+- **Final details:** see Q22, settled the same evening.
