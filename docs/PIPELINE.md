@@ -10,6 +10,10 @@
 - Ask for an audit table: triangles, material slots, collision, pivot, size, pass or fail.
 - Ask for a self-check loop: render from front, side, back and ¾; compare against the concept; test poses (head turned and tilted, arms down, walk, crouch); run a mesh-intersection check; fix; render again.
 - Limit deliverables (for example "no video unless I ask") to save usage.
+- Astra reads its project rules from `AGENTS.md` (copy: `ART_DIRECTION.md`). Call `$senior-tech-artist` for units and `$environment-tech-artist` for the world.
+- A check number in a prompt becomes a target. Ask Astra to report the number, not to hit it.
+- Say which pieces a rule applies to. "No card wider than 25 cm" was meant for the vines and got applied to every foliage piece.
+- For a look question, ask for a small proof on one or two pieces first, then stop for a choice.
 
 ## 3. Characters on Manny's skeleton
 1. In Unreal, right-click `SK_Mannequin` → Asset Actions → Export, and save it as FBX 2020.
@@ -22,7 +26,8 @@
 - Skeletal meshes: Skeleton = `SK_Mannequin`, and don't import animations.
 - Colour textures: sRGB on. Atlases with an unused alpha channel: "Compress Without Alpha" on, which halves the memory.
 - Kit meshes: collision from the supplied `UCX_` boxes, automatic collision off. Nanite off for the low-poly kit.
-- Foliage: Masked and Two Sided material, RGB to Base Color, alpha to Opacity Mask, clip value 0.333. No collision, cull distances set, LODs generated in Unreal.
+- Foliage: Masked and Two Sided material, RGB to Base Color, alpha to Opacity Mask, clip value 0.333. No collision, LODs generated in Unreal.
+- Painted foliage gets no cull distance (0-0). The earlier 12 to 40 m distances hid it, because the camera is 42.5 m away (fixed 13 December). If a cull distance comes back, it has to clear the farthest ground in view for every camera preset: about 61 m at the default camera.
 
 ## 5. Unreal Assistant habits
 - End every prompt with: *"When you're done, save the level and every changed asset."*
@@ -30,6 +35,8 @@
 - After a crash: *"Unreal crashed. Check which of your recent changes are missing in the level and assets, and redo them."*
 - Prompt style that works: the goal, the exact technique, constraints ("leave the environment as it is"), sliders exposed as parameters, a before and after check, and save.
 - Check in to Lore at every good milestone.
+- Give every prompt a time budget, for example: *"Budget: about 30 minutes. Use the smallest test that proves the point. If a step needs a new measuring tool or more than 20 captures, stop and ask me first."* Without one, the foliage bug took two and a half hours.
+- Have it write a file in the project's `docs` folder for every task, and start a new chat by reading `docs/README.md` there.
 
 ## 6. Checks
 - Shader Complexity (materials), Wireframe (triangle density), UV density (blurry patches) and `stat gpu` (post-process cost).
