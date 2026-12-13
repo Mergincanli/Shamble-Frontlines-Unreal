@@ -47,6 +47,17 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-13: The Hornet's gun tilts about 65° in total, starting at 25° down and 40° up, and Astra changes the mount where the model can't do it. The ten barrels of the artwork stay for now. (Q19)
 - 2026-12-13: Whether motion matching fits the movement feel is decided by trying it. (Q21)
 - 2026-12-13: **Foliage look SETTLED.** Vegetation gets no engine-drawn ink outline. Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: colour #383D24, about 1.3 cm wide in the world (about 1.5 px at the game camera). Ground moss uses the upright leafy cards from the earlier proof. The five rebuilt vine overlays keep their solid shapes and their look. Chosen after comparing versions with Astra from the game camera, also at reduced texture sizes. Don't reopen this unless Mustafa asks for a change. Astra handles the production work. (Q22)
+- 2026-12-13: Building kits keep their shaped parts. Parts that curve or stick out (wedge stones, capitals, pillars, sills, lintels) carry the style and are modelled, never flattened to save triangles.
+- 2026-12-13: The kit's pillar standard is square: flat shafts with a base block and a capital block. The curved top with its wedge stone stays on doors and balconies. The round-column doorway is kept as an extra.
+- 2026-12-13: Townhouse roof: a mansard, 250 cm tall. The cut corner cuts 240 cm from the corner on both sides. Pillars run continuously: one base on the ground, plain shafts, one capital under the roof.
+- 2026-12-13: Windows and balcony doors come in three states: shutters open (a real opening), shutters closed (solid) and bare (frame only). Loose shutter leaves and a loose balcony railing exist as their own meshes. Loose shutters have no collision.
+- 2026-12-14: Mansard roofs are a weathered green, #75988A. The clay roof tile colour #A98470 stays for tiled roofs.
+- 2026-12-13: The Unreal Assistant builds the shooting, and writes down how the Blueprints are put together so Mustafa can open them and tune them. This replaces the plan of 13 December that he writes the gun himself.
+- 2026-12-13: Rifle, version one (starting points): fire only while aiming, one shot per 1.2 s, instant hit, aim point raised 120 cm on floors, 50 damage, no ammo and no spread yet. (Q20)
+- 2026-12-13: The rifle model came through Astra, which rebuilt the web game's model as a game-ready mesh. (Q23)
+- 2026-12-14: The soldier carries the rifle across his body when standing and walking, as on the conscript drawing. The Unreal Assistant is building that pose.
+- 2026-12-13: The Sickle is built at about 6.5 m between the leg tips, smaller than on the artwork, and in three stages with a stop after each: blockout and rig proof, final model, final skin and export. It has one exhaust on each side.
+- 2026-12-13: Big Astra jobs run in stages with a stop after each. The rig or the fit is proven on a grey blockout before any detail or paint.
 
 ## Pending
 

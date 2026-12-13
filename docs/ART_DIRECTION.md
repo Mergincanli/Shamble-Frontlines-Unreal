@@ -1,6 +1,6 @@
 > Copy of Astra's project file `D:\ChetGTP\outputs\AGENTS.md`, taken 13 December 2026, 16:57. Astra reads the file on the PC, so change it there and copy it here again.
 >
-> Out of date in one place: the vegetation rule was changed on the PC that evening. The settled rule is in `LOOK.md` under "Foliage look".
+> Out of date in two places: on the PC the vegetation rule was replaced on 13 December (the settled rule is in `LOOK.md` under "Foliage look"), and the world palette got a row "Mansard roof metal #75988A" on 14 December.
 
 # Shamble Frontlines · Art direction
 
