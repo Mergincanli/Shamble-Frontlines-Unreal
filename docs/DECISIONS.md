@@ -43,6 +43,9 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-13: Procedural materials are for making textures. They are baked into plain textures before anything goes in the game, and the procedural source is kept. Grit such as dust and scratches is baked in. Variety comes from one cheap shared layer, such as decals or a dust mask.
 - 2026-12-13: Content folders: everything under `/Game/Shamble/`. Level-Kit is split into Structures (by building type), Props, Foliage and Rubble. Characters (Shared, Allies, Empire, Soviets) and Vehicles (Allies, Empire, Soviets) get one folder per unit. Plus Weapons, VFX, Audio, UI, Core and Maps. Mustafa moves existing assets himself; after a move: Fix Up Redirectors, save, check in. The rules go in the project's `docs/FOLDERS.md`.
 - 2026-12-13: For visual questions, Claude makes a comparison page with the screenshot next to an edited mock-up, so Mustafa can judge by eye.
+- 2026-12-13: The first weapon is the AMK rifle (AMK-9 v4 from the web game). (Q20)
+- 2026-12-13: The Hornet's gun tilts about 65° in total, starting at 25° down and 40° up, and Astra changes the mount where the model can't do it. The ten barrels of the artwork stay for now. (Q19)
+- 2026-12-13: Whether motion matching fits the movement feel is decided by trying it. (Q21)
 
 ## Pending
 

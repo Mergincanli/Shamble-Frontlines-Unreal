@@ -1,31 +1,31 @@
 # Open items and next steps
 
-Status as of 13 December 2026, 19:55, after the voice brainstorm of that evening. The answers and the open questions are in `QUESTIONS.md`.
+Status as of 13 December 2026, 20:05, after the voice brainstorm of that evening. The answers and the open questions are in `QUESTIONS.md`.
 
 The prompts Claude wrote earlier for the foliage proof and the Hornet import are out of date since these answers. Ask Claude for new ones before sending.
 
 ## Do next, in this order
 
-1. **The first gun** (Mustafa, hands-on in Blueprints). A gun so the soldier can shoot. What version one contains is Q20. The rifle model comes from the web game's 3D design, rebuilt in Blender by Astra.
+1. **The first gun** (Mustafa, hands-on in Blueprints). A gun so the soldier can shoot. The weapon is the AMK rifle from the web game. How version one behaves is Q20. Whether the model goes in straight from the web game's file or through Astra first is Q23.
 2. **Foliage** (Astra). A proof of the wall ivy and the ground moss with painted dark edges in a deep green-brown. Then the roll-out: the edge on both leaf textures, the ground moss back to its leafy shape, real depth for the loose clumps, and the import into Unreal together with the rebuilt vines.
-3. **Import the Hornet** (Unreal Assistant). The files are in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`. Compare the 17,728 and the 3,996-triangle levels side by side: if they look the same, the lighter one becomes the main model. Cap the textures at 1024. Show it next to the conscript to confirm the Empire read.
-4. **Hornet turret and driving feel.** A limited arc for the gun and a spring lean on the chassis bone. Before that, Astra checks how far the gun can tilt (Q19).
-5. **Move the content to `/Game/Shamble/`** (Mustafa) and write the rules in the project's `docs/FOLDERS.md`. After a move: Fix Up Redirectors, save, check in.
-6. **Bring in Epic's Game Animation Sample** for character movement: the full library first, trimmed later. See Q21.
-7. **Reimport the fixed conscript** and measure his colours (Unreal Assistant). In Astra's renders the coat, boots and mask are darker than the look rules allow.
-8. **Import the half-timbered kit** and test it under the comic look (Unreal Assistant).
-9. Check in to Lore after each of these. If the 31 foliage files from the cull-distance fix are not in yet, check those in first.
+3. **Import the Hornet** (Unreal Assistant), after the gun mount pass in step 4. The files are in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`. Compare the 17,728 and the 3,996-triangle levels side by side: if they look the same, the lighter one becomes the main model. Cap the textures at 1024. Show it next to the conscript to confirm the Empire read.
+4. **Hornet gun mount** (Astra, prompt written 13 December). The gun has to tilt 25° down and 40° up; it was only tested at 3°. Astra measures, changes the mount where needed and exports again. Do this before the import, so Unreal gets the final model.
+5. **Hornet turret and driving feel** (after the import). A limited arc for the gun and a spring lean on the chassis bone.
+6. **Move the content to `/Game/Shamble/`** (Mustafa) and write the rules in the project's `docs/FOLDERS.md`. After a move: Fix Up Redirectors, save, check in.
+7. **Bring in Epic's Game Animation Sample** for character movement: the full library first, trimmed later. Judge the movement by feel (Q21).
+8. **Reimport the fixed conscript** and measure his colours (Unreal Assistant). In Astra's renders the coat, boots and mask are darker than the look rules allow.
+9. **Import the half-timbered kit** and test it under the comic look (Unreal Assistant).
+10. Check in to Lore after each of these. If the 31 foliage files from the cull-distance fix are not in yet, check those in first.
 
 ## Waiting for an answer
 
-- Q20 (version one of the gun) blocks the gun task.
-- Q19 (how far the Hornet's gun tilts) blocks the turret.
-- Q18 (the vault height) blocks Astra's next kit pass.
+- Q20 (how version one of the gun behaves) blocks the gun task. Q23 asks whether the rifle goes in straight from the web game's file.
+- Q22 (the wording of the foliage rule) comes before the change to Astra's rules.
 - Q14 to Q17 (soldier against brick, open doors, hatching, outline weight) wait for a look at the comparison page.
 
 ## Small fixes
 
-- Astra's `AGENTS.md` on the PC still says vegetation has no black outline and nothing about painted edges. Add the new rule there ("no engine ink on vegetation; painted dark edges allowed, deep green-brown, never near-black"), then copy it to `ART_DIRECTION.md` again.
+- Astra's `AGENTS.md` on the PC still says vegetation has no black outline and nothing about painted edges. Once Q22 is answered, put the new wording there and copy it to `ART_DIRECTION.md` again.
 - The foliage is yellower and stronger (about #6F833C) than the world palette's foliage (#7A9A62). See Q02.
 - The doorway rows in `unreal-project/FOLIAGE_POPPING.md` describe a camera 3 m too high. A rerun is optional: 36 captures, about 10 minutes.
 - Four painted foliage pieces are buried under rubble or a ramp and can never be seen.
@@ -39,7 +39,7 @@ The prompts Claude wrote earlier for the foliage proof and the Hornet import are
 
 ## Later
 
-- Vaulting, once the vault height is set.
+- Vaulting. A rough ledge height is enough for the kits until then (Q18).
 - The cut-away for the building the soldier is in.
 - An aging material for buildings, and the next Astra pass on the half-timbered kit, with ruin pieces per building type.
 - The Foxhole-style vision cone: enemies visible only inside the soldier's view cone.

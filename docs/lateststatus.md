@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Sunday 13 December 2026, 19:55 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Sunday 13 December 2026, 20:05 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions and their answers) and `DECISIONS.md` (decisions). Numbers are starting points that Mustafa tunes.
 
@@ -35,9 +35,9 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Comic look | Works. Motion blur off since 13 December | Q14 to Q17: brick, doors, hatching, outline weight |
 | Foliage popping | Fixed and verified | None |
 | Foliage look | Vines rebuilt and good. Ivy, ground moss and clumps flat | Astra's proof with painted deep green-brown edges, then the roll-out |
-| First gun | Not started | Mustafa builds it in Blueprints. Q20 decides what version one contains |
-| Rifle model | Not started | Astra rebuilds the web game's rifle in Blender |
-| Hornet | Ready in Blender, files in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet` | Import into Unreal, then turret and driving feel |
+| First gun | Not started. The weapon is the AMK rifle | Mustafa builds it in Blueprints. Q20 decides how version one behaves |
+| Rifle model | The web game's AMK-9 exists as a GLB | Straight into Unreal, or through Astra first (Q23) |
+| Hornet | Ready in Blender, files in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet` | Astra's gun mount pass (tilt 25° down, 40° up), then the import |
 | Conscript | Fixed in Blender | Reimport and measure his colours |
 | Half-timbered kit | Ready in Blender | Import and test under the comic look |
 | Content folders | Old layout | Move to `/Game/Shamble/` and write `docs/FOLDERS.md` in the project |
@@ -78,12 +78,12 @@ The full questions, with background and options, are in `QUESTIONS.md`. Open rig
 - Q15 How do open doors and windows read as a way in?
 - Q16 Does the hatching come back?
 - Q17 How heavy is the outline on units?
+- Q22 Is this the foliage rule you mean?
 - Q07 How does the comic filter treat units with painted lines?
 - Q02 Should the foliage colour move to the world palette?
-- Q20 What is in version one of the first gun?
-- Q21 Does motion matching fit the movement feel?
-- Q18 What is the vault height?
-- Q19 How far does the Hornet's gun tilt, and how many barrels does it have?
+- Q20 What is in version one of the first gun? (the weapon is settled: the AMK rifle)
+- Q23 Does the rifle go into Unreal straight from the web game's file?
+- Q18 How high is a ledge the soldier can get over?
 - Q10 May this repo hold small images?
 - Q11 Should the prompts that worked be saved in this repo?
 
@@ -93,16 +93,15 @@ The full list is in `OPEN.md`.
 
 1. The first gun, in Blueprints (Mustafa), with the rifle model from Astra.
 2. Foliage: Astra's proof with the painted edge, then the roll-out and the import.
-3. Import the Hornet, compare the two detail levels, confirm the Empire read.
-4. Hornet turret and driving feel, after Astra checks how far the gun can tilt.
-5. Move the content to `/Game/Shamble/` and write `docs/FOLDERS.md` in the project.
-6. Bring in the Game Animation Sample.
-7. Reimport the conscript, then import the half-timbered kit.
+3. Hornet: Astra's gun mount pass, then the import, then turret and driving feel.
+4. Move the content to `/Game/Shamble/` and write `docs/FOLDERS.md` in the project.
+5. Bring in the Game Animation Sample.
+6. Reimport the conscript, then import the half-timbered kit.
 
 ## Risks and known problems
 
 - Nothing about the Hornet is tested in Unreal: import, materials, outline and detail-level switches.
-- The Hornet's gun was only tested at 3° of tilt. The answer asks for about 65° (Q19).
+- The Hornet's gun was only tested at 3° of tilt and has to reach 25° down and 40° up. The mount may need a change.
 - Inside the townhouse the soldier is hidden at almost every camera turn. The cut-away is not built.
 - The Lore store exists only on the PC.
 
