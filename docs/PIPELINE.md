@@ -14,6 +14,10 @@
 - A check number in a prompt becomes a target. Ask Astra to report the number, not to hit it.
 - Say which pieces a rule applies to. "No card wider than 25 cm" was meant for the vines and got applied to every foliage piece.
 - For a look question, ask for a small proof on one or two pieces first, then stop for a choice.
+- Run big jobs in stages with a stop after each: a grey blockout with a fit or motion test, then final shapes with a paint proof on a few pieces, then paint and export. The roof job and the Sickle both went this way.
+- Name the shape you mean. "Proper pillars with a base, a shaft and a capital" came back as round columns; "square shafts with flat faces" did not.
+- For a kit, ask for a placement guide and for test buildings as recipes (mesh, position, rotation in Unreal coordinates), so Unreal can build them without guessing.
+- Give Astra the artwork as a file at full size. Without it the artwork match is a hand trace.
 - Procedural materials are for making textures. Bake them into plain textures before anything goes in the game, and keep the procedural source. Bake grit in; get variety from one cheap shared layer such as decals or a dust mask.
 
 ## 3. Characters on Manny's skeleton
@@ -38,6 +42,9 @@
 - Check in to Lore at every good milestone.
 - Give every prompt a time budget, for example: *"Budget: about 30 minutes. Use the smallest test that proves the point. If a step needs a new measuring tool or more than 20 captures, stop and ask me first."* Without one, the foliage bug took two and a half hours.
 - Have it write a file in the project's `docs` folder for every task, and start a new chat by reading `docs/README.md` there.
+- State what a prompt builds on. The shooting prompt ran without the rifle prompt before it, so the assistant built a smaller base of its own.
+- One Unreal Assistant chat at a time, or tell each chat to reload from disk what it changes. Two chats saved over each other's open files on 13 December.
+- Switch Nanite off after importing a low-poly mesh; it is on by default in this project.
 
 ## 6. Checks
 - Shader Complexity (materials), Wireframe (triangle density), UV density (blurry patches) and `stat gpu` (post-process cost).

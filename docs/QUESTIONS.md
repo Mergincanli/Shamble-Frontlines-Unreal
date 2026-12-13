@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 13 December 2026, 20:45.
+Last updated: 14 December 2026, 00:50.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -38,6 +38,17 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 - **Ties in with:** Q07 and Q14.
 - **Answer:** open.
 
+**Q24. Which brick depth?** Asked 14 December 2026.
+- **Background:** three versions of the plain brick wall stand in `Lvl_Design_01`, folder `Proof_Brick`, under the comic look. A is the wall as it is. B has a projecting ledge and plinth and eight raised bricks (428 triangles against 28). C is the flat wall with a normal map.
+- **Found in Unreal:** B changes the outline at the ledge and the foot; its single bricks are hard to spot. C separates the bricks most in sun and fades in shade; its thin highlights vary a little in slow turns. C costs a second 4K texture per kit.
+- **Options:** keep A, take B's ledge and plinth, take C, or B and C together.
+- **Answer:** open.
+
+**Q25. How much may kit pieces differ in colour?** Asked 14 December 2026.
+- **Background:** the kit material shifts hue and brightness per piece by where it stands. Sunlit brick now runs from hue 6.8 to 21.3, which made walls look like they came from different kits. With the hue shift off it runs from 13.9 to 14.5.
+- **Options:** as now (`Variation Hue` 0.015), half, or hue off with the brightness shift kept. The Unreal Assistant made one sheet with all four versions.
+- **Answer:** open.
+
 **Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.
 - **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`).
 - **Options:** stencil 2 (full ink rules, as for characters), stencil 4 (outer outline only, as for the kit), or a new value for painted units with a heavy outer line and no inner lines.
@@ -46,15 +57,13 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 
 ### Gameplay
 
-**Q20. What is in version one of the first gun?** Asked 13 December 2026.
-- **Answered in part, 13 December 2026:** the first weapon is the AMK rifle (AMK-9 v4, stage 3.2, the web game's design). Mustafa supplied its viewer file, which holds the model as a GLB: metres, Y up, +Z forward, origin at the pistol grip, bolt on the shooter's right, wood #A34E24 and steel #41576B.
-- **Still to settle:** instant hit or a visible bullet, the rhythm of the bolt, spread and recoil, ammo and reload, what there is to shoot at, and which feedback comes first (muzzle flash, hit effect, the comic sound word).
-- **Blocks:** the gun task.
-- **Answer:** open for the part above.
-
-**Q23. Does the rifle go into Unreal straight from the web game's file?** Asked 13 December 2026.
-- **Background:** the decision of 13 December says Astra rebuilds the rifle in Blender. The viewer file already holds the finished model as a GLB, and Unreal can import that format.
-- **Options:** (A) import the GLB as it is for version one, and let Astra tidy it later (axes, pivot, attach points, the bolt as a moving part). (B) Astra first, then Unreal.
+**Q26. Sickle: the choices after stage 1.** Asked 14 December 2026.
+- **Background:** Astra's grey blockout and rig proof passed all 833 motion samples. Four choices come before the detail work.
+- **Footprint:** keep 6.50 m between the planted tips. The blades curve out to 7.5 m, the landing to 7.57 m and the leap to 8.25 m. Use the wider numbers when judging streets.
+- **Leg travel:** Astra advises 46° up (55° does not clear), 38° down (needed for a 15° hull tilt) and a blade range from 10° folded in to 50° out.
+- **Rear:** with one exhaust on each side, the gun clips both when it points 15° down over the rear quarters (about 136° to 155°). Options: block that small arc in the game, or shorten the stacks.
+- **Name and budget:** file name Sickle, unit title "the Leaper". Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800.
+- **Blocks:** stage 2, the final model.
 - **Answer:** open.
 
 **Q18. How high is a ledge the soldier can get over?** Asked 13 December 2026. Reworded the same day: it holds up no kit pass.
@@ -77,6 +86,13 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 ## Answered
 
 Newest on top.
+
+**Q23. Does the rifle go into Unreal straight from the web game's file?** Asked 13 December 2026. Answered 13 December 2026.
+- **Answer:** through Astra. It rebuilt the web game's model as a game-ready static mesh with four detail levels, and that is what went into Unreal.
+
+**Q20. What is in version one of the first gun?** Asked 13 December 2026. Answered 13 December 2026.
+- **Answer:** the AMK-9 rifle, built by the Unreal Assistant with these starting points: fire only while aiming, one shot per 1.2 s, instant hit with a tracer and a hit mark, the aim point raised 120 cm on floors, 50 damage against a 100-health dummy. No ammo, reload, spread or recoil yet.
+- **Later steps, listed and not built:** ammo and reload, spread and recoil, muzzle flash, the comic sound word, a moving bolt, a visible bullet, a weapon collision channel.
 
 **Q22. What is the foliage look?** Asked 13 December 2026 (as "Is this the foliage rule you mean?"). Answered 13 December 2026, 20:39. **SETTLED.**
 - **Answer:** the foliage look is final. Mustafa compared versions with Astra from the game camera, also at reduced texture sizes, and chose:

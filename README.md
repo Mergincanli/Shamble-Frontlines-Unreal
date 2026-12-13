@@ -7,6 +7,7 @@ The game files themselves live in the Unreal project **ShambleFrontlinesUnreal**
 | File | What's in it |
 | --- | --- |
 | `docs/lateststatus.md` | One-page snapshot for a new chat: what was done, where things stand, open questions. Rewritten at every repo update |
+| `docs/HANDOVER.md` | For a chat that takes over the advisor role: how the work runs, where everything is, what is open and which prompts come next |
 | `docs/STATE.md` | Where the project stands right now: assets, settings, tools |
 | `docs/OPEN.md` | Next steps and prompts not yet sent |
 | `docs/LOOK.md` | The comic look recipe, its parameters and the pitfalls we hit |
@@ -15,7 +16,7 @@ The game files themselves live in the Unreal project **ShambleFrontlinesUnreal**
 | `docs/PIPELINE.md` | Concept art → Blender → FBX → Unreal, and how to prompt each tool |
 | `docs/KIT_SPEC.md` | Rules for modular building kits: grid, budgets, collision, naming |
 | `docs/ART_DIRECTION.md` | Copy of the art rules Astra works from: game camera, look order, palettes, budgets |
-| `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: camera build, level notes, how to measure, foliage popping, change log. Edit those in the project, not here. The images and raw tables they link to stay in the project |
+| `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: change log, both levels, the camera build, the rifle and how it fires, the brick proof, folder rules, how to measure. Edit those in the project, not here. The images they link to stay in the project |
 | `docs/LORE.md` | The local Lore version-control setup and how to run it |
 | `prompts/` | Ready-to-paste prompts, by tool |
 | `research/` | The four Fable research runs and the reference-library workflow |

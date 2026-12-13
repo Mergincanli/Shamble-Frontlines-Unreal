@@ -7,7 +7,7 @@ Units are centimetres unless a line says metres. "Turn" is the middle-mouse turn
 
 | What | Files | Last saved (file time on this machine) |
 | --- | --- | --- |
-| The level's actors | `Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/` (119 files) | newest **13 Dec 2026 16:09** (the 4 foliage actors); oldest 11 Dec 2026 16:26 |
+| The level's actors | `Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/` (119 files) | newest **13 Dec 2026 19:44** (`PPV_ComicLook`, Motion Blur Amount set to 0); before that 13 Dec 2026 16:09 (the 4 foliage actors); oldest 11 Dec 2026 16:26 |
 | The level file | `Content/ThirdPerson/Lvl_ThirdPerson.umap` | 12 Dec 2026 00:40 |
 | Quarter kit meshes | `Content/Level-Kit/Quarter/Meshes/` (47 files: 13 `SM_Kit_`, 34 `SM_Fol_`) | all **12 Dec 2026 17:54** |
 | Foliage Types | `Content/Level-Kit/Quarter/Foliage/` (27 files) | all **13 Dec 2026 16:09** |
@@ -87,7 +87,7 @@ Template test geometry: 20 `SM_Cube`, 20 `SM_QuarterCylinder`, 12 `SM_Ramp`, 1 `
 
 - **`Conscript_ColourCheck`**, a Skeletal Mesh Actor at (650, 640, 0): a second red-coated soldier standing in the street. It shows in many captures and writes the same stencil 2 as the player, so "character pixels" count both.
 - **`SupplyCrateStack_Merged`** at (700, 400, 0), stencil 1, next to it.
-- **Two unbound Post Process Volumes:** `PPV_ComicLook` (priority 1, one blendable) and `PostProcessVolume` (priority 0, none). Neither overrides Motion Blur.
+- **Two unbound Post Process Volumes:** `PPV_ComicLook` (priority 1, one blendable) and `PostProcessVolume` (priority 0, none). Since 13 Dec 2026 19:44 `PPV_ComicLook` overrides Motion Blur Amount to 0; the other overrides nothing. The project default for Motion Blur is off as well (`Config/DefaultEngine.ini`, same time).
 - **Custom stencil values in this level:** 1 crates, 2 characters, 3 foliage, 4 kit. The floor and the test geometry write none.
 
 ## What the camera shows
@@ -149,7 +149,8 @@ Contact sheets of the after-fix captures, 36 thumbnails each: [street](foliage_p
 | seen | In the doorway captures a red figure stands in the middle first-floor window. |
 | my reading | That figure is the player soldier, placed 3 m too high by my floor trace. The positions in the result files say the same (z 392 instead of 92). |
 | seen | Frames taken while the camera turns are soft; the same views standing still are sharp. |
-| my reading | Motion Blur and TSR together; I did not separate them. |
+| seen | With Motion Blur off (13 Dec, evening) a turning frame is still softer than a still one: thinner, fainter ink lines and softer textures, no streaks. Sharpness 359 against 542; with Motion Blur on it was 298 against 640. |
+| my reading | What is left is the temporal anti-aliasing (TSR, history at 200%) having less to build on while the picture moves. Not tested by switching it. |
 | seen | A few leaves read "partly visible" for one step and fully drawn in the steps on either side. |
 | my reading | They are 8 to 15 cm, about 10 pixels wide at this camera, so their coverage flickers at pixel level. Not culling. |
 | seen | Some clump cards read as partly inside walls or pillars, and four painted pieces never show from any angle. |
@@ -161,7 +162,8 @@ Contact sheets of the after-fix captures, 36 thumbnails each: [street](foliage_p
 - **The doorway circle should be run again** with the soldier on the floor (z = 92). Cause, proof and fix do not depend on it, but the doorway numbers in [FOLIAGE_POPPING.md](FOLIAGE_POPPING.md) describe a camera 3 m too high.
 - Is 0-0 the final Cull Distance, or should there be a far cut? Any cut must clear the farthest ground in view for every camera preset; only the default camera was measured (farthest painted piece in view 59.8 m).
 - Positions of the ramps and test platforms: not looked at.
-- Level streaming setting: not looked at. The camera Blueprint was not opened.
+- Level setup, read 13 Dec 2026 (night) from the level's asset tags: World Partition with streaming off, Outliner folders saved with the level, no HLOD layer assets. The camera Blueprint was not opened.
+- `Lvl_Design_01` was made from this level as a template that night; this level was not changed by it. See [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md).
 - `MI_PP_ComicLook` and `M_PP_ComicLook`: not looked at, apart from their file dates.
 - A packaged build: not looked at. Everything was seen in Play in the editor.
 

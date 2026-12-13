@@ -49,6 +49,33 @@ Decided 13 December 2026.
 - Location: `D:\ChetGTP\outputs\Quarter_UE` (`Audit.html`, the `.blend`, an FBX folder, a Textures folder).
 - 43 assets passed the audit. The original 16 meshes went from 66,260 to 9,578 triangles. That pass turned the vines into leaf cards on stem strips. On 13 December the five vine overlays were rebuilt with solid lumps (673 to 1,420 triangles each), see `Foliage_Audit.html` in the same folder. The foliage look was settled that evening (`LOOK.md`), and Astra applies it to the kit.
 - Textures: `T_Kit_Quarter` (8192 × 8192, one opaque slot, baked unique panels), `T_Kit_Ivy` and `T_Kit_VinedMoss` (2048 × 2048, real alpha).
-- Open variants (brick and plaster): `SM_Kit_Wall_DoorOpen`, 596 triangles with a 140 × 250 cm opening, and `SM_Kit_Wall_WindowOpen`, 1,478 triangles with a 128 × 160 cm opening. Astra reports they passed Unreal 5.9 collision tests.
+- Open variants (brick and plaster), reworked on 13 December: `SM_Kit_Wall_WindowOpen`, 1,032 triangles with a 128 × 160 cm opening, shutters and sill sticking out 22 cm like the first window. `SM_Kit_Wall_DoorOpen`, 1,336 triangles with a 140 × 250 cm opening, square pillars and a curved top with a wedge stone. `SM_Kit_Wall_DoorOpen_Columns` is the same doorway with round columns (2,672 triangles), kept as an extra. Collision boxes are unchanged since the first version.
 - Known limits: every brick wall is the same painting (hence per-instance variation and mirroring), and baked details can look flat at grazing angles.
 - Memory: the 8K atlas is about 45 MB compressed without alpha, versus about 90 MB with it.
+
+## Townhouse Quarter: roofs, cut corner, balconies, pillars, shutters (14 December 2026)
+
+Made by Astra in three stages (grey blockout and fit test, final shapes with a paint proof, paint and export). 40 pieces, all inside the triangle limits. Not imported into Unreal yet.
+
+- **Where:** FBX files in `Quarter_UE\FBX`, the new texture `T_Kit_QuarterRoof` (4096) in `Quarter_UE\Textures`, the audit in `Audit_Roof.html`.
+- **How to place them:** `Quarter_UE\PLACEMENT.md` has the pivots, offsets and import settings. `Quarter_UE\Recipes\HouseA.json` and `HouseB.json` list every piece of two test houses with position and rotation in Unreal coordinates.
+- **Materials:** at most two slots. `M_Kit_Quarter` for walls, stone, shutters and wood (the old atlas, unchanged). `M_Kit_QuarterRoof` for roof covering, roof deck, iron railing and chimney.
+
+| Family | Pieces |
+| --- | --- |
+| Pillars | `SM_Kit_Pilaster_Ground`, `_Middle`, `_Top` (one storey each, placed on a bay joint), `SM_Kit_CornerCore` (40 × 40 cm, for sharp corners with two pilasters) |
+| Windows | `SM_Kit_Wall_WindowOpen` (existing), `_WindowClosed`, `_WindowBare`, each in brick and plaster |
+| Balcony doors | `SM_Kit_Wall_BalconyOpen`, `_BalconyClosed`, `_BalconyBare`, each in brick and plaster |
+| Cut corner | `SM_Kit_Wall_CutCorner` (plain), `_CutCorner_DoorOpen` (corner entrance), `_CutCorner_BalconyOpen`, `_BalconyClosed`, `_BalconyBare` (brick and plaster), `SM_Kit_FloorSlab_Cut` |
+| Mansard roof, 250 cm | `SM_Kit_Roof_Straight`, `_Dormer`, `_Outer`, `_OuterDormer`, `_CutCorner`, `_Inner`, `_ValleyWest`, `_ValleySouth`, `_NarrowEnd`, `_NarrowMid`, `_Flat`, `_Chimney` |
+| Loose parts | `SM_Kit_Shutter_Window`, `SM_Kit_Shutter_Balcony` (pivot on the hinge, no collision), `SM_Kit_Balcony_Railing` (with collision) |
+
+Rules that came out of this work:
+
+- The cut corner replaces the corner post and the first bay on both sides. Its diagonal face is 339 cm wide.
+- Pilasters sit 26 cm left of a bay joint, seen from the street, and stack as ground, middle, top.
+- Closed pieces are solid. Open and bare pieces are real openings. Bare balconies have no railing, so loose shutters can swing; the loose railing only fits with shutters fully open or fully closed.
+- One roof piece per grid cell, so a storey can be hidden. The roof deck is 230 cm above the roof base, and dormers are real openings.
+- The older `SM_Kit_CornerPillar` (base and capital on every storey) stays as a separate option.
+- Unreal's FBX import needs "Auto Generate Collision" and "One Convex Hull per UCX" switched on for these files, or the collision boxes are dropped. Nanite off.
+

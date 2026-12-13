@@ -113,7 +113,7 @@ Stencil 1 (the crates) was not looked at.
 ### Play window size
 
 - With the setting at 1920 x 1080 the Play view is **1920 x 1082**.
-- When Play ends, the editor writes the window's size back into the setting (it became 1095). **Set `new_window_width` and `new_window_height` on `LevelEditorPlaySettings` before every Play start**, and put them back to 1280 x 720 at the end.
+- When Play ends, the editor writes the window's size back into the setting (it became 1095). **Set `new_window_width` and `new_window_height` on `LevelEditorPlaySettings` before every Play start**, and put them back to what you found at the end. It was 1280 x 720 before the foliage work and 1920 x 1080 when the evening check started.
 - `r.SetRes` did not change the window.
 - In a 1082-high frame the labels drift by up to 2 pixels against the 54-pixel rows. The mask scales its rows by 1080 / height.
 
@@ -139,6 +139,45 @@ What the tables in FOLIAGE_POPPING.md used:
 - **For the placed pieces:** the per-piece reading is the only thing that worked. `was_recently_rendered` is true for pieces hidden behind the house (shadow passes count), so it is no shortcut.
 - **To see with your own eyes:** the contact sheet of 36 thumbnails per spot shows the camera's whole circle in one image.
 
+## One-minute check: is a turning frame soft?
+
+Used on 13 December 2026 (evening) after Motion Blur was switched off. No buffer dump and no console variable needed.
+
+1. Start Play, put the soldier on the inside spot, switch on the debug cursor at -0.545.
+2. Hold the turn and move the cursor by 0.5 degrees of turn per tick. When `Turn` passes 89.5 degrees, send one `Screenshot`; it shows the next tick. Release.
+3. Drag back to exactly that turn, wait until settled plus 40 ticks, send a second `Screenshot`.
+4. Sharpness of each = variance of the Laplacian of the grey picture (`cv2.Laplacian(gray, cv2.CV_64F).var()`).
+
+| Inside spot, turn 90 | Standing still | Turning |
+| --- | --- | --- |
+| Motion Blur on (afternoon, turning 0.38 degrees in the frame) | 640 | 298 |
+| Motion Blur off (evening, turning 0.5 degrees in the frame) | 542 | 359 |
+
+- The two frames do not show exactly the same picture: while turning, the camera trails its settled position, so the view is shifted. Compare sharpness, not pixels.
+- The standing-still value differed between the two sessions (640 and 542) at the same view. Not looked into; one frame each.
+- The frames of the evening check are in `Saved/MotionBlurCheck/` (not tracked by Lore).
+
+## Trying material values without changing an asset
+
+Used 13 December 2026 (late) for the kit's colour variation. Six captures, two Play sessions.
+
+1. In Play, call `create_dynamic_material_instance(0, material)` on each piece's mesh component and `set_scalar_parameter_value(name, value)` on each instance. Only the Play world changes; `get_scalar_parameter_value` reads a value back.
+2. `set_material(0, None)` puts the mesh's own material back. It all ends with the Play session anyway.
+3. A Static piece can be moved in Play after `set_mobility(MOVABLE)`; set it back to Static afterwards.
+4. **Brick hue of a wall:** project a strip of its front into the frame (Projection, above), keep the brick-coloured pixels (hue 345 to 45 degrees, saturation 0.35 or more, brightness 0.45 or more) and take the median hue. Strips used: 12 to 55 cm and 345 to 388 cm along the wall, 100 to 290 cm up; the whole width for a plain brick wall.
+5. Check the pose before every capture and stop the script if it is off, so a bad frame costs no capture.
+
+## Real key presses and aiming at a thing
+
+Used 13 December 2026 (night) for the firing checks. Four captures, six Play sessions.
+
+1. **Keys:** the tool `InputToolset.ApplyInput` presses a key for the player with no window focus: `{"entries": [{"key": {"keyName": "LeftMouseButton"}, "value": {"x": 1, "y": 0, "z": 0}}], "durationSeconds": 0.05}`. Its result says whether a handler ran (`handledTicks`) and which action the key maps to.
+2. **Hold one key while tapping another:** start the hold as a task (`asyncio.ensure_future(call_tool(...RightMouseButton, 10 s))`), tap inside it, then `await` the task.
+3. **Aim at a world point:** project the point with the camera pose (Projection, above), write the result into `DebugCursorX` and `DebugCursorY` (x right, y up, both -1 to 1), wait 0.45 s, and repeat about seven times. The camera leans toward the cursor, so one pass is not enough. Then read the soldier's `AimPoint` to confirm.
+4. **Turn the camera by a known angle:** one held drag of `0.0303 x degrees / 10` cursor units, done before right mouse is pressed (aiming shrinks the calm zone to 0.27).
+5. **Effects shorter than a capture:** set the instance's time variables long (4 s) in the Play world, fire, wait 0.25 s, then `HighResShot`. Say so beside the picture.
+6. **Read results, do not look for them:** health, shot counter and the hit mark's world position answer most checks without a capture.
+
 ## Pitfalls that cost a rerun
 
 1. **The soldier's height.** The first `place()` traced down from z = 300 to find the floor. At the doorway that point is inside the wall above the door, so every doorway run has the soldier 3 m too high. Found only afterwards. Fixed in `tools/fp_tools.py` (fixed floor heights); **check the pawn's z in the result file after a run.**
@@ -153,6 +192,9 @@ What the tables in FOLIAGE_POPPING.md used:
 10. **Background `asyncio` tasks do not run between calls.** Use `unreal.register_slate_post_tick_callback` and a generator that yields once per tick.
 11. **A pose that does not fit its frame.** In one moving frame of the first set of turns the picture did not match any logged pose, and the pieces in it read as missing. The fit check catches it.
 12. **Play window size changes by itself** (above). It made one after-fix run 15 pixels taller than the before run.
+13. **The real mouse moves the camera and the soldier.** Without `bDebugCursorOverride`, one Play session came back with the camera turned 57 degrees and the soldier 0.5 m from the Player Start, and `ResetTurn` drifted to 4.8 degrees within seconds. Switch the debug cursor on (X = 0, Y = 0) in the first tick of Play, before reading a pose or capturing. It cost three captures on 13 Dec (night).
+14. **A level made with New Level From Template must be loaded again before Play.** Until then Play holds only the actors made after creation.
+15. **A script can wait inside one call.** `await asyncio.sleep(...)` in the Python tool lets the editor and the game tick, so a short check (start Play, settle, one `HighResShot`, stop) fits in one call without the tick callback.
 
 Smaller ones: `execute_python` takes the script as `{"content": ..., "language": "Python"}`; `TurnTarget` cannot be set; the stencil view mode (`viewmode visualizebuffer` with `r.BufferVisualizationTarget CustomStencil`) is not needed once the dump is on.
 
@@ -178,7 +220,7 @@ Smaller ones: `execute_python` takes the script as `{"content": ..., "language":
 Copied from `Saved/FoliagePopping/` on 13 December 2026, because `Saved/` is not tracked by Lore and has been wiped before.
 
 - **[tools/fp_tools.py](tools/fp_tools.py)**: runs inside the editor's Python during Play. It places the soldier, turns the camera, takes settled (`sweep`) or moving (`moving`) captures, reads the buffers and writes one result file per run with every piece's state at every step.
-  Start a run with `start(sweep(...))` or `start(chain([...]))` and poll `status()`. It differs from the copy in `Saved/` in one place: the fixed `place()`, which has not been run since.
+  Start a run with `start(sweep(...))` or `start(chain([...]))` and poll `status()`. It differs from the copy in `Saved/` in one place: the fixed `place()`. That was run once since, at the inside spot (soldier at z = 93.2, as intended); the doorway has not been run with it.
 - **[tools/fp_report.py](tools/fp_report.py)**: reads the result files only, no Play needed. It applies the judging rules, and makes the tables, the CSV files and the before/after images.
   `counts`, `distances`, `pops`, `per_step`, `coverage` and `side_by_side` are the entry points.
 - **tools/label_box.npy**: the label box mask that `fp_tools.py` loads. Not asked for, added because the script cannot read a stencil picture without it.
