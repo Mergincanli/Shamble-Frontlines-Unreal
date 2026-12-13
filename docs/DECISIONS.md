@@ -27,12 +27,8 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-13: The Hornet is 1.5 times bigger than Astra's first build (about 3.05 m long), so it reads as if a pilot fits inside. A starting point.
 - 2026-12-13: Never trade an approved look for a budget without showing both versions side by side from the game camera.
 - 2026-12-13: "Update the repo" means: add the recent, useful project information to `docs/` in this repo, as summary or data. Keep it neat and organised, with no unnecessary bloat.
+- 2026-12-13: Open questions live in `QUESTIONS.md`. Every repo update adds the new ones. When Mustafa brings an answer, it goes under its question with the date.
 
 ## Pending
 
-- **Leaf rim.** No rim, a dark green rim, or a near-black rim like the first kit? A near-black rim breaks "foliage gets no ink line" (2026-12-12). Waiting for Astra's proof.
-- **Detail levels.** "Generate LODs in Unreal, not in Blender" (2026-12-12) against the Hornet, which has four levels made in Blender. One of the two has to give.
-- **Hornet size.** At 1.5 times a pilot only just fits. Go to about 1.9 times, widen the hull, or leave it.
-- **Hornet gun.** Does it turn separately from the wheel, or does the whole unit face where it aims?
-- **Motion blur.** Off, as `LOOK.md` says, or on as it is now.
-- Whether Shamble Frontlines moves to Unreal or stays in the browser. Suggested test: one to two weeks rebuilding the core loop in Unreal (one soldier, shooting, the comic look) plus a small web-export test, then compare honestly.
+Open questions are in `QUESTIONS.md`. When one is answered and the answer is a decision, it gets a dated line above.

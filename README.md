@@ -10,6 +10,7 @@ The game files themselves live in the Unreal project **ShambleFrontlinesUnreal**
 | `docs/STATE.md` | Where the project stands right now: assets, settings, tools |
 | `docs/OPEN.md` | Next steps and prompts not yet sent |
 | `docs/LOOK.md` | The comic look recipe, its parameters and the pitfalls we hit |
+| `docs/QUESTIONS.md` | Open questions for Mustafa, and their dated answers |
 | `docs/DECISIONS.md` | Dated decisions |
 | `docs/PIPELINE.md` | Concept art → Blender → FBX → Unreal, and how to prompt each tool |
 | `docs/KIT_SPEC.md` | Rules for modular building kits: grid, budgets, collision, naming |
