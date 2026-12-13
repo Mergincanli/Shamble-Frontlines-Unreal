@@ -1,125 +1,89 @@
 # Latest status
 
-**Written: Sunday 13 December 2026, 17:45 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Sunday 13 December 2026, 19:55 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions and their answers) and `DECISIONS.md` (decisions). Numbers are starting points that Mustafa tunes.
 
 ## In short
 
 - The comic look, the game camera, a test street with the Townhouse Quarter kit and one soldier (the conscript) work in Unreal Engine 5.9.
-- Today the camera was written up, the foliage popping was fixed, and the Hornet (the Empire's first vehicle) got its colour, size and rig sorted in Blender.
-- Two things are ready but not in Unreal yet: the Hornet and the rebuilt foliage.
-- One art question is open and blocks the foliage: do leaves get a dark rim or not (Q01 in `QUESTIONS.md`).
-- Whether the game moves to Unreal or stays in the browser is still open (`DECISIONS.md`, Pending).
+- On 13 December the camera was written up, the foliage popping was fixed, motion blur was switched off, and the Hornet (the Empire's first vehicle) got its colour, size and rig sorted in Blender.
+- A voice brainstorm that evening answered seven open questions and added new ones. The outcome is in `QUESTIONS.md` and `DECISIONS.md`.
+- Unreal and browser are now two separate games, developed in parallel. Mustafa builds the Unreal version hands-on.
+- The next Unreal task is a gun so the soldier can shoot.
 
 ## What the project is
 
-- Shamble Frontlines is Mustafa's browser team shooter with three factions (Soviets, Allies, the Empire), seen from a high camera. Look: "XIII meets Red Alert 3, lit like Planetary Annihilation", a living comic.
-- Since 11 December he is testing the look and the asset pipeline in Unreal Engine 5.9. The Unreal version gets its own art rules, separate from the browser game.
+- Shamble Frontlines is Mustafa's team shooter with three factions (Soviets, Allies, the Empire), seen from a high camera. Look: "XIII meets Red Alert 3, lit like Planetary Annihilation", a living comic.
+- The browser game continues and is being rewritten in Rust. The Unreal version is its own game with its own art rules.
 - This repo holds text only. The Unreal project lives on his PC and is versioned with Lore.
 
 | Tool | Job |
 | --- | --- |
-| Unreal Assistant | Everything inside Unreal. Its chats are not visible elsewhere, so it writes a file for every task. |
-| Astra (ChatGPT / Codex) | Blender modelling, texturing and audits. Works in `D:\ChetGTP`, with its outputs in `D:\ChetGTP\outputs`. |
+| Mustafa | Builds in Unreal hands-on, and makes every decision. |
+| Unreal Assistant | Work inside Unreal. Its chats are not visible elsewhere, so it writes a file for every task. |
+| Astra (ChatGPT / Codex) | Blender modelling, texturing and audits. Its outputs are in `D:\ChetGTP\outputs`. |
 | Nano Banana (Gemini) | Concept art. |
-| Claude in claude.ai | Advisor: reviews reports and screenshots, checks them against the files, writes the prompts. |
+| Claude in claude.ai | Advisor: reviews reports and screenshots, checks them against the files, writes the prompts, keeps this repo. |
 | Lore | Version control for the Unreal project, local server only. |
-
-## Done before today
-
-- **Comic look:** one post-process (`M_PP_ComicLook`) with ink lines, cel bands and hatching. Details in `LOOK.md`.
-- **Conscript:** the Soviet tier-one soldier, built by Astra on Manny's skeleton. Fixed in Blender on 13 December, not reimported yet.
-- **Townhouse Quarter kit:** imported and standing in the test street (`Lvl_ThirdPerson`).
-- **Half-timbered kit:** 68 meshes, ready in Blender, not imported.
-- **Camera:** built by the Unreal Assistant and finished on 13 December.
-- **Setup:** Lore, and the project rename from TestSlop to ShambleFrontlinesUnreal on 12 December.
-
-## Done today, 13 December
-
-### 1. The camera is written down
-
-- File: `unreal-project/CAMERA_BUILD.md`.
-- It was written from the project files, because the chat that built the camera is gone.
-- The camera hangs 24.5 m up and 34.7 m back, looks down 30.7 degrees and uses a 13 degree vertical lens. At 1920 x 1080 a 1.8 m soldier is about 169 px tall and 1 m is about 112 px.
-- Right mouse aims, middle mouse turns the camera, F6 opens the tuning panel. Five presets exist: Classic, Tactical, Iso, IsoPlus and Foxhole.
-
-### 2. Foliage popping is fixed
-
-- **Cause:** the 27 painted foliage types had a cull distance of 25 to 40 m (moss clumps) and 12 to 20 m (leaves). The camera is 42.5 m from the soldier, so leaves were never drawn and clumps flickered at the bottom edge of the picture.
-- **Fix:** cull distance set to 0 on all 27 types. All 183 painted pieces (94 clumps, 89 leaves) now draw.
-- **Checked:** the report matches the files. Exactly 31 files changed: the 27 types and 4 foliage actors.
-- **Report:** `unreal-project/FOLIAGE_POPPING.md`. Its "doorway" rows were taken with the soldier 3 m too high. The cause and the fix do not depend on them.
-- **Side findings:** motion blur is on in Play, although `LOOK.md` lists it as off. At the default camera the game never showed a single painted leaf until today, so earlier opinions about the foliage in game were based on the 10 placed pieces only.
-- The import rule that set those cull distances is corrected in `PIPELINE.md`.
-
-### 3. Foliage look
-
-- Astra's earlier "card pass" turned solid moss lumps into flat crossed cards. In the game they looked like crumpled paper.
-- Today Astra rebuilt the five vine pieces (cascade, corner, sill, cornice, swag) with solid lumps, 673 to 1,420 triangles each. Measured at game size they are within 10% of the first kit. These are good.
-- The wall ivy, the ground moss and the loose clumps still look flat. The first kit had a near-black rim around every leaf, and the card pass removed it. Dark pixels fell from about 33% to 13% on the ivy and from 30% to 10% on the ground moss.
-- The rim was removed for a reason: the look rule says vegetation gets no black outline. Mustafa likes the first kit better, so the rule itself is now the question.
-- Unreal still has the old card versions. Nothing from today's rebuild is imported.
-
-### 4. The Hornet
-
-- The Hornet is the Empire's tier-one vehicle: a one-wheeler with a gun box on top. In the design it leans forward when it starts, leans back when it reverses, and a full charged shot tips it backwards.
-- Astra built it in Blender: four detail levels (17,728, 8,900, 3,996 and 1,452 triangles), six bones (`root`, `wheel_roll`, `chassis`, `head_turn`, `head_nod`, `muzzle`) and 4096 px textures.
-- **Colour:** the Empire purple was wrong (#7B2FD6, a blue-violet). All eight Empire artworks use a plum purple. New starting value: #993486.
-- **Size:** scaled up 1.5 times so it reads as if a pilot fits inside. Now 3.05 m long, 1.01 m wide and 3.06 m tall with the aerial. Wheel radius 0.63 m.
-- **Pilot fit:** tight. The hull is 48 cm wide and a 46 cm pilot fits as a bare outline, with no room for walls or a seat.
-- **Rig tests in Blender:** 12 degrees forward, 12 back and 30 back pass. The gun turns a full circle.
-- **Export:** four FBX files, checked independently: centimetres, scale 1, six bones, one material slot.
-- **Not in Unreal yet.**
-
-### 5. Astra's setup
-
-- Two skills: `senior-tech-artist` for units and `environment-tech-artist` for the world.
-- One project file, `AGENTS.md` in `D:\ChetGTP\outputs`, holds the game camera, the look order, the faction palette, the world palette and the construction rules. Copy here: `ART_DIRECTION.md`.
-- New standing rule in that file: never trade an approved look for a budget without showing both.
-
-### 6. The Unreal project documents itself
-
-- The Unreal Assistant wrote down what it learned: a change log, level notes (what the level contains and what the camera shows at three spots) and a how-to-measure file with 12 pitfalls.
-- The level notes carry a "valid while unchanged" table of file dates, so a new chat only looks again at what changed.
-- All of it is copied to `unreal-project/` in this repo, as text.
 
 ## Where each thing stands
 
-| Item | Status | Next step | Tool |
-| --- | --- | --- | --- |
-| Camera | Works, written down | None | |
-| Foliage popping | Fixed and verified | Check in to Lore | Mustafa |
-| Foliage look | Vines good, ivy and moss flat | Proof with three rim versions, then Mustafa picks | Astra |
-| Hornet | Ready in Blender, FBX exported | Import prompt written, not confirmed sent | Unreal Assistant |
-| Conscript | Fixed in Blender | Reimport and measure his colours | Unreal Assistant |
-| Half-timbered kit | Ready in Blender | Import and test under the comic look | Unreal Assistant |
-| This repo | Updated 13 December, 17:45 | Mustafa says "update the repo" when there is news | Claude |
+| Item | Status | Next step |
+| --- | --- | --- |
+| Camera | Works, written down in `unreal-project/CAMERA_BUILD.md` | None |
+| Comic look | Works. Motion blur off since 13 December | Q14 to Q17: brick, doors, hatching, outline weight |
+| Foliage popping | Fixed and verified | None |
+| Foliage look | Vines rebuilt and good. Ivy, ground moss and clumps flat | Astra's proof with painted deep green-brown edges, then the roll-out |
+| First gun | Not started | Mustafa builds it in Blueprints. Q20 decides what version one contains |
+| Rifle model | Not started | Astra rebuilds the web game's rifle in Blender |
+| Hornet | Ready in Blender, files in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet` | Import into Unreal, then turret and driving feel |
+| Conscript | Fixed in Blender | Reimport and measure his colours |
+| Half-timbered kit | Ready in Blender | Import and test under the comic look |
+| Content folders | Old layout | Move to `/Game/Shamble/` and write `docs/FOLDERS.md` in the project |
+| Character movement | Manny's animations | Bring in Epic's Game Animation Sample |
 
-## Decisions Mustafa made today
+## What was done on 13 December
 
-Recorded in `DECISIONS.md`.
+1. **Camera written down.** 24.5 m up, 34.7 m back, 30.7 degrees down, 13 degree vertical lens. A 1.8 m soldier is about 169 px tall at 1920 x 1080.
+2. **Foliage popping fixed.** The painted foliage was cut by distance at 20 and 40 m, and the camera is 42.5 m away. The cull distance is now 0, and all 183 painted pieces draw.
+3. **Foliage look reviewed.** Astra rebuilt the five vine pieces with solid lumps. The ivy, ground moss and clumps lost their dark leaf rim in an earlier pass and read flat.
+4. **Hornet sorted in Blender.** Plum purple (#993486) in place of a blue-violet, scaled up 1.5 times to 3.05 m long, rig tested, four FBX files exported and checked.
+5. **The Unreal project documents itself.** A change log, level notes, a how-to-measure file and the camera write-up, copied to `unreal-project/` here.
+6. **Voice brainstorm, about 17:40 to 19:20.** Answers to Q01, Q03, Q04, Q05, Q06, Q08 and Q09, two new rules for ruins, and several new decisions.
+7. **Motion blur switched off**, about 19:44.
 
-- The Unreal version has its own art rules and direction, separate from the browser game.
-- The Empire purple in the Unreal version follows the Empire artworks. Starting value #993486, to be tuned in Unreal.
-- The Hornet is bigger: 1.5 times, as a starting point.
-- Asset work follows "never trade an approved look for a budget without showing both".
-- "Update the repo" means: add the recent, useful project information to `docs/`, neat and without bloat.
-- Open questions live in `QUESTIONS.md`. Every repo update adds the new ones, and answers go under their question with the date.
+## Decided in the brainstorm
+
+The full, dated list is in `DECISIONS.md`.
+
+- **Leaves** get painted dark edges in a deep green-brown, never near-black. The engine draws no ink on vegetation.
+- **Hornet gun:** a turret with a limited arc, about 45 to 60° to each side. It fires a shotgun shell that spreads vertically, and holding fire charges a beam.
+- **Hornet driving:** it leans forward when driving forward and back when reversing, goofy but light. The lean is a spring on the chassis bone, not physics.
+- **Hornet size stays.** The soldier disappears into it when he gets in.
+- **Detail levels:** if the 3,996-triangle Hornet looks the same as the 17,728 one in Unreal, it becomes the main model.
+- **Motion blur** is off.
+- **Unreal and browser** are separate games in parallel.
+- **Ruins** match their building type, and climbable breaks read as a rubble slope or steps.
+- **Next task:** a gun, written fresh in Blueprints.
+- **Characters** use Epic's Game Animation Sample.
+- **Materials:** procedural only for making textures, baked before they go in the game.
+- **Folders:** everything under `/Game/Shamble/`.
 
 ## Open questions
 
-The full questions, with background and options, are in `QUESTIONS.md`. Answers go there too. Open right now:
+The full questions, with background and options, are in `QUESTIONS.md`. Open right now:
 
-- Q01 Do leaves get a dark rim?
-- Q02 Should the foliage colour move to the world palette?
-- Q03 Does the Hornet's gun turn separately from the wheel?
-- Q04 Is the Hornet the right size, and should it show a pilot?
-- Q05 Does the Hornet read as Empire from the game camera?
-- Q06 Who makes the detail levels for units?
+- Q14 How does the soldier stand out from the brick?
+- Q15 How do open doors and windows read as a way in?
+- Q16 Does the hatching come back?
+- Q17 How heavy is the outline on units?
 - Q07 How does the comic filter treat units with painted lines?
-- Q08 Motion blur off?
-- Q09 Unreal or browser?
+- Q02 Should the foliage colour move to the world palette?
+- Q20 What is in version one of the first gun?
+- Q21 Does motion matching fit the movement feel?
+- Q18 What is the vault height?
+- Q19 How far does the Hornet's gun tilt, and how many barrels does it have?
 - Q10 May this repo hold small images?
 - Q11 Should the prompts that worked be saved in this repo?
 
@@ -127,25 +91,20 @@ The full questions, with background and options, are in `QUESTIONS.md`. Answers 
 
 The full list is in `OPEN.md`.
 
-1. Check in to Lore: the 31 foliage files and the new docs.
-2. Unreal Assistant: import the Hornet and show it next to the conscript from the game camera (prompt written). After that, the driving feel.
-3. Astra: foliage look proof on the wall ivy and the ground moss (prompt written). Mustafa picks a rim. Then the roll-out: the rim on both leaf textures, the ground moss back to its leafy shape, and real depth for the loose clumps.
-4. Unreal Assistant: reimport the fixed conscript and measure his colours.
-5. Unreal Assistant: import the half-timbered kit.
-6. Later: the cut-away for the building the soldier is in, an aging material for buildings, the vision cone, and the next kit pass.
-
-Housekeeping, any time:
-
-- Move the Hornet files out of the Downloads folder to a fixed place next to Astra's other outputs.
-- Back up the Lore store to another drive. It only exists on the PC.
-- Build scripts sit in the project's `Saved` folder, which Lore does not track and which was wiped once.
+1. The first gun, in Blueprints (Mustafa), with the rifle model from Astra.
+2. Foliage: Astra's proof with the painted edge, then the roll-out and the import.
+3. Import the Hornet, compare the two detail levels, confirm the Empire read.
+4. Hornet turret and driving feel, after Astra checks how far the gun can tilt.
+5. Move the content to `/Game/Shamble/` and write `docs/FOLDERS.md` in the project.
+6. Bring in the Game Animation Sample.
+7. Reimport the conscript, then import the half-timbered kit.
 
 ## Risks and known problems
 
 - Nothing about the Hornet is tested in Unreal: import, materials, outline and detail-level switches.
-- The Hornet's textures are 4096 px for a unit about 345 px tall. Cap them at 1024 in Unreal.
-- The Unreal Assistant's foliage run took about two and a half hours because the prompt asked for too much proof. Prompts now carry a time budget.
-- The conscript reads about 7% taller than the 169 px reference in one screenshot. Not checked in the editor.
+- The Hornet's gun was only tested at 3° of tilt. The answer asks for about 65° (Q19).
+- Inside the townhouse the soldier is hidden at almost every camera turn. The cut-away is not built.
+- The Lore store exists only on the PC.
 
 ## Numbers worth knowing
 
@@ -158,16 +117,10 @@ Housekeeping, any time:
 | Hornet | 3.05 x 1.01 x 3.06 m, wheel radius 0.63 m, about 345 px tall on screen |
 | Painted foliage | 183 pieces: 94 clumps and 89 leaves, plus 10 placed pieces |
 
-## Where things live
-
-- Unreal project: `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal`. Its `docs` folder is copied to `unreal-project/` here as text. The images, raw tables and the label mask stay in the project.
-- Astra's outputs: `D:\ChetGTP\outputs`, with the environment kits in `Environment` and the project rules in `AGENTS.md`.
-- Hornet: two folders in Downloads for now (the review package with the FBX files, and the production package with the textures).
-- Look brief for the browser game: `docs/LOOK_V2.md` in the Shamble-Frontlines repo.
-
 ## How Mustafa works
 
 - He often dictates by voice. Read for the intent.
 - He wants short answers, an honest verdict and ready-to-paste prompts per tool.
 - Decisions are his. Numbers are starting points.
 - Judge every asset from the game camera, and judge colour and value in Unreal.
+- For visual questions he wants a comparison page: the screenshot next to an edited mock-up.
