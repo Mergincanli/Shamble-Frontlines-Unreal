@@ -13,7 +13,7 @@ The target is the "living comic" look from the Shamble look brief: ink lines, fl
 
 ## Exceptions
 
-- **Vegetation gets no black ink line.** This is a Shamble decision from 2026-11-11. Foliage is to be excluded from the ink using a custom stencil value.
+- **Vegetation gets no engine ink line.** This is a Shamble decision from 2026-11-11. Foliage is excluded from the ink with custom stencil value 3. Since 2026-12-13, painted dark edges on the leaves are allowed, in a deep green-brown and never near-black.
 - **Characters (stencil 2):** no hatching. Their textures already carry painted shading and ink, so engine shading on them should stay simple. Whether engine inner lines are switched off on painted units is the Shamble brief's open PAINT-TEST question, and the conscript is the live test for it.
 
 ## What we learned (pitfalls)

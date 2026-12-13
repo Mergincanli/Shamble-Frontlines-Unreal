@@ -14,6 +14,7 @@
 - A check number in a prompt becomes a target. Ask Astra to report the number, not to hit it.
 - Say which pieces a rule applies to. "No card wider than 25 cm" was meant for the vines and got applied to every foliage piece.
 - For a look question, ask for a small proof on one or two pieces first, then stop for a choice.
+- Procedural materials are for making textures. Bake them into plain textures before anything goes in the game, and keep the procedural source. Bake grit in; get variety from one cheap shared layer such as decals or a dust mask.
 
 ## 3. Characters on Manny's skeleton
 1. In Unreal, right-click `SK_Mannequin` → Asset Actions → Export, and save it as FBX 2020.

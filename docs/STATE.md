@@ -1,12 +1,13 @@
 # Project state
 
-Last updated: 13 December 2026, 17:35. Facts come from the files and reports checked that day. The comic-look slider values are from 12 December and were not read again, so check the editor if a number matters.
+Last updated: 13 December 2026, 19:55. Facts come from the files and reports checked that day. The comic-look slider values are from 12 December and were not read again, so check the editor if a number matters.
 
 ## Unreal project
 
 - Engine: Unreal Engine 5.9, Blueprint only. Project **ShambleFrontlinesUnreal** (renamed from TestSlop on 12 December) in `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal`.
 - Level `Lvl_ThirdPerson` (Third Person template) holds the test street. What it contains and what the camera shows: `unreal-project/LEVEL_NOTES.md`.
 - The project has its own `docs` folder, written by the Unreal Assistant and Claude. `unreal-project/` here is a text copy of it.
+- Content folders are still the early ones (`Characters`, `Kit`, `Level-Kit`, `PostProcess`, `ShambleCamera`, `SupplyCrateStack`, `ThirdPerson`). The move to `/Game/Shamble/` is decided and not done yet.
 - Unreal Assistant: the editor's Assistant panel, running local Claude Code. Use effort High or Medium for routine work, and Xhigh only for hard problems. Its chats are not visible elsewhere, so it writes a file for every task.
 - Unreal Canvas: Claude Code is connected as its agent. Image generation in Canvas needs a provider API key (for example a Gemini key from Google AI Studio).
 
@@ -33,7 +34,7 @@ Last updated: 13 December 2026, 17:35. Facts come from the files and reports che
   - Outline thickness and outline colour (dark brown)
 - Custom stencil values (`r.CustomDepth = 3`): 1 crates, 2 characters (no hatching), 3 foliage (no ink, no hatching), 4 Townhouse kit (outer silhouette only, no wobble). The value sits on the placed component, not on the mesh asset.
 - No hatching shows at the game camera: it fades out at 40 m and the camera is 42.5 m away.
-- **Motion blur is on in Play.** No volume overrides it, although `LOOK.md` lists motion blur off as the fix for smeared outlines.
+- **Motion blur is off** since 13 December, about 19:44: `r.DefaultFeature.MotionBlur=False` in the project settings, and `PPV_ComicLook` now overrides Motion Blur Amount. The Unreal Assistant's check was still running when this was written.
 - Sun: DirectionalLight source angle 0.03°, for hard shadows. A pitch of about −40° was suggested to give the hatching room to fade.
 - Floor: `MI_Floor_Paper` (sRGB 234, 226, 206) on the Floor actor only.
 
@@ -54,8 +55,9 @@ Last updated: 13 December 2026, 17:35. Facts come from the files and reports che
 - Tested in Blender: lean 12° forward, 12° back and 30° back; the gun turns a full circle with the nod at rest.
 - Textures: 4096 px, `T_Hornet_BC`, `_ID` (red = faction mask), `_ART` and `_N` (Blender convention, so flip green in Unreal). Cap them at 1024 in Unreal.
 - Colour: `FactionPrimary` #993486. The lit purple on the "11" frame reads #8A397A in Astra's proof render.
-- Pilot fit: tight. The hull is 48 cm wide and a 46 cm pilot fits as a bare outline.
-- Files: four FBX files (centimetres, scale 1, checked independently) and the textures, for now in two folders in Downloads.
+- The hull is 48 cm wide. That is fine: the soldier disappears into the Hornet when he gets in, so it needs no room for a body.
+- Decided on 13 December: a turret with a limited arc, a spring lean on the chassis bone, and the 3,996-triangle level as the main model if it looks the same in Unreal. See `DECISIONS.md`.
+- Files: `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`, with the folders `FBX`, `Textures`, `Review`, `Source` and `_archive`. The four FBX files (centimetres, scale 1) were checked independently before the move.
 
 ## Kits and foliage
 
@@ -82,7 +84,6 @@ Last updated: 13 December 2026, 17:35. Facts come from the files and reports che
 
 ## Known problems
 
-- Motion blur is on in Play (see above).
 - Inside the townhouse the soldier is hidden at almost every camera turn. The cut-away is not built.
 - The "doorway" readings in `FOLIAGE_POPPING.md` were taken with the soldier 3 m too high. The cause and the fix do not depend on them.
 - Four painted foliage pieces are buried under rubble or a ramp.

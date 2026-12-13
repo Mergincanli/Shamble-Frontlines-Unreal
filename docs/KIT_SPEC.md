@@ -23,8 +23,18 @@
 
 ## Collision, materials, textures
 - Kit pieces: simple boxes named `UCX_<MeshName>_00` and up, with at most two material slots, shared across the kit.
+- Leaves may carry a painted dark edge in a deep green-brown, never near-black. The engine draws no ink on foliage (decided 13 December).
 - Foliage: no collision. Single leaves and stems are alpha-cut cards. Moss lumps are solid: flat cards wider than about 25 cm read as crumpled paper from the game camera (found 13 December).
 - Atlases: about 5 px per cm, at least 16 px of padding between elements, real transparent alpha with colour dilated into the clear areas.
+
+## Ruins and breaks
+
+Decided 13 December 2026.
+
+- Ruins match their building type: the same brick and material. Every building type gets its own ruin pieces.
+- Loose rubble may share shapes across kits and swap materials per kit.
+- A break the player can climb reads as a rubble slope or as steps at vault height. Every other break is jagged and irregular.
+- The vault height is not set yet (Q18 in `QUESTIONS.md`). Unreal steps up anything under 45 cm by default. Set it before the next kit pass.
 
 ## Naming
 - `SM_Kit_<Name>` for kit pieces, `SM_Fol_<Name>` for foliage, `SM_Kit_HT_<Name>` for the half-timbered kit.
