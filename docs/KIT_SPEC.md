@@ -34,7 +34,7 @@ Decided 13 December 2026.
 - Ruins match their building type: the same brick and material. Every building type gets its own ruin pieces.
 - Loose rubble may share shapes across kits and swap materials per kit.
 - A break the player can climb reads as a rubble slope or as steps at vault height. Every other break is jagged and irregular.
-- The vault height is not set yet (Q18 in `QUESTIONS.md`). Unreal steps up anything under 45 cm by default. Set it before the next kit pass.
+- Heights for climbable breaks, as a suggested starting point: steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m (Q18 in `QUESTIONS.md`). The numbers can change when vaulting is built.
 
 ## Naming
 - `SM_Kit_<Name>` for kit pieces, `SM_Fol_<Name>` for foliage, `SM_Kit_HT_<Name>` for the half-timbered kit.

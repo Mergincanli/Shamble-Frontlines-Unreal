@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 13 December 2026, 19:55.
+Last updated: 13 December 2026, 20:05.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -38,6 +38,11 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 - **Ties in with:** Q07 and Q14.
 - **Answer:** open.
 
+**Q22. Is this the foliage rule you mean?** Asked 13 December 2026.
+- **Background:** Mustafa wants an outline on foliage, but not the one the comic filter draws. A page shows each kind on his own ivy: https://claude.ai/artifact/3aNgdTFuf48ZNkMmDvgYpi (opens for Mustafa only).
+- **Proposed wording:** "Foliage gets no engine ink line. Leaves carry a painted edge in a deep green-brown, never near-black." It would replace "Trees and vegetation have no black outline" in Astra's rules.
+- **Answer:** open.
+
 **Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.
 - **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`).
 - **Options:** stencil 2 (full ink rules, as for characters), stencil 4 (outer outline only, as for the kit), or a new value for painted units with a heavy outer line and no inner lines.
@@ -53,27 +58,19 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 ### Gameplay
 
 **Q20. What is in version one of the first gun?** Asked 13 December 2026.
-- **Background:** the next Unreal task is a gun so the soldier can shoot, written fresh in Blueprints. Aiming with the right mouse button and an aim line already exist.
-- **To settle:** instant hit or a visible bullet, single shot or automatic, spread and recoil, ammo and reload, what there is to shoot at, and which feedback comes first (muzzle flash, hit effect, the comic sound word).
+- **Answered in part, 13 December 2026:** the first weapon is the AMK rifle (AMK-9 v4, stage 3.2, the web game's design). Mustafa supplied its viewer file, which holds the model as a GLB: metres, Y up, +Z forward, origin at the pistol grip, bolt on the shooter's right, wood #A34E24 and steel #41576B.
+- **Still to settle:** instant hit or a visible bullet, the rhythm of the bolt, spread and recoil, ammo and reload, what there is to shoot at, and which feedback comes first (muzzle flash, hit effect, the comic sound word).
 - **Blocks:** the gun task.
+- **Answer:** open for the part above.
+
+**Q23. Does the rifle go into Unreal straight from the web game's file?** Asked 13 December 2026.
+- **Background:** the decision of 13 December says Astra rebuilds the rifle in Blender. The viewer file already holds the finished model as a GLB, and Unreal can import that format.
+- **Options:** (A) import the GLB as it is for version one, and let Astra tidy it later (axes, pivot, attach points, the bolt as a moving part). (B) Astra first, then Unreal.
 - **Answer:** open.
 
-**Q21. Does motion matching fit the movement feel?** Asked 13 December 2026.
-- **Background:** characters will use Epic's Game Animation Sample. Its movement is weighty, with starts, stops and pivots that take time. The soldier now moves at 630 cm/s, and 347 cm/s while aiming, with the camera high above him.
-- **To settle:** how snappy the soldier has to feel, and which wins when a good-looking animation costs response time.
-- **Answer:** open.
-
-**Q18. What is the vault height?** Asked 13 December 2026.
-- **Background:** climbable breaks in walls are drawn as a rubble slope or as steps at vault height (Q12). Unreal steps up anything under 45 cm by default.
-- **Blocks:** Astra's next kit pass.
-- **Answer:** open.
-
-### Hornet
-
-**Q19. How far does the Hornet's gun tilt, and how many barrels does it have?** Asked 13 December 2026.
-- **Background:** Q03 gave the gun "up-down about 65°". The rig was only tested at 3° of tilt, and the gap at the turntable is 2 mm, so a large tilt needs a check by Astra and maybe a change to the model. The answer also speaks of 6 to 8 barrel holes, and the model has ten painted ones.
-- **To settle:** is 65° the total or each way, how far down does it go, and do the ten barrels stay?
-- **Blocks:** the turret and the driving feel.
+**Q18. How high is a ledge the soldier can get over?** Asked 13 December 2026. Reworded the same day: it holds up no kit pass.
+- **Background:** climbable breaks in walls are drawn as a rubble slope or as steps (Q12). Astra only needs a rough height, so the pieces that are meant to be climbable all come out alike. The number can change when vaulting is built.
+- **Suggested starting point:** steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m.
 - **Answer:** open.
 
 ### Project and repo
@@ -90,7 +87,16 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 
 ## Answered
 
-Newest on top. All answers below are from the voice brainstorm of Sunday 13 December 2026, about 17:40 to 19:20.
+Newest on top.
+
+**Q21. Does motion matching fit the movement feel?** Asked 13 December 2026. Answered 13 December 2026.
+- **Answer:** only one way to find out. Bring the Game Animation Sample in and judge by feel.
+
+**Q19. How far does the Hornet's gun tilt, and how many barrels does it have?** Asked 13 December 2026. Answered 13 December 2026.
+- **Answer:** go with the brainstorm's answer: the gun tilts about 65° up and down, tunable. Astra checks the model and changes the mount where needed. Claude reads 65° as the total, starting at 25° down and 40° up.
+- **Barrels:** the artwork and the model both have ten, so ten stay for now. The "6 to 8" in the brainstorm answer does not match the artwork.
+
+The answers below are from the voice brainstorm of Sunday 13 December 2026, about 17:40 to 19:20.
 
 **Q13. Should ruins match their buildings?** Asked and answered 13 December 2026.
 - **Answer:** yes. Ruins use the same brick and material as their building type, and every building type gets its own ruin pieces. Loose rubble may share shapes and swap materials per kit.
@@ -121,3 +127,4 @@ Newest on top. All answers below are from the voice brainstorm of Sunday 13 Dece
 
 **Q01. Do leaves get a dark rim?** Asked 13 December 2026. Answered 13 December 2026.
 - **Answer:** yes, as painted dark edges on the leaves in a deep green-brown, never near-black. The engine draws no ink lines on foliage. The rule becomes: "no engine ink on vegetation; painted dark edges allowed". Astra's proof shows the deep green-brown version before the roll-out.
+- **Examples:** a page shows each kind of outline on the ivy, see Q22.
