@@ -2,6 +2,12 @@
 
 Read in this order. Stop as soon as you have what you need.
 
+**Asset paths:** on 14 December 2026 all content moved under `/Game/Shamble`. FOLDERS.md has the old-to-new table. Text written before that date still names the old paths.
+
+**Taking over from another chat, or new to the project: read [HANDOFF.md](HANDOFF.md) right after this list.** It says who is who, how Mustafa asks for work, what was done on 13 and 14 December 2026 and by which method, and what is still open.
+
+**Mustafa's own guide to the Blueprints:** [BLUEPRINTS_FOR_MUSTAFA.md](BLUEPRINTS_FOR_MUSTAFA.md): what exists, how a click becomes a hit, how to watch a graph run, what is safe to change.
+
 1. **[README.md](README.md)**: this list.
 2. **[CHANGELOG.md](CHANGELOG.md)**: what changed in the project and when, newest on top. Add your own entry on top.
 3. **[FOLDERS.md](FOLDERS.md)**: where assets go under `/Game/Shamble/`, and the rule for moves. Read before creating or moving any asset.
@@ -12,6 +18,7 @@ Read in this order. Stop as soon as you have what you need.
 8. **[CAMERA_BUILD.md](CAMERA_BUILD.md)**: how the Shamble follow camera was built, its numbers, and what hides or culls things at this camera.
 9. **[FOLIAGE_POPPING.md](FOLIAGE_POPPING.md)**: why the painted foliage popped, the proof, the fix of 13 December 2026, and the verification. Its doorway readings have a known height error, stated at the top.
 10. **[HOW_TO_MEASURE.md](HOW_TO_MEASURE.md)**: how to capture and read what the camera draws in Play, with the pitfalls. Read before measuring anything.
+11. **[BRICK_PROOF.md](BRICK_PROOF.md)**: the three brick relief walls in `Lvl_Design_01`, written by another chat.
 
 ## weapon_fire/
 
@@ -19,6 +26,7 @@ Pictures for WEAPON_FIRE_BLUEPRINTS.md.
 
 - **shot_near_dummy.jpg**: a shot at the near dummy with tracer, mark and damage number (held for 4 seconds for the picture).
 - **shot_through_window.jpg**: a shot from the street through the open ground-floor window at the dummy behind it.
+- **stance_carry_and_aim.jpg**: the soldier idle from the front and from behind, walking, and aiming with right mouse held.
 
 ## level_design_01/
 
@@ -28,6 +36,13 @@ Evidence for LEVEL_DESIGN_01.md.
 - **house_thirdperson_vs_design01.jpg**: the townhouse from the inside spot in `Lvl_ThirdPerson` (left) and in `Lvl_Design_01` (right).
 - **kit_colour_four_versions.jpg**: three shelf walls and two ruins from the game camera with the kit's colour variation as now, hue at half, hue off, and both off; brick hue printed on each piece.
 - **kit_colour_move_test.jpg**: `SM_Kit_Wall_Brick` before and after a 4 m move, with its brick hue.
+- **quarter_example_before.jpg**, **quarter_example_after.jpg**: the example house from the same spot before and after the reimport of 14 December 2026.
+- **quarter_houseA_turn000_street.jpg**, **_turn090_roof**, **_turn180_deck**, **_turn270_street**: test House A from four camera turns.
+- **quarter_houseB_turn000_corner.jpg**, **_turn090_roof**, **_turn180_deck**, **_turn270_street**: test House B from four camera turns.
+- **quarter_shelf_roofs_turn000.jpg**: the soldier in front of the first roof row of the shelf.
+- **quarter_zoom_floor_flicker.jpg**: the ground-floor slab flickering against the level floor, at House B's corner entrance and House A's front door.
+- **quarter_zoom_roof_shadows.jpg**: streaky shadows on House B's roof band and deck.
+- **quarter_zoom_foliage_before_after.jpg**: the example house's ivy and moss before (top) and after (bottom) the reimport.
 
 ## foliage_popping/
 
@@ -53,4 +68,5 @@ Described in HOW_TO_MEASURE.md.
 - **fp_tools.py**: runs in the editor's Python during Play: turns the camera, captures, reads the buffers, writes result files.
 - **fp_report.py**: turns result files into tables, CSV files and before/after images; needs no Play session.
 - **label_box.npy**: the mask of the stencil number label that `fp_tools.py` loads.
-- **weapon_dsl/**: the graphs of the rifle, the dummy, the soldier's two new parts and the rifle animation, as the text they were written from. Described in WEAPON_AMK9.md.
+- **quarter/**: from the Quarter kit update of 14 December 2026. `play_checks.py` (walk through doorways, two shots, sight lines), `play_shot2.py` (one shot with a readout of the input), `play_captures.py` (captures from a list of spots and camera turns), their result files, and the readings of every kit mesh before and after the reimport (`before.json`, `after_reimport.json`, `new_meshes.json`). Described in HANDOFF.md, "Checking in Play".
+- **weapon_dsl/**: the graphs of the rifle, the dummy, the soldier and the rifle animation as text, read back from the assets after the folder move. Also `carry_solve.py` and `carry_run.py`, which turn "where the rifle should be" into the Carry Stance values. Described in WEAPON_AMK9.md.

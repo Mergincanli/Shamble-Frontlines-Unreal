@@ -1,6 +1,6 @@
 # Folder rules
 
-Set by Mustafa on 13 December 2026. This is the target layout for the project's own content.
+Layout set by Mustafa on 13 December 2026. On 14 December 2026 he asked for the existing content to be moved into it; that is done and described below.
 
 ## Target layout
 
@@ -30,13 +30,77 @@ Set by Mustafa on 13 December 2026. This is the target layout for the project's 
 
 ## Rules
 
-- **Every new asset goes in its place in this layout from now on.** One folder per unit under Characters and Vehicles; one folder per building type under Structures.
-- **Existing assets stay where they are.** Mustafa moves them himself. A chat does not move, rename or redirect existing assets unless he asks.
+- **Everything lives under `/Game/Shamble/`.** Every new asset goes in its place in this layout. One folder per unit under Characters and Vehicles; one folder per building type under Structures.
+- **One Characters folder, one Maps folder.** All levels are in `/Game/Shamble/Maps`.
+- **A chat does not move, rename or redirect existing assets unless Mustafa asks.**
 - **After a move:** right-click the parent folder, choose Fix Up Redirectors (Update Redirector References), save, and check in to Lore.
 
-## State on 13 December 2026
+## What is where since 14 December 2026
 
-- `/Game/Shamble/` exists since the night of 13 December 2026. At midnight it held: `Maps/Lvl_Design_01`; `Weapons/AMK9` (rifle mesh, material, textures, Blueprint); `Weapons/Targets` (dummy and its material); `Characters/Shared/ABP_Soldier_Rifle`; `Core/Input/IA_Fire`; `VFX/M_ShotTracer`; and `Proofs/Brick` (made by another chat, see BRICK_PROOF.md).
-- Two choices made on 13 December inside the layout: input actions go in `Core/Input`, and an animation Blueprint shared by all soldiers goes in `Characters/Shared`.
-- Existing content sits in the old folders, as seen during the foliage work: `/Game/Level-Kit/Quarter/` (Meshes, Materials, Textures, Foliage), `/Game/ShambleCamera/`, `/Game/PostProcess/`, `/Game/ThirdPerson/`, `/Game/Input/`. `/Game/Kit/Quarter/` holds 71 redirectors from an earlier move (see CAMERA_BUILD.md, section 6).
-- Not decided by the layout, ask when it comes up: where the comic-look post-process assets go, and where test levels and test materials go.
+| Folder | Holds |
+| --- | --- |
+| `Characters/Soviets/Conscript` | The conscript: mesh, physics asset, material, texture |
+| `Characters/Shared` | `ABP_Soldier_Rifle` |
+| `Characters/Shared/Mannequins` | The template's skeleton, rigs, materials, textures and all its animations (`Anims/Unarmed`, `Rifle`, `Pistol`, `Death`) |
+| `Core` | `BP_ThirdPersonCharacter`, `BP_ThirdPersonGameMode`, `BP_ThirdPersonPlayerController` |
+| `Core/Camera` | The Shamble camera: component, Data Assets, enum; its panel in `UI`, two test materials in `Test` |
+| `Core/Input` | `IMC_Default`, `IMC_MouseLook`; the actions in `Actions`; the touch controls in `Touch` |
+| `Core/PostProcess` | The comic look: `M_PP_ComicLook`, `MI_PP_ComicLook`, `M_PP_ComicOutput` |
+| `Level-Kit/Structures/Townhouse` | The 12 wall, pillar, slab and ruin meshes of the Quarter kit, `M_Kit_Quarter`, `T_Kit_Quarter` |
+| `Level-Kit/Rubble` | `SM_Kit_BrickRubble` |
+| `Level-Kit/Foliage` | 34 foliage meshes, the 27 Foliage Types (`Types`), `M_Fol_Ivy`, `M_Fol_VinedMoss`, their textures |
+| `Level-Kit/Props/SupplyCrateStack` | The crate stack: meshes, materials, baked maps |
+| `LevelPrototyping` | The template's grid materials, test shapes and interactables, and `MI_Floor_Paper` |
+| `Maps` | `Lvl_Design_01`, `Lvl_ThirdPerson`, `Lvl_ShambleCameraTest`, `LV_SupplyCrateStack_Pieces` |
+| `Weapons`, `VFX` | The AMK-9, the target dummy, the tracer material |
+| `Proofs/Brick` | The brick proof of another chat (see BRICK_PROOF.md) |
+
+## The move of 14 December 2026: old path to new path
+
+Docs and changelog entries written before the move name the old paths. Use this table to read them.
+
+| Old | New |
+| --- | --- |
+| `/Game/Characters/Conscript` | `/Game/Shamble/Characters/Soviets/Conscript` |
+| `/Game/Characters/Mannequins` | `/Game/Shamble/Characters/Shared/Mannequins` |
+| `/Game/ThirdPerson/Blueprints` | `/Game/Shamble/Core` |
+| `/Game/ThirdPerson/Lvl_ThirdPerson` | `/Game/Shamble/Maps/Lvl_ThirdPerson` |
+| `/Game/ThirdPerson/MI_ThirdPersonColWay` | `/Game/Shamble/LevelPrototyping/Materials` |
+| `/Game/ShambleCamera` | `/Game/Shamble/Core/Camera` |
+| `/Game/ShambleCamera/Test/Lvl_ShambleCameraTest` | `/Game/Shamble/Maps/Lvl_ShambleCameraTest` |
+| `/Game/Input` | `/Game/Shamble/Core/Input` |
+| `/Game/Shamble/Core/Input/IA_Fire` | `/Game/Shamble/Core/Input/Actions/IA_Fire` |
+| `/Game/PostProcess` | `/Game/Shamble/Core/PostProcess` |
+| `/Game/Level-Kit/Quarter/Meshes/SM_Kit_*` (not the rubble) | `/Game/Shamble/Level-Kit/Structures/Townhouse/Meshes` |
+| `/Game/Level-Kit/Quarter/Meshes/SM_Kit_BrickRubble` | `/Game/Shamble/Level-Kit/Rubble/Meshes` |
+| `/Game/Level-Kit/Quarter/Meshes/SM_Fol_*` | `/Game/Shamble/Level-Kit/Foliage/Meshes` |
+| `/Game/Level-Kit/Quarter/Foliage` (the 27 Foliage Types) | `/Game/Shamble/Level-Kit/Foliage/Types` |
+| `/Game/Level-Kit/Quarter/Materials`, `Textures` | `.../Structures/Townhouse/Materials`, `Textures` for the kit; `.../Foliage/Materials`, `Textures` for ivy and moss |
+| `/Game/SupplyCrateStack/Meshes`, `Materials`, `Baked` | `/Game/Shamble/Level-Kit/Props/SupplyCrateStack/...` |
+| `/Game/SupplyCrateStack/Source/LV_SupplyCrateStack_Pieces` | `/Game/Shamble/Maps/LV_SupplyCrateStack_Pieces` |
+| `/Game/LevelPrototyping` | `/Game/Shamble/LevelPrototyping` |
+| `/Game/Kit/Quarter` (71 redirectors of an earlier move) | deleted |
+
+- **Project settings follow the move.** Editor Startup Map and Game Default Map still name `Lvl_ThirdPerson`, and the default Game Mode still names `BP_ThirdPersonGameMode`, at their new paths (`Config/DefaultEngine.ini`).
+- **No redirector is left**, and the old folders are gone from disk.
+- **A backup of Content, Config and docs from just before the move** is beside the project: `Project DingerDoot/_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. Delete it once the move is checked in to Lore.
+
+## Choices made during the move (the assistant's, not Mustafa's)
+
+Say if any should be different; each is one folder move.
+
+- The conscript went to `Characters/Soviets/Conscript`.
+- The template's Mannequins folder went to `Characters/Shared`, whole.
+- The comic look went to `Core/PostProcess`. The layout names no place for it.
+- The template's `LevelPrototyping` kept its name under `Shamble`. The layout names no place for test content.
+- The camera's tuning panel stayed with the camera (`Core/Camera/UI`), not in `UI`.
+- The Quarter kit was split by the layout's slots: Structures/Townhouse, Foliage, Rubble. The name "Quarter" survives only in asset names.
+
+## How a level is moved
+
+A World Partition level keeps one file per actor, and a plain rename does not carry those. What worked on 14 December 2026:
+
+1. Open another level. Run New Level From Template with the level as the template and the new path as the target (`LevelEditorSubsystem.new_level_from_template`).
+2. Load another level, then the copy, and compare it with the original: actor count by class, foliage instances, no actor without a mesh.
+3. Delete the original. Its actor files go with it.
+4. If the level is a project default map, set the new path in Project Settings > Maps & Modes.

@@ -7,9 +7,10 @@ Units are centimetres unless a line says metres. "Test level" means `Lvl_ThirdPe
 
 | What | Files | Last saved (file time on this machine) |
 | --- | --- | --- |
-| The level file | `Content/Shamble/Maps/Lvl_Design_01.umap` | **13 Dec 2026 21:23** |
-| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_Design_01/` (107 files) | 101 at **13 Dec 2026 21:23**, 3 at **13 Dec 2026 22:42**, 3 at **13 Dec 2026 23:48** (the target dummies) |
-| The Outliner folders | `Content/__ExternalObjects__/Shamble/Maps/Lvl_Design_01/` (21 files) | 19 at **13 Dec 2026 21:23**, 1 at **13 Dec 2026 22:42**, 1 at **13 Dec 2026 23:48** (`Targets`) |
+| The level file | `Content/Shamble/Maps/Lvl_Design_01.umap` | **14 Dec 2026 00:42** |
+| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_Design_01/` (370 files) | 287 at **14 Dec 2026 01:03** (the 263 new shelf and house actors, plus 24 older actors whose mesh was reimported), 82 at **14 Dec 2026 00:33** (the folder move), 1 at 13 Dec 2026 21:23 |
+| The Outliner folders | `Content/__ExternalObjects__/Shamble/Maps/Lvl_Design_01/` (22 files) | 19 at **13 Dec 2026 21:23**, 1 at **13 Dec 2026 22:42**, 1 at **13 Dec 2026 23:48** (`Targets`), 1 at **14 Dec 2026 01:03** (`Houses`) |
+| The kit assets | `Content/Shamble/Level-Kit/` | see the table in [LEVEL_NOTES.md](LEVEL_NOTES.md): 44 Townhouse meshes, all 34 foliage meshes, `T_Kit_QuarterRoof`, `T_Kit_Ivy` and `M_Kit_QuarterRoof` at **14 Dec 2026 01:00** |
 
 **Rule: compare these dates with the files first. Look again only at what changed, then update the date here.**
 
@@ -22,16 +23,17 @@ Units are centimetres unless a line says metres. "Test level" means `Lvl_ThirdPe
 
 ## What is in the level
 
-106 actors.
+369 actors (106 before the Quarter kit update of 14 December 2026).
 
 | Outliner folder | Actors |
 | --- | --- |
+| `Houses` | `House_A` and `House_B`, two empty actors, with 66 and 115 kit pieces attached. See "The two test houses" |
 | `Targets` | Three `BP_TargetDummy`: `Target_Near_8m` at (760, 250, 0), `Target_Far_15m` at (1450, 380, 0), `Target_Window` at (5640, -80, 1) behind the open ground-floor window of bay A. See [WEAPON_FIRE_BLUEPRINTS.md](WEAPON_FIRE_BLUEPRINTS.md) |
 | (no folder) | `Floor`, `PlayerStart`, `WorldDataLayers`, `WorldPartitionMiniMap` |
 | `Lighting` | `DirectionalLight`, `SkyLight`, `SkyAtmosphere`, `VolumetricCloud`, `ExponentialHeightFog` |
 | `Look` | `PPV_ComicLook`, `PostProcessVolume` |
-| `Shelf` | 21 pieces, one per mesh |
-| `Shelf/Labels` | 21 text labels |
+| `Shelf` | 61 pieces, one per mesh: 21 in the first three rows, 40 in the six new rows |
+| `Shelf/Labels` | 61 text labels |
 | `Example` | the townhouse: `Walls` 16, `Pillars` 8, `Slabs` 8, `Ruin` 5, `Foliage` 10 |
 | `Proof_Brick` | [Three brick walls](BRICK_PROOF.md) spaced 6 m apart at y = 3307.25, from x = −3200 to −2000 |
 | `Build` | empty, for Mustafa's work |
@@ -61,11 +63,32 @@ One of each piece, to copy from. Each piece's origin sits on a 6 m grid, rotatio
 - **The crate stack** is the test level's own actor, moved here.
 - **Labels:** one Text Render actor per piece, named `Label_<mesh>`, lying flat on the floor 1.5 m in front of the piece (toward +y). Text size 24, dark grey, no shadow. Hidden In Game and Is Editor Only Actor are both on; Play holds no label actor. They sit in `Shelf/Labels` so one click on the eye icon hides them all.
 
+### The new shelf rows (14 December 2026)
+
+The 40 new Townhouse pieces, grouped by family. Origins 8 m apart along x, rows 8 m apart, rotation 0, scale 1. The rows continue behind the first three, toward -y.
+
+| Row | Family | Pieces, left to right | First x |
+| --- | --- | --- | --- |
+| y = -2200 | Window walls and column doorways | `Wall_WindowBare`, `Wall_WindowBare_Plaster`, `Wall_WindowClosed`, `Wall_WindowClosed_Plaster`, `Wall_DoorOpen_Columns`, `Wall_DoorOpen_Columns_Plaster` | -2000 |
+| y = -3000 | Balcony walls | `Wall_BalconyBare`, `Wall_BalconyBare_Plaster`, `Wall_BalconyClosed`, `Wall_BalconyClosed_Plaster`, `Wall_BalconyOpen`, `Wall_BalconyOpen_Plaster` | -2000 |
+| y = -3800 | Cut corner | `Wall_CutCorner`, `Wall_CutCorner_DoorOpen`, `Wall_CutCorner_BalconyBare`, `..._BalconyBare_Plaster`, `..._BalconyClosed`, `..._BalconyClosed_Plaster`, `..._BalconyOpen`, `..._BalconyOpen_Plaster`, `FloorSlab_Cut` | -3200 |
+| y = -4600 | Corner, pilasters, shutters, railing | `CornerCore`, `Pilaster_Ground`, `Pilaster_Middle`, `Pilaster_Top`, `Shutter_Window`, `Shutter_Balcony`, `Balcony_Railing` | -2400 |
+| y = -5400 | Roofs: edges and corners | `Roof_Straight`, `Roof_Dormer`, `Roof_Outer`, `Roof_OuterDormer`, `Roof_CutCorner`, `Roof_Inner` | -2000 |
+| y = -6200 | Roofs: valleys, narrow house, deck | `Roof_ValleySouth`, `Roof_ValleyWest`, `Roof_NarrowEnd`, `Roof_NarrowMid`, `Roof_Flat`, `Roof_Chimney` | -2000 |
+
+All names carry the prefix `SM_Kit_`. Each next piece stands 800 further along x.
+
+- **Made like the old rows:** each piece is a duplicate of the shelf's `SM_Kit_Wall_Brick` with the mesh swapped, so stencil 4, collision, shadow and mobility are the same as on the older kit pieces. Read back on all 40.
+- **Heights:** every piece stands with its lowest point on the floor. That is z = 0 except: the 12 balcony walls and `Balcony_Railing` at z = 8 (their deck hangs 8 below the origin), `Roof_Inner` at z = -22 (its geometry starts 22 above the origin).
+- **Labels:** `Label_<mesh>`, a duplicate of an old label, lying 1.5 m in front of the piece's front edge and centred on its width.
+- **Five pieces have no collision by design:** the three pilasters and the two loose shutters. The soldier walks through them.
+- **In Play:** [quarter_shelf_roofs_turn000.jpg](level_design_01/quarter_shelf_roofs_turn000.jpg), the soldier in front of the first roof row.
+
 ### Stencil and other settings on the pieces
 
 | Piece | Render CustomDepth Pass | CustomDepth Stencil Value | Collision | Cast Shadow | Mobility |
 | --- | --- | --- | --- | --- | --- |
-| Kit (`SM_Kit_`, 13) | on | **4** | BlockAll | on | Static |
+| Kit (`SM_Kit_`, 53: 13 old, 40 new) | on | **4** | BlockAll | on | Static |
 | Foliage (`SM_Fol_`, 7) | on | **3** | NoCollision | on | Static |
 | Crate stack | on | **1** | BlockAll | on | Static |
 | Floor | off | none | BlockAllDynamic | on | Movable |
@@ -86,6 +109,118 @@ Characters write stencil **2** (see LEVEL_NOTES.md); no character is placed in t
 - **Moved by (+4800, -1200, 0)**, nothing else changed. Every position in LEVEL_NOTES.md holds after adding that offset.
 - Front wall outer face along y = -200, from x = 4640 to 5840. All of it lies within x 4092 to 5951, y -380 to 280, z -19 to 737.
 - It stands 41 to 59 m east of the Player Start.
+
+## The Quarter kit update of 14 December 2026
+
+Source: Astra's folder `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`, `Audit_Openings.html`). Work files of this update, not tracked by Lore: `Saved/QuarterUpdate/` (the before and after readings of every mesh as JSON, the Play scripts, the full-size captures).
+
+### The reimport
+
+- **What:** every mesh and texture whose source file is newer than 12 Dec 2026 17:54: the 34 foliage meshes, `SM_Kit_Wall_WindowOpen`, `SM_Kit_Wall_DoorOpen`, their `_Plaster` versions, and `T_Kit_Ivy`. The other 9 kit meshes and 3 textures have older files and were left alone.
+- **How:** an Interchange reimport of the asset itself with the new file as source (HOW_TO_MEASURE.md does not cover it; the call is `InterchangeManager.scripted_import_asset_async` with `reimport_asset` set). The assets remembered `D:/ChetGTP/outputs/Quarter_UE/...`; they now remember the new folder.
+- **Kept, read before and after on all 38 meshes:** material slots and materials, Nanite off, LOD count and screen sizes, collision counts, lightmap index and resolution, build settings, UV channel count. On `T_Kit_Ivy`: every setting; its size went from 2048 to 4096.
+- **Changed by the new files:** triangles on 21 meshes: open windows 1,478 to 1,032; open doorways 596 to 1,336; `SM_Fol_Ivy` 502 to 1,573; `MossClump_01` to `_11` 2 to 24 each; `Moss_Cascade` 822 to 1,271; `Moss_Corner` 774 to 1,420; `Moss_Cornice` 750 to 1,314; `Moss_Sill` 390 to 673; `Moss_Swag` 472 to 700. The 16 leaves and `SM_Fol_Moss` kept their counts. 22 meshes changed size.
+- **Against Astra's tables:** doorways 1,336 triangles and 3 boxes, windows 1,032 and 4: equal.
+- **One setting differs from PLACEMENT.md on the four reimported walls:** "Recompute Tangents" is on, as it was before. Their files do carry tangents. Left as it was, because the task was to keep what was set up in Unreal.
+- **The example house before and after**, same spot (soldier at (5240, 40), turn 0): [before](level_design_01/quarter_example_before.jpg), [after](level_design_01/quarter_example_after.jpg), [zoom on the foliage](level_design_01/quarter_zoom_foliage_before_after.jpg). The ivy and the moss strip are fuller; the walls look the same.
+
+### The 40 new meshes
+
+- **Where:** `/Game/Shamble/Level-Kit/Structures/Townhouse/Meshes`, with `T_Kit_QuarterRoof` in `Textures` and `M_Kit_QuarterRoof` in `Materials`.
+- **Settings:** scale 1, each file one mesh, the file's normals and tangents (both Recompute switches off), both UV sets, lightmap index 1, Nanite off, one LOD, one convex hull per UCX box. No materials or textures created by the import.
+- **Collision off** on `Pilaster_Ground`, `Pilaster_Middle`, `Pilaster_Top`, `Shutter_Window`, `Shutter_Balcony`: 0 hulls each.
+- **Materials by slot name:** slots are named `M_Kit_Quarter` and `M_Kit_QuarterRoof`. 19 meshes have both (11 roofs, the railing, the closed and open balcony walls); `Roof_Flat` and `Roof_Chimney` use only the roof material; the other 19 only `M_Kit_Quarter`.
+- **`M_Kit_QuarterRoof`** is a duplicate of `M_Kit_Quarter` with the texture parameter `Atlas` pointing to `T_Kit_QuarterRoof`. Same graph, same colour variation per piece, same roughness and specular.
+- **`T_Kit_QuarterRoof`:** 4096 x 4096, sRGB on. One setting differs from `T_Kit_Quarter`: "Compress Without Alpha" is off (on for the wall atlas). Not changed.
+- **Checked against `Audit_Roof.html` and, for the two column doorways, `Audit_Openings.html`: all 40 equal in triangles, collision boxes and slot count.** Totals: 47,724 triangles, 229 boxes.
+- **Pitfall:** switching Nanite off and writing build settings right after the import, while the meshes were still building, left 39 of them with no geometry (0 triangles, size 0). A reimport brought them back; the settings were then written once the meshes had been built. After any such change, read triangles and size back.
+
+| Mesh (`SM_Kit_`) | Triangles | Boxes | | Mesh (`SM_Kit_`) | Triangles | Boxes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Balcony_Railing` | 484 | 4 | | `Shutter_Balcony` | 484 | 0 |
+| `CornerCore` | 44 | 1 | | `Shutter_Window` | 452 | 0 |
+| `FloorSlab_Cut` | 16 | 3 | | `Wall_BalconyBare` (+`_Plaster`) | 1,512 | 3 |
+| `Pilaster_Ground` | 184 | 0 | | `Wall_BalconyClosed` (+`_Plaster`) | 2,784 | 5 |
+| `Pilaster_Middle` | 28 | 0 | | `Wall_BalconyOpen` (+`_Plaster`) | 2,762 | 7 |
+| `Pilaster_Top` | 196 | 0 | | `Wall_CutCorner` | 92 | 3 |
+| `Roof_Chimney` | 444 | 1 | | `Wall_CutCorner_BalconyBare` (+`_Plaster`) | 1,594 | 5 |
+| `Roof_CutCorner` | 852 | 19 | | `Wall_CutCorner_BalconyClosed` (+`_Plaster`) | 2,860 | 7 |
+| `Roof_Dormer` | 582 | 9 | | `Wall_CutCorner_BalconyOpen` (+`_Plaster`) | 2,838 | 9 |
+| `Roof_Flat` | 12 | 1 | | `Wall_CutCorner_DoorOpen` | 1,394 | 5 |
+| `Roof_Inner` | 78 | 6 | | `Wall_DoorOpen_Columns` (+`_Plaster`) | 2,672 | 3 |
+| `Roof_NarrowEnd` | 1,728 | 33 | | `Wall_WindowBare` (+`_Plaster`) | 432 | 4 |
+| `Roof_NarrowMid` | 1,152 | 17 | | `Wall_WindowClosed` (+`_Plaster`) | 1,120 | 1 |
+| `Roof_Outer` | 462 | 9 | | `Roof_Straight` | 236 | 3 |
+| `Roof_OuterDormer` | 1,156 | 21 | | `Roof_ValleySouth`, `Roof_ValleyWest` | 250 | 3 |
+
+## The two test houses
+
+Built 14 December 2026 from `Recipes\HouseA.json` and `Recipes\HouseB.json`.
+
+| | House A | House B |
+| --- | --- | --- |
+| Parent (empty actor, Static root) | `House_A` at (600, 3200, 0) | `House_B` at (4600, 6200, 0) |
+| Pieces attached | **66** (recipe: 66) | **115** (recipe: 115) |
+| Storeys | 2 and the roof | 3 and the roof |
+| Space taken, x | 566 to 1914 | 4566 to 5953 |
+| Space taken, y | 2646 to 3274 | 5226 to 6266 |
+| Highest point | 1098 (PLACEMENT.md: 1098) | 1448 (PLACEMENT.md: 1448) |
+| Nearest shelf piece or label | 25.7 m | 52.4 m |
+| Nearest target | 21.4 m | 47.2 m |
+| Example house | 32.2 m | 49.5 m |
+
+- **The parent stands at the pavement point:** the front-left outside corner at floor height. Fronts face +y, the side the default camera looks from. Rotation 0, scale 1. Move or turn a house by its parent.
+- **Each piece** is a duplicate of the shelf's `SM_Kit_Wall_Brick` with the mesh swapped: stencil 4, Render CustomDepth on, BlockAll, shadow on, Static. Read back on all 181.
+- **Position and rotation relative to the parent equal the recipe** on all 181 (largest difference 0.0000 cm; pitch and roll 0).
+- **Names:** `<recipe id>_<mesh>`, for example `B007_SM_Kit_Wall_CutCorner_DoorOpen`. Each piece also carries three tags: its house, its recipe group (`Storey 1`, `Storey 2`, `Storey 3`, `Roof`) and its id.
+- **Folder `Houses`** holds the two parents; the pieces show under their parent in the Outliner.
+- **The houses are 32.9 m apart.** House B stands 17 m from the floor's far edge (y = 8000); from behind it the camera sees past the edge (the dark blue in two pictures).
+
+### Play checks, 14 December 2026
+
+All with real input (the move action, right and left mouse), default game camera.
+
+| Check | Result |
+| --- | --- |
+| Walk in through House B's corner entrance, 7 m straight through the middle of the diagonal | 630 cm/s all the way, 0.0 cm pushed sideways, no step in height |
+| Walk out the same way | the same |
+| Walk out through House B's front door (second bay), then in again | the same both ways |
+| Control: walk straight at the wall of the bay right of that door | stopped 35 cm from the wall face, which is his capsule's radius |
+| Stand on the roof decks | he stands on both: feet at 930 on A, 1280 on B |
+| Shot through an open window: House B, left wall, ground floor (`B031`), from 6 m outside, a temporary dummy 1.5 m inside | 1 shot, mark on the dummy at height 131, dummy 100 to 50 |
+| Shot through an open balcony: the shelf's `SM_Kit_Wall_BalconyOpen`, which stands on the floor, from 6 m, a temporary dummy behind it | 1 shot, mark on the dummy at height 151, dummy 100 to 50. The shot passed 31 cm above the guard rail |
+| Lines of sight from the ground into House B's open balcony on storey 2 (`B057`), traced on the rifle's channel, not shot | To chest height inside: the guard rail stops it from every distance tried, 4 to 20 m. To head height: clear from 12 m out, stopped by the rail nearer than that |
+
+- **The balcony shot was not fired at a house.** Both houses have their open balconies on storey 2 or 3. From the ground the rail covers anyone behind it up to the chest, and the opening sits at the top edge of the game picture. The piece on the shelf is the same mesh at ground height.
+- The first try of the balcony shot gave no shot because the script's right mouse press did not register; the second try is the one in the table.
+- The two dummies were temporary and are not in the saved level.
+
+### Pictures from the default game camera
+
+The whole house never fits: at the soldier's distance the picture is about 10.7 m high, House A is 11 m and House B 14.5 m. So each house has two street pictures and two roof pictures, one per camera turn.
+
+| Turn | House A | House B |
+| --- | --- | --- |
+| 0 | [street, 2 m before the front door](level_design_01/quarter_houseA_turn000_street.jpg) | [street, before the corner entrance](level_design_01/quarter_houseB_turn000_corner.jpg) |
+| 90 | [roof; the soldier stands hidden behind the house](level_design_01/quarter_houseA_turn090_roof.jpg) | [roof; soldier hidden behind the house](level_design_01/quarter_houseB_turn090_roof.jpg) |
+| 180 | [soldier on the roof deck](level_design_01/quarter_houseA_turn180_deck.jpg) | [soldier on the roof deck](level_design_01/quarter_houseB_turn180_deck.jpg) |
+| 270 | [street, by the right side wall](level_design_01/quarter_houseA_turn270_street.jpg) | [street, at the front-right corner](level_design_01/quarter_houseB_turn270_street.jpg) |
+
+Captured at 3840 x 2160 (in `Saved/QuarterUpdate/`), stored here at 1920 x 1080.
+
+### What the pictures show. Nothing was fixed
+
+| What | Seen | One possible fix |
+| --- | --- | --- |
+| **Flicker** | The ground-floor slabs flicker against the level's floor: the slab's top and the floor's top are both at z = 0. Seen as stripes through every ground-floor door and open window. [Zoom](level_design_01/quarter_zoom_floor_flicker.jpg) | Raise `House_A` and `House_B` by 1 cm. The example house stands 1 cm up for the same reason |
+| **Gaps** | None seen between walls, pilasters, corner cores, the cut corner, storeys or roof pieces in the eight pictures | none needed |
+| **Snagging** | None on the two doorways walked. Other doorways and the balconies were not walked | none needed |
+| **Ink on the roofs** | A line runs round the roof's outline, the dormers where they stand out against something far behind, the chimney caps and the pots. No line along the seams (they are painted), and only a thin, broken one where slope meets deck | If more line is wanted: a painted dark edge in `T_Kit_QuarterRoof` along the deck's rim |
+| **Ink on the pilasters** | No line where a pilaster meets its wall; only the house's outer corners get one. Pilasters read by colour: clear on brick, weak on the plaster ground floors, cream on cream. A pilaster standing alone on the shelf has a full outline | A painted dark edge down both sides of the shaft in the atlas |
+| **Green roof, red coat, brick** | The roof is a pale blue-green, the coat is the most saturated colour in the picture and stands out on the roof and on the grey deck. The brick sits between them, more orange and duller than the coat. The shutters are a darker green than the roof | none suggested; yours to judge from the two deck pictures and the shelf picture |
+| **Shadows on House B's roof** | The sawtooth trim and the chimney pots throw broken, streaky shadows on the stone band below the roof and on the deck. [Zoom](level_design_01/quarter_zoom_roof_shadows.jpg). The cause was not looked into | First thing to try: Astra makes the sawtooth trim flat and painted, so its shadow has a straight edge |
+| **Dark blue behind House B** | The camera looks past the floor's edge in the turn 90 and turn 180 pictures | Move `House_B` toward the middle of the floor |
+| **Painted leaf edge on the reimported foliage** | It shows as a darker green rim on the ivy leaves and under the moss clumps. It is soft, not a black line. [Zoom](level_design_01/quarter_zoom_foliage_before_after.jpg) | none suggested |
 
 ## Play, checked 13 December 2026
 
@@ -166,6 +301,7 @@ Default game camera, soldier at (-1170, 400) so that the two extremes stand in o
 
 ## Not looked at
 
+- From the Quarter kit update: the back and left doorways of both houses and House A's doorways were not walked; no picture was taken while the camera moves, so flicker was judged from still pictures only; the houses were not looked at in `Lvl_ThirdPerson`; lightmaps were not built; the 40 new shelf pieces were seen in Play only in the roof-row picture.
 - The folder holds 104 actor files for 103 listed actors (the test level: 119 for 118). Which actor the extra file is: not looked at.
 - The Level Blueprint and the World Settings came with the template; apart from the Game Mode they were not opened. World Settings compared equal to the test level's.
 - Navigation mesh: none added.

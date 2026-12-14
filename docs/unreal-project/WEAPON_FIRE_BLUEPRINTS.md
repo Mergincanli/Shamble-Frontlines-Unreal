@@ -22,9 +22,9 @@ In both pictures the tracer, the mark and the number were held for 4 seconds so 
 
 | Asset | Path | What it is |
 | --- | --- | --- |
-| `IA_Fire` | `/Game/Shamble/Core/Input` | The input action "fire" (a Boolean: pressed or not) |
-| `IMC_Default` | `/Game/Input` | The key list. New line: Left Mouse Button gives `IA_Fire` |
-| `BP_ThirdPersonCharacter` | `/Game/ThirdPerson/Blueprints` | The soldier. Two new parts in its Event Graph |
+| `IA_Fire` | `/Game/Shamble/Core/Input/Actions` | The input action "fire" (a Boolean: pressed or not) |
+| `IMC_Default` | `/Game/Shamble/Core/Input` | The key list. New line: Left Mouse Button gives `IA_Fire` |
+| `BP_ThirdPersonCharacter` | `/Game/Shamble/Core` | The soldier. Two new parts in its Event Graph |
 | `BP_Weapon_AMK9` | `/Game/Shamble/Weapons/AMK9` | The rifle. All firing logic is here |
 | `ABP_Soldier_Rifle` | `/Game/Shamble/Characters/Shared` | The soldier's animation with a rifle |
 | `BP_TargetDummy` | `/Game/Shamble/Weapons/Targets` | The dummy to shoot at |
@@ -167,22 +167,25 @@ Also changed on the soldier: his body's **Anim Class** is now `ABP_Soldier_Rifle
 
 ## 3. ABP_Soldier_Rifle (the animation)
 
-A copy of the soldier's old animation Blueprint (`ABP_Unarmed`) with a rifle layer added.
+A copy of the soldier's old animation Blueprint (`ABP_Unarmed`) with two rifle stances added: **carrying** (rifle across the body) and **aiming** (rifle at the shoulder). He aims only while right mouse is held.
 
-### Graph: AnimGraph (read right to left: the last node is the pose you see)
+![Carrying and aiming](weapon_fire/stance_carry_and_aim.jpg)
 
-1. **Box "Legs: the walk, run and jump states of the unarmed soldier, unchanged"**: the two state machines **Locomotion** and **Main States**, as before. *Why: the legs keep working as they did.*
-2. **Box "Rifle pose: the aiming idle, tilted up or down by AimPitch (-1 to 1)"**: a **Sequence Player** with `MF_Rifle_Idle_ADS` (standing with the rifle shouldered) feeds an **Aim Offset** node `AO_Rifle`. Its X = 0, its Y = the variable `AimPitch`. *Why: the aim offset bends the upper body up (Y = 1) or down (Y = -1).*
-3. **Box "Join them: rifle pose from spine_01 up, legs below"**: **Layered blend per bone**. Base Pose = Main States (legs). Blend Poses 0 = the aim offset. In its details, Layer Setup names the bone `spine_01`. *Why: everything from the lower spine up comes from the rifle pose, the rest from the legs.*
-4. **Box "Slot for the fire animation, then foot IK, then out"**: **Slot 'DefaultSlot'**, then the **Control Rig** for the feet (as before), then **Output Pose**. *Why: the slot is where step 23 of Fire plays `MM_Rifle_Fire`.*
+### Graph: AnimGraph (the last node on the right is the pose you see)
+
+1. **Box "Body: the walk, run and jump states of the unarmed soldier, unchanged. Saved as Body and used twice below"**: the state machines **Locomotion** and **Main States**, as before, into a **Save cached pose** named `Body`. *Why: both stances start from the same moving body, so it is worked out once.*
+2. **Box "Aiming: the rifle aiming pose from spine_01 up, tilted by AimPitch, on top of the body's legs"**: a **Sequence Player** with `MF_Rifle_Idle_ADS` (rifle shouldered) feeds an **Aim Offset** node `AO_Rifle` (X = 0, Y = `AimPitch`). A **Layered blend per bone** puts that on the body from the bone `spine_01` up. *Why: legs from the walk, upper body from the aiming pose, bent up or down toward the target.*
+3. **Box "Carrying: the whole body as it is, with the right hand put at the hip and the left hand on the rifle (Carry Stance values)"**: the body goes through four nodes in a row. **Two Bone IK** moves the right hand to `CarryRightHandPos` (measured from the chest bone `spine_03`). **Transform (Modify) Bone** turns that hand to `CarryRightHandRot`; the rifle is fixed to this hand, so this sets the rifle's angle. A second **Two Bone IK** moves the left hand to `CarryLeftHandPos` (measured from the right hand, so it stays on the rifle). A second **Transform (Modify) Bone** turns the left hand to `CarryLeftHandRot`. *Why: the template has no "rifle across the body" pose, so the two arms are placed directly. The rest of the body keeps walking and breathing as before.*
+4. **Box "Choose: aiming while right mouse is held, else carrying. Then the slot for the fire animation, foot IK, out"**: **Blend Poses by bool** on `bAiming` (True = aiming, False = carrying, 0.2 s to change over), then **Slot 'DefaultSlot'**, the **Control Rig** for the feet, and **Output Pose**. *Why: one switch, and the slot is where step 23 of Fire plays `MM_Rifle_Fire`.*
 
 ### Graph: EventGraph
 
 Everything is as in `ABP_Unarmed`, plus one new branch **Then 3** of the Sequence node:
 
 1. **Cast To BP_ThirdPersonCharacter** from `Character`.
-2. **Branch**: **Is Valid** of his `Weapon`.
-3. **Set AimPitch** = **Clamp** of (`AimPitchDeg` of the rifle ÷ `AimOffsetMaxDeg`), between -1 and 1. *Why: the rifle speaks in degrees, the aim offset in -1 to 1. 88° is what "1" means in this aim offset (measured).*
+2. **Branch**: **Is Valid** of his **ShambleCamera**, then **Set bAiming** = that component's `bAimHeld`. *Why: `bAimHeld` is true exactly while right mouse is held, the same value that shows the aim line.*
+3. **Branch**: **Is Valid** of his `Weapon`.
+4. **Set AimPitch** = **Clamp** of (`AimPitchDeg` of the rifle ÷ `AimOffsetMaxDeg`), between -1 and 1. *Why: the rifle speaks in degrees, the aim offset in -1 to 1. 88° is what "1" means in this aim offset (measured).*
 
 ---
 
@@ -262,6 +265,12 @@ The four Tuning variables can be set per dummy: select a dummy in the level and 
 | `BP_ThirdPersonCharacter` | `Weapon` (category Weapon) | none | His rifle, set at Begin Play |
 | `ABP_Soldier_Rifle` | `AimPitch` (category Rifle) | 0 | Aim offset input, -1 to 1 |
 | `ABP_Soldier_Rifle` | `AimOffsetMaxDeg` (category Rifle) | 88 | Degrees that `AimPitch` = 1 stands for |
+| `ABP_Soldier_Rifle` | `bAiming` (category Rifle) | false | True while right mouse is held: aiming stance instead of carrying |
+| `ABP_Soldier_Rifle` | `CarryRightHandPos` (category Carry Stance) | -12.6, 17.9, 16.6 | Where the right hand goes, measured from the chest bone |
+| `ABP_Soldier_Rifle` | `CarryRightHandRot` (Carry Stance) | roll 0, pitch -57, yaw -152.3 | How the right hand, and with it the rifle, is turned |
+| `ABP_Soldier_Rifle` | `CarryLeftHandPos` (Carry Stance) | -41.3, 7.4, -2.2 | Where the left hand goes, measured from the right hand |
+| `ABP_Soldier_Rifle` | `CarryLeftHandRot` (Carry Stance) | roll 170.2, pitch 9.7, yaw 52.8 | How the left hand is turned |
+| `ABP_Soldier_Rifle` | `CarryRightElbow`, `CarryLeftElbow` (Carry Stance) | -30.1, -30, 105 and 44.9, 12.7, 110 | The points the elbows bend toward |
 | `M_ShotTracer` | `Colour`, `Glow` | 1 / 0.85 / 0.35, 20 | Colour and brightness of tracer and mark |
 | `M_TargetDummy` | `Colour`, `Flash` | 0.42 / 0.40 / 0.27, 0 | The dummy's colour; `Flash` is set to 1 by the graph |
 
@@ -297,7 +306,7 @@ All with real key presses (right mouse held, left mouse tapped), the cursor set 
 - **The dummy behind a window stands behind a ground-floor window.** The house has no open window upstairs; the upstairs windows are glazed and stop the shot.
 - **The tracer and the mark are two hidden shapes on the rifle** (a stretched cube and a ball with an unlit, see-through material) that the graph moves and shows. No effect system, nothing that is missing in a packaged game. One tracer at a time.
 - **The rifle tilts to the target but does not swing sideways.** He holds it at the right shoulder, so the barrel sits about 10 cm right of his centre line. At 7 m and more the barrel is within 2° of the shot; at 2 m up to 8°. The shot itself always goes from the muzzle exactly to `ShotTarget`.
-- **He always stands in the aiming pose**, also without right mouse and while running.
+- **The carrying stance is six numbers, not an animation.** They put the hands where a rifle held across the body needs them; they are hard to change by hand. WEAPON_AMK9.md says how they were worked out and how to work out new ones. His fingers are not closed around the rifle.
 - **The magenta aim line** still ends at the aim point. On a floor the shot goes 120 cm above where that line ends.
 - **The dummy drops in one step**, without a falling motion.
 - **The soldier has the rifle in every level**, also in `Lvl_ThirdPerson`.

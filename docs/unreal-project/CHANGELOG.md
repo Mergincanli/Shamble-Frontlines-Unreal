@@ -2,6 +2,38 @@
 
 Newest entry on top. One entry per piece of work, six lines at most, with a link to the full write-up.
 
+## 14 December 2026, 01:40: handoff file and a Blueprint guide for Mustafa
+
+- **New:** [HANDOFF.md](HANDOFF.md) for the chats that take over: who is who, how Mustafa asks for work, what was done on 13 and 14 December and by which method, what is open.
+- **New:** [BLUEPRINTS_FOR_MUSTAFA.md](BLUEPRINTS_FOR_MUSTAFA.md): the rifle, dummy, soldier and animation Blueprints as a map, how to watch a graph run in Play, which values are safe to change, and what to check when something stops working. Every default in it was read from the assets.
+- **Kept:** the Play scripts and mesh readings of the Quarter kit update were copied from `Saved/QuarterUpdate/` to `docs/tools/quarter/`, because Lore does not track `Saved/`.
+- **Not changed:** no asset and no level. Nothing was unsaved in the editor.
+
+## 14 December 2026, 01:20: Townhouse Quarter kit updated from Astra's folder; new shelf rows and two test houses
+
+- **Reimported** from `D:\ChetGTP\outputs\Environment\Quarter_UE`: the 34 foliage meshes, the two open windows, the two open doorways and `T_Kit_Ivy` (now 4096 wide). Materials, collision, Nanite off, LOD and texture settings read the same before and after; the assets now remember the new source folder.
+- **New** in `/Game/Shamble/Level-Kit/Structures/Townhouse`: 40 meshes (roofs, cut corner, balconies, pilasters, shutters, railing, column doorways), `T_Kit_QuarterRoof` and `M_Kit_QuarterRoof` (a copy of `M_Kit_Quarter` with the roof texture). All 40 match Astra's table in triangles and collision boxes.
+- **`Lvl_Design_01`:** six new shelf rows with the 40 pieces and their labels; House A (66 pieces) and House B (115) built from the recipes under the empty actors `House_A` and `House_B`, folder `Houses`. 369 actors.
+- **In the game:** the soldier walks through House B's corner entrance and front door at full speed without touching anything. A shot through an open window and one through an open balcony each hit the dummy behind.
+- **Seen and left as it is:** the ground-floor slabs flicker against the level floor (same height); pilasters and chimneys get no ink line where they meet a wall or the deck; streaky shadows on House B's roof.
+- Write-up and pictures: [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md), "The new shelf rows" and "The two test houses".
+
+## 14 December 2026, 00:44: all content moved under /Game/Shamble
+
+- **Moved:** every asset outside `/Game/Shamble` into the layout of [FOLDERS.md](FOLDERS.md): one Characters folder, one Maps folder with all four levels, the Quarter kit split into Structures/Townhouse, Foliage and Rubble. 305 assets and 4 levels; the old-to-new table is in FOLDERS.md.
+- **Levels:** `Lvl_ThirdPerson` and `LV_SupplyCrateStack_Pieces` were copied to `/Game/Shamble/Maps` (118 and 193 actors, same counts as the originals) and the originals deleted. `Lvl_ShambleCameraTest` was renamed.
+- **Changed:** Project Settings > Maps & Modes: Editor Startup Map, Game Default Map and the default Game Mode now name the same assets at their new paths.
+- **Removed:** all redirectors, including the 71 in `/Game/Kit/Quarter`, and the emptied old folders.
+- **In the game:** nothing differs. Both levels load with no missing mesh or material, and Play starts the same soldier, rifle, camera and Game Mode; a shot still hits the dummy.
+- **Backup** of Content, Config and docs from before the move: `Project DingerDoot/_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. Asset paths in older entries below are the old ones.
+
+## 14 December 2026, 00:25: he carries the rifle across his body and aims only on right mouse
+
+- **Changed:** `ABP_Soldier_Rifle`. Without right mouse he walks and stands as before, with both hands on the rifle held across the body: butt at the right hip, muzzle up past the left shoulder, as in Mustafa's reference drawing. The aiming pose shows only while right mouse is held, the same moment the aim line shows.
+- **How:** the template has no such pose, so the two hands are placed by six values (category Carry Stance in the animation Blueprint). The switch between the two takes 0.2 s.
+- **In the game:** barrel at 45° when carrying, at the asked pitch within 1° when aiming. A click 0.1 s after pressing right mouse already fires and hits.
+- Pictures: [stance_carry_and_aim.jpg](weapon_fire/stance_carry_and_aim.jpg). Write-up: [WEAPON_AMK9.md](WEAPON_AMK9.md), section "The two stances".
+
 ## 13 December 2026, 23:57: the AMK-9 is in his hand and shoots
 
 - **New, the rifle:** `SM_AMK9` (4 detail levels), `M_AMK9` and two textures imported from `D:\ChetGTP\outputs\Weapons\AMK9` into `/Game/Shamble/Weapons/AMK9`, with `BP_Weapon_AMK9`. The soldier spawns one at Begin Play on his `HandGrip_R` socket and now uses `ABP_Soldier_Rifle` (a copy of `ABP_Unarmed` with the template's rifle pose and aim offset).
