@@ -8,9 +8,10 @@ Units are centimetres unless a line says metres. "Test level" means `Lvl_ThirdPe
 | What | Files | Last saved (file time on this machine) |
 | --- | --- | --- |
 | The level file | `Content/Shamble/Maps/Lvl_Design_01.umap` | **14 Dec 2026 00:42** |
-| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_Design_01/` (370 files) | 287 at **14 Dec 2026 01:03** (the 263 new shelf and house actors, plus 24 older actors whose mesh was reimported), 82 at **14 Dec 2026 00:33** (the folder move), 1 at 13 Dec 2026 21:23 |
+| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_Design_01/` (370 files) | 2 at **14 Dec 2026 14:27** (`House_A` and `House_B`, raised 1 cm), 285 at **14 Dec 2026 01:03** (the 263 new shelf and house actors, plus 24 older actors whose mesh was reimported), 82 at **14 Dec 2026 00:33** (the folder move), 1 at 13 Dec 2026 21:23 |
 | The Outliner folders | `Content/__ExternalObjects__/Shamble/Maps/Lvl_Design_01/` (22 files) | 19 at **13 Dec 2026 21:23**, 1 at **13 Dec 2026 22:42**, 1 at **13 Dec 2026 23:48** (`Targets`), 1 at **14 Dec 2026 01:03** (`Houses`) |
-| The kit assets | `Content/Shamble/Level-Kit/` | see the table in [LEVEL_NOTES.md](LEVEL_NOTES.md): 44 Townhouse meshes, all 34 foliage meshes, `T_Kit_QuarterRoof`, `T_Kit_Ivy` and `M_Kit_QuarterRoof` at **14 Dec 2026 01:00** |
+| The kit assets | `Content/Shamble/Level-Kit/` | see the table in [LEVEL_NOTES.md](LEVEL_NOTES.md): 44 Townhouse meshes, all 34 foliage meshes, `T_Kit_QuarterRoof` and `T_Kit_Ivy` at **14 Dec 2026 01:00** |
+| The two kit materials | `Content/Shamble/Level-Kit/Structures/Townhouse/Materials/` | `M_Kit_Quarter` and `M_Kit_QuarterRoof` at **14 Dec 2026 14:27** (`Variation Hue (turns)` 0) |
 
 **Rule: compare these dates with the files first. Look again only at what changed, then update the date here.**
 
@@ -155,21 +156,21 @@ Source: Astra's folder `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Text
 
 ## The two test houses
 
-Built 14 December 2026 from `Recipes\HouseA.json` and `Recipes\HouseB.json`.
+Built 14 December 2026 from `Recipes\HouseA.json` and `Recipes\HouseB.json`. Raised by 1 cm on 14 December 2026, 14:27 (below, "The ground-floor flicker").
 
 | | House A | House B |
 | --- | --- | --- |
-| Parent (empty actor, Static root) | `House_A` at (600, 3200, 0) | `House_B` at (4600, 6200, 0) |
+| Parent (empty actor, Static root) | `House_A` at (600, 3200, **1**) | `House_B` at (4600, 6200, **1**) |
 | Pieces attached | **66** (recipe: 66) | **115** (recipe: 115) |
 | Storeys | 2 and the roof | 3 and the roof |
 | Space taken, x | 566 to 1914 | 4566 to 5953 |
 | Space taken, y | 2646 to 3274 | 5226 to 6266 |
-| Highest point | 1098 (PLACEMENT.md: 1098) | 1448 (PLACEMENT.md: 1448) |
+| Highest point | 1099 (PLACEMENT.md: 1098 above the pavement point) | 1449 (PLACEMENT.md: 1448) |
 | Nearest shelf piece or label | 25.7 m | 52.4 m |
 | Nearest target | 21.4 m | 47.2 m |
 | Example house | 32.2 m | 49.5 m |
 
-- **The parent stands at the pavement point:** the front-left outside corner at floor height. Fronts face +y, the side the default camera looks from. Rotation 0, scale 1. Move or turn a house by its parent.
+- **The parent stands at the pavement point:** the front-left outside corner, 1 cm above the floor (at floor height until 14 Dec 2026, 14:27). Fronts face +y, the side the default camera looks from. Rotation 0, scale 1. Move or turn a house by its parent.
 - **Each piece** is a duplicate of the shelf's `SM_Kit_Wall_Brick` with the mesh swapped: stencil 4, Render CustomDepth on, BlockAll, shadow on, Static. Read back on all 181.
 - **Position and rotation relative to the parent equal the recipe** on all 181 (largest difference 0.0000 cm; pitch and roll 0).
 - **Names:** `<recipe id>_<mesh>`, for example `B007_SM_Kit_Wall_CutCorner_DoorOpen`. Each piece also carries three tags: its house, its recipe group (`Storey 1`, `Storey 2`, `Storey 3`, `Roof`) and its id.
@@ -212,15 +213,42 @@ Captured at 3840 x 2160 (in `Saved/QuarterUpdate/`), stored here at 1920 x 1080.
 
 | What | Seen | One possible fix |
 | --- | --- | --- |
-| **Flicker** | The ground-floor slabs flicker against the level's floor: the slab's top and the floor's top are both at z = 0. Seen as stripes through every ground-floor door and open window. [Zoom](level_design_01/quarter_zoom_floor_flicker.jpg) | Raise `House_A` and `House_B` by 1 cm. The example house stands 1 cm up for the same reason |
+| **Flicker** | The ground-floor slabs flicker against the level's floor: the slab's top and the floor's top are both at z = 0. Seen as stripes through every ground-floor door and open window. [Zoom](level_design_01/quarter_zoom_floor_flicker.jpg) | Raise `House_A` and `House_B` by 1 cm. The example house stands 1 cm up for the same reason. **Done 14 Dec 2026, 14:27**; see "The ground-floor flicker" below |
 | **Gaps** | None seen between walls, pilasters, corner cores, the cut corner, storeys or roof pieces in the eight pictures | none needed |
-| **Snagging** | None on the two doorways walked. Other doorways and the balconies were not walked | none needed |
+| **Snagging** | None on the two doorways walked. Other doorways and the balconies were not walked. Walked again after the 1 cm raise: none | none needed |
 | **Ink on the roofs** | A line runs round the roof's outline, the dormers where they stand out against something far behind, the chimney caps and the pots. No line along the seams (they are painted), and only a thin, broken one where slope meets deck | If more line is wanted: a painted dark edge in `T_Kit_QuarterRoof` along the deck's rim |
 | **Ink on the pilasters** | No line where a pilaster meets its wall; only the house's outer corners get one. Pilasters read by colour: clear on brick, weak on the plaster ground floors, cream on cream. A pilaster standing alone on the shelf has a full outline | A painted dark edge down both sides of the shaft in the atlas |
 | **Green roof, red coat, brick** | The roof is a pale blue-green, the coat is the most saturated colour in the picture and stands out on the roof and on the grey deck. The brick sits between them, more orange and duller than the coat. The shutters are a darker green than the roof | none suggested; yours to judge from the two deck pictures and the shelf picture |
 | **Shadows on House B's roof** | The sawtooth trim and the chimney pots throw broken, streaky shadows on the stone band below the roof and on the deck. [Zoom](level_design_01/quarter_zoom_roof_shadows.jpg). The cause was not looked into | First thing to try: Astra makes the sawtooth trim flat and painted, so its shadow has a straight edge |
 | **Dark blue behind House B** | The camera looks past the floor's edge in the turn 90 and turn 180 pictures | Move `House_B` toward the middle of the floor |
 | **Painted leaf edge on the reimported foliage** | It shows as a darker green rim on the ivy leaves and under the moss clumps. It is soft, not a black line. [Zoom](level_design_01/quarter_zoom_foliage_before_after.jpg) | none suggested |
+
+### The ground-floor flicker, fixed 14 December 2026, 14:27
+
+- **Changed:** `House_A` and `House_B` moved from z = 0 to z = 1, nothing else. All 181 pieces followed their parent; no relative position changed (read back). The ground-floor slab's top is now at z = 1, the level floor's at 0, as on the example house. Only the two parents' actor files were saved; the pieces' files hold positions relative to the parent and did not change.
+- **Pictures:** the two spots of the before picture, same soldier position and camera turn 0 (camera within 0.2 cm of the night's): [before on top, after below](level_design_01/quarter_zoom_floor_flicker_after.jpg). Both doorways show clean floorboards. The after pictures were also taken with `Variation Hue (turns)` 0 (see "Colour variation of the kit pieces").
+- **Measured:** the pixels where a ray from the camera meets a ground-floor slab, seen through the doorway (the soldier left out). On those pixels, the share with the level floor's colour (saturation below 0.25; the floorboards are above 0.5):
+
+| Spot | Slab pixels (3840 x 2160) | Floor colour before | After |
+| --- | --- | --- | --- |
+| House B, corner entrance (soldier at (4543, 6257)) | 149,056 | 46% | 0 |
+| House A, front door (soldier at (1100, 3400)) | 87,806 | 62% | 0 |
+
+- **Walked again** with `docs/tools/quarter/play_checks.py` (its walk part only: no temporary dummies, no shots), plus a control walk at a wall:
+
+| Walk | Speed in the middle | Pushed sideways | Height of his feet |
+| --- | --- | --- | --- |
+| Free ground (control for speed) | 630 cm/s | 0.0 cm | flat |
+| In through House B's corner entrance, 7 m | 630 cm/s | 0.0 cm | 1 cm step up onto the ground floor |
+| Out the same way | 630 cm/s | 0.0 cm | 1 cm step down |
+| Out through House B's front door, then in again | 630 cm/s | 0.0 cm | 1 cm step each way |
+| Control: straight at the closed wall right of the front door | stopped | 0.0 cm | stopped at y = 6235.1, 35 cm (his capsule's radius) from the wall face, as on 14 Dec 01:10 |
+| In and out through House A's front door (door centre x = 1240), 6.5 m each way (14:38) | 630 cm/s | 0.0 cm | 1 cm step each way |
+| Control: straight at House A's closed bay right of the door (x = 1640) | stopped | 0.0 cm | stopped at y = 3235.1, 35 cm from the wall face at 3200 |
+
+- **Nothing else z-fights at the ground floor** (checked 14:37, after Mustafa reported z-fighting inside both houses at the bottom floor from his Play session of 14:15 to 14:20, which ended before the raise). Every triangle of the 27 and 32 ground-floor pieces and of the level floor was compared with every other piece near it: no two faces lie in the same plane, face the same way and overlap. The flat faces at z = 1 of the doorway walls point down (their base on the slab's edge), so they cannot fight with the slab top. Control: with the floor's top moved to z = 1 in the calculation (the state before the raise), every slab shows as overlapping it over its full 4 x 4 m. Only the slabs face up between z = −30 and 60.
+- **Not done:** no moving picture, so the flicker was judged on still pictures only, as before. The open windows and the other doorways were not looked at; the slabs seen through them were raised with the rest.
+- Scripts and result files: `docs/tools/followup_1214/` (`play_captures2.py`, `analyse.py`, `run_walks.py`, `play_checks_walks.json`).
 
 ## Play, checked 13 December 2026
 
@@ -256,7 +284,40 @@ One capture in each level of the same house from the same spot (inside, ground f
 
 ## Colour variation of the kit pieces
 
-Read and measured 13 December 2026 (late). Nothing was changed: `M_Kit_Quarter` keeps its file date of 12 Dec 2026 17:54.
+Read and measured 13 December 2026 (late); nothing was changed then. **On 14 December 2026, 14:27, Mustafa chose one red for all brick: `Variation Hue (turns)` is 0 in `M_Kit_Quarter` and `M_Kit_QuarterRoof`** (next section). The rest of this section describes how the variation works and what it did before.
+
+### One red for all brick, 14 December 2026, 14:27
+
+- **Changed:** `Variation Hue (turns)` from 0.015 to 0 in both kit materials (the default value of the parameter node, then recompiled and saved). `Variation Brightness` stays 0.07 and `Instance Variation` 1.0. Both materials had the same three values before.
+- **No material instance overrides them:** none of the project's 30 material instances has either material as its parent.
+- **Where it shows:** every kit piece in every level, also the townhouse in `Lvl_ThirdPerson` (none of its files changed). Pieces still differ in brightness by up to 7%, by position.
+- **Measured** in one capture of House B from the spot and turn of [the night's picture](level_design_01/quarter_houseB_turn000_corner.jpg) (soldier at (4543, 6257), turn 0, camera within 0.2 cm): [after](level_design_01/quarter_houseB_turn000_corner_hue0.jpg). The houses were also 1 cm higher in the after picture; with the hue amount at 0 a piece's position no longer turns its hue.
+- **How:** a ray from the camera through every 8th pixel says which piece each part of the picture shows, the surface's direction, and whether the way to the sun is free. Kept: sunlit pixels of House B's brick walls (not the `_Plaster` ones), soldier left out, with the brick rule of HOW_TO_MEASURE.md except that the hue band ends at 28 degrees instead of 45. Both pictures have a gap at 27 to 29 degrees between brick and the stone trim, pilasters and floorboards (30 to 38), which the wider band let in.
+
+| Piece (`SM_Kit_` left out) | Sunlit brick pixels | Median hue before | After |
+| --- | --- | --- | --- |
+| `B007_Wall_CutCorner_DoorOpen` | 207,773 | 11.7 | 14.2 |
+| `B039_Wall_CutCorner_BalconyClosed` | 234,914 | 16.6 | 14.1 |
+| `B063_Wall_WindowClosed` | 33,173 | 18.3 | 14.2 |
+| `B071_Wall_CutCorner_BalconyBare` | 29,098 | 20.4 | 12.8 |
+| `B045_Wall_WindowOpen` | 4,531 | 21.3 | 13.9 |
+| `B043_Wall_BalconyClosed` | 3,165 | 15.7 | 14.3 |
+| `B011_Wall_DoorOpen` | 2,442 | 19.0 | 14.2 |
+| **Range over the 7 walls** | | **11.7 to 21.3** | **12.8 to 14.3** |
+| All their sunlit brick pixels: 5th, 50th, 95th percentile | 515,096 | 8.7, 15.1, 21.4 | 10.7, 14.1, 18.8 |
+
+- The spread that is left lies within each wall (the per-wall medians are within 1.5 degrees). My reading, not checked against the texture: the bricks of the atlas differ among themselves.
+- **House A from the default camera** (turn 0, soldier 2 m before the front door at (1100, 3400)): [before](level_design_01/quarter_houseA_turn000_street.jpg), [after](level_design_01/quarter_houseA_turn000_street_hue0.jpg). The same two captures as in "The ground-floor flicker"; no extra capture. Its ground floor is plaster, so three brick walls are in the sunlit part of the picture:
+
+| Piece (`SM_Kit_` left out) | Sunlit brick pixels | Median hue before | After |
+| --- | --- | --- | --- |
+| `A034_Wall_WindowBare` | 33,863 | 18.5 | 14.8 |
+| `A054_Wall_WindowOpen` | 9,938 | 21.6 | 14.0 |
+| `A009_Wall_DoorOpen` | 2,833 | 13.1 | 13.8 |
+| **Range over the 3 walls** | | **13.1 to 21.6** | **13.8 to 14.8** |
+| All their sunlit brick pixels: 5th, 50th, 95th percentile | 46,634 | 14.0, 18.9, 24.0 | 10.8, 14.7, 19.8 |
+- Brightness and saturation of the sunlit brick barely moved: median brightness 0.667 before, 0.663 after; saturation 0.58 both times.
+- Scripts and result files: `docs/tools/followup_1214/` (`fu_tools.py` makes the ray map, `analyse.py` reads the pictures, `analysis.json` holds every number above).
 
 ### What drives it
 
@@ -266,22 +327,22 @@ Read and measured 13 December 2026 (late). Nothing was changed: `M_Kit_Quarter` 
 - **Moving a piece changes its colour.** `SM_Kit_Wall_Brick` moved 4 m (in Play only) went from hue 6.8 to 16.1: [before and after](level_design_01/kit_colour_move_test.jpg). A copy taken from the shelf gets a new colour where it is put down.
 - Per Instance Random is there to separate instances inside instanced and foliage components (the node's own comment). Its share for hand-placed pieces was not tested on its own.
 
-### The parameters, with today's values
+### The parameters, with their values
 
-They already exist in `M_Kit_Quarter`, in the group `Instance Variation`.
+They exist in `M_Kit_Quarter` and in `M_Kit_QuarterRoof`, in the group `Instance Variation`, with the same values in both.
 
-| Parameter | Today | Slider | What it does |
-| --- | --- | --- | --- |
-| `Variation Hue (turns)` | **0.015** | 0 to 0.1 | turns the hue by up to this much either way; 0.015 of a turn is 5.4 degrees |
-| `Variation Brightness` | **0.07** | 0 to 0.3 | makes a piece up to 7% brighter or darker |
-| `Instance Variation` | **1.0** | 0 to 2 | multiplies both; 0 switches both off |
+| Parameter | Since 14 Dec 2026, 14:27 | Before | Slider | What it does |
+| --- | --- | --- | --- | --- |
+| `Variation Hue (turns)` | **0** | 0.015 | 0 to 0.1 | turns the hue by up to this much either way; 0.015 of a turn is 5.4 degrees |
+| `Variation Brightness` | **0.07** | 0.07 | 0 to 0.3 | makes a piece up to 7% brighter or darker |
+| `Instance Variation` | **1.0** | 1.0 | 0 to 2 | multiplies both; 0 switches both off |
 
 - Saturation has no parameter. In the picture it moves with the hue: 0.54 at hue 6.8, 0.63 at hue 21, 0.58 to 0.59 with the hue shift off.
-- **To change the look:** open `M_Kit_Quarter`, select the parameter node, change its Default Value, apply and save. That changes every kit piece in both levels.
+- **To change the look:** open `M_Kit_Quarter`, select the parameter node, change its Default Value, apply and save. Do the same in `M_Kit_QuarterRoof` (the roofs, chimneys, railings and the closed and open balcony walls use it). That changes every kit piece in both levels.
 
-### Measured in the game picture
+### Measured in the game picture, 13 December 2026
 
-Default game camera, soldier at (-1170, 400) so that the two extremes stand in one frame. Median hue of the sunlit brick, in degrees. [Sheet with the four versions](level_design_01/kit_colour_four_versions.jpg).
+With the values of that day ("As now" is hue 0.015). Default game camera, soldier at (-1170, 400) so that the two extremes stand in one frame. Median hue of the sunlit brick, in degrees. [Sheet with the four versions](level_design_01/kit_colour_four_versions.jpg).
 
 | Piece | As now | Hue at half (0.0075) | Hue off, brightness kept | Both off |
 | --- | --- | --- | --- | --- |
@@ -298,6 +359,76 @@ Default game camera, soldier at (-1170, 400) so that the two extremes stand in o
 - **Brightness:** switching `Variation Brightness` from 0.07 to 0 changed the median brightness of these five pieces by 2 of 255 at most. On these pieces it is close to invisible. The moved wall changed by 5 of 255.
 - **Not captured:** the wall row is 40 m long and one frame shows about 20 m. Six captures were the limit, so `Wall_Door` has only its value as now and `Wall_DoorOpen` has none.
 - **How the versions were made:** temporary material instances on the pieces in the Play world, set to the test values. No asset and no level was touched. Method: HOW_TO_MEASURE.md, "Trying material values without changing an asset".
+
+## Roof paint proof
+
+14 December 2026, 14:47. Astra's two paint proofs for the roof atlas, seen under the comic look next to the current roof. Variation Hue is 0 in all three versions (see "One red for all brick"). Nothing in a level changed; the comparison was made in Play only.
+
+![The three versions at two spots](level_design_01/roof_proof_sheet.jpg)
+
+[roof_proof_sheet.jpg](level_design_01/roof_proof_sheet.jpg): columns current, A, B; top row House B's roof, bottom row the shelf's roof rows.
+
+### What Astra sent
+
+- **The proofs:** `D:\ChetGTP\outputs\Environment\Quarter_UE\Textures\T_Kit_QuarterRoof_ProofA.png` (19,364,523 bytes) and `T_Kit_QuarterRoof_ProofB.png` (19,826,073 bytes), both 14 Dec 2026 14:04, 4096 x 4096, the layout of `T_Kit_QuarterRoof`.
+- **The notes:** `Roof_Proof\Mansard_Paint.png` (14:04): "A adds sharper seams, rust streaks and darker edges. B keeps the same weathering and shifts the green towards sage." A keeps the green #75988A, B is sage #8DA68F. Astra's own pictures are lit in Blender, without the ink. The other files in `Roof_Proof` are the kit audit of 00:16.
+- **The original was not touched:** `T_Kit_QuarterRoof.png` is 16,556,160 bytes, dated 14 Dec 2026 00:16:18, MD5 `b8a6adebe507f81e48cc909c9b236cec`. The asset's import record of the night holds the same time and the same MD5.
+
+### The new assets, in `/Game/Shamble/Proofs/Roof`
+
+| Asset | What it is |
+| --- | --- |
+| `T_Kit_QuarterRoof_ProofA`, `T_Kit_QuarterRoof_ProofB` | A copy of `T_Kit_QuarterRoof`, reimported from the proof file, so every setting is the original's: 45 settings compared equal (among them sRGB on, compression Default, group World, Compress Without Alpha off, streaming on). Their import records name the proof file and its MD5 |
+| `MI_Kit_QuarterRoof_ProofA`, `MI_Kit_QuarterRoof_ProofB` | Material instances of `M_Kit_QuarterRoof` with only `Atlas` overridden, to the proof. Everything else comes from the parent: Variation Hue 0, Brightness 0.07, Instance Variation 1.0 |
+
+To try a proof on a piece in the editor: set its roof material slot to one of the two instances. Nothing in the level uses them now.
+
+### How they were compared
+
+- **In Play only:** all 40 material slots that hold `M_Kit_QuarterRoof` (both houses and the shelf's roof rows) were set to the version under test, then one capture per version; six captures.
+- **Spots,** from the night's pictures, camera within 0.4 cm of then: House B's roof at turn 90, the soldier hidden behind the house at (6408, 6330) ([night's picture](level_design_01/quarter_houseB_turn090_roof.jpg)); the shelf's roof rows at turn 0, the soldier at (−300, −5150) ([night's picture](level_design_01/quarter_shelf_roofs_turn000.jpg)).
+- **Measured at the game's own size:** the 3840 x 2160 captures halved to 1920 x 1080. Which pixels show roof paint: a ray from the camera through every 8th pixel, with the material of the triangle it meets. The deck uses the roof material too; the slopes are told apart by their angle (18 to 78 degrees from flat). Lit: the surface faces the sun and the way to the sun is free. Shaded: the rest of the slope.
+- Brightness below is 0 to 255 (luma).
+
+### Colour of the slopes, median sRGB
+
+| | Current | A | B |
+| --- | --- | --- | --- |
+| Lit, House B's roof | 113, 147, 133 (#719385) | 110, 141, 125 (#6E8D7D) | 131, 155, 130 (#839B82) |
+| Lit, shelf | 115, 149, 135 (#739587) | 112, 145, 130 (#709182) | 134, 158, 134 (#869E86) |
+| Shaded, House B's roof | 69, 91, 81 (#455B51) | 41, 62, 53 (#293E35) | 47, 65, 54 (#2F4136) |
+| Shaded, shelf | 69, 92, 83 (#455C53) | 65, 83, 71 (#415347) | 75, 88, 73 (#4B5849) |
+| Brightness of the open slope, House B / shelf | 139 / 143 | 132 / 137 | 145 / 152 |
+
+- The deck reads the same in all three (lit 170, 165, 145 on House B; 172, 167, 146 on the shelf; brightness about 165): the proofs change only the metal.
+- The shaded slope is small in both pictures (about 3% of the slope pixels, 10,193 and 9,012 pixels). Its values are the least sure in the table.
+
+### Seams, rust and edges
+
+| | Current | A | B |
+| --- | --- | --- | --- |
+| Lit slope covered by thin dark lines (under 7 px wide, over 10 levels darker than around them), House B / shelf | 2.3% / 1.7% | 10.1% / 11.1% | 10.9% / 11.9% |
+| How much darker those lines are, on average | 25 / 17 | 34 / 27 | 35 / 29 |
+| Fine detail on the slopes (sharpness) | 48 / 36 | 206 / 178 | 221 / 197 |
+| Rust: share of the slope; marks; of these 8 px or longer, 3 px or shorter (House B) | 0 | 1.2%; 137; 26, 99 | 1.2%; 135; 25, 95 |
+| The same on the shelf | 0 | 1.2%; 109; 37, 61 | 1.2%; 109; 36, 67 |
+| Hips and the rim round the deck, darker than the open slope by, House B / shelf | 17.6 / 15.6 | 27.7 / 31.5 | 31.8 / 35.8 |
+| Step from the roof's outer edge to what lies 6 to 10 px beyond it, House B / shelf | 36.4 / 52.5 | 48.7 / 63.3 | 40.8 / 57.0 |
+
+- **Seams:** in A and B they read as lines at the game camera, a thin light line with a dark one beside it on every seam. Now they are faint and soft. The dark-line share is four to seven times today's, and the lines are 9 to 12 levels darker.
+- **Rust:** the longer marks (25 to 37 per picture, 8 px and longer) read as rust running down the slope from the seams. 56 to 72% of the marks are specks of 1 to 3 px, and those read as noise. At the game camera 1 px is roughly 1 cm (the soldier is about 170 px tall). A and B carry the same rust, as Astra says.
+- **Darker gutters and hips:** they make the roof's shape stronger in both. The hips and the rim stand out by 28 to 36 levels against 16 to 18 now. The step at the outer edge grows by 11 to 12 levels in A, and by only 4 to 5 in B, whose sage is lighter.
+- **The proofs were fully loaded:** A and B show 4 to 5.5 times the fine detail of the current roof, so no capture caught a blurred, half-streamed texture.
+
+### Problems seen, one possible fix each
+
+| Problem | One possible fix |
+| --- | --- |
+| 56 to 72% of the rust marks are 1 to 3 px specks at the game camera; they read as noise | Astra keeps the streaks and drops the rust specks smaller than about 4 cm (about 15 px in the 4096 atlas) |
+| B's lighter sage sits closer to the deck: open slope and deck 19 / 15 levels apart (current 25 / 23, A 32 / 29) | If B is chosen, its sage one step darker, near A's brightness |
+
+- **Not looked at:** House A's roof, the roofs from turns other than these two, and the shaded slopes beyond these two small areas. The seventh capture of the budget was not used.
+- Scripts and result files: `docs/tools/roof_proof_1214/`.
 
 ## Not looked at
 

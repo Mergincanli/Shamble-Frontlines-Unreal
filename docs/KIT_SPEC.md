@@ -11,6 +11,7 @@
 - Doors and windows are real openings you can walk, see and shoot through. Closed doors and shutters are optional separate pieces.
 - Damage stages (intact, damaged, ruin) are swap-in variants of the same pieces on the same grid.
 - Frames, sills and ledges are modelled as geometry where the ink outlines need to pick them up.
+- Plinth: a base band of real geometry along the foot of the wall. The bricks stay flat and painted: no ledge between floors, no raised bricks, no normal map (decided 14 December, Q24).
 
 ## Triangle budgets (starting points)
 | Piece | Budget |
@@ -34,14 +35,14 @@ Decided 13 December 2026.
 - Ruins match their building type: the same brick and material. Every building type gets its own ruin pieces.
 - Loose rubble may share shapes across kits and swap materials per kit.
 - A break the player can climb reads as a rubble slope or as steps at vault height. Every other break is jagged and irregular.
-- Heights for climbable breaks, as a suggested starting point: steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m (Q18 in `QUESTIONS.md`). The numbers can change when vaulting is built.
+- Heights, decided 14 December (Q18): steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m, matched to the ground-floor window sill (usually 90 cm to 1 m), so every ground-floor window is a way in. Starting points; they can change when vaulting is built.
 
 ## Naming
 - `SM_Kit_<Name>` for kit pieces, `SM_Fol_<Name>` for foliage, `SM_Kit_HT_<Name>` for the half-timbered kit.
 - Textures `T_Kit_<Name>`, materials `M_Kit_<Name>` and `M_Fol_<Name>`.
 
 ## Variety
-- Per-instance colour variation in the kit material (small random shifts in brightness and hue for each placed piece).
+- Colour varies per building, not per piece: one kit material with a material instance per colour, the same colour on every piece of a house, no recoloured meshes (decided 14 December, Q25). The hue shift per piece is off since 14 December; a small brightness shift per piece stays.
 - Mirror pieces, add vines, moss and decals, and mix building types.
 - Building types from the drafts: brick townhouse (done), half-timbered house (next), corner town shop with a mansard roof and arched ground floor, brick factory with a saw-tooth roof and chimneys. Later, a street props kit: concrete barriers, sandbags, lamp posts, steel gantry, billboard.
 

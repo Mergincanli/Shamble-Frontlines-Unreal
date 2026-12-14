@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 14 December 2026, 01:45.
+Last updated: 14 December 2026, 16:15.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,55 +15,73 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ### Look and readability
 
-**Q24. Which brick depth?** Asked 14 December 2026.
-- **Background:** three versions of the plain brick wall stand in `Lvl_Design_01`, folder `Proof_Brick`, under the comic look. A is the wall as it is. B has a projecting ledge and plinth and eight raised bricks (428 triangles against 28). C is the flat wall with a normal map.
-- **Found in Unreal:** B changes the outline at the ledge and the foot; its single bricks are hard to spot. C separates the bricks most in sun and fades in shade; its thin highlights vary a little in slow turns. C costs a second 4K texture per kit.
-- **Options:** keep A, take B's ledge and plinth, take C, or B and C together.
+**Q30. Which roof colour?** Asked 14 December 2026.
+- **Background:** Astra's paint proofs for the mansard roof (14 December, 14:04). A keeps the green #75988A and adds sharper seams, rust streaks and darker edges. B has the same weathering in a sage, #8DA68F, the hue of Mustafa's own roof drawings. The walk notes of 14 December call B "deeper green"; it is the lighter one.
+- **Seen in Unreal under the comic look** (Unreal Assistant, 14:47, `unreal-project/LEVEL_DESIGN_01.md`, "Roof paint proof"): the lit slope measures #719385 today, #6E8D7D in A and #839B82 in B. Seams read as lines in both. A gives the roof the strongest outline; B sits closest to the cream deck. 56 to 72% of the rust marks are specks of 1 to 3 px that read as noise.
+- **Mustafa on the walk (14 December):** the proof reads too light and bright, and lost fidelity.
+- **Options:** A; B; or B's sage one step darker, near A's brightness. Either way the rust specks under about 4 cm go and the longer streaks stay.
+- **Note:** anything but A changes the decision of 14 December (mansard roofs #75988A).
 - **Answer:** open.
 
-**Q25. How much may kit pieces differ in colour?** Asked 14 December 2026.
-- **Background:** the kit material shifts hue and brightness per piece by where it stands. Sunlit brick now runs from hue 6.8 to 21.3, which made walls look like they came from different kits. With the hue shift off it runs from 13.9 to 14.5.
-- **Options:** as now (`Variation Hue` 0.015), half, or hue off with the brightness shift kept. The Unreal Assistant made one sheet with all four versions.
-- **Mustafa, 14 December 2026, 01:33:** on the test houses the brick bays in different reds look inconsistent; he wants consistent colours. The advisor read this as hue shift off, brightness kept, and gave the Unreal Assistant a prompt that does it. Sending it settles Q25.
+**Q31. Does "never below 2K" also go for the Hornet?** Asked 14 December 2026.
+- **Background:** after the Leaper's texture test Mustafa allowed only 4K and 2K in Unreal (Q27). On 13 December the Hornet's textures were capped at 1024 (Q06). The Hornet is much smaller, so 1K is spread over less surface on it.
+- **Needed before:** the Hornet import.
 - **Answer:** open.
 
 **Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.
-- **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`).
+- **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`), and it decides how the Leaper's painted bolts and seams meet the ink lines.
 - **Options:** stencil 2 (full ink rules, as for characters), stencil 4 (outer outline only, as for the kit), or a new value for painted units with a heavy outer line and no inner lines.
 - **Best answered:** after the Hornet import, which captures stencil 2 and stencil 4 side by side.
 - **Answer:** open.
 
 ### Gameplay
 
-**Q26. Leaper (was Sickle): the choices after stage 1.** Asked 14 December 2026. Answered in part 14 December 2026, 01:07.
-- **Background:** Astra's grey blockout and rig proof passed all 833 motion samples. Four choices come before the detail work. Pictures and diagrams: the Q26 section of https://claude.ai/artifact/DyrjYSM5xC7KnoaRhRdzvx (opens for Mustafa only).
-- **a. Footprint, answered:** yes. Keep 6.50 m between the planted tips. The blades and the landing reach about 7.5 m, the leap 8.25 m. Streets where it should go are about 10 m wide; narrower lanes stay infantry-only. A starting point for level design.
-- **b. Leg travel, answered:** yes. Upper legs 46° up and 38° down, blades from 10° folded in to 50° out, so the hull can lean 15° in any direction with all four feet planted.
-- **c. Rear, open:** at 15° down the gun clips an exhaust over the two back corners (136° to 153° and 207° to 224°). Mustafa asks whether a higher hull would fix it. Note from the advisor chat: the gun and the stacks both sit on the hull, so a higher hull lifts both and the clash stays. What works: block the dip over those two arcs in the game (no model change), shorter stacks (the stacks are one of the five shapes to keep), or a taller turret. Each 10 cm of extra turret height pushes the gun's close-range blind ring out by about 0.4 m; at its lowest aim the gun can't reach a standing soldier's head closer than about 6.4 m.
-- **d. Name and budget, answered:** the name is Leaper everywhere, files and assets included, with no spaces, since Unreal asset names can't have them (`Leaper_GAME.blend`, `SK_Leaper`). Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800: yes. Mustafa wants to test the limits as far as possible.
-- **Blocks:** stage 2, the final model. Only c is left.
-- **Answer:** open for c.
-
-**Q18. How high is a ledge the soldier can get over?** Asked 13 December 2026. Reworded the same day: it holds up no kit pass.
-- **Background:** climbable breaks in walls are drawn as a rubble slope or as steps (Q12). Astra only needs a rough height, so the pieces that are meant to be climbable all come out alike. The number can change when vaulting is built.
-- **Suggested starting point:** steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m.
+**Q28. Seeing inside buildings: a circle mask, or whole outer walls?** Asked 14 December 2026.
+- **Background:** the direction was set on the walk of 14 December (`DECISIONS.md`). Outside, buildings stay solid with the browser game's visibility rules. Inside, the outer walls between camera and soldier go almost invisible while something still shows that you're inside, a circle mask sits around the soldier, and on the ground floor the floor above goes see-through too, so the camera doesn't have to move.
+- **Open:** is the circle mask enough on its own, or do the outer walls also fade as a whole? The second needs outer and inner walls marked apart in the kit.
+- **Ideas from the walk, not decided:** outer walls drop to a low stub with an ink line on top, like The Sims' cutaway mode; a faint ghost with only the ink outline; the game switches floors halfway up the stairs, with a small buffer so it doesn't flicker.
+- **Games to look at:** XCOM 2 (you pick the floor you look at), The Sims (cutaway mode), Project Zomboid (roofs hide while you're inside; real-time multiplayer, the closest case), Path of Exile (hut roofs turn translucent), Foxhole.
+- **Next:** Mustafa plays XCOM 2 and Foxhole, then a design pass.
 - **Answer:** open.
 
-### Project and repo
-
-**Q10. May this repo hold small images?** Asked 13 December 2026.
-- **Background:** the repo rule says no binaries, so the contact sheets and the before-and-after pictures stay in the Unreal project. Links to them from the copied docs lead nowhere here.
-- **Options:** text only, as now, or allow a few small images.
-- **Answer:** open.
-
-**Q11. Should the prompts that worked be saved in this repo?** Asked 13 December 2026.
-- **Background:** the repo's own rule 5 says to save them under `prompts/`. They are long, and Mustafa asked for no bloat.
-- **Options:** save the ones that worked, save none, or save a short note per prompt with what it produced.
+**Q29. Does the Leaper's driver get a gun of his own?** Asked 14 December 2026.
+- **Background:** the driver is the playmaker: his leap knocks infantry down and gives the gunner his window (`DECISIONS.md`, 14 December).
 - **Answer:** open.
 
 ## Answered
 
 Newest on top.
+
+**Q27. Which texture size does the Leaper get in Unreal?** Asked 14 December 2026. Answered 14 December 2026, 15:43.
+- **Answer:** 4K or 2K, never 1K. Mustafa compared the three sizes on Astra's review page and found 1K too ugly. Astra keeps its masters at 4096 and recommends 2048 for the Leaper.
+- **Astra's numbers:** on the hull, 2.07 texels per cm at 4096, 1.03 at 2048 and 0.52 at 1024. At 1024 the main bolt rows survive, but the front right hub bolts lose about half their contrast and fine scratches fade.
+- **Follow-up:** whether this also goes for the Hornet is Q31.
+
+The six answers below are from the voice walk of Monday 14 December 2026, wrapped up at 15:13.
+
+**Q26. Leaper (was Sickle): the choices after stage 1.** Asked 14 December 2026. Answered 14 December 2026: a, b and d at 01:07, c on the walk.
+- **a. Footprint:** 6.50 m between the planted tips. The blades and the landing reach about 7.5 m, the leap 8.25 m. Streets where it should go are about 10 m wide; narrower lanes stay infantry-only. A starting point for level design.
+- **b. Leg travel:** upper legs 46° up and 38° down, blades from 10° folded in to 50° out, so the hull can lean 15° in any direction with all four feet planted.
+- **c. Rear:** the gunner gets a forward arc of 120° in total, 60° to each side, set in Unreal when the Leaper is built there. The gun sits behind its shield, so it is manned facing forward. The gun only clipped the exhausts over the back corners (136° to 153° and 207° to 224° from the front), which a 120° arc never reaches, so the clash is gone. The stacks still come down about 10%, for the look, and stay one of the five shapes to keep.
+- **d. Name and budget:** Leaper everywhere, files and assets included, with no spaces (`Leaper_GAME.blend`, `SK_Leaper`). Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800.
+
+**Q25. How much may kit pieces differ in colour?** Asked 14 December 2026. Answered 14 December 2026, at 01:33 and on the walk.
+- **Answer:** one red for all brick. The hue shift per piece is off since 14:27 (Unreal Assistant): sunlit brick on House B now runs from 12.8 to 14.3 degrees, against 11.7 to 21.3 before. The brightness shift stays.
+- **Variety:** still wanted, with no street of identical houses, but per building, not per piece. The per-piece tint gave one house a red wall next to an orange one. The plan: one kit material with a material instance per colour (the red as now, the orange from the old variation, more later), the same colour on every piece of a house, and Mustafa plugs colours in himself. No recoloured meshes.
+
+**Q24. Which brick depth?** Asked 14 December 2026. Answered on the walk of 14 December 2026.
+- **Answer:** the plinth only: a base band of real geometry along the foot of the wall. No ledge between floors, no single raised bricks, no normal map (version C). The bricks stay flat and painted.
+- **Advisor's suggestion for the Astra pass, not discussed:** a separate plinth strip (a bay piece, a piece with a door gap, corner pieces) may be cheaper than new versions of every ground-floor wall.
+
+**Q18. How high is a ledge the soldier can get over?** Asked 13 December 2026. Answered on the walk of 14 December 2026.
+- **Answer:** ledges up to about 1 m, matched to the sill of the ground-floor windows (usually 90 cm to 1 m). Players can climb in through ground-floor windows, so every ground-floor window becomes a way in. Steps up to 45 cm, which Unreal walks up by default.
+- **To check:** the Townhouse kit's ground-floor sill height is not written down here (the open window is 128 x 160 cm).
+
+**Q11. Should the prompts that worked be saved in this repo?** Asked 13 December 2026. Answered on the walk of 14 December 2026.
+- **Answer:** yes, under `prompts/`, each with two lines on what it produced. A prompt counts as good when Mustafa says "good job" or "well done" about its result: a soft signal for the chats, not a hard rule.
+
+**Q10. May this repo hold small images?** Asked 13 December 2026. Answered on the walk of 14 December 2026.
+- **Answer:** no, text only. Visual examples go into presentation material instead. This can change later: GitHub holds small pictures, and big files need Git LFS.
 
 **Q16. Does the hatching come back?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
 - **Answer:** no. It stays as it is now, with no hatching at the game camera. Mustafa finds the look more artistic without it.

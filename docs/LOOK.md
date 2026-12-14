@@ -38,6 +38,7 @@ The target is the "living comic" look from the Shamble look brief: ink lines, fl
 | Distant lines flicker | Thin edges at a distance (aliasing) | Fade or thin outlines with distance |
 | Green tint on the character | Light bouncing off the bright green floor | Judge colours on a neutral floor |
 | Doubled lines | Painted ink in the texture plus engine inner lines | Reduce engine inner lines on painted units |
+| A unit's paint looks cheap (the Leaper, 14 December) | One pale wear layer and hairline scratches spread evenly over everything; bolts too small and pale to read | Clean plates, wear only where debris would hit, bolts with a dark ring, chips in grey metal rather than white |
 
 ## Checking cost
 
