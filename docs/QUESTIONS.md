@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 14 December 2026, 01:15.
+Last updated: 14 December 2026, 01:30.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -34,12 +34,12 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ### Gameplay
 
-**Q26. The Leaper (was Sickle): the choices after stage 1.** Asked 14 December 2026. Answered in part 14 December 2026, 01:07.
+**Q26. Leaper (was Sickle): the choices after stage 1.** Asked 14 December 2026. Answered in part 14 December 2026, 01:07.
 - **Background:** Astra's grey blockout and rig proof passed all 833 motion samples. Four choices come before the detail work. Pictures and diagrams: the Q26 section of https://claude.ai/artifact/DyrjYSM5xC7KnoaRhRdzvx (opens for Mustafa only).
 - **a. Footprint, answered:** yes. Keep 6.50 m between the planted tips. The blades and the landing reach about 7.5 m, the leap 8.25 m. Streets where it should go are about 10 m wide; narrower lanes stay infantry-only. A starting point for level design.
 - **b. Leg travel, answered:** yes. Upper legs 46° up and 38° down, blades from 10° folded in to 50° out, so the hull can lean 15° in any direction with all four feet planted.
 - **c. Rear, open:** at 15° down the gun clips an exhaust over the two back corners (136° to 153° and 207° to 224°). Mustafa asks whether a higher hull would fix it. Note from the advisor chat: the gun and the stacks both sit on the hull, so a higher hull lifts both and the clash stays. What works: block the dip over those two arcs in the game (no model change), shorter stacks (the stacks are one of the five shapes to keep), or a taller turret. Each 10 cm of extra turret height pushes the gun's close-range blind ring out by about 0.4 m; at its lowest aim the gun can't reach a standing soldier's head closer than about 6.4 m.
-- **d. Name and budget, answered:** everything is renamed The Leaper, files included (Mustafa told Astra). Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800: yes. Mustafa wants to test the limits as far as possible.
+- **d. Name and budget, answered:** the name is Leaper everywhere, files and assets included, with no spaces, since Unreal asset names can't have them (`Leaper_GAME.blend`, `SK_Leaper`). Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800: yes. Mustafa wants to test the limits as far as possible.
 - **Blocks:** stage 2, the final model. Only c is left.
 - **Answer:** open for c.
 
@@ -76,7 +76,7 @@ Newest on top.
 
 **Q14. How does the soldier stand out from the brick?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
 - **Answer:** leave the brick as it is. Its lighter bricks already make the soldier easier to see. Other colour variants of these buildings will be tried later.
-- **Note:** Astra's art rules still say world reds stay muted and light. New brick kits could come out paler than the townhouse unless that rule names this exception.
+- **Follow-up:** Astra's `AGENTS.md` said "Keep environmental reds, blues and violets muted and light". That was never Mustafa's decision. It comes out, and the Townhouse brick as it is now becomes the reference for every brick kit (Astra prompt of 14 December).
 
 **Q23. Does the rifle go into Unreal straight from the web game's file?** Asked 13 December 2026. Answered 13 December 2026.
 - **Answer:** through Astra. It rebuilt the web game's model as a game-ready static mesh with four detail levels, and that is what went into Unreal.

@@ -58,14 +58,15 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-14: The soldier carries the rifle across his body when standing and walking, as on the conscript drawing. The Unreal Assistant is building that pose.
 - 2026-12-13: The Sickle is built at about 6.5 m between the leg tips, smaller than on the artwork, and in three stages with a stop after each: blockout and rig proof, final model, final skin and export. It has one exhaust on each side.
 - 2026-12-13: Big Astra jobs run in stages with a stop after each. The rig or the fit is proven on a grey blockout before any detail or paint.
-- 2026-12-14: The Sickle is now called The Leaper everywhere, files included. Mustafa told Astra to rename it. (Q26)
-- 2026-12-14: The Leaper keeps 6.50 m between its planted feet; the blades and the landing reach about 7.5 m, the leap 8.25 m. Streets it should use are about 10 m wide; narrower lanes stay infantry-only. A starting point. (Q26)
-- 2026-12-14: The Leaper's leg limits follow Astra: upper legs 46° up and 38° down, blades from 10° folded in to 50° out. (Q26)
-- 2026-12-14: The Leaper's triangle ceilings are 32,000 / 16,000 / 7,200 / 2,800. Mustafa wants to test the limits as far as possible. (Q26)
+- 2026-12-14: The Sickle is now called Leaper everywhere, files and assets included, with no spaces (`Leaper_GAME.blend`, `SK_Leaper`). (Q26)
+- 2026-12-14: Leaper: 6.50 m between its planted feet; the blades and the landing reach about 7.5 m, the leap 8.25 m. Streets it should use are about 10 m wide; narrower lanes stay infantry-only. A starting point. (Q26)
+- 2026-12-14: Leaper: the leg limits follow Astra: upper legs 46° up and 38° down, blades from 10° folded in to 50° out. (Q26)
+- 2026-12-14: Leaper: triangle ceilings of 32,000 / 16,000 / 7,200 / 2,800. Mustafa wants to test the limits as far as possible. (Q26)
 - 2026-12-14: The brick stays as it is. Its lighter bricks already help the soldier read against it. Other colour variants of the buildings will be tried later. (Q14)
 - 2026-12-14: No heavier outline on units; the 3 px line stays. The heavier version looked uglier. (Q17)
 - 2026-12-14: Open doors and windows get a darker, cooler interior, so they read as a way in. Floor boards running into the house are a possible extra. (Q15)
 - 2026-12-14: Hatching stays as it is: it fades out before the game camera's distance, so the game shows none. Mustafa finds the look more artistic without it. (Q16)
+- 2026-12-14: The Townhouse brick as it is now is the reference for every brick kit. The line "Keep environmental reds, blues and violets muted and light" in Astra's `AGENTS.md` was never Mustafa's decision and comes out. (Q14)
 
 ## Pending
 

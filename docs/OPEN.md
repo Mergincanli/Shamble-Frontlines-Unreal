@@ -1,12 +1,12 @@
 # Open items and next steps
 
-Status as of 14 December 2026, 01:15. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 14 December 2026, 01:30. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 
-1. **Bring the kit in Unreal up to date** (Unreal Assistant). Reimport the changed foliage, windows and doorways, import the 40 new Townhouse pieces and the roof texture, extend the shelf, and build the two test houses from Astra's recipes. The prompt is written and is in `HANDOVER.md`. Not sent yet. Its paths predate the folder move of 00:44: update them, and its rule for which files count as changed, before sending.
+1. **Bring the kit in Unreal up to date** (Unreal Assistant). Reimport the changed foliage, windows and doorways, import the 40 new Townhouse pieces and the roof texture, extend the shelf, and build the two test houses from Astra's recipes. Not sent yet. The prompt in `HANDOVER.md` predates the folder move of 00:44; the advisor chat gave an updated version on 14 December, about 01:30, with the new paths and a reimport rule that no longer goes by the assets' own file dates.
 2. **Rifle: walk and strafe** (Unreal Assistant). The carry pose is done (14 December, 00:25): the rifle across the body, aiming only on right mouse. Next: the walk and strafe set from the template's rifle animations, and the front hand fitted to this rifle.
-3. **The Leaper (was Sickle), stage 2** (Astra): the final model, UVs, paint and detail levels. Q26 a, b and d are answered; c, the rear, is open. The draft prompt in `HANDOVER.md` needs the new name and these answers. Give Astra the artwork as a file this time.
+3. **Leaper (was Sickle), stage 2** (Astra): the final model, UVs, paint and detail levels. Q26 a, b and d are answered. The advisor chat gave the updated prompt on 14 December, about 01:30. Its rear line uses the advisor's lean (keep the stacks, block the gun's dip over two rear arcs) until Mustafa settles Q26 c. Give Astra the artwork as a file this time.
 4. **Hornet gun mount** (Astra). The gun has to tilt 25° down and 40° up; it was only tested at 3°. A prompt was written on 13 December. Whether it was sent is not known here.
 5. **Import the Hornet** (Unreal Assistant), after the gun mount pass. Files in `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`. Compare the 17,728 and the 3,996-triangle levels, cap the textures at 1024, and show it next to the conscript.
 6. **Bring in Epic's Game Animation Sample** for character movement. Judge it by feel (Q21). The rifle animation set-up is temporary until then.
@@ -21,6 +21,7 @@ Status as of 14 December 2026, 01:15. The open questions are in `QUESTIONS.md`. 
 
 ## Small fixes
 
+- Astra's `AGENTS.md`: the line "Keep environmental reds, blues and violets muted and light" comes out, and the Townhouse brick becomes the reference for brick kits (prompt given 14 December). `ART_DIRECTION.md` here shows the old line until it is copied again.
 - `ART_DIRECTION.md` here is the copy of 13 December, 16:57. Astra's `AGENTS.md` changed twice since. Copy it again when a chat can read `D:\ChetGTP\outputs\AGENTS.md`.
 - The Sickle package sits in `C:\Users\MErgi\Downloads\Sickle_Stage1`. Its place is `D:\ChetGTP\outputs\Vehicles\The Soviets\Sickle`.
 - The doorway rows in `unreal-project/FOLIAGE_POPPING.md` describe a camera 3 m too high. A rerun is optional.

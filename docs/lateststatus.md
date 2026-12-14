@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Monday 14 December 2026, 01:15 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Monday 14 December 2026, 01:30 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
@@ -41,7 +41,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Foliage look | Settled, and applied in Astra's folder | Comes into Unreal with the reimport |
 | Brick depth | Three versions stand in the design level | Q24 |
 | Kit colour variation | Explained, nothing changed | Q25 |
-| The Leaper (was Sickle) | Stage 1 of 3 done: blockout and rig proof. Q26 a, b and d answered | Q26 c, then stage 2 |
+| Leaper (was Sickle) | Stage 1 of 3 done: blockout and rig proof. Q26 a, b and d answered | Stage 2: prompt ready, its rear line waits for Q26 c |
 | Hornet | Ready in Blender | Gun mount pass, then the import |
 | Conscript | Fixed in Blender | Reimport and measure his colours |
 | Half-timbered kit | Ready in Blender | Import and test under the comic look |
@@ -58,14 +58,14 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 7. **Openings fixed:** open windows and doorways got their modelled depth back, with square pillars as the kit standard.
 8. **Townhouse kit extended in three stages:** grey blockout, final shapes with a paint proof, then paint and export. Green mansard roofs.
 9. **Rifle in:** imported, attached, and shooting with a tracer, a hit mark and target dummies.
-10. **The Leaper (was Sickle), stage 1:** blockout and rig proof, 6.5 m wide, 29 bones, 833 motion samples passed.
+10. **Leaper (was Sickle), stage 1:** blockout and rig proof, 6.5 m wide, 29 bones, 833 motion samples passed.
 
 ## Decided
 
 The full, dated list is in `DECISIONS.md`. New since the last snapshot:
 
-- **The Leaper** (was Sickle): renamed everywhere. 6.50 m between the planted feet; streets about 10 m wide where it should go. Astra's leg limits. Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800.
-- **The brick stays** as it is. Colour variants of the buildings come later.
+- **Leaper** (was Sickle): the name everywhere, files included, no spaces. 6.50 m between the planted feet; streets about 10 m wide where it should go. Astra's leg limits. Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800.
+- **The brick stays** as it is and is the reference for brick kits. Astra's "muted and light" line for world reds comes out. Colour variants of the buildings come later.
 - **No heavier outline on units.** The 3 px line stays.
 - **Darker, cooler interiors** behind open doors and windows.
 - **No hatching at the game camera.**
@@ -74,7 +74,7 @@ The full, dated list is in `DECISIONS.md`. New since the last snapshot:
 
 The full questions are in `QUESTIONS.md`. Open right now:
 
-- Q26 c The Leaper's rear: block the gun's dip over two small arcs, or shorter stacks?
+- Q26 c Leaper's rear: block the gun's dip over two small arcs, or shorter stacks?
 - Q24 Which brick depth?
 - Q25 How much may kit pieces differ in colour?
 - Q07 How does the comic filter treat units with painted lines?
@@ -86,11 +86,12 @@ The full questions are in `QUESTIONS.md`. Open right now:
 
 The full list is in `OPEN.md`.
 
-1. Bring the kit in Unreal up to date and build the two test houses (prompt in `HANDOVER.md`; its paths predate the folder move).
+1. Bring the kit in Unreal up to date and build the two test houses (prompt updated for the folder move on 14 December).
 2. Rifle: walk and strafe set, then the front hand.
-3. The Leaper, stage 2, after Q26 c.
+3. Leaper, stage 2 (prompt ready; its rear line waits for Q26 c).
 4. Hornet: gun mount pass, then the import.
 5. Game Animation Sample, conscript reimport, half-timbered kit.
+6. Astra: take the "muted and light" line out of `AGENTS.md`; the Townhouse brick is the reference (prompt given 14 December).
 
 ## Risks and known problems
 
@@ -111,7 +112,7 @@ The full list is in `OPEN.md`.
 | World palette | ground #B8AD98, stone #D0C2A2, plaster #E6DDC8, timber #4A3A2E, roof tile #A98470, mansard roof metal #75988A, foliage #7A9A62 |
 | Rifle | 112 cm long, muzzle 86.4 cm ahead of the grip, one shot per 1.2 s, 50 damage |
 | Hornet | 3.05 x 1.01 x 3.06 m |
-| The Leaper | 6.50 m between leg tips, hull 5.01 m, 3.82 m tall, 808 to 919 px wide on screen |
+| Leaper | 6.50 m between leg tips, hull 5.01 m, 3.82 m tall, 808 to 919 px wide on screen |
 
 ## How Mustafa works
 
