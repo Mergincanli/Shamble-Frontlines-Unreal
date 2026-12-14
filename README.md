@@ -18,8 +18,7 @@ The game files themselves live in the Unreal project **ShambleFrontlinesUnreal**
 | `docs/ART_DIRECTION.md` | Copy of the art rules Astra works from: game camera, look order, palettes, budgets |
 | `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: change log, both levels, the camera build, the rifle and how it fires, the brick proof, folder rules, how to measure. Edit those in the project, not here. The images they link to stay in the project |
 | `docs/LORE.md` | The local Lore version-control setup and how to run it |
-| `prompts/` | Ready-to-paste prompts, by tool |
-| `research/` | The four Fable research runs and the reference-library workflow |
+| `prompts/` | Prompts that worked, each with two lines on what it produced (Q11) |
 
 ## Tool split
 

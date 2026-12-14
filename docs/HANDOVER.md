@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over.
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 14 December 2026, 16:15.
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -39,7 +39,7 @@ You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of 
 | Tool | What it does | How to address it |
 | --- | --- | --- |
 | Astra (ChatGPT / Codex) | Blender: models, textures, audits. Outputs in `D:\ChetGTP\outputs` | Start with the skill line, then "Read D:\ChetGTP\outputs\AGENTS.md first." |
-| Unreal Assistant (Claude Code inside the editor) | Everything inside Unreal | Start with "Read docs/README.md first", then the docs the task needs |
+| Unreal Assistant (Claude Code inside the editor, on Opus 5.5 since 14 December) | Everything inside Unreal | Start with "Read docs/README.md first, then docs/HANDOFF.md", then the docs the task needs |
 | Voice brainstorm chat | Talks open questions through with Mustafa | It reads `lateststatus.md` and `QUESTIONS.md` from this repo |
 | Nano Banana (Gemini) | Concept art | Mustafa prompts it himself |
 
@@ -53,7 +53,8 @@ Astra's skill lines:
 - **"Update the repo"** means: add the recent, useful project information to `docs/`, neat and without bloat. Rewrite `lateststatus.md`, and keep `STATE.md`, `OPEN.md`, `DECISIONS.md` and `QUESTIONS.md` in step.
 - **Questions file:** `QUESTIONS.md` is the one place for open questions. Add new ones at every update. A question keeps its number. When Mustafa brings an answer, write it under the question with the date and move it to "Answered". If it is a decision, add a dated line to `DECISIONS.md`.
 - **Settled means settled.** The foliage look is marked settled. Don't reopen it unless he asks.
-- **Text only in this repo.** No secrets, no keys, no binaries, nothing personal about Mustafa.
+- **Text only in this repo.** No secrets, no keys, no binaries, nothing personal about Mustafa (Q10).
+- **Prompts that worked** go under `prompts/`, each with two lines on what it produced. Mustafa's "good job" or "well done" is the signal, a soft one (Q11).
 - **How this chat changed the repo:** a branch, a pull request, a squash merge into `main`.
 
 ## Prompt habits that work
@@ -85,7 +86,7 @@ For the Unreal Assistant:
 
 ## What this chat could reach
 
-- **Files on the PC**, read-only, through a device bridge: the Unreal project folder, its `docs` (writable), `D:\ChetGTP\outputs\Environment`, `D:\ChetGTP\outputs\Weapons\AMK9`, the two Astra skill folders and two download folders. Not reachable: `D:\ChetGTP\outputs\AGENTS.md` and the Hornet folder. If you have no such access, ask Mustafa to attach the files.
+- **Files on the PC**, read-only, through a device bridge: the Unreal project folder, its `docs` (writable), `D:\ChetGTP\outputs\Environment`, `D:\ChetGTP\outputs\Weapons\AMK9`, the two Astra skill folders and two download folders. Not reachable: `D:\ChetGTP\outputs\AGENTS.md` and the Hornet folder. If you have no such access, ask Mustafa to attach the files. What a session can reach changes: on the afternoon of 14 December only the Unreal project's `docs` was connected.
 - **This repo**, with write access.
 - **How reports were checked:** by reading the FBX files directly (size, triangles, collision boxes, bone positions), by measuring colours and contrast on the render sheets, and by reading the tools' own audit files. The numbers in `STATE.md` come from that.
 
@@ -99,124 +100,43 @@ For the Unreal Assistant:
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
 | Rifle | `D:\ChetGTP\outputs\Weapons\AMK9` |
 | Hornet | `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet` |
-| Sickle, stage 1 | `C:\Users\MErgi\Downloads\Sickle_Stage1` (to move to `D:\ChetGTP\outputs\Vehicles\The Soviets\Sickle`) |
+| Leaper (was Sickle) | Stage 1: `C:\Users\MErgi\Downloads\Sickle_Stage1`. Stage 2: Astra's cloud project (158 MB package). Their place: `D:\ChetGTP\outputs\Vehicles\The Soviets\Leaper` |
+| Damage set | Stage 1: `D:\ChetGTP\outputs\Environment\Quarter_Damage_Blockout`. Stage 2 goes to `Quarter_Damage` |
+| Roof proofs | `Quarter_UE\Textures\T_Kit_QuarterRoof_ProofA.png` and `_ProofB.png`; in Unreal `/Game/Shamble/Proofs/Roof` |
+| The Unreal Assistant's handover | `docs/HANDOFF.md` in the project. Its `docs\Claude outputs` holds a copy of this file from 00:41 |
 | Design level | `/Game/Shamble/Maps/Lvl_Design_01` |
 
 ## Where each track stands
 
-- **Unreal project:** two levels, the camera, the comic look, the first kit import, a soldier with a rifle that shoots. Details in `STATE.md`.
-- **Rifle:** version one works. The soldier stands in the aiming pose all the time. Mustafa has asked the Unreal Assistant for a carry pose (rifle across the body when standing and walking). Still simple: no walk or strafe set, front hand not fitted, barrel does not swing sideways.
-- **Townhouse kit:** Astra's folder is far ahead of Unreal. Changed there: foliage, open windows, doorways. New there: 40 roof, corner, balcony, pillar and shutter pieces with a placement guide and two house recipes. None of it is in Unreal.
-- **Sickle (the Leaper):** stage 1 passed. Stage 2 waits for four choices (Q26).
-- **Hornet:** ready in Blender, not in Unreal. A gun mount prompt was written.
-- **Look questions:** Q14 to Q17, Q24, Q25 and Q07 are open.
+- **Unreal project:** two levels, the camera, the comic look, the kit with two test houses, a soldier with a rifle that shoots. One red for all brick and the houses 1 cm up since 14:27; the folder move held after a restart. Details in `STATE.md`.
+- **Rifle:** version one works, carried across the body, aiming only on right mouse. No walk or strafe set, front hand not fitted, barrel does not swing sideways.
+- **Townhouse kit:** in Unreal and up to date. Roof proofs A and B measured under the comic look; the colour is Q30. Damage set stage 1 passed; stage 2 prompted. The plinth (Q24) and colour per building (Q25) are decided and not built.
+- **Leaper:** stage 2 done (model, detail levels, paint). A second pass was prompted at 15:43; the stacks about 10% shorter were decided on the walk afterwards and belong in it.
+- **Hornet:** gun mount fixed; the import is next, after Q31.
+- **Open questions:** Q07, Q28, Q29, Q30, Q31.
 
 ## Not known here: ask Mustafa
 
-- Whether the Hornet gun mount prompt was sent to Astra.
-- Whether any chat reimported the kit into Unreal after 00:00. The project's change log had no such entry at 23:57.
-- How the carry pose turned out.
+- Whether the Leaper's second pass went out with the shorter stacks.
+- Whether the damage set's stage 2 prompt and the `AGENTS.md` brick-reference prompt were sent.
+- Whether the Lore check-in happened.
 
-## Next prompt 1: bring the kit in Unreal up to date (written, not sent)
+## Prompts given on 14 December, results not back yet
 
-For the Unreal Assistant.
+- Astra: the Leaper, stage 2, second pass (15:43).
+- Astra: the damage set, stage 2 (about 15:30).
 
-```
-Read docs/README.md first, then LEVEL_DESIGN_01.md and HOW_TO_MEASURE.md. Then read D:\ChetGTP\outputs\Environment\Quarter_UE\PLACEMENT.md. It holds Astra's import settings and placement rules, and it wins where my summary below differs.
-
-Before you change anything: other chats saved work in this project last night (the rifle, the brick proof, the camera component). Load Lvl_Design_01 and every asset you touch fresh from disk. Don't save BP_ThirdPersonCharacter, IMC_Default or the camera component.
-
-Task: bring the Townhouse Quarter kit in Unreal up to date with Astra's folder, then build its two test houses in Lvl_Design_01.
-
-Source: D:\ChetGTP\outputs\Environment\Quarter_UE (FBX, Textures, Recipes)
-Existing assets: /Game/Level-Kit/Quarter. New assets follow docs/FOLDERS.md: /Game/Shamble/Level-Kit/Structures/Townhouse.
-
-Budget: about 60 minutes. Use the smallest test that proves the point. If parts 1 and 2 together pass 35 minutes, finish part 2, save, report and stop. If a step needs a new tool, a project-wide setting or more than 12 captures, stop and ask me first.
-
-Part 1. Reimport what changed
-- Match files to assets by name. Reimport every mesh and texture whose file is newer than its asset (the assets are from 12 December, 17:54). Expect about 38 meshes and 1 texture: the 34 foliage meshes, T_Kit_Ivy, the two open windows and the two open doorways.
-- The assets may remember an older source path. Point them to the files in the folder above.
-- Keep everything that was set up in Unreal: material slots and their materials, collision, Nanite off, LOD settings, and each texture's settings.
-- Take one capture of the example house before and one after, from the default camera.
-
-Part 2. Import what is new
-- Every FBX in the folder that has no asset yet: about 40 files (roofs, cut corner, balconies, pilasters, shutters, the railing, and the two _Columns doorways).
-- Settings as PLACEMENT.md says: scale 1, the file's normals and tangents, both UV sets, Nanite off (it is on by default in this project), "Auto Generate Collision" and "One Convex Hull per UCX" on for meshes that have UCX boxes, and collision off for the three pilasters and the two loose shutters.
-- T_Kit_QuarterRoof with sRGB on. A new material M_Kit_QuarterRoof, built the same way as M_Kit_Quarter so both react the same to the comic look. Assign materials by slot name.
-- Check every piece against the table in Audit_Roof.html: triangles and number of collision boxes. List any that differ.
-
-Part 3. The shelf
-- Add one of each new piece to the shelf in Lvl_Design_01, grouped by family, 8 m apart, named after its mesh, with an editor-only label. Stencil 4 like the other kit pieces.
-
-Part 4. The two test houses
-- Build House A and House B from Recipes\HouseA.json and HouseB.json. One empty parent actor per house at its pavement point, and every piece under it with the position and rotation from the recipe. Stencil 4 on every piece.
-- Put them in an Outliner folder Houses, at least 20 m away from the shelf, the example house and the targets.
-- Check the counts: 66 pieces for A, 115 for B.
-
-Part 5. Check in Play, from the default game camera
-- Walk the soldier through House B's corner entrance and through one normal doorway. Shoot once through an open window and once through an open balcony.
-- Captures: each house from four camera turns, plus one of the new shelf rows.
-- Tell me in plain words: any gaps or flickering faces, anything the soldier snags on, how the ink line draws on the roofs and pillars, how the green roof reads next to the red coat and the brick, and whether the painted leaf edge shows on the reimported foliage.
-- Don't fix looks. Show me and suggest one fix per problem.
-
-Don't change: any post-process, lighting or project-wide setting, the layout of Lvl_ThirdPerson or of the example house, the camera, or the rifle.
-
-Write it down: an entry on top of docs/CHANGELOG.md, the shelf and the houses in docs/LEVEL_DESIGN_01.md, and the new dates in the table of docs/LEVEL_NOTES.md.
-
-When you're done, save the level and every changed asset.
-```
-
-## Next prompt 2: Sickle, stage 2 (draft, needs Q26 first)
-
-For Astra. Mustafa has to pick the "Rear" line and confirm the others. Attach the artwork file.
-
-```
-$senior-tech-artist (load the skill before doing anything)
-
-Read D:\ChetGTP\outputs\AGENTS.md first. The artwork is attached as a file this time, at full size (2752 x 1536). Use it for the overlay in place of the hand trace.
-
-Stage 1 of the Sickle is approved. This is stage 2: the final model, UVs, paint and detail levels. No FBX export yet. Then stop.
-
-My decisions
-- Name: Sickle stays the file name, the Leaper is the unit title.
-- Footprint: 6.50 m between the planted tips, as built.
-- Leg travel: your recommendation. Upper leg up to 46° and down to 38°, blade from 10° folded in to 50° out.
-- Rear: CHOOSE ONE BEFORE SENDING. Either "keep the exhausts as they are, I block that arc in the game", or "shorten the stacks until the gun clears them at 15° down".
-- Roof, rear and underside: approved as shown.
-- Triangle ceilings: 32,000 / 16,000 / 7,200 / 2,800.
-
-1. Final model
-- Sickle_SOURCE.blend and Sickle_GAME.blend, as for the Hornet. One mesh and one material slot per detail level.
-- Keep the five shapes from your list: the curved pointed blades, the big round hubs with bolt heads, the slit cabin, the twin gun behind its split shield with belt and drum, and the two stacks.
-- Keep the skeleton, the bone names, the rest pose and every hinge exactly as approved. Detail may not eat the clearances: rerun the 833-sample motion test on the finished LOD0 and show me the gap table again.
-
-2. Paint
-- The same texture set as the Hornet. Soviet red #D41414 through the ID mask on the armour only. Blades, the twin gun and dark panels stay neutral.
-- No view-dependent outlines in the paint.
-- Report the lit red you measure on the hero view. Don't tune the texture to hit a number.
-
-3. Detail levels
-- Four levels inside the ceilings. Every level keeps four separate legs, the bowed blade edges and the round hubs.
-- Show equal-size shaded and wireframe views, and name what each level loses.
-
-4. Proof
-- The artwork match with the real image as overlay.
-- The gameplay camera, four turns, next to a 1.80 m soldier and the Hornet, on street, plaster, roof and foliage backgrounds, in sun and in shade.
-- The pose sheet again on the finished model: stand, crouch, leap, landing, walk, turn.
-
-Folder: D:\ChetGTP\outputs\Vehicles\The Soviets\Sickle. Put one zip of stage 1 in _archive first.
-
-Report: triangles per level, texture sizes, the motion test result, what is still untested, and the Blender version you saved with.
-
-Then stop. Stage 3 is the final skin on every level and the FBX export.
-```
+The two Unreal Assistant prompts of the afternoon (the follow-ups and the roof proofs) are done: see the project's `docs/CHANGELOG.md`, 14:27 to 14:47.
 
 ## Other prompts that will be needed
 
-- **Rifle, next step** (Unreal Assistant): the eight-direction walk and jog set from `/Game/Characters/Mannequins/Anims/Rifle`, blended by the angle between velocity and facing; the front hand on the fore-end by hand IK to a `Grip_L` socket at about (40, 0, 2.5) cm; the barrel following the target sideways.
-- **Hornet import** (Unreal Assistant): skeletal mesh with four levels, textures at 1024, flip the green channel of the normal map, `FactionPrimary` #993486 through the ID mask, stencil 2 against stencil 4, next to the conscript.
-- **Sickle, stage 3** (Astra): the final skin on every level, the motion test repeated, FBX export. Then the import, and the walk and the leap built in Unreal with Mustafa.
-- **Kit follow-ups** after the Unreal test: whatever the houses show under the comic look, and damaged and ruined versions of the new pieces.
+- **Hornet import** (Unreal Assistant): skeletal mesh with four levels, texture size per Q31, flip the green channel of the normal map, `FactionPrimary` #993486 through the ID mask, stencil 2 against stencil 4 (Q07), next to the conscript.
+- **Colour per building** (Unreal Assistant): one material instance of the kit material per colour (the red, the orange of the old variation), the same instance on every piece of a house.
+- **The plinth** (Astra): a base band of real geometry along the foot of the wall; ask whether a separate plinth strip is cheaper.
+- **Roof rollout** (Astra), after Q30: the chosen paint into `T_Kit_QuarterRoof`, without the rust specks under about 4 cm.
+- **Damage set in Unreal** (Unreal Assistant), after Astra's stage 2: the proof pieces built into the six-bay run next to House B.
+- **Leaper, stage 3** (Astra), then the import at 2K or 4K, and the walk, the leap and the 120° gun arc built in Unreal with Mustafa.
+- **Rifle, next step** (Unreal Assistant): the eight-direction walk and jog set from `/Game/Characters/Mannequins/Anims/Rifle`, the front hand on the fore-end by hand IK to a `Grip_L` socket at about (40, 0, 2.5) cm, the barrel following the target sideways.
 
 ## Lessons from this chat
 
@@ -227,3 +147,5 @@ Then stop. Stage 3 is the final skin on every level and the FBX export.
 - Blender renders can't show the comic look. Judge colour, ink and value in Unreal.
 - The kit material tints pieces by position, so compare look variants at one spot.
 - Several Unreal Assistant chats in one night saved over each other's open files.
+- A note relayed from another chat can carry an old assumption: the walk notes called roof proof B "deeper green", but it is the lighter sage. Check against the files.
+- A fresh Unreal Assistant chat picked up cleanly from the project's `HANDOFF.md` and did three budgeted tasks in under an hour.

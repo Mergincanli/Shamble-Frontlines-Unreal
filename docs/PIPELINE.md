@@ -30,6 +30,7 @@
 ## 4. Import into Unreal
 - Skeletal meshes: Skeleton = `SK_Mannequin`, and don't import animations.
 - Colour textures: sRGB on. Atlases with an unused alpha channel: "Compress Without Alpha" on, which halves the memory.
+- Unit textures: masters at 4096; in Unreal 4096 or 2048, never 1024 (the Leaper, 14 December, Q27). For the Hornet this is Q31.
 - Kit meshes: collision from the supplied `UCX_` boxes, automatic collision off. Nanite off for the low-poly kit.
 - Foliage: Masked and Two Sided material, RGB to Base Color, alpha to Opacity Mask, clip value 0.333. No collision, LODs generated in Unreal.
 - Painted foliage gets no cull distance (0-0). The earlier 12 to 40 m distances hid it, because the camera is 42.5 m away (fixed 13 December). If a cull distance comes back, it has to clear the farthest ground in view for every camera preset: about 61 m at the default camera.
@@ -41,7 +42,7 @@
 - Prompt style that works: the goal, the exact technique, constraints ("leave the environment as it is"), sliders exposed as parameters, a before and after check, and save.
 - Check in to Lore at every good milestone.
 - Give every prompt a time budget, for example: *"Budget: about 30 minutes. Use the smallest test that proves the point. If a step needs a new measuring tool or more than 20 captures, stop and ask me first."* Without one, the foliage bug took two and a half hours.
-- Have it write a file in the project's `docs` folder for every task, and start a new chat by reading `docs/README.md` there.
+- Have it write a file in the project's `docs` folder for every task, and start a new chat by reading `docs/README.md` there, then `docs/HANDOFF.md`, the last chat's handover. A new chat on 14 December picked up cleanly that way.
 - State what a prompt builds on. The shooting prompt ran without the rifle prompt before it, so the assistant built a smaller base of its own.
 - One Unreal Assistant chat at a time, or tell each chat to reload from disk what it changes. Two chats saved over each other's open files on 13 December.
 - Switch Nanite off after importing a low-poly mesh; it is on by default in this project.

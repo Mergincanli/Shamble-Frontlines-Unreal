@@ -2,6 +2,26 @@
 
 Newest entry on top. One entry per piece of work, six lines at most, with a link to the full write-up.
 
+## 14 December 2026, 14:47: Astra's two roof paint proofs under the comic look
+
+- **New** in `/Game/Shamble/Proofs/Roof`: `T_Kit_QuarterRoof_ProofA` and `_ProofB` (Astra's files, 4096, every setting of `T_Kit_QuarterRoof`) and `MI_Kit_QuarterRoof_ProofA` and `_ProofB` (parent `M_Kit_QuarterRoof`, only `Atlas` overridden). Astra's original `T_Kit_QuarterRoof.png` is the file imported last night (same time and MD5).
+- **Compared in Play only:** the roof material swapped on all 40 slots, six captures at House B's roof and the shelf's roof rows. Sheet: [roof_proof_sheet.jpg](level_design_01/roof_proof_sheet.jpg).
+- **Seen:** lit slope current #719385, A #6E8D7D, B #839B82 (House B). Seams read as lines in A and B; the longer rust marks read as rust but 56 to 72% of the marks are 1 to 3 px specks; darker hips and rim make the roof's shape stronger, the outer edge more so in A.
+- **Not changed:** `T_Kit_QuarterRoof`, both kit materials, the houses, the shelf, any setting. Write-up: [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md), "Roof paint proof".
+
+## 14 December 2026, 14:40: ground-floor z-fighting checked; House A added to the brick and walk checks
+
+- **Z-fighting inside both houses at the bottom floor** (Mustafa, from his Play session of 14:15 to 14:20): that was the slab-on-floor flicker fixed by the 1 cm raise at 14:21. Checked: no two ground-floor faces of either house, or of the level floor, share a plane, a facing and an area. A control with the floor moved to z = 1 in the calculation finds every slab. Nothing changed.
+- **House A** (asked for in last night's version of the brick task): sunlit brick from the default camera, median per wall, 13.1 to 21.6 degrees before, 13.8 to 14.8 after; no extra capture. The soldier walks in and out of its front door at 630 cm/s with a 1 cm step.
+- No asset or level changed. Write-up: [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md), "One red for all brick" and "The ground-floor flicker".
+
+## 14 December 2026, 14:27: one brick red, test houses 1 cm up, folder move checked after the restart
+
+- **Checked after the restart (editor started 13:45):** `Lvl_ThirdPerson` (118 actors) and `Lvl_Design_01` (369) load with no missing mesh, material or texture and no redirector under `/Game`. In Play the soldier holds the rifle on `HandGrip_R`; one shot takes `Target_Near_8m` from 100 to 50.
+- **Changed:** `M_Kit_Quarter` and `M_Kit_QuarterRoof`, `Variation Hue (turns)` from 0.015 to 0. Brightness 0.07 and Instance Variation 1.0 kept; no material instance overrides them. Sunlit brick on House B, median per wall: 11.7 to 21.3 degrees before, 12.8 to 14.3 after. This holds for every kit piece, also in `Lvl_ThirdPerson`.
+- **Changed:** `House_A` and `House_B` raised by 1 cm (z 0 to 1). The level floor no longer shows through the ground-floor slab: 46% (B) and 62% (A) of the visible slab before, 0 after. Walks through House B's corner entrance and front door: 630 cm/s, nothing pushed sideways, a 1 cm step up.
+- **Saved:** the two materials and the two house actor files, nothing else. 2 captures. Write-up: [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md), "Colour variation of the kit pieces" and "The two test houses".
+
 ## 14 December 2026, 01:40: handoff file and a Blueprint guide for Mustafa
 
 - **New:** [HANDOFF.md](HANDOFF.md) for the chats that take over: who is who, how Mustafa asks for work, what was done on 13 and 14 December and by which method, what is open.

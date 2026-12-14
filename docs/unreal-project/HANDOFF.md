@@ -121,14 +121,14 @@ Read [HOW_TO_MEASURE.md](HOW_TO_MEASURE.md) before any Play check; it has the pi
 
 ## Open, waiting for Mustafa
 
-1. **Ground-floor flicker on both test houses.** Slab top and level floor are both at z = 0. Suggested: raise `House_A` and `House_B` by 1 cm. Not done; it is a look.
+1. **Done 14 Dec 2026, 14:27.** ~~Ground-floor flicker on both test houses.~~ Mustafa asked for it: `House_A` and `House_B` are 1 cm up (z = 1). The level floor no longer shows through the slab at the two spots of the before picture, and the walks through House B's corner entrance and front door show no snag. LEVEL_DESIGN_01.md, "The ground-floor flicker".
 2. **No ink line where a pilaster meets its wall** or a chimney meets the deck. Suggested: a painted dark edge in the atlas (Astra).
 3. **Streaky shadows on House B's roof band and deck.** Cause not looked into.
 4. **House B stands near the floor's edge;** two pictures show the dark blue beyond it.
 5. **"Recompute Tangents" is still on for the four reimported walls** (`SM_Kit_Wall_WindowOpen`, `SM_Kit_Wall_DoorOpen` and their `_Plaster` versions). PLACEMENT.md asks for the file's tangents; the task said keep Unreal's settings.
 6. **`T_Kit_QuarterRoof`:** "Compress Without Alpha" is off; it is on for `T_Kit_Quarter`.
 7. **The balcony shot was fired at the shelf piece, not at a house.** The houses' open balconies are on storeys 2 and 3.
-8. **The folder move has not been checked across an editor restart.** Mustafa was asked to restart, open both levels, press Play, and only then check in to Lore. The backup folder can go after that.
+8. **Done 14 Dec 2026, 14:20.** ~~The folder move has not been checked across an editor restart.~~ The editor was restarted at 13:45. Both levels then loaded from disk with no missing mesh, material or texture and no redirector under `/Game`. In Play the soldier holds the rifle and one shot takes the 8 m dummy from 100 to 50. Still Mustafa's: the check-in to Lore, then deleting the backup folder.
 9. **`LEVEL_NOTES.md`'s foliage readings predate the reimport** of the 34 foliage meshes. `Lvl_ThirdPerson` was not opened since.
 10. **The rifle's later steps** (ammo, spread, muzzle flash, sound word, moving bolt): the list at the end of WEAPON_FIRE_BLUEPRINTS.md.
 

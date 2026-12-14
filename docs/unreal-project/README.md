@@ -41,6 +41,10 @@ Evidence for LEVEL_DESIGN_01.md.
 - **quarter_houseB_turn000_corner.jpg**, **_turn090_roof**, **_turn180_deck**, **_turn270_street**: test House B from four camera turns.
 - **quarter_shelf_roofs_turn000.jpg**: the soldier in front of the first roof row of the shelf.
 - **quarter_zoom_floor_flicker.jpg**: the ground-floor slab flickering against the level floor, at House B's corner entrance and House A's front door.
+- **quarter_zoom_floor_flicker_after.jpg**: the same two doorways before (top) and after (bottom) the houses were raised by 1 cm on 14 December 2026, 14:27.
+- **quarter_houseB_turn000_corner_hue0.jpg**: House B from the spot and turn of `quarter_houseB_turn000_corner.jpg`, with `Variation Hue (turns)` 0 and the house 1 cm up.
+- **quarter_houseA_turn000_street_hue0.jpg**: House A from the default camera, the spot of `quarter_houseA_turn000_street.jpg`, with `Variation Hue (turns)` 0 and the house 1 cm up.
+- **roof_proof_sheet.jpg**: Astra's roof paint proofs under the comic look, 14 December 2026: columns current, A, B; rows House B's roof (turn 90) and the shelf's roof rows (turn 0). LEVEL_DESIGN_01.md, "Roof paint proof". The proof assets themselves are in `/Game/Shamble/Proofs/Roof`.
 - **quarter_zoom_roof_shadows.jpg**: streaky shadows on House B's roof band and deck.
 - **quarter_zoom_foliage_before_after.jpg**: the example house's ivy and moss before (top) and after (bottom) the reimport.
 
@@ -69,4 +73,6 @@ Described in HOW_TO_MEASURE.md.
 - **fp_report.py**: turns result files into tables, CSV files and before/after images; needs no Play session.
 - **label_box.npy**: the mask of the stencil number label that `fp_tools.py` loads.
 - **quarter/**: from the Quarter kit update of 14 December 2026. `play_checks.py` (walk through doorways, two shots, sight lines), `play_shot2.py` (one shot with a readout of the input), `play_captures.py` (captures from a list of spots and camera turns), their result files, and the readings of every kit mesh before and after the reimport (`before.json`, `after_reimport.json`, `new_meshes.json`). Described in HANDOFF.md, "Checking in Play".
+- **followup_1214/**: from the follow-ups of 14 December 2026, 14:27 (LEVEL_DESIGN_01.md, "One red for all brick" and "The ground-floor flicker"). `check_level.py` (missing meshes, materials, textures, packages and redirectors of the open level), `play_part1.py` (rifle and one shot after the restart), `play_captures2.py` (two captures plus a map of which piece each pixel shows, made with `fu_tools.py`), `analyse.py` (brick hue and floor colour on the slab, before and after), `run_walks.py` (runs the walk part of `quarter/play_checks.py`), and their result files. They expect to run from `Saved/FollowUp_1214/`, where the captures and ray maps are; set the paths at the top if that folder is gone.
+- **roof_proof_1214/**: from the roof paint proof of 14 December 2026, 14:47 (LEVEL_DESIGN_01.md, "Roof paint proof"). `play_roof.py` (the roof material swapped in Play only, three captures per spot), `roof_map.py` (which pixel shows roof paint, traced in the editor world), `analyse_roof.py` (colours, seams, rust, edges, and the sheet), and their result files. They expect `Saved/RoofProof_1214/`, where the six captures are.
 - **weapon_dsl/**: the graphs of the rifle, the dummy, the soldier and the rifle animation as text, read back from the assets after the folder move. Also `carry_solve.py` and `carry_run.py`, which turn "where the rifle should be" into the Carry Stance values. Described in WEAPON_AMK9.md.
