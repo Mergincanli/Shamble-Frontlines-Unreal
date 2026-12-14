@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 14 December 2026, 00:50.
+Last updated: 14 December 2026, 01:15.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -14,29 +14,6 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 ## Open
 
 ### Look and readability
-
-Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: https://claude.ai/artifact/DyrjYSM5xC7KnoaRhRdzvx (opens for Mustafa only).
-
-**Q14. How does the soldier stand out from the brick?** Asked 13 December 2026.
-- **Background:** the brick is about as saturated as the conscript's coat. On a 0 to 100 scale, the light-dark gap between his coat and the background is 61 on the pale street and 11 against the brick. A muted brick mock-up reaches 30.
-- **Options:** mute the brick, give units a heavier outline, or both.
-- **Lean from the brainstorm chat:** mute the brick first, because it fixes every red unit against every brick wall at once. Then try the heavier outline on units only.
-- **Answer:** open.
-
-**Q15. How do open doors and windows read as a way in?** Asked 13 December 2026.
-- **Background:** the door and the ground-floor windows are real openings. The wooden floor inside is lit as brightly as the street, so it looks like boards nailed across them.
-- **Options:** a darker, cooler interior. Floor boards that run into the house, not along the wall, would also help.
-- **Answer:** open.
-
-**Q16. Does the hatching come back?** Asked 13 December 2026.
-- **Background:** it fades out at 40 m and the camera is 42.5 m away, so the game never shows it.
-- **Options:** push the fade past about 61 m and judge it while moving, or drop it.
-- **Answer:** open.
-
-**Q17. How heavy is the outline on units?** Asked 13 December 2026.
-- **Background:** the outline is 3 px on everything now. The look brief wants heavier unit silhouettes, about 5.5 px.
-- **Ties in with:** Q07 and Q14.
-- **Answer:** open.
 
 **Q24. Which brick depth?** Asked 14 December 2026.
 - **Background:** three versions of the plain brick wall stand in `Lvl_Design_01`, folder `Proof_Brick`, under the comic look. A is the wall as it is. B has a projecting ledge and plinth and eight raised bricks (428 triangles against 28). C is the flat wall with a normal map.
@@ -57,14 +34,14 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 
 ### Gameplay
 
-**Q26. Sickle: the choices after stage 1.** Asked 14 December 2026.
-- **Background:** Astra's grey blockout and rig proof passed all 833 motion samples. Four choices come before the detail work.
-- **Footprint:** keep 6.50 m between the planted tips. The blades curve out to 7.5 m, the landing to 7.57 m and the leap to 8.25 m. Use the wider numbers when judging streets.
-- **Leg travel:** Astra advises 46° up (55° does not clear), 38° down (needed for a 15° hull tilt) and a blade range from 10° folded in to 50° out.
-- **Rear:** with one exhaust on each side, the gun clips both when it points 15° down over the rear quarters (about 136° to 155°). Options: block that small arc in the game, or shorten the stacks.
-- **Name and budget:** file name Sickle, unit title "the Leaper". Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800.
-- **Blocks:** stage 2, the final model.
-- **Answer:** open.
+**Q26. The Leaper (was Sickle): the choices after stage 1.** Asked 14 December 2026. Answered in part 14 December 2026, 01:07.
+- **Background:** Astra's grey blockout and rig proof passed all 833 motion samples. Four choices come before the detail work. Pictures and diagrams: the Q26 section of https://claude.ai/artifact/DyrjYSM5xC7KnoaRhRdzvx (opens for Mustafa only).
+- **a. Footprint, answered:** yes. Keep 6.50 m between the planted tips. The blades and the landing reach about 7.5 m, the leap 8.25 m. Streets where it should go are about 10 m wide; narrower lanes stay infantry-only. A starting point for level design.
+- **b. Leg travel, answered:** yes. Upper legs 46° up and 38° down, blades from 10° folded in to 50° out, so the hull can lean 15° in any direction with all four feet planted.
+- **c. Rear, open:** at 15° down the gun clips an exhaust over the two back corners (136° to 153° and 207° to 224°). Mustafa asks whether a higher hull would fix it. Note from the advisor chat: the gun and the stacks both sit on the hull, so a higher hull lifts both and the clash stays. What works: block the dip over those two arcs in the game (no model change), shorter stacks (the stacks are one of the five shapes to keep), or a taller turret. Each 10 cm of extra turret height pushes the gun's close-range blind ring out by about 0.4 m; at its lowest aim the gun can't reach a standing soldier's head closer than about 6.4 m.
+- **d. Name and budget, answered:** everything is renamed The Leaper, files included (Mustafa told Astra). Triangle ceilings 32,000 / 16,000 / 7,200 / 2,800: yes. Mustafa wants to test the limits as far as possible.
+- **Blocks:** stage 2, the final model. Only c is left.
+- **Answer:** open for c.
 
 **Q18. How high is a ledge the soldier can get over?** Asked 13 December 2026. Reworded the same day: it holds up no kit pass.
 - **Background:** climbable breaks in walls are drawn as a rubble slope or as steps (Q12). Astra only needs a rough height, so the pieces that are meant to be climbable all come out alike. The number can change when vaulting is built.
@@ -86,6 +63,20 @@ Q14 to Q17 come with a comparison page of screenshots next to edited mock-ups: h
 ## Answered
 
 Newest on top.
+
+**Q16. Does the hatching come back?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
+- **Answer:** no. It stays as it is now, with no hatching at the game camera. Mustafa finds the look more artistic without it.
+
+**Q17. How heavy is the outline on units?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
+- **Answer:** no heavier outline. The 3 px line stays; the heavier version looked uglier.
+- **Ties in with:** Q07, still open.
+
+**Q15. How do open doors and windows read as a way in?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
+- **Answer:** yes: a darker, cooler interior behind open doors and windows. Floor boards that run into the house are a possible extra.
+
+**Q14. How does the soldier stand out from the brick?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
+- **Answer:** leave the brick as it is. Its lighter bricks already make the soldier easier to see. Other colour variants of these buildings will be tried later.
+- **Note:** Astra's art rules still say world reds stay muted and light. New brick kits could come out paler than the townhouse unless that rule names this exception.
 
 **Q23. Does the rifle go into Unreal straight from the web game's file?** Asked 13 December 2026. Answered 13 December 2026.
 - **Answer:** through Astra. It rebuilt the web game's model as a game-ready static mesh with four detail levels, and that is what went into Unreal.

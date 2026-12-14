@@ -1,5 +1,7 @@
 # Project state
 
+> Since 14 December 2026, 00:44, all content lives under `/Game/Shamble/`. Asset paths in this file from before then are the old ones; the old-to-new table is in the project's `docs/FOLDERS.md`.
+
 Last updated: 14 December 2026, 00:50. Facts come from the files and reports checked on 13 December and that night. The comic-look slider values are from 12 December and were not read again, so check the editor if a number matters.
 
 ## Unreal project
