@@ -194,6 +194,9 @@ Used 13 December 2026 (night) for the firing checks. Four captures, six Play ses
 12. **Play window size changes by itself** (above). It made one after-fix run 15 pixels taller than the before run.
 13. **The real mouse moves the camera and the soldier.** Without `bDebugCursorOverride`, one Play session came back with the camera turned 57 degrees and the soldier 0.5 m from the Player Start, and `ResetTurn` drifted to 4.8 degrees within seconds. Switch the debug cursor on (X = 0, Y = 0) in the first tick of Play, before reading a pose or capturing. It cost three captures on 13 Dec (night).
 14. **A level made with New Level From Template must be loaded again before Play.** Until then Play holds only the actors made after creation.
+16. **A click sent right after a `HighResShot` is lost.** The game is frozen while the picture is taken, and a 0.05 s press falls into that. Fire first, capture after, or wait a second.
+17. **Nothing can be spawned into the Play world from the Python tool.** For a line-up of poses, put temporary actors (labelled `TMP_`) in the editor level, start Play, capture, stop, delete them, and do not save in between. A temporary Camera Actor made the same way can be the view target for a close-up (`set_view_target_with_blend`); note that the aim ray then comes from that camera.
+18. **A close-up without another camera:** `HighResShot 5760x3240` and crop. The soldier is then about 510 pixels tall.
 15. **A script can wait inside one call.** `await asyncio.sleep(...)` in the Python tool lets the editor and the game tick, so a short check (start Play, settle, one `HighResShot`, stop) fits in one call without the tick callback.
 
 Smaller ones: `execute_python` takes the script as `{"content": ..., "language": "Python"}`; `TurnTarget` cannot be set; the stencil view mode (`viewmode visualizebuffer` with `r.BufferVisualizationTarget CustomStencil`) is not needed once the dump is on.

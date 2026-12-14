@@ -1,10 +1,10 @@
 # Open items and next steps
 
-Status as of 14 December 2026, 01:30. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 14 December 2026, 01:45. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 
-1. **Bring the kit in Unreal up to date** (Unreal Assistant). Reimport the changed foliage, windows and doorways, import the 40 new Townhouse pieces and the roof texture, extend the shelf, and build the two test houses from Astra's recipes. Not sent yet. The prompt in `HANDOVER.md` predates the folder move of 00:44; the advisor chat gave an updated version on 14 December, about 01:30, with the new paths and a reimport rule that no longer goes by the assets' own file dates.
+1. **Kit in Unreal: done** on 14 December, 01:20 (the changed pieces reimported, the 40 new ones imported, two test houses built). Follow-ups, prompts given on 14 December: one red for all brick (hue shift off, Q25) and the floor flicker (Unreal Assistant); a roof paint proof in two versions and a damage set, stage 1 (Astra). The darker interiors behind openings (Q15) come after that.
 2. **Rifle: walk and strafe** (Unreal Assistant). The carry pose is done (14 December, 00:25): the rifle across the body, aiming only on right mouse. Next: the walk and strafe set from the template's rifle animations, and the front hand fitted to this rifle.
 3. **Leaper (was Sickle), stage 2** (Astra): the final model, UVs, paint and detail levels. Q26 a, b and d are answered. The advisor chat gave the updated prompt on 14 December, about 01:30. Its rear line uses the advisor's lean (keep the stacks, block the gun's dip over two rear arcs) until Mustafa settles Q26 c. Give Astra the artwork as a file this time.
 4. **Hornet gun mount** (Astra). The gun has to tilt 25° down and 40° up; it was only tested at 3°. A prompt was written on 13 December. Whether it was sent is not known here.
@@ -17,7 +17,7 @@ Status as of 14 December 2026, 01:30. The open questions are in `QUESTIONS.md`. 
 ## Waiting for an answer
 
 - Q26 c (the Leaper's rear) blocks its stage 2.
-- Q24 (which brick depth) and Q25 (how much kit pieces may differ in colour) are ready to judge in `Lvl_Design_01`.
+- Q24 (which brick depth) is ready to judge in `Lvl_Design_01`. Q25: Mustafa wants consistent colours; sending the hue-off prompt settles it.
 
 ## Small fixes
 

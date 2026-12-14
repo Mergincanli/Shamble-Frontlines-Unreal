@@ -7,12 +7,19 @@ Units are centimetres unless a line says metres. "Turn" is the middle-mouse turn
 
 | What | Files | Last saved (file time on this machine) |
 | --- | --- | --- |
-| The level's actors | `Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/` (119 files) | newest **13 Dec 2026 19:44** (`PPV_ComicLook`, Motion Blur Amount set to 0); before that 13 Dec 2026 16:09 (the 4 foliage actors); oldest 11 Dec 2026 16:26 |
-| The level file | `Content/ThirdPerson/Lvl_ThirdPerson.umap` | 12 Dec 2026 00:40 |
-| Quarter kit meshes | `Content/Level-Kit/Quarter/Meshes/` (47 files: 13 `SM_Kit_`, 34 `SM_Fol_`) | all **12 Dec 2026 17:54** |
-| Foliage Types | `Content/Level-Kit/Quarter/Foliage/` (27 files) | all **13 Dec 2026 16:09** |
-| `DA_ShambleCamera` | `Content/ShambleCamera/DA_ShambleCamera.uasset` | **13 Dec 2026 02:55** |
-| `MI_PP_ComicLook` | `Content/PostProcess/MI_PP_ComicLook.uasset` | **12 Dec 2026 18:18** |
+| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_ThirdPerson/` (119 files) | all **14 Dec 2026 00:33** |
+| The level file | `Content/Shamble/Maps/Lvl_ThirdPerson.umap` | **14 Dec 2026 00:43** |
+| Quarter kit meshes | `Content/Shamble/Level-Kit/`: `Structures/Townhouse/Meshes` (52 `SM_Kit_`), `Rubble/Meshes` (1), `Foliage/Meshes` (34 `SM_Fol_`) | Townhouse: 8 at **14 Dec 2026 00:42** (unchanged), 44 at **14 Dec 2026 01:00** (4 reimported, 40 new). Rubble: **14 Dec 2026 00:42**. Foliage: all 34 at **14 Dec 2026 01:00** (reimported) |
+| Kit textures | `Structures/Townhouse/Textures` (2), `Foliage/Textures` (2) | `T_Kit_Quarter` and `T_Kit_VinedMoss` **14 Dec 2026 00:42**; `T_Kit_QuarterRoof` (new) and `T_Kit_Ivy` (reimported, now 4096 wide) **14 Dec 2026 01:00** |
+| Foliage Types | `Content/Shamble/Level-Kit/Foliage/Types/` (27 files) | all **14 Dec 2026 00:32** |
+| `DA_ShambleCamera` | `Content/Shamble/Core/Camera/DA_ShambleCamera.uasset` | **14 Dec 2026 00:42** |
+| `MI_PP_ComicLook` | `Content/Shamble/Core/PostProcess/MI_PP_ComicLook.uasset` | **14 Dec 2026 00:31** |
+
+**The six rows that existed then changed place and date on 14 December 2026 through the folder move (see [FOLDERS.md](FOLDERS.md)); their content was not changed.** The level was copied to its new place and compared: 118 actors of the same classes, 183 painted instances in 51 components, Cull Distance 0 / 0. The paths further down in this file are the old ones.
+
+One thing in the game did change after these notes were written: the soldier now carries a rifle (see [WEAPON_AMK9.md](WEAPON_AMK9.md)).
+
+**The kit meshes row changed content on 14 December 2026, 01:00** (Quarter kit update, see [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md), "The reimport"). All 34 foliage meshes, `SM_Kit_Wall_WindowOpen`, `SM_Kit_Wall_DoorOpen` and their plaster versions were reimported from Astra's newer files; 21 of the 38 have a new triangle count and 22 a new size. This level was not opened or saved for it, but its townhouse and its 183 painted instances now draw the new meshes. The foliage readings further down (what is drawn at which turn) were taken with the old meshes and have not been taken again.
 
 **Rule: compare these dates with the files first. Look again only at what changed, then update the date here.**
 

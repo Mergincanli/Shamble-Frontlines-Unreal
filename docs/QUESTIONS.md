@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 14 December 2026, 01:30.
+Last updated: 14 December 2026, 01:45.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -24,6 +24,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 **Q25. How much may kit pieces differ in colour?** Asked 14 December 2026.
 - **Background:** the kit material shifts hue and brightness per piece by where it stands. Sunlit brick now runs from hue 6.8 to 21.3, which made walls look like they came from different kits. With the hue shift off it runs from 13.9 to 14.5.
 - **Options:** as now (`Variation Hue` 0.015), half, or hue off with the brightness shift kept. The Unreal Assistant made one sheet with all four versions.
+- **Mustafa, 14 December 2026, 01:33:** on the test houses the brick bays in different reds look inconsistent; he wants consistent colours. The advisor read this as hue shift off, brightness kept, and gave the Unreal Assistant a prompt that does it. Sending it settles Q25.
 - **Answer:** open.
 
 **Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.

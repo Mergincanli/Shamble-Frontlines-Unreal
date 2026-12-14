@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Monday 14 December 2026, 01:30 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Monday 14 December 2026, 01:45 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
@@ -9,9 +9,9 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 - The comic look, the game camera, two levels, the Townhouse Quarter kit and one soldier with a working rifle exist in Unreal Engine 5.9.
 - On the night of 13 December the soldier got the AMK-9 rifle and can shoot target dummies. Since 00:25 he carries it across his body and aims only on right mouse.
 - At 00:44 all content moved under `/Game/Shamble`, with a backup of the state before.
-- Astra finished the big extension of the townhouse kit: roofs, a cut corner, balconies, pillars and shutters, 40 pieces. They are not in Unreal yet.
+- Astra's big extension of the townhouse kit (roofs, a cut corner, balconies, pillars and shutters, 40 pieces) is in Unreal since 01:20, with the two test houses built from its recipes.
 - Astra finished stage 1 of the Leaper (was Sickle), a Soviet four-legged walker: a grey blockout whose rig passed every motion test.
-- Next: bring the kit in Unreal up to date and build the two test houses.
+- Next: one red for all brick and a fix for the floor flicker (Unreal), a punchier roof and a damage set that fits (Astra).
 
 ## What the project is
 
@@ -34,13 +34,13 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | --- | --- | --- |
 | Camera | Works, written down in `unreal-project/CAMERA_BUILD.md` | None |
 | Comic look | Works. Motion blur off. Brick, unit outline and hatching stay as they are (Q14, Q16, Q17) | Darker interiors behind open doors and windows (Q15) |
-| Design level | `Lvl_Design_01`: paper floor, shelf of kit pieces, example house, target dummies | Add the new kit pieces and the two test houses |
+| Design level | `Lvl_Design_01`: paper floor, shelf of kit pieces (six more rows with the 40 new ones), example house, target dummies, House A and House B | Fix the floor flicker under the test houses |
 | Rifle | AMK-9 in his hand, shoots, version one. Carried across the body; aims only on right mouse | Walk and strafe set, front hand fitted |
-| Townhouse kit in Unreal | The first import of 12 December only | Reimport the changes, import the 40 new pieces |
-| Townhouse kit at Astra | Roofs, cut corner, balconies, pillars, shutters done and audited | Test under the comic look in Unreal |
-| Foliage look | Settled, and applied in Astra's folder | Comes into Unreal with the reimport |
+| Townhouse kit in Unreal | Up to date with Astra's folder since 14 December, 01:20 | One red for all brick (Q25), a punchier roof, ruins that fit |
+| Townhouse kit at Astra | Roofs, cut corner, balconies, pillars, shutters done and in Unreal | Roof paint proof; damage set, stage 1 (prompts given 14 December) |
+| Foliage look | Settled, and in Unreal since the reimport of 14 December | None |
 | Brick depth | Three versions stand in the design level | Q24 |
-| Kit colour variation | Explained, nothing changed | Q25 |
+| Kit colour variation | Explained, nothing changed | Q25: Mustafa wants consistent colours; the hue-off prompt is waiting |
 | Leaper (was Sickle) | Stage 1 of 3 done: blockout and rig proof. Q26 a, b and d answered | Stage 2: prompt ready, its rear line waits for Q26 c |
 | Hornet | Ready in Blender | Gun mount pass, then the import |
 | Conscript | Fixed in Blender | Reimport and measure his colours |
@@ -59,6 +59,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 8. **Townhouse kit extended in three stages:** grey blockout, final shapes with a paint proof, then paint and export. Green mansard roofs.
 9. **Rifle in:** imported, attached, and shooting with a tracer, a hit mark and target dummies.
 10. **Leaper (was Sickle), stage 1:** blockout and rig proof, 6.5 m wide, 29 bones, 833 motion samples passed.
+11. **Kit up to date in Unreal** (14 December, 01:20): the changed pieces reimported, the 40 new ones imported, and the two test houses built from Astra's recipes.
 
 ## Decided
 
@@ -86,16 +87,18 @@ The full questions are in `QUESTIONS.md`. Open right now:
 
 The full list is in `OPEN.md`.
 
-1. Bring the kit in Unreal up to date and build the two test houses (prompt updated for the folder move on 14 December).
-2. Rifle: walk and strafe set, then the front hand.
-3. Leaper, stage 2 (prompt ready; its rear line waits for Q26 c).
-4. Hornet: gun mount pass, then the import.
-5. Game Animation Sample, conscript reimport, half-timbered kit.
-6. Astra: take the "muted and light" line out of `AGENTS.md`; the Townhouse brick is the reference (prompt given 14 December).
+1. Unreal Assistant: one red for all brick (hue shift off, Q25) and the floor flicker under the test houses (prompt given 14 December).
+2. Astra: take the "muted and light" line out of `AGENTS.md`; the Townhouse brick is the reference (prompt given).
+3. Astra: a roof paint proof in two versions (prompt given; attach the two roof pictures).
+4. Astra: a damage set for the townhouse kit, stage 1, a grey fit test (prompt given).
+5. Leaper, stage 2 (prompt given; its rear line waits for Q26 c).
+6. Rifle: walk and strafe set, then the front hand.
+7. Hornet: gun mount pass, then the import.
+8. Game Animation Sample, conscript reimport, half-timbered kit.
 
 ## Risks and known problems
 
-- Nothing of the new kit pieces is tested under the comic look: ink on roofs and pillars, the green against the red coat, speed with whole houses.
+- The new kit is in, but pilasters and chimneys get no ink line where they meet a wall or the deck, the roof reads flat, and the old ruin pieces don't fit their intact neighbours. Speed with many houses is untested.
 - Several Unreal Assistant chats worked in the project in one night, and one found files saved under it. One chat at a time, or reload from disk first.
 - Nothing about the Hornet or the Leaper is tested in Unreal.
 - Inside buildings the soldier is hidden at almost every camera turn. The cut-away is not built.
