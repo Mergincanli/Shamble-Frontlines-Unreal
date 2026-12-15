@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 14 December 2026, 16:15.
+Last updated: 15 December 2026, 13:30.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,33 +15,45 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ### Look and readability
 
-**Q30. Which roof colour?** Asked 14 December 2026.
-- **Background:** Astra's paint proofs for the mansard roof (14 December, 14:04). A keeps the green #75988A and adds sharper seams, rust streaks and darker edges. B has the same weathering in a sage, #8DA68F, the hue of Mustafa's own roof drawings. The walk notes of 14 December call B "deeper green"; it is the lighter one.
-- **Seen in Unreal under the comic look** (Unreal Assistant, 14:47, `unreal-project/LEVEL_DESIGN_01.md`, "Roof paint proof"): the lit slope measures #719385 today, #6E8D7D in A and #839B82 in B. Seams read as lines in both. A gives the roof the strongest outline; B sits closest to the cream deck. 56 to 72% of the rust marks are specks of 1 to 3 px that read as noise.
-- **Mustafa on the walk (14 December):** the proof reads too light and bright, and lost fidelity.
-- **Options:** A; B; or B's sage one step darker, near A's brightness. Either way the rust specks under about 4 cm go and the longer streaks stay.
-- **Note:** anything but A changes the decision of 14 December (mansard roofs #75988A).
-- **Answer:** open.
-
-**Q31. Does "never below 2K" also go for the Hornet?** Asked 14 December 2026.
-- **Background:** after the Leaper's texture test Mustafa allowed only 4K and 2K in Unreal (Q27). On 13 December the Hornet's textures were capped at 1024 (Q06). The Hornet is much smaller, so 1K is spread over less surface on it.
-- **Needed before:** the Hornet import.
+**Q33. Which of the Hornet's looks stay?** Asked 15 December 2026.
+- **Background:** the Unreal Assistant imported the Hornet on 14 December (22:30) and captured its looks at the game camera (`unreal-project/HORNET.md`, section 2).
+  - Plum on screen: #8E3E81, lit parts #964788 (Astra's lit reference #8A397A). Does cream plus plum read as Empire next to the conscript? That was Q05's check for the import.
+  - The painted halftone dots and glints are hardly visible at game size. At 0 the paint looks a little cleaner and flatter.
+  - Detail levels: LOD0 and LOD1 look the same at the game camera, and LOD2 has a simpler tread and trim. By the rule of 13 December (Q06) the 3,996-triangle level therefore does not become the main model. The game camera shows LOD1.
+  - The ink against its painted lines is Q07.
+- **In the meantime:** stencil 2, textures at 2048, halftone and glints at 1.
 - **Answer:** open.
 
 **Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.
 - **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`), and it decides how the Leaper's painted bolts and seams meet the ink lines.
 - **Options:** stencil 2 (full ink rules, as for characters), stencil 4 (outer outline only, as for the kit), or a new value for painted units with a heavy outer line and no inner lines.
-- **Best answered:** after the Hornet import, which captures stencil 2 and stencil 4 side by side.
+- **Seen at the Hornet's import** (14 December): stencil 2 inks the painted panel lines and the outline more heavily, with about twice the dark pixels of stencil 4 (14,805 against 7,836). Stencil 4 leaves more of Astra's painted lines on their own. Stencil 2 is in use until this is answered.
 - **Answer:** open.
 
 ### Gameplay
 
-**Q28. Seeing inside buildings: a circle mask, or whole outer walls?** Asked 14 December 2026.
-- **Background:** the direction was set on the walk of 14 December (`DECISIONS.md`). Outside, buildings stay solid with the browser game's visibility rules. Inside, the outer walls between camera and soldier go almost invisible while something still shows that you're inside, a circle mask sits around the soldier, and on the ground floor the floor above goes see-through too, so the camera doesn't have to move.
-- **Open:** is the circle mask enough on its own, or do the outer walls also fade as a whole? The second needs outer and inner walls marked apart in the kit.
-- **Ideas from the walk, not decided:** outer walls drop to a low stub with an ink line on top, like The Sims' cutaway mode; a faint ghost with only the ink outline; the game switches floors halfway up the stairs, with a small buffer so it doesn't flicker.
-- **Games to look at:** XCOM 2 (you pick the floor you look at), The Sims (cutaway mode), Project Zomboid (roofs hide while you're inside; real-time multiplayer, the closest case), Path of Exile (hut roofs turn translucent), Foxhole.
-- **Next:** Mustafa plays XCOM 2 and Foxhole, then a design pass.
+**Q32. Does a lower building between you and an enemy on a higher roof hide him?** Asked 14 December 2026.
+- **Background:** "height doesn't hide anyone" (`DECISIONS.md`, 14 December) is built like this: when the straight eye line is blocked, a second path goes straight up from the lower of the two soldiers and then level across. A building lower than the roof enemy therefore doesn't hide him (`unreal-project/VISION.md`). So every tall roof sees, and is seen by, the streets across the lower roofs around it.
+- **Options:** leave it as built; or let lower buildings hide him too, which costs a few more eye lines per enemy.
+- **The advisor's view:** hide him, so a block of houses stays cover.
+- **Answer:** open.
+
+**Q34. How far does the Hornet's gun dip: 17.5° or 25°?** Asked 15 December 2026.
+- **Background:** decided on 13 December (Q19): 25° down and 40° up, with Astra changing the mount where the model can't do it. Astra's model clears 17.5° down; at 20° the full-detail mesh clips, and its 25° version squeezed the side inset at game size. In Unreal the limit is 17.5° (`GunDownLimitDeg` on `BP_Hornet`).
+- **Options:** keep 17.5°; or Astra reworks the mount for 25°.
+- **Answer:** open.
+
+**Q35. Headshot replay panels: the details.** Asked 15 December 2026.
+- **Background:** the direction was decided in the voice session of 15 December (`DECISIONS.md`).
+- **Open:** the default position (top centre and bigger; top right and smaller; below the soldier as an option; never top left, where the chat lives) and the size (full, or about 50% smaller).
+- **The voice chat's flags:** with up to 48 players headshots can come often, so keep the panels small and quick. Below the soldier, a panel hides the ground right in front of him, where enemies often are, so top right makes the better default.
+- **The advisor's flag:** the second panel shows the victim from another angle. It must follow the vision rule, or it can show enemies the shooter can't see.
+- **Ideas not discussed yet:** a close cinematic angle instead of the game camera; the same system for other big moments (a Leaper landing, a multi-kill, a tech box steal); the victim sees his own version.
+- **Answer:** open.
+
+**Q36. Which tool makes the sound effects?** Asked 15 December 2026.
+- **Background:** Astra hears audio and can judge and time sounds, but nothing shows it makes good effects itself. Nano Banana makes images only. Suno makes music, so it suits the soundtrack.
+- **Candidates for effects:** ElevenLabs' sound effects generator, and Sonniss' free yearly GDC bundle of recorded game audio. In Unreal, MetaSounds layer a shot and Audio Volumes switch the reverb between the street and the inside of buildings.
 - **Answer:** open.
 
 **Q29. Does the Leaper's driver get a gun of his own?** Asked 14 December 2026.
@@ -51,6 +63,17 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 ## Answered
 
 Newest on top.
+
+**Q31. Does "never below 2K" also go for the Hornet?** Asked 14 December 2026. Answered 15 December 2026, about 13:05, in a voice call.
+- **Answer:** yes, and the rule is general now: never below 2K in the game, which doesn't mean everything at 2K. Foliage and flora at 2K, because they are small and far away; big things such as tanks and buildings at 4K. Quality settings may later drop 4K to 2K below High, never lower.
+- **The Hornet** keeps 2048 for now. At its import, 2048 and 1024 looked the same at the game camera.
+
+**Q28. Seeing inside buildings: a circle mask, or whole outer walls?** Asked 14 December 2026. Answered 14 December 2026, evening, from Mustafa's browser mock-up.
+- **Answer:** the near outer walls of his floor drop to a cut height 30 cm above the ground-floor sill, the floors above and the roof hide, and a 250 cm circle opens anything else between the camera and him. No transparency. The full rules are in `DECISIONS.md` and `unreal-project/SEE_THROUGH.md`.
+- **Fixed on 15 December, after the first test:** the circle only cuts what stands nearer the camera than he does, outer walls only drop, and the cursor skips everything hidden or cut away.
+
+**Q30. Which roof colour?** Asked 14 December 2026. Answered 14 December 2026, before 16:04.
+- **Answer:** proof A, the green #75988A with sharper seams, rust streaks and darker edges. The Unreal Assistant applied it at 16:04 (`unreal-project/CHANGELOG.md`).
 
 **Q27. Which texture size does the Leaper get in Unreal?** Asked 14 December 2026. Answered 14 December 2026, 15:43.
 - **Answer:** 4K or 2K, never 1K. Mustafa compared the three sizes on Astra's review page and found 1K too ugly. Astra keeps its masters at 4096 and recommends 2048 for the Leaper.
@@ -75,7 +98,7 @@ The six answers below are from the voice walk of Monday 14 December 2026, wrappe
 
 **Q18. How high is a ledge the soldier can get over?** Asked 13 December 2026. Answered on the walk of 14 December 2026.
 - **Answer:** ledges up to about 1 m, matched to the sill of the ground-floor windows (usually 90 cm to 1 m). Players can climb in through ground-floor windows, so every ground-floor window becomes a way in. Steps up to 45 cm, which Unreal walks up by default.
-- **To check:** the Townhouse kit's ground-floor sill height is not written down here (the open window is 128 x 160 cm).
+- **Checked 14 December** (the see-through build): the ground-floor sill is at 95 cm. The upper floors' sills were not measured.
 
 **Q11. Should the prompts that worked be saved in this repo?** Asked 13 December 2026. Answered on the walk of 14 December 2026.
 - **Answer:** yes, under `prompts/`, each with two lines on what it produced. A prompt counts as good when Mustafa says "good job" or "well done" about its result: a soft signal for the chats, not a hard rule.

@@ -16,7 +16,7 @@ The game files themselves live in the Unreal project **ShambleFrontlinesUnreal**
 | `docs/PIPELINE.md` | Concept art → Blender → FBX → Unreal, and how to prompt each tool |
 | `docs/KIT_SPEC.md` | Rules for modular building kits: grid, budgets, collision, naming |
 | `docs/ART_DIRECTION.md` | Copy of the art rules Astra works from: game camera, look order, palettes, budgets |
-| `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: change log, both levels, the camera build, the rifle and how it fires, the brick proof, folder rules, how to measure. Edit those in the project, not here. The images they link to stay in the project |
+| `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: change log, both levels and the Gym, the camera build, the rifle, how it fires and the aim line, the vision rule, see-through, the Hornet, foliage edges, urban flora, Astra's placement guides, folder rules, how to measure, and the scripts as text in `tools/`. Edit those in the project, not here. The images and HTML pages they link to stay in the project |
 | `docs/LORE.md` | The local Lore version-control setup and how to run it |
 | `prompts/` | Prompts that worked, each with two lines on what it produced (Q11) |
 
@@ -25,7 +25,7 @@ The game files themselves live in the Unreal project **ShambleFrontlinesUnreal**
 | Job | Tool |
 | --- | --- |
 | Anything inside Unreal (materials, post-process, Blueprints, levels, import) | Unreal Assistant (local Claude Code) |
-| Modelling, texturing, mesh audits in Blender | Astra (ChatGPT / Codex) |
+| Modelling, texturing, mesh audits in Blender, and installing its own work in Unreal | Astra (ChatGPT / Codex) |
 | Concept art and style sheets | Nano Banana (Gemini) |
 | Local setup on the PC (servers, installs, scripts) | Claude Code CLI |
 | Deep research | Claude Research mode |

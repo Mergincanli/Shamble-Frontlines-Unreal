@@ -61,6 +61,81 @@ Graph: **EventGraph**. Two new parts; everything else in the graph is as it was.
 
 Also changed on the soldier: his body's **Anim Class** is now `ABP_Soldier_Rifle` (select **Mesh** in the Components list, look under Animation).
 
+### The aim point: the first thing under the cursor that you can see (changed 15 December 2026)
+
+Every frame, his **Event Tick** turns the cursor into a ray (`RayFrom`, `RayDir`) and finds the aim point on it (`AimPoint`). He turns to face it, the vision cone points at it while he aims, and the rifle shoots at it.
+
+- **The rule:** the aim point is the first thing under the cursor that you can see. Inside a house, the see-through hides some pieces and cuts others away, but they all keep their collision. The ray looks past:
+  - hidden pieces (the floors above and the roof);
+  - a dropped wall above its cut height;
+  - anything the circle cuts.
+- **Why:** before this, the ray stopped on those invisible pieces, which lie above him and towards the camera. He turned the wrong way, his vision cone with him, and the shot went into a wall you couldn't see.
+- **In the graph:** in the Tick, the box after the ray asks the level's `BP_SeeThrough` (found once and kept in the variable `SeeThrough`) for **AimTrace**. Its answer goes into `bAimVisibleHit` and `AimVisiblePoint`, and from there into `AimPoint` as before.
+  - In a level without a `BP_SeeThrough`, the same **Line Trace By Channel** as before runs instead.
+  - Outside a house nothing is hidden or cut, so AimTrace gives the same point as the old trace.
+  - How AimTrace decides is in [SEE_THROUGH.md](SEE_THROUGH.md#6-the-fixes-of-15-december-2026).
+- **`RayFrom`:** when something was looked past, it moves forward to 5 cm before the visible point. The rifle's floor check (FindShotTarget, box 2) repeats the ray from `RayFrom`, so it now reads the surface you see. Without this it would meet the hidden ceiling, take it for a floor and lift the shot 120 cm.
+- **Unchanged:** shots, movement and sight. The bullet line, the wall check, the soldier's walking and `BPC_Vision`'s lines all still use the real walls, including the invisible parts.
+- **Checked in Play** (House B, ground and first floor, four camera turns each): he faced the dummy within 4.4°, and so did the vision cone. The aim point was on the dummy, and every shot hit it.
+
+### The aim line: where the shot really goes (15 December 2026)
+
+While right mouse is held, a thin magenta line starts at the muzzle of the weapon in his hands and follows the shot's own line. It ends where the shot would stop, with a small dot there. It replaces the old debug line from his chest to the floor under the cursor.
+
+![The line ends on the dummy](weapon_fire/aim_line_dummy_open.jpg)
+
+- **What it shows:**
+  - from the muzzle, through the point the shot flies through (the rifle's `ShotTarget`), to the first thing the shot would hit;
+  - if he is pressed against a wall and the muzzle is past it, the shot stops at the wall the chest-to-muzzle check finds (box 3 of Fire), and so does the line;
+  - if nothing is hit, it fades out `FadeCm` (3 m) past the aim point, never past the weapon's range.
+- **Where it shows:** only while right mouse is held, only on your own screen (the meshes are "only owner see"), and in a packaged game too, because it is a real mesh, not a debug line. `bShowAimLine` on the soldier switches it off; the camera panel's "aim line" box is that switch.
+- **The comic look leaves it alone.** It is a translucent, unlit material, and `M_PP_ComicLook` runs before translucency is put into the picture, so there is no ink and no banding. Walls in front of it still hide it, as before.
+- **How it works:**
+  - The soldier spawns one **`BP_AimLine`** (in `/Game/Shamble/Core/AimLine`) at Begin Play and owns it.
+  - Every frame, after the animation, it asks **the weapon in use** for its shot line. That is the rifle in his hands, or the Hornet while he rides it.
+  - The question is the Blueprint Interface **`BPI_ShotLine`** (in `/Game/Shamble/Weapons`), function **`GetShotLine`**. Its answers:
+    - `bHasLine`;
+    - `Muzzle`;
+    - `Through`: a point on the shot's line;
+    - `RangeCm`;
+    - `bWallCheck`;
+    - `WallFrom`: where the wall check starts.
+  - Then it runs the same two traces as Fire: the wall check, then the shot itself. It stretches its `Line` (a thin cube) to the first hit and puts its `Dot` (a small sphere) there.
+- **The rifle's answer:** the `Muzzle` socket; `ShotTarget` (or straight ahead without one, as in box 4); `RangeCm`; and the wall check from his chest. These are the same values its Fire uses, so the line can't drift from the shot.
+- **No rules changed:** the shot, the aim point and his facing are untouched; the line only reads them.
+
+**How a new weapon gets the line:**
+
+1. Give its mesh a socket named **`Muzzle`** at the barrel tip.
+2. Add **`BPI_ShotLine`** (Class Settings → Implemented Interfaces) and fill in **`GetShotLine`**. Copy the rifle's: it returns the Muzzle socket's location, the point its shot flies through, its range, and whether its shot checks walls from the holder.
+3. **Or duplicate `BP_Weapon_AMK9`**: the copy already has both.
+4. A weapon without the interface still gets a line: from its `Muzzle` socket, through the soldier's aim point, `DefaultRangeCm` long.
+5. Nothing else is needed. The line finds the weapon in use by itself: the soldier's `Weapon`, or what he rides.
+
+**Its variables** are the Class Defaults of `BP_AimLine`, category **Aim Line**. It is spawned in Play, so change them there, or select the `BP_AimLine` actor in the Outliner while Play runs:
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `LineColour` | magenta (1, 0, 1) | Colour of the line and the dot |
+| `LineWidthCm` | 1.5 | Thickness of the line; at the default camera about 1 px per cm |
+| `LineOpacity` | 0.9 | 0 to 1 |
+| `LineBrightness` | 1.0 | Multiplies the colour; above 1 it washes towards white |
+| `DotSizeCm` | 8 | The dot where the shot stops |
+| `FadeCm` | 300 | With no hit: how far past the aim point the line fades out |
+| `DefaultRangeCm` | 20000 | Range for a weapon without `BPI_ShotLine` |
+| `MuzzleSocket` | `Muzzle` | Socket or bone a weapon without `BPI_ShotLine` is searched for |
+
+**Checked in Play** (15 December 2026, default camera):
+- **Not aiming:** no line, no dot.
+- **Dummy in the open:** the line ends on `Target_Near_8m` with the dot. `ShotTarget` lies on the line, 0.03 cm off.
+- **Floor beside that dummy:** the line goes through `ShotTarget`, 120 cm above the floor point, past the dummy, and stops 30 m on at the vision test's low wall. That is where that bullet goes.
+- **A wall:** it ends on House A's front wall.
+- **Pressed against it, aiming into it:** the muzzle is 76 cm past the wall face. The line ends exactly where the rifle's own chest-to-muzzle check hits, (1313.5, 3200, 121.6). From the default camera his body hides that dot.
+- **While the rifle comes up:** in all 24 frames sampled, the line started at the muzzle (0.0 cm off), while the muzzle dropped from 158 to 147 cm.
+- **The Hornet:** see HORNET.md, "The aim line".
+
+![Aiming at the floor beside the dummy: the shot flies 120 cm above that point, past the dummy](weapon_fire/aim_line_floor_beside_dummy.jpg)
+
 ---
 
 ## 2. BP_Weapon_AMK9 (the rifle)
@@ -151,7 +226,7 @@ Also changed on the soldier: his body's **Anim Class** is now `ABP_Soldier_Rifle
 
 **Box 2, "Is the aim point on a floor? Repeat the camera's ray and read which way the surface it hits is facing"**
 
-2. **Line Trace By Channel**. Start = `RayFrom` of the soldier. End = `RayFrom` + `RayDir` × `AimTraceCm` (all three read from `Soldier`). Visibility, ignoring `Soldier`. *Why: the soldier stores where the cursor's ray starts and which way it goes. Repeating it tells us what kind of surface the aim point is on.*
+2. **Line Trace By Channel**. Start = `RayFrom` of the soldier. End = `RayFrom` + `RayDir` × `AimTraceCm` (all three read from `Soldier`). Visibility, ignoring `Soldier`. *Why: the soldier stores where the cursor's ray starts and which way it goes. Repeating it tells us what kind of surface the aim point is on.* Since 15 December 2026, inside a house, `RayFrom` can start 5 cm before the aim point, past what the see-through hides (see "The aim point" in part 1).
 
 **Box 3, "ShotTarget: the aim point, raised by ChestHeightCm when it lies on a floor (or on the open ground plane)"**
 
@@ -307,7 +382,7 @@ All with real key presses (right mouse held, left mouse tapped), the cursor set 
 - **The tracer and the mark are two hidden shapes on the rifle** (a stretched cube and a ball with an unlit, see-through material) that the graph moves and shows. No effect system, nothing that is missing in a packaged game. One tracer at a time.
 - **The rifle tilts to the target but does not swing sideways.** He holds it at the right shoulder, so the barrel sits about 10 cm right of his centre line. At 7 m and more the barrel is within 2° of the shot; at 2 m up to 8°. The shot itself always goes from the muzzle exactly to `ShotTarget`.
 - **The carrying stance is six numbers, not an animation.** They put the hands where a rifle held across the body needs them; they are hard to change by hand. WEAPON_AMK9.md says how they were worked out and how to work out new ones. His fingers are not closed around the rifle.
-- **The magenta aim line** still ends at the aim point. On a floor the shot goes 120 cm above where that line ends.
+- **The magenta aim line** (since 15 December 2026) starts at the muzzle and ends where the shot stops; see "The aim line" in part 1. The old debug line ended at the aim point, while on a floor the shot went 120 cm above it.
 - **The dummy drops in one step**, without a falling motion.
 - **The soldier has the rifle in every level**, also in `Lvl_ThirdPerson`.
 - **No pictures of the graphs.** The tools at hand could not frame a graph without a further round of clicking through the editor. Each part of each graph has a titled comment box instead.

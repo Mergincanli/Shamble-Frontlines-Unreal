@@ -3,14 +3,16 @@
 Made 13 December 2026 by the Unreal Assistant (Claude). Asset: `/Game/Shamble/Maps/Lvl_Design_01`.
 Units are centimetres unless a line says metres. "Test level" means `Lvl_ThirdPerson`; its contents are in [LEVEL_NOTES.md](LEVEL_NOTES.md).
 
+**Mustafa calls this level the Gym.** On 15 December 2026 it was put in order into zones: the museum, the wall gallery, the vehicle spot and the camera test houses. Start with [The Gym layout](#the-gym-layout-15-december-2026). The old shelf positions further down are superseded by it.
+
 ## Valid while these are unchanged
 
 | What | Files | Last saved (file time on this machine) |
 | --- | --- | --- |
 | The level file | `Content/Shamble/Maps/Lvl_Design_01.umap` | **14 Dec 2026 00:42** |
-| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_Design_01/` (370 files) | 2 at **14 Dec 2026 14:27** (`House_A` and `House_B`, raised 1 cm), 285 at **14 Dec 2026 01:03** (the 263 new shelf and house actors, plus 24 older actors whose mesh was reimported), 82 at **14 Dec 2026 00:33** (the folder move), 1 at 13 Dec 2026 21:23 |
+| The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_Design_01/` (370 files before the additions below) | Vision test actors at **14 Dec 2026 20:42**; `PPV_Vision` at **21:05**; Hornet test actors at **22:15** (`Hornet_Test` again at **22:29**); 2 at **14 Dec 2026 14:27** (`House_A` and `House_B`, raised 1 cm), 285 at **14 Dec 2026 01:03** (the 263 new shelf and house actors, plus 24 older actors whose mesh was reimported), 82 at **14 Dec 2026 00:33** (the folder move), 1 at 13 Dec 2026 21:23 |
 | The Outliner folders | `Content/__ExternalObjects__/Shamble/Maps/Lvl_Design_01/` (22 files) | 19 at **13 Dec 2026 21:23**, 1 at **13 Dec 2026 22:42**, 1 at **13 Dec 2026 23:48** (`Targets`), 1 at **14 Dec 2026 01:03** (`Houses`) |
-| The kit assets | `Content/Shamble/Level-Kit/` | see the table in [LEVEL_NOTES.md](LEVEL_NOTES.md): 44 Townhouse meshes, all 34 foliage meshes, `T_Kit_QuarterRoof` and `T_Kit_Ivy` at **14 Dec 2026 01:00** |
+| The kit assets | `Content/Shamble/Level-Kit/` | see the table in [LEVEL_NOTES.md](LEVEL_NOTES.md): 44 Townhouse meshes, all 34 foliage meshes and `T_Kit_Ivy` at **14 Dec 2026 01:00**, `T_Kit_QuarterRoof` at **14 Dec 2026 16:04** |
 | The two kit materials | `Content/Shamble/Level-Kit/Structures/Townhouse/Materials/` | `M_Kit_Quarter` and `M_Kit_QuarterRoof` at **14 Dec 2026 14:27** (`Variation Hue (turns)` 0) |
 
 **Rule: compare these dates with the files first. Look again only at what changed, then update the date here.**
@@ -22,21 +24,131 @@ Units are centimetres unless a line says metres. "Test level" means `Lvl_ThirdPe
 - **The test level was not changed.** Its files carry the same dates as before.
 - **Reload after making a level this way.** Right after creation, Play held only the actors made since (20 of 70 meshes, no floor) and the soldier fell. After loading the level again from disk, Play was complete.
 
+## The Gym layout (15 December 2026)
+
+![The Gym, top-down map](level_design_01/gym_map_2026-12-15.png)
+
+Put in order on 15 December 2026, from Mustafa's request. The camera test houses, the weapon range, the vision dummies and the example townhouse kept their positions. The scripts are in `docs/tools/gym_1215/`.
+
+| Zone | Where (cm) | Outliner folder | What |
+| --- | --- | --- | --- |
+| **Museum** | x −7600 to 5900, y −7800 to −800 | `Museum/Kit`, `Foliage`, `UrbanFlora`, `StreetProps`, `Props`, `Decals`, `Labels`, `Signs` | Every placeable asset, one row per category. Each category has a sign; each item has a label with its name, what it is and its size. This is the old shelf, rearranged and completed |
+| **Wall gallery** | x −7600 to −3000, y 1500 to 7800 | `Gallery/E1_...` to `E7_...` | Walls put together, decals used on walls, the brick variety walls, a street front dressed with flora and street props |
+| **Vehicles** | x −2400 to −200, y 2850 to 6460 | `Vehicles/Hornet` | The Hornet test, moved as one group by (+2300, +5000), next to House A |
+| **Camera test houses** | x 470 to 5950, y 2650 to 6330 | `Houses`, `Houses/HouseB_*`, `Targets/Vision` | House A and House B with the see-through and vision tests. Unchanged |
+| **Weapon range** | (760, 250) and (1450, 380) | `Targets` | `Target_Near_8m` and `Target_Far_15m`, near the Player Start. Unchanged |
+| **Example townhouse** | x 4090 to 5950, y −380 to 280 | `Example/...` | The house from `Lvl_ThirdPerson`. Unchanged |
+| **Signs** | one per zone | `Signs` | Text Render signs, size 70 to 110, editor only |
+
+All labels and signs are editor-only Text Render actors (Hidden In Game and Is Editor Only Actor on), like the old labels. Play shows none of them.
+
+### The museum
+
+[Urban flora V2](level_design_01/UrbanFloraV2.md) replaced the twelve hero designs on 15 December. The blossom grass and fallen petals are beside the tree. E7 uses the same updated meshes.
+
+Rows run along x from x = −7600. Each row's front edge is at the y given below, and its pieces stand behind that edge (toward −y). Each label lies flat 1.4 m in front of its piece, and each category sign 4.2 m in front of the category's first piece.
+
+| Row (front y) | Categories, left to right |
+| --- | --- |
+| −1500 | Walls: plain, window and door bays (13) |
+| −2600 | Walls: straight balconies (6, `Balcony_Railing`, the two sliding-balcony Blueprints `BP_Kit_BalconySliding` and `_Plaster`) · the cut corner (8 walls, `FloorSlab_Cut`) |
+| −3700 | Structure: corners, pilasters, slab, shutters, the two slide parts (10) · ruins and rubble (4) · props and weapons (`SM_SupplyCrateStack_Merged`, `SM_AMK9`) |
+| −4800 | Roofs: edges and corners (6) · valleys, narrow house, deck (6) |
+| −5900 | Foliage: kit moss and vines (7) · urban flora: wall plants, pots, trees (12) · urban flora scatter (8) · foliage proofs (`SM_Fol_Moss_Swag_A`, `_B`) |
+| −6900 | Street props (14) · painted foliage: the 27 meshes of the Foliage Types (`SM_Fol_Leaf_01` to `16`, `SM_Fol_MossClump_01` to `11`) |
+| −7800 | Decals, flat on the floor: torn plaster (30, `MI_Kit_Quarter_<ID>`) · brick marks (8, `MI_Kit_Mark_<ID>`) |
+
+**Labels.** `Label_<asset>`, size 18. They give:
+- the asset name;
+- what it is, taken from Astra's PLACEMENT and audit files where she gives it;
+- the size in cm, W × D × H.
+
+**New in the museum on 15 December:**
+- the 14 street props and 20 urban flora pieces, including the two new blossom scatters,
+- the 27 painted-foliage meshes and the rifle mesh;
+- the two sliding-balcony Blueprints and their two slide parts;
+- the two vine-start proofs, which were on the shelf without labels;
+- the 30 torn-plaster decals and 8 brick marks.
+
+**Copy from the museum, never from the Content Browser.** A copy keeps the stencil:
+- kit: 4;
+- kit foliage, urban flora and painted foliage: 3;
+- street props, the crate stack and the rifle: 1.
+
+**Settings of the new pieces.**
+- **Urban flora:** collision BlockAll for the pots, the planter and the tree, NoCollision for the rest, as Astra's table gives.
+- **Street props:** BlockAll, except the wall lamp and the chain (NoCollision).
+- **Facing:** wall plants and the wall lamp are turned +90° so they face +y like the walls.
+- **Decals:** in the museum they point down at the floor, at their printed size, with Fade Screen Size 0. On walls they are used as in the gallery.
+
+**Not in the museum:**
+- the characters;
+- the Hornet (in Vehicles);
+- the LevelPrototyping template meshes;
+- the crate stack's separate parts and bake sources;
+- the half-timbered kits, which are not imported.
+
+### The wall gallery
+
+All walls face +y, the side the default camera looks from. Each example has a sign in front saying what it shows.
+
+| Example | Front-left corner | What |
+| --- | --- | --- |
+| E1 Brick front | (−7600, 2400) | `WindowOpen`, `DoorOpen`, `WindowOpen`, with `Pilaster_Ground` on each joint |
+| E2 Plaster front with torn plaster | (−5900, 2400) | A brick bay, then `WindowClosed_Plaster`, `DoorOpen_Plaster` and `WindowOpen_Plaster`, with pilasters between the plaster bays. Decals as Astra's decal PLACEMENT.md places them:<br>• J2 on the brick-to-plaster seam (400, −0.8, 175);<br>• S1 at the plinth, bottom 35;<br>• I1, an island beside the window;<br>• BL2 and T2 at corners;<br>• H2 under the cornice, top 332.5;<br>• C1, low exposed brick. |
+| E3 The cut corner | (−3900, 2400) | As on House B: `CutCorner_DoorOpen` at (0, 0), the front bay at x 440, the side bay at (0, −840) yaw 90, `CornerCore` at x 840 |
+| E5 Two storeys | (−7600, 4800) | Below: `DoorOpen_Columns` and `WindowBare`. Above, at 350: `BalconyOpen` (8 higher) and `WindowOpen`. `Pilaster_Ground` then `_Middle` on the joint; two `FloorSlab` at 330 |
+| E6 Brick variety | (−6000, 4800) | The three brick proof walls ([BRICK_PROOF.md](BRICK_PROOF.md)), moved here from y 3307. Then a fourth bay in `MI_Kit_Quarter_Clean` with marks 01 (from the cornice), 02 (from the plinth), 07 (on a mortar bed) and 04, sized from Astra's brick variety guide |
+| E4 Ruins | (−7600, 7000) | `Ruin_BrokenTop`, `Ruin_HalfHeight`, `Ruin_Corner`, `BrickRubble` |
+| E7 Dressed street front | (−5600, 7000) | Three plaster bays with pilasters, dressed as UrbanFlora's and StreetProps' PLACEMENT.md say:<br>• on the wall: window boxes at wall + (200, 0, 72) yaw 90; the climbing rose at the door (44, 23.5, 0) yaw 90; the wall lamp on a pilaster at 277; the hanging basket at 260; the cornice garland;<br>• on the pavement: a bench, two bollards with the chain (left link at (5, 0, 70)), a gooseneck lamp, a hydrant, the blossom tree in its grate (grate bottom at −12), a planter, pots and an overgrown patch. |
+
+### The vehicle spot
+
+The Hornet test moved as one group by (+2300, +5000): same layout, same facing (+y), now next to House A. In Play the soldier gets in with E there. [HORNET.md](HORNET.md) gives the new positions.
+
+| Actor | Now | Before |
+| --- | --- | --- |
+| `Hornet_Test` | (−1200, 3000) | (−3500, −2000) |
+| `Hornet_Dummy_5m`, `_15m`, `_25m`, `_35m` | (−950, 3433), (−888, 4467), (−1461, 5486), (−2282, 6329) | (−3250, −1567), (−3188, −533), (−3761, 486), (−4582, 1329) |
+| `Hornet_Curb_15cm`, `Hornet_Step_55cm` | (−400, 4000), (−400, 5000) | (−2700, −1000), (−2700, 0) |
+
+### Out of date elsewhere
+
+- **Astra's openings guide** (`Quarter_Opening_Choices/Openings.html`) still sends readers to the old shelf rows (y −2200, −3000, −3800, −4600). The museum rows above replace them.
+- **"The shelf" and "The new shelf rows" below** give the positions before 15 December.
+
+**Pictures:**
+- [gym_map_2026-12-15.png](level_design_01/gym_map_2026-12-15.png): the map above.
+- [gym_museum_top.jpg](level_design_01/gym_museum_top.jpg): the museum from above, in the editor. Screen up is +x, right is +y.
+- [gym_gallery_E2_plaster_decals.jpg](level_design_01/gym_gallery_E2_plaster_decals.jpg): E2 with its decals, in the editor.
+- [gym_gallery_E7_overview.jpg](level_design_01/gym_gallery_E7_overview.jpg): the gallery and the vehicle spot behind E7, in the editor.
+- [gym_play_E7_dressed_front.jpg](level_design_01/gym_play_E7_dressed_front.jpg): E7 in Play from the default camera, with the ink on the new pieces.
+
 ## What is in the level
 
-369 actors (106 before the Quarter kit update of 14 December 2026).
+369 actors before 15 December 2026 (106 before the Quarter kit update of 14 December 2026). On 15 December: 61 shelf pieces and their labels were moved into the museum, 3 brick proof walls into the gallery and 7 Hornet actors to the vehicle spot. About 300 actors were added: 102 museum items, 104 labels, 23 museum and gallery signs, 6 zone signs and 61 gallery pieces and decals. Count again before trusting a total. Added before that:
+- **14 December 2026, 20:42:** the six vision test actors in `Targets/Vision`.
+- **20:54:** `PPV_Vision` in `Look`.
+- **22:30:** the seven Hornet test actors in `Targets/Hornet`.
+- **23:40:** the see-through actor `SeeThrough` in `Houses`, 14 grey test steps in `Houses/HouseB_StairsTest`, and two room boxes and two inner walls in `Houses/HouseB_RoomsTest`.
+- Another chat may have added more: count again before trusting a total.
 
 | Outliner folder | Actors |
 | --- | --- |
-| `Houses` | `House_A` and `House_B`, two empty actors, with 66 and 115 kit pieces attached. See "The two test houses" |
+| `Houses` | `House_A` and `House_B`, two empty actors, with 66 and 115 kit pieces attached. See "The two test houses". Also `SeeThrough` (a `BP_SeeThrough`, added 14 Dec 2026, 23:40, for [SEE_THROUGH.md](SEE_THROUGH.md)): every see-through value is on it. In Play it hides slab `B038` (no collision) as the stairwell; in the editor House B is unchanged |
+| `Houses/HouseB_StairsTest` | Added 14 Dec 2026, 23:40, for [SEE_THROUGH.md](SEE_THROUGH.md): `TEST_HouseB_Step_01` to `_14`, engine cubes in `MI_Test_Grey`. Each step is 25 cm high, 29 cm deep and 400 cm wide. They run along House B's right wall, house-local x 834 to 1240, y −840 to −440, from the ground floor up to 350 cm. They stand in front of window `B019` |
+| `Houses/HouseB_RoomsTest` | Added 14 Dec 2026, 23:40, for [SEE_THROUGH.md](SEE_THROUGH.md):<br>• `TEST_HouseB_Room_West` and `_East`: `TriggerBox` rooms covering House B's ground floor at house-local x 0 to 640 and 640 to 1280.<br>• `TEST_HouseB_InnerWall_01`: a `SM_Kit_Wall_DoorOpen` at house-local (640, −640), yaw 90, between the rooms.<br>• `TEST_HouseB_InnerWall_02`: the same mesh at (40, −240), yaw 0, across the west room's front.<br>None is attached to `House_B` |
 | `Targets` | Three `BP_TargetDummy`: `Target_Near_8m` at (760, 250, 0), `Target_Far_15m` at (1450, 380, 0), `Target_Window` at (5640, -80, 1) behind the open ground-floor window of bay A. See [WEAPON_FIRE_BLUEPRINTS.md](WEAPON_FIRE_BLUEPRINTS.md) |
+| `Targets/Vision` | Added 14 Dec 2026, 20:42, for [VISION.md](VISION.md): five `BP_TargetDummy` and one test wall. `Vision_Corner` (5930, 5640, 0) beside House B's south-east corner; `Vision_Window` (4750, 5560, 1) inside House B behind the open window `B031`; `Vision_LowWall` (2600, 1560, 0) behind `Vision_LowWall_Piece`, a `SM_Kit_Wall_Brick` scaled to 100 cm high at (2400, 1500, 0); `Vision_Roof` (5000, 5700, 1281) on House B's roof deck; `Vision_Balcony` (5240, 5290, 351) on House B's balcony `B057` |
+| `Vehicles/Hornet` (was `Targets/Hornet` until 15 Dec 2026; the whole group moved by (+2300, +5000), see "The vehicle spot"; the positions in this row are the old ones) | Added 14 Dec 2026, 22:30, for [HORNET.md](HORNET.md). `Hornet_Test`, a `BP_Hornet`, at (−3500, −2000), facing +y. Four `BP_TargetDummy` in a fan in front of it: `Hornet_Dummy_5m` (−3250, −1567), `_15m` (−3188, −533), `_25m` (−3761, 486), `_35m` (−4582, 1329). Two engine cubes: `Hornet_Curb_15cm` (400 × 50 × 15 cm at (−2700, −1000)) and `Hornet_Step_55cm` (400 × 200 × 55 cm at (−2700, 0)) |
 | (no folder) | `Floor`, `PlayerStart`, `WorldDataLayers`, `WorldPartitionMiniMap` |
 | `Lighting` | `DirectionalLight`, `SkyLight`, `SkyAtmosphere`, `VolumetricCloud`, `ExponentialHeightFog` |
-| `Look` | `PPV_ComicLook`, `PostProcessVolume` |
-| `Shelf` | 61 pieces, one per mesh: 21 in the first three rows, 40 in the six new rows |
-| `Shelf/Labels` | 61 text labels |
+| `Look` | `PPV_ComicLook`, `PostProcessVolume`, and `PPV_Vision` (added 14 Dec 2026, 20:54: unbound, priority 2, only the vision shade `M_PP_VisionShade`; tagged `VisionShade` and saved switched off since 21:05; the vision component switches it with key B. [VISION.md](VISION.md)) |
+| `Museum/...` (was `Shelf` and `Shelf/Labels` until 15 Dec 2026) | The 61 shelf pieces and their labels, plus everything added on 15 Dec 2026. See "The museum" |
+| `Gallery/E1_...` to `E7_...` | Added 15 Dec 2026: the wall gallery. See "The wall gallery" |
+| `Signs` | Added 15 Dec 2026: one sign per zone |
 | `Example` | the townhouse: `Walls` 16, `Pillars` 8, `Slabs` 8, `Ruin` 5, `Foliage` 10 |
-| `Proof_Brick` | [Three brick walls](BRICK_PROOF.md) spaced 6 m apart at y = 3307.25, from x = −3200 to −2000 |
+| `Gallery/E6_BrickVariety` (was `Proof_Brick` until 15 Dec 2026) | [Three brick walls](BRICK_PROOF.md), still 6 m apart, now at y = 4800, x = −6000, −5400, −4800 (were y = 3307.25, x = −3200 to −2000) |
 | `Build` | empty, for Mustafa's work |
 
 - **Light and look:** the seven actors are the test level's own, carried over by the template. Compared property by property with the test level: no setting differs. `PPV_ComicLook` is unbound, priority 1, one blendable, Motion Blur Amount overridden to 0.
@@ -47,6 +159,8 @@ Units are centimetres unless a line says metres. "Test level" means `Lvl_ThirdPe
 - **Outliner folder `Build`:** saved with the level as a folder object. Checked in the saved files, not in the Outliner panel.
 
 ## The shelf
+
+**Superseded on 15 December 2026.** The shelf became the museum, and its pieces moved into the museum rows. The positions and rows below are the old ones; the settings and the rules (copy from it, stencils, heights) still hold.
 
 One of each piece, to copy from. Each piece's origin sits on a 6 m grid, rotation 0, scale 1. Rows run along x.
 
@@ -359,6 +473,14 @@ With the values of that day ("As now" is hue 0.015). Default game camera, soldie
 - **Brightness:** switching `Variation Brightness` from 0.07 to 0 changed the median brightness of these five pieces by 2 of 255 at most. On these pieces it is close to invisible. The moved wall changed by 5 of 255.
 - **Not captured:** the wall row is 40 m long and one frame shows about 20 m. Six captures were the limit, so `Wall_Door` has only its value as now and `Wall_DoorOpen` has none.
 - **How the versions were made:** temporary material instances on the pieces in the Play world, set to the test values. No asset and no level was touched. Method: HOW_TO_MEASURE.md, "Trying material values without changing an asset".
+
+## Mansard rollout
+
+Mustafa selected Proof A. On 14 December 2026 at 16:04 the shared Townhouse texture `T_Kit_QuarterRoof` was reimported in Unreal 5.9.0. Its source is `D:\ChetGTP\outputs\Environment\Quarter_UE\Textures\T_Kit_QuarterRoof.png`. The source and Proof A are identical. The saved source MD5 is `f0b8c3ee96bb1ba2b727245c75d1991a`. The green remains `#75988A`. Keep using the normal kit material and texture.
+
+A fresh load of a copy of the saved project content found all 12 roof meshes using `M_Kit_QuarterRoof` and its production Atlas parameter. All 25 roof placements used that material in Play, with 12 on the shelf, five on House A and eight on House B. The other 15 slots using the material are for railing iron. The ten sloped types and chimney pick up the weathering. Flat deck and iron texels stayed unchanged. The level, actors, material graphs, meshes and comparison assets were untouched.
+
+The captures are in `D:\ChetGTP\outputs\Environment\Quarter_UE\Roof_Proof` under `Unreal_Shelf.png` and `Unreal_HouseB.png`. The comparison below predates the rollout. Its A column is now the chosen finish.
 
 ## Roof paint proof
 

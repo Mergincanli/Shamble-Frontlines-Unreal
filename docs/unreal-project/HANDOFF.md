@@ -97,6 +97,7 @@ im.scripted_import_asset_async(folder, unreal.InterchangeManager.create_source_d
 
 ### Building in a level
 
+- **Since 15 Dec 2026 the shelf is the museum** (`Museum/...` in `Lvl_Design_01`; LEVEL_DESIGN_01.md, "The Gym layout"). Read "shelf piece" below as "museum piece".
 - **A piece is always a duplicate of a shelf piece with the mesh swapped** (`EditorActorSubsystem.duplicate_actor`, then `set_static_mesh`). That carries stencil 4, Render CustomDepth, collision, shadow and mobility. A mesh spawned fresh has none of them.
 - **Stencil values:** 1 crates, 2 characters, 3 foliage, 4 kit. The comic look reads them.
 - **A house from a recipe:** spawn an empty `Actor` at the pavement point, set its root to **Static** (a Static piece cannot attach to a Movable parent), then per recipe line: duplicate, swap mesh, place at parent position + `position_cm` with yaw from `rotation_deg`, name `<id>_<mesh>`, tag with the recipe group, attach keeping world position. Then read every relative transform back against the recipe.

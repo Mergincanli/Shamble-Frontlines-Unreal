@@ -191,7 +191,7 @@ One formula everywhere, the browser game's own: each frame covers `1 - e^(-rate 
 - A line trace on the **Visibility** channel runs along it for `AimTraceCm` (400 m), simple collision, ignoring the soldier. A hit is the aim point.
 - With no hit and a ray that points down, the aim point is where the ray crosses the height of his feet.
 - If there is an aim point further than `AimDeadZoneCm` (30 cm) from him across the ground, the soldier is turned to face it at once. This happens every frame, aiming or not.
-- While aiming and with `bShowAimLine` on, a magenta debug line is drawn from 30 cm above the capsule's centre (about chest height) to the aim point, 1 unit thick, for one frame.
+- While aiming and with `bShowAimLine` on, a magenta debug line was drawn from 30 cm above the capsule's centre (about chest height) to the aim point, 1 unit thick, for one frame. **Replaced on 15 Dec 2026** by `BP_AimLine`: a real line from the muzzle of the weapon in use to where its shot would stop. `bShowAimLine` still switches it. See WEAPON_FIRE_BLUEPRINTS.md, "The aim line".
 
 ### Movement
 
@@ -270,7 +270,7 @@ Between the camera and the soldier, or near the camera. The camera hangs 42.5 m 
 | Placed vines and kit pieces | 103 Static Mesh Actors in `Lvl_ThirdPerson` | No max draw distance is set on any of them. |
 | Level streaming | `Lvl_ThirdPerson` is World Partition with streaming disabled | Nothing streams out. The level has no HLOD actors and no Cull Distance Volumes. |
 | The soldier's own mesh | `BP_ThirdPersonCharacter` | Nothing hides it. It writes custom stencil 2 (characters: no hatching). |
-| The aim line | Debug line in the character's Tick | Debug lines are not drawn in shipping builds. |
+| The aim line | `BP_AimLine`, two translucent unlit meshes seen only by their owner (since 15 Dec 2026; before that a debug line in the character's Tick) | Shows in packaged builds. The comic look runs before translucency, so it is neither inked nor banded. |
 | Near clip plane | Project config | Not set, so Unreal's default. Irrelevant at 40 m. |
 
 Not checked, and worth checking in the foliage-popping task:
