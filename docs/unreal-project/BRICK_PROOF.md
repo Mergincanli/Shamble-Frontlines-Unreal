@@ -22,6 +22,6 @@
 
 I swapped the mesh or material on one stencil 4 wall. I turned the wall, soldier and camera together by 180° for shade, keeping the sun fixed. The bounds centres matched the same 10 cm tint cell across all six 1920 × 1080 stills. The soldier is the player in Play.
 
-The saved **Proof_Brick** folder in `Lvl_Design_01` has `Brick_A_Current`, `Brick_B_Geometry` and `Brick_C_Normal` at X = −3200, −2600 and −2000 cm, Y = 3307.25, Z = 0. Their separate positions can give them different tints. All three reloaded with stencil 4.
+The saved **Proof_Brick** folder in `Lvl_Design_01` has `Brick_A_Current`, `Brick_B_Geometry` and `Brick_C_Normal` at X = −3200, −2600 and −2000 cm, Y = 3307.25, Z = 0. (15 Dec 2026, Unreal Assistant: moved together into the Gym's wall gallery, folder `Gallery/E6_BrickVariety`. They are now at X = −6000, −5400 and −4800, Y = 4800. A kit wall's tint can depend on its position (LEVEL_DESIGN_01.md, "Colour variation of the kit pieces"), so pictures from before and after the move may differ. LEVEL_DESIGN_01.md, "The wall gallery".) Their separate positions can give them different tints. All three reloaded with stencil 4.
 
 The proof assets are in `/Game/Shamble/Proofs/Brick`. B uses `SM_Kit_Wall_Brick_ProofB` with 428 triangles, one UCX hull, Nanite off and `M_Kit_Quarter`. A and C share the 28-triangle `SM_Kit_Wall_Brick`. C alone uses `M_Kit_Quarter_ProofN` with `T_Kit_Quarter_ProofN` on Normal, 4096², Normalmap compression, sRGB off and Flip Green Channel off. The kit, shelf, lighting, post-process and project settings are unchanged.

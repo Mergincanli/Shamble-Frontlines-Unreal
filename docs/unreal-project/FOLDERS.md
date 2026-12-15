@@ -50,6 +50,8 @@ Layout set by Mustafa on 13 December 2026. On 14 December 2026 he asked for the 
 | `Level-Kit/Rubble` | `SM_Kit_BrickRubble` |
 | `Level-Kit/Foliage` | 34 foliage meshes, the 27 Foliage Types (`Types`), `M_Fol_Ivy`, `M_Fol_VinedMoss`, their textures |
 | `Level-Kit/Props/SupplyCrateStack` | The crate stack: meshes, materials, baked maps |
+| `Level-Kit/Props/StreetProps` | Astra's street furniture (15 Dec 2026): 14 meshes, `M_StreetProps_Atlas`, `M_StreetProps_LanternGlass`, 4 textures. Copied in from her `StreetProps_UE59.zip` |
+| `Level-Kit/Foliage/UrbanFlora` | Astra's urban flora (15 Dec 2026): 18 meshes, `M_Flora_Props_Opaque`, `M_Flora_Cards_Masked`, 6 textures. Copied in from her `UrbanFlora_UE59.zip` |
 | `LevelPrototyping` | The template's grid materials, test shapes and interactables, and `MI_Floor_Paper` |
 | `Maps` | `Lvl_Design_01`, `Lvl_ThirdPerson`, `Lvl_ShambleCameraTest`, `LV_SupplyCrateStack_Pieces` |
 | `Weapons`, `VFX` | The AMK-9, the target dummy, the tracer material |

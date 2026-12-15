@@ -2,6 +2,133 @@
 
 Newest entry on top. One entry per piece of work, six lines at most, with a link to the full write-up.
 
+## 15 December 2026, 13:00 · Astra · Urban Flora V2 flower heads · Staged in an isolated Unreal copy
+
+- In `/Game/Shamble/Proofs/Foliage` only, `SM_Flora_ClimbingRose_350cm_PetalProof`, `SM_Flora_Pot_RoseSmall_PetalProof`, `SM_Flora_HangingBasket_PetalProof`. Added UV2–4 and the proof instance in slot 0.
+- `M_Flora_PetalProof` opaque, default lit, one-sided, instancing on. `MI_Flora_PetalProof` defaults 1.00 Petal Lines, 0.88 Outline, 0.87 Heart Shading. `T_Flora_PetalProof_Masks` 2048² BC7, sRGB off, alpha kept.
+- Lvl_Design_01 display copies and three Label_ actors, depth on and stencil 3 on plants. Separate copy only. Live editor on hold. [Positions, settings and captures](level_design_01/UrbanFloraV2.md#flower-head-proof)
+
+## 15 December 2026, 12:50 · Unreal Assistant · The aim line shows where the shot really goes, for every weapon
+
+- **New:** `BP_AimLine` and `M_AimLine` (`/Game/Shamble/Core/AimLine`), and `BPI_ShotLine` (`/Game/Shamble/Weapons`).
+  - While right mouse is held, a thin magenta line runs from the muzzle of the weapon in use, through the shot's target, to the first thing the shot would hit, with a dot there. With no hit it fades out 3 m past the aim point. It is a real mesh, seen only by the owner, so it also shows in a packaged game; it is translucent and unlit, so the comic look neither inks nor bands it.
+- **One rule:** the line asks the weapon in use `GetShotLine`. The rifle answers from its `Muzzle` socket, `ShotTarget`, `RangeCm` and its chest-to-muzzle wall check. The Hornet answers from its `muzzle` bone and the middle of its pellet fan. A new weapon needs a `Muzzle` socket and the interface; a copy of the rifle has both.
+- **Changed:** the soldier (old debug line removed, `AimLine` spawned at Begin Play), and the rifle and the Hornet (their answer only). No shot rule, aim point, facing, camera, look, vision or Hornet number changed.
+- **Checked in Play:** dummy, floor beside it (the line passes 120 cm up and stops 30 m on), wall, pressed against a wall (ends at the rifle's wall-check point), the rifle coming up (start on the muzzle every frame), the Hornet. 5 of 5 captures. [WEAPON_FIRE_BLUEPRINTS.md](WEAPON_FIRE_BLUEPRINTS.md)
+- **Saved** at 12:49 by a Save run in the editor, not by the assistant (it opened a Check Out window first). It stored the six assets above and `Hornet_Test`'s actor file, which was dirty only because BP_Hornet was recompiled; its place and settings are unchanged.
+
+## 15 December 2026, 10:31 · Astra · Urban flora V2 installed in Lvl_Design_01
+- Replaced in UrbanFlora/Meshes at the same paths — SM_Flora_WindowBox, SM_Flora_ClimbingRose_350cm, SM_Flora_CorniceGarland_4m, SM_Flora_HangingBasket, SM_Flora_GardenTrellis, SM_Flora_Pot_RoseTall, SM_Flora_Pot_RoseSmall, SM_Flora_Pot_HerbStone, SM_Flora_Pot_ClusterTrio, SM_Flora_ParkHedge_2m, SM_Flora_StonePlanter, SM_Flora_Tree_Blossom. Added SM_Flora_Scatter_BlossomGrass and SM_Flora_Scatter_FallenPetals. Kept six existing scatters.
+- Added UrbanFloraV2/Materials/M_Flora_Opaque and M_Flora_Cards_Masked plus UrbanFloraV2/Textures/T_FloraV2_Opaque_BC, T_FloraV2_Opaque_ORM, T_FloraV2_Opaque_N, T_FloraV2_Cards_BC, T_FloraV2_Cards_ORM and T_FloraV2_Cards_N.
+- Updated 12 museum samples and labels, refreshed eight E7 references, added the two new samples and labels. Raised only the museum box and basket. New samples use custom depth, stencil 3 and NoCollision. No global setting changes.
+- [Every asset setting, LOD threshold, collision profile, actor file and Play capture](level_design_01/UrbanFloraV2.md). Verified all 38 levels after reopening a disk copy.
+
+## 15 December 2026, 01:15 · Unreal Assistant · The Gym (`Lvl_Design_01`) put in order; StreetProps and UrbanFlora brought in
+
+- **Latest assets:** every imported mesh is at least as new as its source in Astra's folder. Missing were StreetProps (14 meshes, 14 Dec) and UrbanFlora (18 meshes, 15 Dec 00:43). Both were copied in from Astra's prepared UE 5.9 packages to `Level-Kit/Props/StreetProps` and `Level-Kit/Foliage/UrbanFlora`, 46 assets, all load. Not imported: Quarter_Damage (a proof) and the two half-timbered kits (12 Dec).
+- **Museum** (the old shelf): every asset in seven category rows, each item with a label giving its name, what it is and its size. The 61 old pieces moved; 102 items added: the two new sets, painted foliage, rifle, sliding balconies and 38 decals.
+- **Wall gallery** (north-west): E1 to E7, from a brick front and a plaster front with torn-plaster decals to a street front dressed with flora and street props. The brick proof walls moved there (E6).
+- **Vehicle spot:** the Hornet test group moved by (+2300, +5000), next to House A. **Unchanged:** the camera test houses A and B, the vision and see-through tests, the weapon range, the example townhouse.
+- One sign per zone; all labels and signs are editor only. Map and pictures in `docs/level_design_01/gym_*`. [LEVEL_DESIGN_01.md](LEVEL_DESIGN_01.md#the-gym-layout-15-december-2026)
+
+## 15 December 2026, 00:45 · Unreal Assistant · See-through fixes: the aim inside houses, the circle beyond him, B031
+
+- **Aim:** inside a house the cursor ray hit invisible pieces (the dropped wall above its cut, hidden floors), so he and his vision cone turned the wrong way. The ray now looks past hidden pieces, cut-away tops and the circle (`BP_SeeThrough.AimTrace`, called from the soldier's Tick; `RayFrom` moves up to the visible point). Checked on both floors at four turns: he faces the dummy within 4.4°, and 8 of 8 shots hit.
+- **Circle:** it cuts only what is nearer the camera than he is, measured along the ground in the camera's direction (`CircleMarginCm` 20). New switch `CircleSkipsOuterWalls` (on): his house's outer walls only drop. At both of Mustafa's spots no wall point is cut now. The inner wall between the camera and him is still opened.
+- **B031:** the "85 cm gap" of 14 December was my measuring error. The real finding is a zero-width seam in the complex collision of `SM_Kit_Wall_WindowOpen_Plaster`, at 350 cm along the wall, which only B031's placement meets. Sight, shots and aim use simple collision, which is whole. Nothing changed.
+- **Changed:** `BP_SeeThrough`, `MF_SeeThrough`, `MPC_SeeThrough`, `BP_ThirdPersonCharacter` (aim only). 6 of 6 captures. [SEE_THROUGH.md](SEE_THROUGH.md#6-the-fixes-of-15-december-2026), [WEAPON_FIRE_BLUEPRINTS.md](WEAPON_FIRE_BLUEPRINTS.md)
+
+## 14 December 2026, 23:40 · Unreal Assistant · See-through: the near walls drop when the soldier is inside
+
+- **Inside a house** (House B for now):
+  - his floor's outer walls that face the camera drop in 0.2 s to 125 cm, which is the ground-floor sill (95) + 30;
+  - the floors above and the roof hide, keeping their shadows;
+  - a round hole of 250 cm opens in anything else between the camera and him.
+  
+  Outside, nothing changes. No transparency: a hard clip, and the cut top shows as a solid dark band.
+- **New in `/Game/Shamble/Core/SeeThrough`:** `BP_SeeThrough` (placed as `SeeThrough`, folder Houses: every value in one place, changeable while playing), `MF_SeeThrough`, `MPC_SeeThrough`, and `MI_Kit_Quarter_SeeThrough` / `MI_Kit_QuarterRoof_SeeThrough`. These two copies are worn only while he is inside.
+- **Changed:** `M_Kit_Quarter` and `M_Kit_QuarterRoof` got a switch `SeeThrough` (off) and the function on Opacity Mask. Still Opaque and one-sided; with the switch off they compile their old graph.
+- **Test pieces** in `Lvl_Design_01`, folder Houses: 14 grey steps; the stairwell (slab `B038` hidden in Play only); two room boxes and two kit walls for the inner-wall rule (part 4, built). House B itself is unchanged.
+- **Checked in Play:** four camera turns with no flicker, stairs up at 210 and down at 140, notches 125 cm wide, inner walls per room. GPU 3.37 → 3.07 ms; game thread +1.3 ms inside, 0.07 ms outside. 8 of 10 captures. [SEE_THROUGH.md](SEE_THROUGH.md)
+
+## 14 December 2026, 22:30 · Unreal Assistant · The Hornet: import, look, get in, drive, fire
+
+- **New in `/Game/Shamble/Vehicles/Empire/Hornet`:**
+  - `SK_Hornet` (LOD0, plus LOD1 to LOD3 as custom levels; 305 × 101 × 306 cm; axle 63.15; muzzle kept; switches at 0.672, 0.336 and 0.134 from Astra's bands);
+  - four maps at 2048;
+  - `M_Hornet` (lit, with the vision fade) and `MI_Hornet_Empire` (#993486);
+  - `BP_Hornet` and `ABP_Hornet`.
+- **Looks to decide:** five captures. Plum on screen #8E3E81. Stencil 2 inks twice as much as 4. 2048 and 1024 look the same at the game camera. Halftone and glints are barely visible. Stencil 2 and 2048 are in use.
+- **Driving:** E in and out; W/S/A/D, measured at exactly 12 m/s, 7, 14 and 2.5 m/s², 4 m/s reverse, 140°/s. Climbs the 15 cm curb, stops at the 55 cm step. Doesn't fit the kit's doorways (245 cm, Hornet 275 to 306 cm). The camera follows the hidden soldier. The keys are read by the Hornet, not `IMC_Default`.
+- **Animation and gun:**
+  - Bone axes found and written down. The lean spring reaches −12° and +27.5°.
+  - The gun's limits match Astra's marker table.
+  - Pellets: 8 × 12 at 5 m, none at 25 m. Slug: 120 at 35 m, with a 30° kick, a 6 cm slide, −3 m/s and the weak moment.
+  - About 0.5 ms a frame.
+- **Also changed:** `BPC_Vision` got `EyeSource` (cone from the gun while riding) and `VehicleTag` (vehicles block sight). Seven test actors in `Targets/Hornet`. LEVEL_DESIGN_01.md now lists the vision and Hornet test actors and `PPV_Vision`.
+- **Not changed:** the camera, comic look, lighting, project settings, the rifle, the vision rule's cone, lines and fade, the kit, the soldier's Blueprint. 12 of 12 captures. At 22:15 the editor's own Save stored 18 packages mid-work. [HORNET.md](HORNET.md)
+
+## 14 December 2026, 21:05 · Unreal Assistant · The vision shade is off by default, key B
+
+- **Mustafa's decision:** the shade (the darker ground he cannot see) is a debugging view, and the game runs with it off. `bShadeOn` in `BPC_Vision` now defaults to off.
+- **Key B** switches it in Play (`ShadeKey`). V still switches the debug view, independently.
+- **Off costs nothing:** the component also switches the volume `PPV_Vision` off. It finds the volume by the tag `VisionShade` (`ShadeVolumeTag`). `PPV_Vision` is saved off and tagged.
+- **Checked in Play:** off at start, 0.010 ms a frame, and the GPU dump shows no shade pass. B: on, 2.36 ms, pass present. B again: off.
+- **Saved:** `BPC_Vision`, `BP_ThirdPersonCharacter` (its `Vision` component took the new defaults), and `PPV_Vision`. No capture used. [VISION.md](VISION.md#5-part-2-the-shade)
+
+## 14 December 2026, 20:55 · Unreal Assistant · The vision rule: you only see the enemies your soldier sees
+
+- **New** `BPC_Vision` in `/Game/Shamble/Core/Vision`, on `BP_ThirdPersonCharacter` as `Vision`. It applies the rule:
+  - eyes 165 cm above his feet;
+  - a 190° cone;
+  - a free line to an enemy's head or chest;
+  - `HeightCounts` off by default, so the floor, roof or ledge either of you stands on doesn't hide;
+  - a 0.1 s fade.
+  
+  Every number is a variable. Press V in Play for the debug view. The dummies count as enemies.
+- **Tested** with six cases (dummies in `Lvl_Design_01` → `Targets/Vision`). Corner: he appears when the eye line clears the corner (x = 5863). Window and waist-high wall: shown. Roof: shown off, hidden on from under 21 m. Balcony: shown. Behind the back: hidden past 95°.
+- **Part 2:** the shade. A fan of eye-height traces (one per degree) feeds `RT_VisionRays`; `M_PP_VisionShade` in the new volume `PPV_Vision` darkens the unseen ground and lower walls by `ShadeStrength` 0.3. It runs after tonemapping, as a flat multiply; the comic look is untouched.
+- **Cost a frame:** rule 0.065 ms with 3 dummies, 0.48 ms with 30. Shade 2.2 ms at 1°, 1.1 ms at 2°.
+- **Also changed:** `M_TargetDummy` to Masked, for the dissolve.
+- **Not changed:** the camera, the comic look, lighting, project settings, the rifle, the kit, the decals. 9 of 10 captures used. [VISION.md](VISION.md)
+
+## 14 December 2026, 20:10 · Astra · Brick variety
+
+- Added `BP_RaisedBricks` and `SM_Kit_Brick_Raised_A`, `SM_Kit_Brick_Raised_B`, `SM_Kit_Brick_Raised_C`, `SM_Kit_Brick_Raised_D` in `/Game/Shamble/Proofs/Brick/Variety`. Meshes use M_Kit_Quarter, Nanite off and no collision. Four static instance groups inherit wall slot 0, Custom Depth off, Cast Shadow on, NoCollision. Amount 8, Depth 3 cm, Seed 17.
+- Added `Marks/T_Kit_Quarter_Clean` with the original atlas settings and `MI_Kit_Quarter_Clean` with just Atlas swapped. Added `T_Kit_BrickMarks` (1024², sRGB, BC7, Never Stream on), `M_Kit_BrickMarks` (translucent deferred decal) and `MI_Kit_Mark_01`, `MI_Kit_Mark_02`, `MI_Kit_Mark_03`, `MI_Kit_Mark_04`, `MI_Kit_Mark_05`, `MI_Kit_Mark_06`, `MI_Kit_Mark_07`, `MI_Kit_Mark_08` with separate AtlasRect values, Mirror 0.
+- No existing assets, levels, project settings or comic materials changed. The Play comparisons used a separate copy. [Placement, decals and 16° turn](Placement_Guides/Bricks.html)
+
+## 14 December 2026, 19:33 · Astra · Townhouse leaf knots
+
+- Reimported `SM_Fol_Moss_Swag`, `SM_Fol_Moss_Cornice`, `SM_Fol_Moss_Cascade`, `SM_Fol_Moss_Sill`, `SM_Fol_Moss_Corner`, `SM_Fol_Ivy` in /Game/Shamble/Level-Kit/Foliage/Meshes.
+- Replaced the solid starts and curtain pads with overlapping leaves. Preserved the trails, wind weights on them, material slots and collision. No settings switched, no actor or level saved. [Foliage guide](FOLIAGE.md#place-a-leaf-knot)
+
+## 14 December 2026, 19:03 · Astra · Vine starts and adjustable leaf edges
+
+- Added `SM_Fol_Moss_Swag_A` and `SM_Fol_Moss_Swag_B` in `/Game/Shamble/Proofs/Foliage` with one `MI_Fol_VinedMoss` slot, Nanite off and no collision. Added matching static actors to `Lvl_Design_01` → `Shelf` with shadow casting and custom depth on, stencil 3 and NoCollision.
+- Added `M_Fol_Edge`, `MI_Fol_Ivy`, `MI_Fol_Moss`, `MI_Fol_VinedMoss`, `MI_Fol_Leaf` and `MI_Fol_MossClump` under `Level-Kit/Foliage/Materials`. Defaults 1.30 cm, #383D24, strength 1. Added `T_Kit_Ivy_Edge` and `T_Kit_VinedMoss_Edge` under Textures with Do Scale Mips for Alpha Coverage off, all other texture settings inherited.
+- Changed slot 0 on `SM_Fol_Ivy`, `SM_Fol_Moss`, `SM_Fol_Moss_Cascade`, `SM_Fol_Moss_Corner`, `SM_Fol_Moss_Cornice`, `SM_Fol_Moss_Sill`, `SM_Fol_Moss_Swag`, both proofs, `SM_Fol_Leaf_01`–`16` and `SM_Fol_MossClump_01`–`11` to their family instances. Kept both old materials.
+- In `Lvl_Design_01` switched Render CustomDepth Pass on and stencil 0 → 3 for `SM_Fol_Ivy2`, `SM_Fol_Moss_Swag2`, `SM_Fol_Moss_Sill2` and `SM_Fol_Moss_Cascade2`. Added [FOLIAGE.md](FOLIAGE.md) and its README link. No project settings changed.
+
+## 14 December 2026, 18:04 · Astra · Townhouse brick fidelity proof
+
+- Added `T_Kit_Quarter_BrickA` and `T_Kit_Quarter_BrickB` in `/Game/Shamble/Proofs/Brick`. Both duplicate `T_Kit_Quarter` settings exactly, including 8192², sRGB on, default compression, Compress Without Alpha on, Never Stream off, World LOD group, bias 0 and group mips.
+- Added `MI_Kit_Quarter_BrickA` and `MI_Kit_Quarter_BrickB` in the same folder. Both inherit `M_Kit_Quarter` and override only `Atlas` with the matching A or B texture. A uses full mortar shading. B halves the added shading.
+- Proofs only. No settings switched on existing assets or in the project. No levels, actors, decals or kit files saved. [Gameplay comparison and slot 0 instructions](file:///D:/ChetGTP/outputs/Environment/Brick_Proof/Fidelity/Review.html)
+
+## 14 December 2026, 17:39 · Astra · Straight sliding balconies
+
+- Added `Sliding/BP_Kit_BalconySliding` and `Sliding/BP_Kit_BalconySliding_Plaster` under `/Game/Shamble/Level-Kit/Structures/Townhouse`. Both sides visible, independently editable from 0 to 100%, default 50%, travel 72 cm.
+- Both Blueprints use a static root, wall, railing and track, movable leaves, shadows on and custom depth on with stencil 4. Wall and railing use BlockAll. Track and leaves use NoCollision.
+- Added `Meshes/SM_Kit_Balcony_SlideTrack` (collision generation off, zero hulls) and `Meshes/SM_Kit_Balcony_SlideRailing` (collision import on, one convex hull per UCX, four total). Both use scene conversion, imported normals and tangents, existing materials, UV0 and UV1. Combine meshes, new materials, textures, animations, lightmap UV generation and Nanite off.
+- Added [Mustafa’s placement guides](Placement_Guides/index.html) and [balcony instructions](Placement_Guides/Sliding.html). Linked from README. No existing Content, maps or project settings changed.
+
+## 14 December 2026, 16:04 · Mansard Proof A applied
+
+- Reimported and saved `T_Kit_QuarterRoof` from the 4096² sRGB kit source. Proof A keeps the original green `#75988A`.
+- Verified all 12 roof meshes and the 25 roof placements on the shelf and both houses in a copy of the saved level, including Play. Only the texture package changed under Content.
+- See [Mansard rollout](LEVEL_DESIGN_01.md#mansard-rollout) for the import check and captures.
+
 ## 14 December 2026, 14:47: Astra's two roof paint proofs under the comic look
 
 - **New** in `/Game/Shamble/Proofs/Roof`: `T_Kit_QuarterRoof_ProofA` and `_ProofB` (Astra's files, 4096, every setting of `T_Kit_QuarterRoof`) and `MI_Kit_QuarterRoof_ProofA` and `_ProofB` (parent `M_Kit_QuarterRoof`, only `Atlas` overridden). Astra's original `T_Kit_QuarterRoof.png` is the file imported last night (same time and MD5).

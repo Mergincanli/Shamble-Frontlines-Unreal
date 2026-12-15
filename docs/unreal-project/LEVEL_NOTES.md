@@ -10,7 +10,7 @@ Units are centimetres unless a line says metres. "Turn" is the middle-mouse turn
 | The level's actors | `Content/__ExternalActors__/Shamble/Maps/Lvl_ThirdPerson/` (119 files) | all **14 Dec 2026 00:33** |
 | The level file | `Content/Shamble/Maps/Lvl_ThirdPerson.umap` | **14 Dec 2026 00:43** |
 | Quarter kit meshes | `Content/Shamble/Level-Kit/`: `Structures/Townhouse/Meshes` (52 `SM_Kit_`), `Rubble/Meshes` (1), `Foliage/Meshes` (34 `SM_Fol_`) | Townhouse: 8 at **14 Dec 2026 00:42** (unchanged), 44 at **14 Dec 2026 01:00** (4 reimported, 40 new). Rubble: **14 Dec 2026 00:42**. Foliage: all 34 at **14 Dec 2026 01:00** (reimported) |
-| Kit textures | `Structures/Townhouse/Textures` (2), `Foliage/Textures` (2) | `T_Kit_Quarter` and `T_Kit_VinedMoss` **14 Dec 2026 00:42**; `T_Kit_QuarterRoof` (new) and `T_Kit_Ivy` (reimported, now 4096 wide) **14 Dec 2026 01:00** |
+| Kit textures | `Structures/Townhouse/Textures` (2), `Foliage/Textures` (2) | `T_Kit_Quarter` and `T_Kit_VinedMoss` **14 Dec 2026 00:42**; `T_Kit_Ivy` (4096 wide) **14 Dec 2026 01:00**, `T_Kit_QuarterRoof` ([Proof A applied](LEVEL_DESIGN_01.md#mansard-rollout)) **14 Dec 2026 16:04** |
 | Foliage Types | `Content/Shamble/Level-Kit/Foliage/Types/` (27 files) | all **14 Dec 2026 00:32** |
 | `DA_ShambleCamera` | `Content/Shamble/Core/Camera/DA_ShambleCamera.uasset` | **14 Dec 2026 00:42** |
 | `MI_PP_ComicLook` | `Content/Shamble/Core/PostProcess/MI_PP_ComicLook.uasset` | **14 Dec 2026 00:31** |

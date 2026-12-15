@@ -7,11 +7,11 @@
 - Many 1880–1910 townhouse styles had ceilings well above 3.5 m. Where a style needs it, add a taller storey variant rather than squashing it.
 
 ## Rules for building pieces
-- Walls are built one storey at a time and are solid, with painted inside faces. The game cuts open the storey the player stands on: per the Shamble brief, 15% of that storey stays and the rest goes see-through, with a thin line as the sign of the cut.
+- Walls are built one storey at a time and are solid, with painted inside faces. Inside a house the game cuts the near walls down (decided and built 14 December): his floor's outer walls that face the camera drop to 30 cm above the ground-floor sill, the floors above and the roof hide, and a 250 cm circle opens the rest. No transparency. For this, every piece of a house is attached to the house with its Storey tag, as the Quarter kit's layout already does. See `unreal-project/SEE_THROUGH.md`.
 - Doors and windows are real openings you can walk, see and shoot through. Closed doors and shutters are optional separate pieces.
 - Damage stages (intact, damaged, ruin) are swap-in variants of the same pieces on the same grid.
 - Frames, sills and ledges are modelled as geometry where the ink outlines need to pick them up.
-- Plinth: a base band of real geometry along the foot of the wall. The bricks stay flat and painted: no ledge between floors, no raised bricks, no normal map (decided 14 December, Q24).
+- Plinth: a base band of real geometry along the foot of the wall (decided 14 December, Q24). The wall bricks stay painted, with no ledge between floors and no normal map. Since that evening two options per wall: the mortar look (today's flat one, half or full) and raised bricks, separate pieces placed by `BP_RaisedBricks` with no ink line (proofs in `/Game/Shamble/Proofs/Brick`).
 
 ## Triangle budgets (starting points)
 | Piece | Budget |
@@ -19,13 +19,13 @@
 | Plain wall, pillar, floor slab | under 500 |
 | Window wall, door wall, ruined wall | under 3,000 |
 | Rubble pile | under 1,500 |
-| Vine overlay (solid moss lumps; cards only for single leaves and stems) | under 2,000 |
+| Vine overlay (leaf knots and leaf cards on stem strips) | under 2,000 |
 | Moss clump, single leaf (card) | under 300 |
 
 ## Collision, materials, textures
 - Kit pieces: simple boxes named `UCX_<MeshName>_00` and up, with at most two material slots, shared across the kit.
-- Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: #383D24, about 1.3 cm wide (about 1.5 px at the game camera). The engine draws no ink on foliage. Settled 13 December, see `LOOK.md`.
-- Foliage: no collision. Single leaves and stems are alpha-cut cards. Ground moss is built from upright leafy cards. The moss lumps on the vine overlays are solid: there, flat cards wider than about 25 cm read as crumpled paper from the game camera (found 13 December).
+- Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: #383D24, about 1.3 cm wide (about 1.5 px at the game camera). The engine draws no ink on foliage. Settled 13 December, see `LOOK.md`. Since 14 December the edge is a material setting per foliage family (`M_Fol_Edge`), with these values as defaults.
+- Foliage: no collision. Single leaves and stems are alpha-cut cards. Ground moss is built from upright leafy cards. The vines start from knots of overlapping leaves (14 December), which replaced the solid moss lumps of 13 December. Flat cards wider than about 25 cm read as crumpled paper from the game camera (found 13 December).
 - Atlases: about 5 px per cm, at least 16 px of padding between elements, real transparent alpha with colour dilated into the clear areas.
 
 ## Ruins and breaks
@@ -48,15 +48,15 @@ Decided 13 December 2026.
 
 ## Townhouse Quarter kit (done)
 - Location: `D:\ChetGTP\outputs\Quarter_UE` (`Audit.html`, the `.blend`, an FBX folder, a Textures folder).
-- 43 assets passed the audit. The original 16 meshes went from 66,260 to 9,578 triangles. That pass turned the vines into leaf cards on stem strips. On 13 December the five vine overlays were rebuilt with solid lumps (673 to 1,420 triangles each), see `Foliage_Audit.html` in the same folder. The foliage look was settled that evening (`LOOK.md`), and Astra applies it to the kit.
+- 43 assets passed the audit. The original 16 meshes went from 66,260 to 9,578 triangles. That pass turned the vines into leaf cards on stem strips. On 13 December the five vine overlays were rebuilt with solid lumps (673 to 1,420 triangles each), see `Foliage_Audit.html` in the same folder. The foliage look was settled that evening (`LOOK.md`), and Astra applies it to the kit. On 14 December their solid starts became leaf knots.
 - Textures: `T_Kit_Quarter` (8192 × 8192, one opaque slot, baked unique panels), `T_Kit_Ivy` and `T_Kit_VinedMoss` (2048 × 2048, real alpha).
 - Open variants (brick and plaster), reworked on 13 December: `SM_Kit_Wall_WindowOpen`, 1,032 triangles with a 128 × 160 cm opening, shutters and sill sticking out 22 cm like the first window. `SM_Kit_Wall_DoorOpen`, 1,336 triangles with a 140 × 250 cm opening, square pillars and a curved top with a wedge stone. `SM_Kit_Wall_DoorOpen_Columns` is the same doorway with round columns (2,672 triangles), kept as an extra. Collision boxes are unchanged since the first version.
-- Known limits: every brick wall is the same painting (hence per-instance variation and mirroring), and baked details can look flat at grazing angles.
+- Known limits: every brick wall is the same painting (hence per-instance variation and mirroring), and baked details can look flat at grazing angles. Variety proofs of 14 December: half and full mortar, a clean atlas, mark decals and raised bricks (`STATE.md`).
 - Memory: the 8K atlas is about 45 MB compressed without alpha, versus about 90 MB with it.
 
 ## Townhouse Quarter: roofs, cut corner, balconies, pillars, shutters (14 December 2026)
 
-Made by Astra in three stages (grey blockout and fit test, final shapes with a paint proof, paint and export). 40 pieces, all inside the triangle limits. Not imported into Unreal yet.
+Made by Astra in three stages (grey blockout and fit test, final shapes with a paint proof, paint and export). 40 pieces, all inside the triangle limits. In Unreal since 14 December, 01:20.
 
 - **Where:** FBX files in `Quarter_UE\FBX`, the new texture `T_Kit_QuarterRoof` (4096) in `Quarter_UE\Textures`, the audit in `Audit_Roof.html`.
 - **How to place them:** `Quarter_UE\PLACEMENT.md` has the pivots, offsets and import settings. `Quarter_UE\Recipes\HouseA.json` and `HouseB.json` list every piece of two test houses with position and rotation in Unreal coordinates.
@@ -70,6 +70,7 @@ Made by Astra in three stages (grey blockout and fit test, final shapes with a p
 | Cut corner | `SM_Kit_Wall_CutCorner` (plain), `_CutCorner_DoorOpen` (corner entrance), `_CutCorner_BalconyOpen`, `_BalconyClosed`, `_BalconyBare` (brick and plaster), `SM_Kit_FloorSlab_Cut` |
 | Mansard roof, 250 cm | `SM_Kit_Roof_Straight`, `_Dormer`, `_Outer`, `_OuterDormer`, `_CutCorner`, `_Inner`, `_ValleyWest`, `_ValleySouth`, `_NarrowEnd`, `_NarrowMid`, `_Flat`, `_Chimney` |
 | Loose parts | `SM_Kit_Shutter_Window`, `SM_Kit_Shutter_Balcony` (pivot on the hinge, no collision), `SM_Kit_Balcony_Railing` (with collision) |
+| Sliding balconies (14 December, 17:39) | `BP_Kit_BalconySliding` and `_Plaster` (Blueprints in `Townhouse/Sliding`: both leaves slide from 0 to 100%, travel 72 cm), with `SM_Kit_Balcony_SlideTrack` and `SM_Kit_Balcony_SlideRailing` |
 
 Rules that came out of this work:
 
