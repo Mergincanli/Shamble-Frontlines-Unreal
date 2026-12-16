@@ -13,6 +13,8 @@ Written 13 and 14 December 2026 by the Unreal Assistant (Claude). This covers ho
 
 **Rule: compare these dates with the files first. Look again only at what changed, then update the date here.**
 
+16 December 2026, 11:20: `BP_Weapon_AMK9` and `BP_ThirdPersonCharacter` were saved again for the rifle's sounds, ammo and reload ([WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md)). Nothing in this file changed with it: the mesh, the socket, the hand and the stances are as described.
+
 ## What came from the source
 
 A rigid static mesh in four detail levels and two textures, with a handoff note. No Blueprint, no skeleton, no sockets, no collision. Everything below was built in the project.

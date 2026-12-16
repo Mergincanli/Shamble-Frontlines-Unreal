@@ -131,7 +131,7 @@ Read [HOW_TO_MEASURE.md](HOW_TO_MEASURE.md) before any Play check; it has the pi
 7. **The balcony shot was fired at the shelf piece, not at a house.** The houses' open balconies are on storeys 2 and 3.
 8. **Done 14 Dec 2026, 14:20.** ~~The folder move has not been checked across an editor restart.~~ The editor was restarted at 13:45. Both levels then loaded from disk with no missing mesh, material or texture and no redirector under `/Game`. In Play the soldier holds the rifle and one shot takes the 8 m dummy from 100 to 50. Still Mustafa's: the check-in to Lore, then deleting the backup folder.
 9. **`LEVEL_NOTES.md`'s foliage readings predate the reimport** of the 34 foliage meshes. `Lvl_ThirdPerson` was not opened since.
-10. **The rifle's later steps** (ammo, spread, muzzle flash, sound word, moving bolt): the list at the end of WEAPON_FIRE_BLUEPRINTS.md.
+10. **The rifle's later steps** (spread, muzzle flash, sound word, moving bolt): the list at the end of WEAPON_FIRE_BLUEPRINTS.md. Ammo and the reload were done on 16 December 2026 (WEAPON_AMK9_SOUND.md).
 
 ## Easy to get wrong
 
@@ -155,6 +155,8 @@ Read [HOW_TO_MEASURE.md](HOW_TO_MEASURE.md) before any Play check; it has the pi
 | The camera's numbers and build | [CAMERA_BUILD.md](CAMERA_BUILD.md) |
 | The rifle: import, socket, stances | [WEAPON_AMK9.md](WEAPON_AMK9.md) |
 | The rifle: every graph, node by node | [WEAPON_FIRE_BLUEPRINTS.md](WEAPON_FIRE_BLUEPRINTS.md) |
+| The rifle: sounds, ammo, the reload clock, the listener | [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md) |
+| Map 01: the blockout, its build script, walks and gaps | [MAP01.md](MAP01.md) |
 | The Blueprints as a map, for Mustafa | [BLUEPRINTS_FOR_MUSTAFA.md](BLUEPRINTS_FOR_MUSTAFA.md) |
 | How to capture and measure in Play | [HOW_TO_MEASURE.md](HOW_TO_MEASURE.md) |
 | Why foliage popped and how it was proven | [FOLIAGE_POPPING.md](FOLIAGE_POPPING.md) |

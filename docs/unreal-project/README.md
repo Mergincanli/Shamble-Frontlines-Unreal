@@ -34,6 +34,59 @@ Read in this order. Stop as soon as you have what you need.
     - every value and where to change it (the `SeeThrough` actor, also during Play);
     - how the near walls, rooms and inner walls are picked;
     - the tests, the cost, and what is still open.
+15. **[MENU.md](MENU.md)**: the placeholder in-game menu (Escape or P) and Graphics Quality. It covers:
+    - what each level does, and every line of `Config/DefaultScalability.ini`;
+    - how the menu blocks input, and how the editor gets its own quality back after Play;
+    - the checks done, what waits for a restart, and how to add a setting.
+16. **[LEAPER.md](LEAPER.md)**: the Soviets' four-legged walker, in three parts. Part 1 (15 December 2026) covers:
+    - the FBX export from Blender, and the import with its checks;
+    - the textures, the material and the level switches;
+    - where it stands in the Gym, and the pictures.
+
+    Part 2 (16 December 2026) covers:
+    - the leg solve (`CR_Leaper` in `ABP_Leaper`), the hinge axes, and the proof against Astra's Rig.json;
+    - `BP_Leaper`: the seat (E), the keys, vision, collision, the debug view (L);
+    - the procedural walk, the test lane north of House A, and the measurements (slide, blade gap, cost).
+17. **[WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md)**: the AMK-9's sounds, ammo and its round-by-round reload (16 December 2026). It covers:
+    - the waves, the two MetaSounds, the mix, the indoor Audio Volumes, and the listener on the soldier;
+    - the reload clock (`BPC_HandlingClock`), its event table and how to change it in `DA_AMK9_Handling`;
+    - how the next weapon gets its own events, the Play checks, Mustafa's listening checklist, and what's open.
+18. **[MAP01.md](MAP01.md)**: Map 01's blockout in `Lvl_Map01_Blockout` (16 December 2026). It covers:
+    - what was built from `Claude outputs/Map01/Map01_Layout.json`, folder by folder, and the materials;
+    - `BP_HarvesterSpot`, the team starts and `BP_StartTagGameMode`, and why the camera's turn was left alone;
+    - the build script and how to rebuild at another scale, the measured walks and gaps, the water and ramp checks, and what's open.
+
+## map01/
+
+Pictures for MAP01.md, 16 December 2026, in `Lvl_Map01_Blockout`.
+
+- **map01_top_down.jpg**: the whole map from straight above, orthographic, 395 m across, X up like the sketch.
+- **map01_base_C.jpg**, **map01_ramp_foot_centre_C.jpg**, **map01_hill_C_top.jpg**, **map01_centre.jpg**: the default game camera (turn −64) with the soldier at base C, at the foot of centre ramp C, on Hill C and on the centre.
+
+## leaper/
+
+Pictures for LEAPER.md, at the default game camera. Part 1, 15 December 2026:
+
+- **leaper_front_conscript_hornet.jpg**: the Leaper from the front, with the conscript, the Hornet and the 5 m dummy.
+- **leaper_side_conscript_hornet.jpg**: the Leaper's left side, with the conscript and the Hornet.
+- **leaper_lod0_to_lod3.jpg**: LOD0 to LOD3 forced, side by side, with their triangle counts.
+
+Part 2, 16 December 2026, in the test lane, the soldier driving:
+
+- **leaper_p2_ledge_1m.jpg**: front feet on the 1 m ledge, the hull pitched 13.75°.
+- **leaper_p2_slope_20deg.jpg**: rear feet on the ledge top, front feet on the 20° slope.
+- **leaper_p2_rubble.jpg**: walking over the rubble.
+- **leaper_p2_debug_view.jpg**: the debug view (L) on the rubble, mid-step.
+- **leaper_p2_stopped_at_130cm.jpg**: stopped in front of the 130 cm block.
+- **leaper_p2_vision_from_cabin.jpg**: the driver's vision from the cabin (the vision debug view).
+
+## prompts/
+
+Task prompts, saved word for word before the work starts: Astra's (`*_astra_*.md`) and the Unreal Assistant's (`*_unreal-assistant_*.md`).
+
+- **2026-12-15_unreal-assistant_leaper.md**: the Leaper, all three parts.
+- **2026-12-16_unreal-assistant_amk9-sound.md**: the AMK-9's sounds, ammo and reload.
+- **2026-12-16_unreal-assistant_map01-blockout.md**: the blockout of Map 01.
 
 ## see_through/
 
@@ -74,6 +127,7 @@ Pictures for WEAPON_FIRE_BLUEPRINTS.md.
 - **shot_through_window.jpg**: a shot from the street through the open ground-floor window at the dummy behind it.
 - **stance_carry_and_aim.jpg**: the soldier idle from the front and from behind, walking, and aiming with right mouse held.
 - **aim_line_dummy_open.jpg**, **aim_line_wall.jpg**, **aim_line_floor_beside_dummy.jpg**, **aim_line_hornet.jpg** (15 December 2026): the aim line from the default camera. It ends on a dummy, on House A's front wall, and 30 m past a dummy when aiming at the floor beside it; and it comes from the Hornet's gun.
+- **amk9_ammo_readout.jpg** (16 December 2026, for WEAPON_AMK9_SOUND.md): the temporary "4 / 5" readout at the bottom right after one shot.
 
 ## level_design_01/
 
@@ -150,6 +204,26 @@ Described in HOW_TO_MEASURE.md.
   - `aimline.dsl`, `rifle_shotline.dsl`, `hornet_shotline.dsl` and `soldier.dsl`: the graphs as written.
   - `make_assets.py` and `apply.py`: making the assets and applying the graphs.
   - `play_aimline.py`, `play_aimline2.py` and `play_fade.py`: the Play checks, with their result files.
+- **leaper_1215/**: from the Leaper, 15 and 16 December 2026 (LEAPER.md).
+  - `export_fbx.py`: the Blender export (run on a copy, never saving it), and its `export_report.json`.
+  - `import_leaper.py`, `check_leaper.py`, `import_textures.py`, `make_material.py`: the import, the checks, the textures and the material.
+  - `play_look.py`: the captures and the screen size at the default camera, with `look_results.json` and `look_results_lods2.json`.
+  - Part 2, the legs and the walk:
+    - `make_cr_leaper.py`: builds `CR_Leaper` (the leg solve).
+    - `make_bp_leaper.py`, then `fix_bp_leaper.py`: `BP_Leaper`'s parts, variables and defaults.
+    - `BP_Leaper.dsl` and `ABP_Leaper.dsl`: the graphs as written.
+    - `build_lane.py`: the test lane, and `Leaper_Test` as a `BP_Leaper`.
+    - `solve_check.py`, `read_proof_frames.py` (with `proof_frames.json`), `play_proof.py` (with `proof_results.json`): the proof against Rig.json.
+    - `gait_check.py`: how far a planted foot can travel before a leg limit.
+    - `play_walk.py` (with `walk_results.json` and `walk_results_lane500.json`): the slides.
+    - `play_seat.py` (with `seat_results.json`): the seat, collision and sight.
+    - `gap_check.py`: the blade-to-leg gap.
+    - `play_cost.py` (with `cost_results.json`): the cost.
+    - `play_captures.py` and `play_captures_debug.py`: the pictures.
+- **menu_1215/**: from the in-game menu, 15 December 2026 (MENU.md).
+  - `make_assets.py`: the fresh reload, `IA_Menu`, the keys in `IMC_Default` and the layout of `WBP_GameMenu`.
+  - `make_vars.py`: the variables and the `OnKeyDown` override.
+  - `play_menu.py` and `play_menu.json`: the Play check of the menu (no captures).
 - **gym_1215/**: from putting the Gym in order, 15 December 2026 (LEVEL_DESIGN_01.md, "The Gym layout").
   - `inventory.py`: every asset against Astra's sources and the level.
   - `museum.py`: the museum rows, labels and signs.
@@ -162,4 +236,14 @@ Described in HOW_TO_MEASURE.md.
   - The Play checks: `play_before.py`, `play_after.py`, `play_after2.py` and `play_spots.py`.
   - B031's collision: `bug3.py`.
   - Their result files. They write to `Saved/SeeThrough_1215/`.
+- **map01_1216/**: from the Map 01 blockout, 16 December 2026 (MAP01.md).
+  - `build_map01.py`: builds the whole blockout from the layout JSON (`SCALE` and heights as inputs).
+  - `make_level.py` and `look_actors.t3d`: the one-time steps that made the level, and the look actors copied from `Lvl_Design_01`.
+  - `make_spot.py`, `BP_HarvesterSpot.dsl` and `BP_StartTagGameMode.dsl`: the spot Blueprint, its enums and the game mode.
+  - `routes.py` and `routes.json`: the routes from start C and their narrowest gaps, worked out from the JSON.
+  - `play_checks.py` (parts `walks`, `water`, `ramps`) with `play_walks.json`, `play_water.json` and `play_ramps.json`; `captures.py` for the five pictures.
+- **amk9sound_1216/**: from the AMK-9's sounds, ammo and reload, 16 December 2026 (WEAPON_AMK9_SOUND.md).
+  - `BP_Weapon_AMK9.dsl`, `BPC_HandlingClock.dsl`, `BPC_AudioListener.dsl`, `WBP_AmmoReadout.dsl` and `soldier_reload.dsl`: the graphs as written.
+  - Making the assets: `make_mix.py` (import and mix), `make_metasounds.py` (the two MetaSounds), `make_parts.py` (the data asset, the clock, the listener, the readout, `IA_Reload`), `rifle_parts.py` (the rifle's components and variables) and `place_volumes.py` (the two Audio Volumes).
+  - The Play checks: `play_sound.py` (the event logs, the Fill order, fire and the Hornet during a reload, the listener, House B), `play_voices.py` (voices, cost, the cut) and `play_bolt.py` (the bolt after a shot, R when full), with their result files.
 - **weapon_dsl/**: the graphs of the rifle, the dummy, the soldier and the rifle animation as text, read back from the assets after the folder move. Also `carry_solve.py` and `carry_run.py`, which turn "where the rifle should be" into the Carry Stance values. Described in WEAPON_AMK9.md.
