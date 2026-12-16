@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 15 December 2026, 13:30.
+Last updated: 16 December 2026, 12:45.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -12,6 +12,110 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - Numbers and colours are starting points that Mustafa tunes.
 
 ## Open
+
+New on 16 December 2026 (Q37 to Q57), most urgent first. The work they come from is in `unreal-project/MAP01.md`, `LEAPER.md`, `WEAPON_AMK9_SOUND.md` and `MENU.md`.
+
+### Map 01 (before Mustafa dresses it)
+
+**Q37. Is Map 01's scale right?** Asked 16 December 2026.
+- **Background:** the blockout is built. From start C it is 20.4 s to the foot of the nearest centre ramp and 43.6 s to start A, at 6.3 m/s; the map is about 370 m across. A rebuild at another scale is one number in the script, but anything placed by hand won't move with it.
+- **The advisor's lean:** walk it before dressing it.
+- **Answer:** open.
+
+**Q38. How high are the centre and the hills?** Asked 16 December 2026.
+- **Background:** both 3.5 m (one storey), with ramps of 15°. A higher centre would command the bases more.
+- **Answer:** open.
+
+**Q39. Who owns the centre harvester spots?** Asked 16 December 2026.
+- **Background:** each base has a first spot (in the base) and a second (beside its exit). The three on the centre are tagged as each base's third, the one nearest it.
+- **Options:** as tagged; or all three open to every team.
+- **Answer:** open.
+
+**Q40. Which $ pad is the vehicle factory?** Asked 16 December 2026.
+- **Background:** the sketch has two $-like icons per base. The blockout takes the one nearest the base exit as the vehicle factory (the car) and the other as the refinery.
+- **Answer:** open.
+
+**Q41. What is the white square at the top arm's tip?** Asked 16 December 2026.
+- **Background:** the other two tips are gold, as cover. The blockout treats all three as cover blocks.
+- **Options:** cover like the others; a landmark or a special building.
+- **Answer:** open.
+
+**Q42. Which way does the camera face at the start?** Asked 16 December 2026.
+- **Background:** for the browser game it was decided (2 December) that each base sets the camera's starting turn so the team faces the centre. In Unreal the camera has one turn for every level (`TurnDeg` −64 in `DA_ShambleCamera`). From start C the centre shows about 60° off straight up; −3.6 would put it straight up, in every level.
+- **Options:** a starting turn per base or per level (a camera change); −3.6 for all levels; leave it.
+- **Answer:** open.
+
+### The Leaper (before Part 3 runs)
+
+**Q43. The gunner: seen in his seat, or hidden?** Asked 16 December 2026.
+- **Background:** Astra's review shows him sitting behind the shield. The Hornet hides its driver.
+- **Answer:** open.
+
+**Q44. The leap's controls and numbers?** Asked 16 December 2026.
+- **Background:** Part 3's starting points: hold Space to aim a landing circle at the cursor, 5 to 20 m away, release to leap; about 1 s in the air, 5 m high; cooldown 12 s; soldiers within 6 m knocked down for 2.5 s; the Leaper can't move for about 0.5 s after it lands.
+- **Answer:** open.
+
+**Q45. Leaper health, and the landing as its weak moment?** Asked 16 December 2026.
+- **Background:** neither is built. "That moment is its weak spot" (14 December) can mean extra damage while it lands, or only that it can't move.
+- **Answer:** open.
+
+**Q46. Leaper speed over rubble?** Asked 16 December 2026.
+- **Background:** at 6 m/s its feet slide up to 7 cm on rubble; at 5 m/s it is clean everywhere.
+- **Options:** keep 6 m/s; slow it on uneven ground; faster legs.
+- **Answer:** open.
+
+**Q47. A trace channel for shots?** Asked 16 December 2026.
+- **Background:** "the legs block shots only" needs a channel for shots, apart from sight. That is a project setting, and it matters for every weapon. Until then the legs block sight too.
+- **Answer:** open.
+
+**Q48. How high can the Leaper step?** Asked 16 December 2026.
+- **Background:** `MaxStepUpCm` is 110: a 1 m ledge lets it through, 1.1 m stops it.
+- **Answer:** open.
+
+**Q49. Re-import the Leaper so its root bone has scale 1?** Asked 16 December 2026.
+- **Background:** since the import the root has a scale of 100. It works; only things attached to its bones must allow for it. A re-import fixes it, as on the Hornet, but touches every Leaper asset.
+- **Answer:** open.
+
+### The AMK-9: sound and reload
+
+**Q50. What is AMK9-Shot-Short for?** Asked 16 December 2026.
+- **Background:** built as the shot inside buildings (the muzzle in an Audio Volume tagged Indoor). It could also be a second take for variety, or the shot heard from far away.
+- **Answer:** open.
+
+**Q51. How big is the magazine?** Asked 16 December 2026.
+- **Background:** 5, loaded one round at a time; 3.97 s from empty. The browser AMK held 1 round with a 3.5 s reload, and its rhythm was to be fixed with a small magazine, the active reload or both.
+- **Answer:** open.
+
+**Q52. How does the active reload work with round-by-round loading?** Asked 16 December 2026.
+- **Background:** decided for the browser game: tap R at the right moment; a perfect reload is faster, a miss is a normal reload, no jam. The rifle's reload clock can already change speed or skip to the bolt closing at any moment.
+- **Open:** where the sweet spot sits (the start, every round, the bolt closing) and what a perfect one does (the rest faster, or every missing round at once).
+- **The advisor's lean:** one window at the start; a perfect one makes the rest 1.5× faster.
+- **Answer:** open.
+
+**Q53. The bolt sounds after every shot?** Asked 16 December 2026.
+- **Background:** on now, with a switch (`BoltCycleSounds`): bolt open, the case, bolt closed within the 1.2 s between shots, like the Springfield in Medal of Honor. The closing sound runs on 0.24 s past the 1.2 s.
+- **Answer:** open.
+
+**Q54. Firing during a reload?** Asked 16 December 2026.
+- **Background:** now the round being pushed still goes in, the bolt closes, then he can fire.
+- **Options:** as built; or firing cancels the reload at once.
+- **Answer:** open.
+
+**Q55. How far do sounds carry, and whose room do you hear?** Asked 16 December 2026.
+- **Background:** shots carry to 250 m (most of the map), reloads to 30 m. Unreal puts the reverb of the room you stand in on everything you hear, so inside a house an enemy's shot in the street gets that room's reverb too. A reverb per shot is possible, as a later step.
+- **Answer:** open.
+
+### The menu and graphics quality
+
+**Q56. How should graphics quality lower the textures?** Asked 16 December 2026.
+- **Background:** the menu works, but the rule (4K to 2K below High, never under 2K) can't be a scalability setting.
+- **Options:** (a) a device profile the menu switches (no C++, a second config file); (b) C++; (c) per-texture limits, the same on every level.
+- **Answer:** open.
+
+**Q57. Detail-level caps in a shipped game?** Asked 16 December 2026.
+- **Background:** the menu caps the detail levels with `r.ForceLOD`, which exists in the editor and test builds but not in a shipped (Shipping) build.
+- **Options:** a minimum detail level per quality level on each mesh; or C++.
+- **Answer:** open.
 
 ### Look and readability
 
@@ -48,8 +152,9 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Open:** the default position (top centre and bigger; top right and smaller; below the soldier as an option; never top left, where the chat lives) and the size (full, or about 50% smaller).
 - **The voice chat's flags:** with up to 48 players headshots can come often, so keep the panels small and quick. Below the soldier, a panel hides the ground right in front of him, where enemies often are, so top right makes the better default.
 - **The advisor's flag:** the second panel shows the victim from another angle. It must follow the vision rule, or it can show enemies the shooter can't see.
+- **Answered in part, 15 December 2026, 13:40:** yes, the panels follow the vision rule. The advisor's approach: still pictures taken once on the shooter's own PC, where enemies he can't see are already hidden; small render targets used again and again; the comic look's exposure copied into the capture.
 - **Ideas not discussed yet:** a close cinematic angle instead of the game camera; the same system for other big moments (a Leaper landing, a multi-kill, a tech box steal); the victim sees his own version.
-- **Answer:** open.
+- **Answer:** open for the position and the size.
 
 **Q36. Which tool makes the sound effects?** Asked 15 December 2026.
 - **Background:** Astra hears audio and can judge and time sounds, but nothing shows it makes good effects itself. Nano Banana makes images only. Suno makes music, so it suits the soundtrack.

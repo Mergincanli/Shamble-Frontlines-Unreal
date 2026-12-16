@@ -34,6 +34,24 @@ This file is the map: what exists, how the parts talk to each other, how to watc
 | `BP_Weapon_AMK9`, `BP_Hornet` | | The rifle and the Hornet | changed on 15 Dec 2026: each answers `GetShotLine` from the values its own firing uses. Nothing in their firing changed |
 | `BP_ThirdPersonCharacter` | `/Game/Shamble/Core` | The soldier | changed on 15 Dec 2026: the old chest-height debug line is gone; Begin Play spawns his `AimLine` |
 | `BP_SeeThrough`, `MF_SeeThrough`, `MPC_SeeThrough` | `/Game/Shamble/Core/SeeThrough` | The see-through | changed on 15 Dec 2026, 00:45: the circle cuts only what is nearer the camera than he is; `CircleSkipsOuterWalls`; the functions **AimTrace**, **CircleCuts** and **CutZ**. [SEE_THROUGH.md](SEE_THROUGH.md#6-the-fixes-of-15-december-2026) |
+| `WBP_GameMenu` | `/Game/Shamble/UI/Menu` | The in-game menu (placeholder): Resume, Options (Graphics Quality), Main Menu. 15 Dec 2026, 14:30; [MENU.md](MENU.md) | new |
+| `IA_Menu` | `/Game/Shamble/Core/Input/Actions` | Escape and P (in `IMC_Default`) open and close the menu | new |
+| `BP_ThirdPersonPlayerController` | `/Game/Shamble/Core` | The player controller | changed on 15 Dec 2026, 14:30: **OpenMenu**, **CloseMenu**, the `IA_Menu` event, and the editor's own quality put back when Play-in-Editor stops |
+| `BP_ThirdPersonCharacter` | `/Game/Shamble/Core` | The soldier | changed on 15 Dec 2026, 14:30: variable `bMenuOpen`; while it is true he does not turn to the cursor |
+| `BP_Leaper` | `/Game/Shamble/Vehicles/Soviets/Leaper` | The Soviets' four-legged walker: get in and out with E, walk with W/S/A/D, L shows the feet. It decides where each foot goes and how the hull sits. 16 Dec 2026; [LEAPER.md](LEAPER.md#part-2--legs-and-walking) | new |
+| `ABP_Leaper` | `/Game/Shamble/Vehicles/Soviets/Leaper` | The Leaper's animation: puts the hull bone and the four foot markers where `BP_Leaper` says, then runs `CR_Leaper` | new |
+| `CR_Leaper` | `/Game/Shamble/Vehicles/Soviets/Leaper` | A Control Rig: bends each leg so its blade tip lands on its foot marker, within Astra's limits | new |
+| `BPC_HandlingClock` | `/Game/Shamble/Weapons` | The reload clock: plays a list of named events in time, at a speed that can change at any moment. Any weapon can use it. 16 Dec 2026; [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md) | new |
+| `PDA_WeaponHandling`, `DA_AMK9_Handling` | `/Game/Shamble/Weapons`, `.../Weapons/AMK9` | The kind of data asset that holds a weapon's magazine, reload and bolt numbers, and the AMK-9's own one | new |
+| `BPC_AudioListener` | `/Game/Shamble/Core/Audio` | On the soldier as `AudioListener`: the game is heard from his eyes, turned with the camera | new |
+| `WBP_AmmoReadout` | `/Game/Shamble/UI/HUD` | "4 / 5" at the bottom right, temporary | new |
+| `IA_Reload` | `/Game/Shamble/Core/Input/Actions` | R (in `IMC_Default`) | new |
+| `MS_AMK9_Shot`, `MS_AMK9_Handling` | `/Game/Shamble/Audio/Weapons/AMK9` | The two MetaSounds: the shot, and the bolt and reload pieces. Their mix assets are in `/Game/Shamble/Audio/Mix` | new |
+| `BP_Weapon_AMK9` | `/Game/Shamble/Weapons/AMK9` | The rifle | changed on 16 Dec 2026: ammo (5), the reload, the shot and bolt sounds, `OnReloadEvent`. Fire's eight boxes unchanged; box 9 added |
+| `BP_ThirdPersonCharacter` | `/Game/Shamble/Core` | The soldier | changed on 16 Dec 2026: the `AudioListener` component and the R event. Nothing else |
+| `BP_HarvesterSpot` | `/Game/Shamble/Core/HarvesterSpot` | A harvester spot on a map: a flat green pad with its name (A1, C3...), with `Team` and `Kind` for harvesters to find later. Nine stand in `Lvl_Map01_Blockout`. 16 Dec 2026; [MAP01.md](MAP01.md) | new |
+| `E_Team`, `E_HarvesterSpotKind` | `/Game/Shamble/Core`, `.../Core/HarvesterSpot` | Two lists of choices (enums): A, B, C and First, Second, Third | new |
+| `BP_StartTagGameMode` | `/Game/Shamble/Core` | The game mode of `Lvl_Map01_Blockout` only: like `BP_ThirdPersonGameMode`, but Play starts at the Player Start tagged `StartTag` (`TeamC`) | new |
 
 Not made by this chat, but the rifle depends on them:
 
@@ -177,6 +195,40 @@ Added 14 December 2026, 22:30. The full write-up, with the tests and costs, is [
 - **No tuning values:** the ABP has none of its own; all the numbers are on `BP_Hornet`.
 - **Which axis each bone turns about** was found in Play and is written in HORNET.md, "The bone axes". Don't change the axes; change the numbers in `BP_Hornet`.
 
+### The Leaper's legs, in plain words (`BP_Leaper`, `ABP_Leaper`, `CR_Leaper`)
+
+Added 16 December 2026. The full write-up, with the tests and numbers, is [LEAPER.md](LEAPER.md#part-2--legs-and-walking).
+
+Three assets share the work, each doing one job:
+
+- **`BP_Leaper` decides where each foot goes.** Every frame:
+  - **The body moves.** It slides the whole Leaper flat along the ground, at the speed W/S/A/D ask for (it speeds up and slows down smoothly).
+  - **Two feet step at a time,** diagonally: front-left with rear-right, then front-right with rear-left.
+    - A pair steps when its feet would end up too far from their spots under the hull.
+    - A foot in the air aims at where its spot will be when it lands, a little further on. It comes down on the ground a line trace finds there.
+    - **The other two feet stay exactly where they are in the world.** That is what keeps them from sliding.
+  - **It looks ahead of the front feet.** Anything taller than 110 cm (`MaxStepUpCm`), or a drop deeper than 150 cm, and it slows down and stops in front of it.
+  - **The hull follows the feet.** Its height is the average of the ground under them. Its tilt is the front feet against the back feet, and the left against the right, at most 15°.
+  - **It writes it down:** the four foot positions and the hull's lift, pitch and roll go into variables.
+- **`ABP_Leaper` passes them on.** It reads those variables and moves two kinds of bone to them:
+  - the `body` bone (the hull);
+  - the four `ik_foot` bones (invisible markers).
+- **`CR_Leaper` bends the legs.** For each leg it does what Astra's Blender rig does:
+  1. It turns the hip (`leg_XX_yaw`) left or right to face that leg's marker.
+  2. It bends the upper leg and the blade at their hinges until the blade's tip touches the marker. Like an elbow, each hinge bends about one axis only.
+  3. It never goes past Astra's limits: hip ±40°, upper leg 46° up / 38° down, blade 50° out / 10° in. If a marker is out of reach, the leg reaches as far as it can.
+
+**Try it:**
+1. Play, and walk the soldier to the Leaper.
+2. Press E to get in, and walk with W/S/A/D.
+3. Press L to see the feet: green planted, yellow in the air, red where they will land.
+4. Press E to get out.
+
+**Safe to change:**
+- Every number in `BP_Leaper`'s `Tuning` category: speed, turning, step time and height, bob, tilt, step-up limit.
+- `CR_Leaper`'s five limits.
+- **Leave alone:** the hinge axes and the order of the steps in the graphs. They are not tuning.
+
 ### BP_SeeThrough (the see-through, placed as `SeeThrough`)
 
 Added 14 December 2026, 23:40. The full write-up is [SEE_THROUGH.md](SEE_THROUGH.md).
@@ -222,6 +274,61 @@ Added 15 December 2026. The full write-up is [WEAPON_FIRE_BLUEPRINTS.md](WEAPON_
   - the Hornet, from its `muzzle` bone and the middle of its pellet fan.
 - **Good red dot:** **SetSegment**. Hover `A` and `B` to see where the line starts and ends.
 
+### The in-game menu (`WBP_GameMenu` and the player controller)
+
+- **Who owns it:** the player controller (`BP_ThirdPersonPlayerController`), so the menu works whether he walks or rides the Hornet. Its event **`IA_Menu`** (Escape or P) calls **OpenMenu** or **CloseMenu**.
+- **OpenMenu:**
+  - makes the menu once and puts it on screen;
+  - sets `bMenuOpen` on the controller and on the soldier, and lets go of aim and camera turn;
+  - switches the input mode to **UI Only**. That one node is why no click or key reaches the game while the menu is open.
+- **CloseMenu:** takes the menu away and sets the input mode back to **Game and UI**, as Begin Play does.
+- **In the widget:**
+  - each button's **On Clicked** calls one small event (**ShowOptions**, **ApplyQuality** with 0 to 3, **ShowMain**, and so on);
+  - **ApplyQuality** asks **Game User Settings** to set the overall level, apply it and save it;
+  - **OnKeyDown** closes the menu when the key is one of `IA_Menu`'s keys.
+- **Good red dots:** **OpenMenu** in the controller, and **ApplyQuality** in the widget. Hover `Level`.
+- What each level does, and the config file with the rules: [MENU.md](MENU.md).
+
+### The rifle's sounds, ammo and reload (`BP_Weapon_AMK9`, `BPC_HandlingClock`)
+
+Added 16 December 2026. The full write-up, with the event table and the tests, is [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md).
+
+- **The idea: one clock, and everything hangs on it.** The reload is not a row of Delay nodes. It is a list of named events with times:
+  - BoltOpen 0.00, Casing 0.67;
+  - Fill 1.44, then one every 0.45, each followed by RoundIn 0.16 later;
+  - BoltClose and Ready at the end.
+  
+  A component, `ReloadClock` (a `BPC_HandlingClock`), counts up and calls its event **OnClockEvent** as each time comes. Every sound starts from one of those events. Speed the clock up and the sounds come sooner with it: they cannot drift.
+- **In the rifle, from left to right:**
+  1. **R** (the soldier passes it on) → **RequestReload**: full, riding or already reloading? Then nothing. During the bolt it waits.
+  2. **StartReload** builds the list from `DA_AMK9_Handling` and the rounds missing, and starts the clock.
+  3. **ReloadClock.OnClockEvent** fires for each event. It writes the event to the log, broadcasts **OnReloadEvent**, then a **Switch on Name** does the work: a trigger on the `HandlingAudio` MetaSound, one more round on RoundIn, end of reload on Ready.
+- **Fire, box 9 (new):** the shot sound at the muzzle, one round less, the readout, then **AfterShot**. AfterShot either starts the second clock, `BoltClock` (the bolt's three sounds within `BoltTimeS`), or, after the last round, a 0.3 s timer to reload on its own.
+- **Tick:** if he is riding a vehicle during a reload, **CancelReload**.
+- **The ears:** `BPC_AudioListener` on the soldier tells his player controller "hear from here" (**Set Audio Listener Override**). Every frame it sits 165 cm above his feet and turns with the camera.
+- **A MetaSound** is a sound with a graph inside (open one: it looks like a Blueprint). The rifle talks to it in two ways:
+  - **Set Bool Parameter** (`Indoor`, set before each shot);
+  - **Set Trigger Parameter** (BoltOpen, Casing, Fill, BoltClose, Stop).
+- **Good red dots:**
+  - the **Switch on Name** in `ReloadClock.OnClockEvent`: hover `EventName` and `Round`;
+  - **PlayShotSound**: hover `Inside`, the short or long shot.
+
+### Map 01's harvester spots and team starts (`BP_HarvesterSpot`, `BP_StartTagGameMode`)
+
+Added 16 December 2026. The full write-up is [MAP01.md](MAP01.md).
+
+- **`BP_HarvesterSpot` has no events at all,** only a **Construction Script**. That graph runs in the editor whenever you place a spot or change one of its values. It:
+  - scales the pad to `LengthCm` × `WidthCm`;
+  - writes the label from `Team` and `Kind` (Team C + Second = "C2").
+  
+  Select a spot in the Outliner (`Map01/HarvesterSpots`) and change `Team`: the label changes at once.
+- **How a harvester will find its spots later:** **Get All Actors Of Class** `BP_HarvesterSpot`, then keep the ones whose `Team` is its team. `Kind` says which: First in the base, Second beside the base exit, Third on the centre.
+- **`BP_StartTagGameMode` overrides one function, ChoosePlayerStart.** Unreal asks it once, when Play starts, "where does the player begin?".
+  - It looks through the Player Starts for the one whose **Player Start Tag** equals `StartTag`, and returns it.
+  - If none matches, it asks the parent (**Parent: ChoosePlayerStart**), which picks one at random.
+  - The level uses it through **World Settings > GameMode Override**; no other level does.
+- **Good red dot:** the **Return Node** inside ChoosePlayerStart. Hover `Return Value` to see which start was picked.
+
 ## 4. Watch it run
 
 This is the fastest way to understand a graph: let the editor show you which wires are live.
@@ -245,6 +352,7 @@ Good first breakpoints:
 | The **Branch** of the Fire box in `BP_ThirdPersonCharacter` | Whether `bAimHeld` and `Weapon` are both true at the click |
 | The first **Branch** in `CanSee` (`BPC_Vision`; debug object: the soldier's `Vision`) | Whether an enemy is inside the cone. Hover `Target` to see which one. It stops once per enemy per frame, so remove the dot again soon |
 | **FireReleased** in `BP_Hornet` (debug object: `Hornet_Test`) | How long you held fire: hover the charge value. Below 1 the pellets, at 1 the slug |
+| The **Switch on Name** in `ReloadClock.OnClockEvent` (`BP_Weapon_AMK9`) | Each reload event as it comes: hover `EventName` and `Round`. It stops the game at every event, so the reload's timing is lost while you look |
 
 For the animation: open `ABP_Soldier_Rifle`, graph **AnimGraph**, pick the soldier's entry as debug object while Play runs. The wires then show numbers. On **Blend Poses by bool** you see the weight slide between carrying and aiming when you press right mouse.
 
@@ -369,6 +477,50 @@ It is spawned in Play, so change the Class Defaults, or select `BP_AimLine` in t
 
 In the materials: `M_ShotTracer` has `Colour` (1 / 0.85 / 0.35) and `Glow` (20). `M_TargetDummy` has `Colour` and `Flash`; the graph sets `Flash`, so change only `Colour`.
 
+### The rifle's ammo, reload and sounds
+
+**The numbers** are in `DA_AMK9_Handling` (`/Game/Shamble/Weapons/AMK9`): double-click it, change, save. The next reload uses them, also during Play. The full table: [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md#how-to-change-it).
+
+| Field | Default | Try |
+| --- | --- | --- |
+| `MagazineSize` | 5 | 10: a longer reload from empty |
+| `AutoReloadDelayS` | 0.3 | 1.0: a pause before the empty rifle reloads |
+| `ReloadRate` | 1.0 | 2.0: every reload twice as fast, sounds included |
+| `ActiveReloadRate` | 1.5 | what R again during a reload sets |
+| `FirstFillS` / `FillEveryS` | 1.44 / 0.45 | when the first round goes in, and the gap between rounds |
+| `CasingS`, `RoundInAfterFillS`, `BoltCloseAfterFillS`, `ReadyAfterBoltCloseS` | 0.67, 0.16, 0.43, 0.30 | the rest of the table |
+| `CycleBoltOpenFraction`, `CycleCasingFraction`, `CycleBoltCloseFraction` | 0.0833, 0.6417, 0.75 | the bolt's sounds after a shot, as parts of `BoltTimeS` |
+
+**On the rifle** (Class Defaults, or select the rifle in the Outliner during Play):
+
+| Variable | Default | Try |
+| --- | --- | --- |
+| `BoltCycleSounds` | on | off: no bolt sounds between shots |
+| `DebugActiveReload` | on | off: R again during a reload does nothing |
+| `ShotVoiceCount` | 6 | how many shot tails can ring at once |
+| `IndoorTag` | `Indoor` | the tag that makes an Audio Volume "inside" |
+
+**In the MetaSounds** (open, then the Members panel on the left, select an input):
+- `MS_AMK9_Shot`: `PitchPercent` 2, `VolumeDb` 1 (the variety per shot), and `Waves` (outdoor, indoor).
+- `MS_AMK9_Handling`: `FillPitchPercent` 1.5, and the five waves.
+
+**The mix** (`/Game/Shamble/Audio/Mix`):
+- `SC_Foley`'s Volume: 0.398 is 8 dB under the shots; 0.5 is 6 dB under.
+- `ATT_Gunshot`'s Inner Radius (1500, full volume) and Falloff Distance (23500).
+
+**On the soldier's `AudioListener`:** `EyeHeightCm` 165 and `bFollowCameraYaw` on.
+
+### Map 01's spots and starts
+
+| Where | Variable | Default | Try |
+| --- | --- | --- | --- |
+| `BP_StartTagGameMode` (Class Defaults) | `StartTag` | `TeamC` | `TeamA`: Play starts at base A |
+| a spot in `Map01/HarvesterSpots` | `Team`, `Kind` | as the layout | the label follows |
+| a spot | `LengthCm`, `WidthCm` | as the layout | the pad follows |
+| a spot | `bShowLabel` | on | off: just the green pad |
+
+A rebuild with `build_map01.py` places the spots again from the JSON, and so undoes these changes on the spots.
+
 **Leave alone unless you mean it:** the wires inside the Fire event, the two **Two Bone IK** nodes in the AnimGraph, and the socket name `HandGrip_R`.
 
 ## 6. If something stops working
@@ -391,6 +543,12 @@ In the materials: `M_ShotTracer` has `Colour` (1 / 0.85 / 0.35) and `Glow` (20).
 | E doesn't let you out | No free spot: a soldier needs room 1.6 m out on one of the four sides, with no wall between |
 | The gun doesn't follow the cursor | `bAimOverride` must be off |
 | The rifle fires while riding | It shouldn't: `BP_Hornet` sets your `Weapon` to none while you ride. Check `TryEnter`, box 2 |
+| A click does nothing, and the readout says "0 / 5" or he is reloading | That is the reload: no shot until it ends. Red dot on box 1 of Fire: `bReloading`, `Ammo` |
+| R does nothing | Magazine full, riding, or the bolt still busy (then it starts when the bolt is free). `IMC_Default` must have R giving `IA_Reload` |
+| A reload never ends | Red dot on the **Switch on Name** in `ReloadClock.OnClockEvent`. If Ready never comes, check `DA_AMK9_Handling` on the rifle's `HandlingData` |
+| Every sound is far away and quiet | The ears are back on the camera: is the soldier's `AudioListener` component still there? |
+| The short shot plays outdoors, or the long one inside | The Audio Volumes tagged `Indoor` (folder `Houses/Audio`): their boxes decide |
+| No bolt or reload sounds | `HandlingAudio` on the rifle must have `MS_AMK9_Handling` and Auto Activate on; `BoltCycleSounds` on for the bolt |
 
 If a graph is damaged beyond repair: every graph is kept as text in `docs/tools/weapon_dsl/`. A Claude chat can read those files and rebuild the graph from them.
 
@@ -413,3 +571,9 @@ If a graph is damaged beyond repair: every graph is kept as text in `docs/tools/
 - **Blend:** mixing two poses by a weight from 0 to 1.
 - **Slot:** a place in the AnimGraph where a short animation (the recoil) can play on top.
 - **Debug object:** the one copy of a Blueprint in the running game that the editor shows live.
+- **MetaSound:** a sound with a graph inside. A Blueprint can set its inputs (a true/false, a trigger) while it plays.
+- **Data Asset:** a file that only holds numbers (or other values) for Blueprints to read. `DA_AMK9_Handling` is one.
+- **Event Dispatcher:** a Blueprint's "I'm telling everyone who listens". `OnReloadEvent` is one; anything can bind to it.
+- **Audio Volume:** a box in the level. Sounds heard inside it can get a reverb; the rifle also uses the tagged ones to tell inside from outside.
+- **Attenuation:** how a sound gets quieter and duller with distance.
+- **Listener:** where the game "hears" from. Normally the camera; here the soldier.

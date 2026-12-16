@@ -165,10 +165,12 @@ While right mouse is held, a thin magenta line starts at the muzzle of the weapo
 
 #### The event "Fire" (eight boxes in a row)
 
-**Box 1, "The bolt: fire only if the bolt is free and a soldier holds the rifle. Then block clicks for BoltTimeS"**
+**Box 1, "The bolt: fire only if the bolt is free, a soldier holds the rifle and a round is in it. Then block clicks for BoltTimeS. During a reload a click ends the reload early instead (StopReloadEarly)"** (changed 16 December 2026)
 
 1. **Fire** (red). The soldier's Blueprint calls it.
-2. **Branch**. Condition = **AND** of **NOT** `bBoltBusy` and **Is Valid** `Soldier`. Only the True side goes on. *Why: this is the 1.2 second wait. While the bolt is busy the click ends here.*
+2. **Branch** on `bReloading`. True: **StopReloadEarly** and nothing else (the round being pushed in still goes in, then the bolt closes). False: on to the next Branch. *Added 16 December 2026; see [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md).*
+   
+   **Branch**. Condition = **AND** of **NOT** `bBoltBusy`, **Is Valid** `Soldier` and `Ammo` > 0. Only the True side goes on. *Why: this is the 1.2 second wait. While the bolt is busy, or with no round in the rifle, the click ends here.*
 3. **Set bBoltBusy** = true. *Why: closes the gate of step 2.*
 4. **Set Timer by Event**. Event = the red pin of **BoltReady**; Time = `BoltTimeS`. Its result goes into **Set TH_Bolt**. *Why: an alarm clock. After `BoltTimeS` it runs BoltReady, which opens the gate again.*
 5. **Set ShotsFired** = `ShotsFired` + 1. *Why: a counter, handy for checking and later for ammo.*
@@ -211,6 +213,14 @@ While right mouse is held, a thin magenta line starts at the muzzle of the weapo
 **Box 8, "The fire animation on the soldier"**
 
 23. **Play Slot Animation as Dynamic Montage**. Target = **Get Anim Instance** of the **Mesh** of `Soldier`. Asset = `MM_Rifle_Fire`. Slot Node Name = `DefaultSlot`. Blend In 0.05, Blend Out 0.1. *Why: plays the short recoil on top of whatever he is doing.*
+
+**Box 9, "The shot's sound at the muzzle, in this same frame as the tracer. One round less; then the bolt's sounds, or, after the last round, the reload"** (added 16 December 2026)
+
+24. **PlayShotSound**. *Why: `MS_AMK9_Shot` at the `Muzzle` socket, the short shot when the muzzle is inside an Audio Volume tagged `Indoor`.*
+25. **Set Ammo** = `Ammo` − 1, then **UpdateAmmo** (the "4 / 5" readout).
+26. **AfterShot**. *Why: with rounds left, the bolt's three sounds during `BoltTimeS`; after the last round, the reload starts on its own 0.3 s later.*
+
+How the sounds, the ammo and the reload work: [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md).
 
 #### The three small events
 
@@ -316,6 +326,8 @@ Everything is as in `ABP_Unarmed`, plus one new branch **Then 3** of the Sequenc
 | `Soldier` | State | none | The soldier who holds the rifle |
 | `TH_Bolt`, `TH_Tracer`, `TH_HitMark` | State | | Handles of the three timers |
 
+The variables added on 16 December 2026 for the ammo, the reload and the sounds are listed in [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md#the-new-variables-on-bp_weapon_amk9).
+
 The six Tuning variables are editable on the instance. The rifle is made when Play starts, so there is no rifle in the level to select beforehand: change the Class Defaults, or select the rifle in the Outliner while Play runs.
 
 ### BP_TargetDummy
@@ -389,7 +401,7 @@ All with real key presses (right mouse held, left mouse tapped), the cursor set 
 
 ## Later steps
 
-- Ammo and reload
+- ~~Ammo and reload~~ Done 16 December 2026, with the rifle's sounds: [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md). Still to come: the active reload, a reload animation, a real HUD
 - Spread and recoil
 - Muzzle flash
 - The comic sound word

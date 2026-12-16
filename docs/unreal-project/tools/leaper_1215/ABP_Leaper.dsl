@@ -1,0 +1,30 @@
+(animgraph `AnimGraph`
+  (bind Rest (`LocalRefPose`))
+  (bind ToComponent (`LocalToComponentSpace` :`LocalPose` Rest))
+  (bind Hull (`ModifyBone` :`ComponentPose` ToComponent :`Translation` (`KismetMathLibrary.MakeVector` 0.0 0.0 (`self.BodyZ`)) :`Rotation` (`KismetMathLibrary.MakeRotator` (`self.BodyRoll`) (`self.BodyPitch`)) :`BoneToModify` (struct :`BoneName` body) :`TranslationMode` BMM_Additive :`RotationMode` BMM_Additive))
+  (bind FootFL (`ModifyBone` :`ComponentPose` Hull :`Translation` (`self.FootFL`) :`BoneToModify` (struct :`BoneName` ik_foot_fl) :`TranslationMode` BMM_Replace))
+  (bind FootFR (`ModifyBone` :`ComponentPose` FootFL :`Translation` (`self.FootFR`) :`BoneToModify` (struct :`BoneName` ik_foot_fr) :`TranslationMode` BMM_Replace))
+  (bind FootRL (`ModifyBone` :`ComponentPose` FootFR :`Translation` (`self.FootRL`) :`BoneToModify` (struct :`BoneName` ik_foot_rl) :`TranslationMode` BMM_Replace))
+  (bind FootRR (`ModifyBone` :`ComponentPose` FootRL :`Translation` (`self.FootRR`) :`BoneToModify` (struct :`BoneName` ik_foot_rr) :`TranslationMode` BMM_Replace))
+  (bind Turret (`ModifyBone` :`ComponentPose` FootRR :`Rotation` (`KismetMathLibrary.MakeRotator` (- (`self.TurretYaw`))) :`BoneToModify` (struct :`BoneName` turret_yaw) :`RotationMode` BMM_Additive :`RotationSpace` BCS_BoneSpace))
+  (bind Gun (`ModifyBone` :`ComponentPose` Turret :`Rotation` (`KismetMathLibrary.MakeRotator` (`self.GunPitch`)) :`BoneToModify` (struct :`BoneName` gun_pitch) :`RotationMode` BMM_Additive :`RotationSpace` BCS_BoneSpace))
+  (bind ToLocal (`ComponentToLocalSpace` :`ComponentPose` Gun))
+  (bind Legs (`ControlRig` :`Source` ToLocal :`ControlRigAssetReference` (struct :`BlueprintRigClass` /Game/Shamble/Vehicles/Soviets/Leaper/CR_Leaper.CR_Leaper_C)))
+  (bind Root_0 (`Root` :`Result` Legs)))
+
+(event `self.BlueprintUpdateAnimation`
+  (params (DeltaTimeX :type "Float (single-precision)"))
+  ; Every frame: copy what BP_Leaper works out. The four foot targets in the mesh's space (FL, FR, RL, RR), the hull's lift, pitch and roll, and the turret and gun angles set from outside. CR_Leaper solves the legs from the ik_foot and body bones these move
+  (bind (_leaper _ok) (cast `/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper` (`self.TryGetPawnOwner`) :!pure true))
+  (if _ok
+    (bind _feet (`/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper.FootLocal` _leaper))
+    (if (== (`KismetArrayLibrary.Array_Length` _feet) 4)
+      (set `self.FootFL` (`KismetArrayLibrary.Array_Get` _feet 0))
+      (set `self.FootFR` (`KismetArrayLibrary.Array_Get` _feet 1))
+      (set `self.FootRL` (`KismetArrayLibrary.Array_Get` _feet 2))
+      (set `self.FootRR` (`KismetArrayLibrary.Array_Get` _feet 3)))
+    (set `self.BodyZ` (`/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper.BodyZOut` _leaper))
+    (set `self.BodyPitch` (`/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper.BodyPitchOut` _leaper))
+    (set `self.BodyRoll` (`/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper.BodyRollOut` _leaper))
+    (set `self.TurretYaw` (`/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper.TurretYawDeg` _leaper))
+    (set `self.GunPitch` (`/Game/Shamble/Vehicles/Soviets/Leaper/BP_Leaper.GunPitchDeg` _leaper))))

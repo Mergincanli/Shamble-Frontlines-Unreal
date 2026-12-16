@@ -2,6 +2,53 @@
 
 Newest entry on top. One entry per piece of work, six lines at most, with a link to the full write-up.
 
+## 16 December 2026, 12:10 · Unreal Assistant · Map 01 blockout, built from the layout JSON
+
+- **New level** `Lvl_Map01_Blockout` (no World Partition), with `Lvl_Design_01`'s sun, sky, fog and unbound comic post-process copied in. One script, `docs/tools/map01_1216/build_map01.py`, builds the rest from `Map01_Layout.json` in 4.2 s (`SCALE` and heights as inputs).
+- **Built:** the ground with six lakes cut out; blue water at −0.6 m; invisible 3 m shore walls (block soldiers and vehicles, not sight, shots or camera); the centre and three hills at 3.5 m; six 14.96° ramps; nine cover blocks; twelve labelled 7 m structures; nine `BP_HarvesterSpot` (Team, Kind); three tagged team starts. Prototype grid, tinted like the sketch.
+- **New:** `BP_HarvesterSpot`, `E_HarvesterSpotKind`, `MI_HarvesterSpot` (`Core/HarvesterSpot`), `E_Team`, and `BP_StartTagGameMode` (this level's override: Play starts at the start tagged `TeamC`). Meshes and materials in `Maps/Map01/Blockout`.
+- **Checked in Play:** from C, 20.41 s to the centre ramp, 10.38 s and 21.14 s to C's spots, 43.60 s to start A. Narrowest gaps 10.9 m (to C2) and at least 16.4 m elsewhere. 49 shore pushes, none in the water. A shot and sight cross a lake. Every ramp works for the soldier and the Hornet. Captures 5 of 6.
+- **Open for Mustafa:** the camera's only turn setting (`TurnDeg` −64) is shared by every level, so it was left alone; −3.6 would put the centre up from C. [MAP01.md](MAP01.md)
+
+## 16 December 2026, 11:35 · Unreal Assistant · The AMK-9's sounds, ammo and a round-by-round reload
+
+- **New in `Audio/Weapons/AMK9`:** the 7 waves (Force Inline), `MS_AMK9_Shot` (long outdoors, short inside an `Indoor` Audio Volume, ±2% pitch, ±1 dB), `MS_AMK9_Handling` (BoltOpen, Casing, Fill A/B, BoltClose, Stop). **In `Audio/Mix`:** `ATT_Gunshot`, `ATT_Foley`, `CON_Gunshot`, `SC_Weapons`, `SC_Foley` (−8 dB), `SUB_Weapons` with `LIM_Weapons`, `RE_SmallRoom`.
+- **New:** `BPC_HandlingClock` (one clock, any events, rate changeable at any moment), `PDA_WeaponHandling` and `DA_AMK9_Handling`, `BPC_AudioListener` (on the soldier: you hear from his eyes), `IA_Reload` (R), `WBP_AmmoReadout` ("4 / 5", temporary). Two Audio Volumes over House A and B in `Lvl_Design_01`.
+- **Changed:** `BP_Weapon_AMK9`: magazine 5, reload, the bolt's sounds, `OnReloadEvent`, `SetReloadRate`, `JumpToBoltClose`, the R-again test hook. The soldier: the listener and R only. Fire's eight boxes, `BoltTimeS`, `DamagePerShot` and `RangeCm` unchanged.
+- **Checked in Play:** every reload event within one frame of the table, never early (from empty 3.97 s; 3.35 s with the hook); Fills A B A B A; the bolt at 0.100 / 0.785 / 0.902 s; the cut 60 to 71 dB down by 33 ms; House B short inside, long outside; audio 0.15 ms a frame. Captures 1 of 4.
+- **For Mustafa:** the listening checklist; the reverb follows the listener, not the shot. [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md)
+
+## 16 December 2026, 00:55 · Unreal Assistant · The Leaper, Part 2: legs and walking
+
+- **New:** `CR_Leaper` (per leg: yaw to the foot target, then the two-bone hinge, knee up, no stretch, Astra's limits), run in `ABP_Leaper`. `BP_Leaper` (Pawn): seat on E, W/S/A/D, the debug view on L, the walk, the hull box on the body bone, shot capsules on the legs. `Leaper_Test` is now a `BP_Leaper`. A test lane north of House A (`Vehicles/Leaper/Lane`).
+- **Proof against Rig.json, in Play:** largest difference 0.0001° on every leg for Stand, Crouch, Raised, Pitch ± and Roll ±. Air and Landing match to 0.0001° only with Astra's own foot positions: her proof moves the feet outward. Every leg bone turns about its own X; Unreal reads the angles with the opposite sign.
+- **The walk:** diagonal pairs, 0.25 s steps, 41/30 cm lift, 6.5 cm bob, hull height and tilt from the feet (±15°), ramps. A check ahead stops it at anything over 110 cm. Planted-foot slide ≤ 0.06 cm on flat ground up to 8 m/s, turning and backward. In the lane at 6 m/s: 7.2 cm on the rubble only; clean at 5 m/s.
+- **Measured:** smallest blade-to-leg gap 5.71 mm, at the fold limit, which the walk reaches (Astra's figure). `CR_Leaper` 0.10 ms; foot traces 0.053 ms (0.15 to 0.20 with their functions). Captures 7 of 8.
+- **Open for Mustafa:** a shot trace channel (project setting), so the legs block shots but not sight; `MaxStepUpCm` 110; 6 m/s over rubble; the skeleton root's scale of 100. [LEAPER.md](LEAPER.md#part-2--legs-and-walking)
+
+## 15 December 2026, 23:35 · Unreal Assistant · The Leaper, Part 1: in Unreal and checked
+
+- **FBX:** exported by script from a copy of `Leaper_GAME.blend` (Blender 5.2.3, background, Astra's settings, rest position), into Astra's new `FBX\` folder. The originals are unchanged (SHA-256).
+- **The extra bone:** Unreal made `RIG_Leaper` a 30th bone. Its FBX reader drops Blender's armature node only when it is named "Armature", so the script renames the rig object for the export only. Now 29 bones, `root` first.
+- **New in `Vehicles/Soviets/Leaper`:** `SK_Leaper` (4 levels, 31,876 / 15,984 / 7,124 / 2,800 triangles, one slot), `SK_Leaper_Skeleton`, `T_Leaper_BC/ID/ART/N` (4096), `M_Leaper` (team colour, normal strength 0.44, vision fade) and `MI_Leaper_Soviets` (#D41414).
+- **Checked:** size 501.25 × 749.99 × 445.50 cm, +X forward, tips at z 0; all 29 bones within 0.0001 cm of Rig.json; the camera shows LOD0 (screen size 0.97 to 1.07 against a 0.5 switch).
+- **Placed:** `Leaper_Test` at (−400, 3000), folder `Vehicles/Leaper`, stencil 2. Captures 6 of 6: front, side, LOD0 to LOD3. [LEAPER.md](LEAPER.md)
+
+## 15 December 2026, 14:30 · Unreal Assistant · A placeholder in-game menu with Graphics Quality
+
+- **New:** `WBP_GameMenu` (`/Game/Shamble/UI/Menu`), `IA_Menu` (Escape and P in `IMC_Default`). A dark panel at 70%: Resume, Options (Graphics Quality Low/Medium/High/Ultra, the current one amber), Main Menu ("Coming later"). The game keeps running; while it is open, input goes to the menu only.
+- **Changed:** `BP_ThirdPersonPlayerController` (opens and closes the menu; puts the editor's own quality back when Play-in-Editor stops) and `BP_ThirdPersonCharacter` (`bMenuOpen`: he does not turn to the cursor while it is open).
+- **New config file** `Config/DefaultScalability.ini`: Unreal's levels with the rules on top (LOD per level, view distance and foliage never reduced, the sun's shadows on Low, resolution 100%, no texture mip bias). Unreal reads it only at editor start: the per-level check waits for a restart.
+- **Checked in Play:** open and close with P, no turn, aim or shot while open, every button, the levels applied and highlighted, controls back after closing, the editor's 11 groups and resolution back after Play. No capture used.
+- **Open for Mustafa:** the 4K to 2K texture rule cannot be a scalability rule (options in the write-up); `r.ForceLOD` does not exist in Shipping builds. [MENU.md](MENU.md)
+
+## 15 December 2026, 13:25 · Astra · Urban Flora V2 petal variation installed
+
+- Updated in UrbanFlora/Meshes, `SM_Flora_ClimbingRose_350cm`, `SM_Flora_CorniceGarland_4m`, `SM_Flora_GardenTrellis`, `SM_Flora_HangingBasket`, `SM_Flora_ParkHedge_2m`, `SM_Flora_Pot_ClusterTrio`, `SM_Flora_Pot_HerbStone`.
+- Also `SM_Flora_Pot_RoseSmall`, `SM_Flora_Pot_RoseTall`, `SM_Flora_Scatter_BlossomGrass`, `SM_Flora_Scatter_FallenPetals`, `SM_Flora_StonePlanter`, `SM_Flora_Tree_Blossom`, `SM_Flora_WindowBox`. All fourteen retain their paths, gain UV2–4 and use slot 0 for the shared petal instance.
+- Added UrbanFloraV2/Materials/`M_Flora_Petals` (opaque, default lit, one-sided, instancing on), `MI_Flora_Petals` (Petal Lines 1.00, Outline 0.88, Heart Shading 0.87) and Textures/`T_FloraV2_PetalMasks` (2048² BC7, sRGB off, alpha kept).
+- 195 heads with fixed turns and mirrors. No level, leaf, collision, source atlas or project setting changed. [Controls, checks and proof names](level_design_01/UrbanFloraV2.md#flower-head-settings)
+
 ## 15 December 2026, 13:00 · Astra · Urban Flora V2 flower heads · Staged in an isolated Unreal copy
 
 - In `/Game/Shamble/Proofs/Foliage` only, `SM_Flora_ClimbingRose_350cm_PetalProof`, `SM_Flora_Pot_RoseSmall_PetalProof`, `SM_Flora_HangingBasket_PetalProof`. Added UV2–4 and the proof instance in slot 0.

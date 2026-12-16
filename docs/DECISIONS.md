@@ -99,6 +99,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-15: The Unreal version gets the browser game's full loop with its rules and numbers (harvesters, buy terminal, tech boxes, buildings, three teams), built in slices: the buy terminal first, then the harvester, then tech boxes, then buildings with their cores and repair bots, then three teams, the knock-out and the match end.
 - 2026-12-15: Tier-one infantry keeps the same weapons and abilities in every faction but gets faction-specific models. A role must read the same in every faction from the high camera: the weapon and the outline stay shared, and faction details sit on the headgear, shoulders and coat. Start with one shared set. This replaces the plan of 14 November: one recoloured uniform per class.
 - 2026-12-15: Headshot replay panels come back, after XIII: two comic panels per headshot (the impact, then the aftermath from another angle) in a paper-white frame, the victim's name in a caption box in his faction colour, at most two panels on screen, and a new headshot replaces the pair (a soft exit, a hard pop). Settings: on or off, position and size. Details: Q35.
+- 2026-12-15: The headshot replay panels follow the vision rule: the second angle never shows an enemy the shooter can't see. (Q35, in part)
 - 2026-12-15: Punch is a priority, in VFX and sound. The reference shot is the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump and an echo tail that changes with the space, over a soft battle background.
 
 ## Pending

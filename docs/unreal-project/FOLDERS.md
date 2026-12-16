@@ -19,10 +19,12 @@ Layout set by Mustafa on 13 December 2026. On 14 December 2026 he asked for the 
   Vehicles/
     Allies/<unit>/
     Empire/<unit>/                  e.g. Vehicles/Empire/Hornet
-    Soviets/<unit>/
+    Soviets/<unit>/                 e.g. Vehicles/Soviets/Leaper
   Weapons/
   VFX/
   Audio/
+    Weapons/<weapon>/               waves and MetaSounds, e.g. Audio/Weapons/AMK9
+    Mix/                            attenuation, concurrency, sound classes, submixes, effects, reverb
   UI/
   Core/                             game Blueprints, camera, input
   Maps/
@@ -53,8 +55,16 @@ Layout set by Mustafa on 13 December 2026. On 14 December 2026 he asked for the 
 | `Level-Kit/Props/StreetProps` | Astra's street furniture (15 Dec 2026): 14 meshes, `M_StreetProps_Atlas`, `M_StreetProps_LanternGlass`, 4 textures. Copied in from her `StreetProps_UE59.zip` |
 | `Level-Kit/Foliage/UrbanFlora` | Astra's urban flora (15 Dec 2026): 18 meshes, `M_Flora_Props_Opaque`, `M_Flora_Cards_Masked`, 6 textures. Copied in from her `UrbanFlora_UE59.zip` |
 | `LevelPrototyping` | The template's grid materials, test shapes and interactables, and `MI_Floor_Paper` |
-| `Maps` | `Lvl_Design_01`, `Lvl_ThirdPerson`, `Lvl_ShambleCameraTest`, `LV_SupplyCrateStack_Pieces` |
+| `Maps` | `Lvl_Design_01`, `Lvl_ThirdPerson`, `Lvl_ShambleCameraTest`, `LV_SupplyCrateStack_Pieces`; since 16 Dec 2026 `Lvl_Map01_Blockout` |
 | `Weapons`, `VFX` | The AMK-9, the target dummy, the tracer material |
+| `Weapons` | Shared by every weapon (16 Dec 2026): `PDA_WeaponHandling` (the class of the handling data assets), `BPC_HandlingClock` (the reload clock). Each weapon's own data asset sits with it, e.g. `Weapons/AMK9/DA_AMK9_Handling` |
+| `Audio/Weapons/AMK9` | The AMK-9's 7 waves (`SW_`) and its 2 MetaSounds (`MS_`), 16 Dec 2026. [WEAPON_AMK9_SOUND.md](WEAPON_AMK9_SOUND.md) |
+| `Audio/Mix` | Mix and attenuation for all sounds: `ATT_`, `CON_`, `SC_`, `SUB_`, `LIM_`, `RE_` |
+| `Core/Audio` | `BPC_AudioListener`: the player hears from the soldier |
+| `UI/HUD` | `WBP_AmmoReadout`, temporary |
+| `Maps/Map01/Blockout` | Map 01's blockout meshes (`SM_Map01_`), made by `docs/tools/map01_1216/build_map01.py`; its materials (`MI_Map01_`) in `Materials`. 16 Dec 2026, [MAP01.md](MAP01.md). A rebuild overwrites them |
+| `Core/HarvesterSpot` | `BP_HarvesterSpot` (a harvester spot marker), `E_HarvesterSpotKind`, `MI_HarvesterSpot` |
+| `Core` | Also `E_Team` (A, B, C) and `BP_StartTagGameMode` (Play starts at the Player Start with a given tag; `Lvl_Map01_Blockout`'s override) |
 | `Proofs/Brick` | The brick proof of another chat (see BRICK_PROOF.md) |
 
 ## The move of 14 December 2026: old path to new path
