@@ -1,6 +1,6 @@
 # Open items and next steps
 
-Status as of 16 December 2026, 15:20. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 16 December 2026, 15:10. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 

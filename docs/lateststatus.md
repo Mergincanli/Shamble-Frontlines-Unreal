@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Wednesday 16 December 2026, 15:20 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Wednesday 16 December 2026, 15:10 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
@@ -8,7 +8,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 - On 15 and 16 December the Unreal Assistant built an in-game menu with graphics quality, the Leaper walking on its own legs, the rifle's sound with ammo and a round-by-round reload, and the blockout of Map 01. Astra rolled the comic flower heads out to all the urban flora.
 - Mustafa's walk of 16 December (wrapped up 14:50) answered about half of Q32 to Q57: one round for the AMK-9 with a Gears-style active reload, a 130 m reach for shots, the Leaper's gunner seen and shootable, open centre harvester spots with chip-in from anywhere, and lower buildings hiding roof enemies.
-- Four prompts for the Unreal Assistant came out of it (16 December, about 15:20): the AMK-9 pass, the Leaper's Part 3 go, a gym pass and the vision change.
+- Four prompts for the Unreal Assistant came out of it (16 December, about 15:05): the AMK-9 pass, the Leaper's Part 3 go, a gym pass and the vision change.
 - The leap didn't fail on the walk; it isn't built yet. Part 3 hadn't run: nothing in the change log since Map 01 at 12:10.
 
 ## What the project is
