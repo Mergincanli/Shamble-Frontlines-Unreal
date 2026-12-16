@@ -1,17 +1,15 @@
 # Latest status
 
-**Written: Tuesday 15 December 2026, 13:30 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Wednesday 16 December 2026, 12:40 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
 ## In short
 
-- Since the last snapshot (14 December, 16:15) the soldier got three game systems: he only sees the enemies his eyes can see, the walls nearest the camera drop when he goes inside a house, and an aim line shows where the shot really goes, from the muzzle of the weapon in use.
-- The Hornet is in Unreal: get in, drive, aim and fire. Its looks (Q33, Q07) and its gun's dip (Q34) wait for Mustafa.
-- Astra now installs its own work in Unreal: the mansard roof (proof A), sliding balconies, leaf edges as a setting, leaf knots on the vines, brick proofs, Urban Flora V2, and a flower head proof that Mustafa liked.
-- The design level is now the Gym: a museum of every asset with labels, a wall gallery and a vehicle spot.
-- The voice session of 15 December set the direction: the browser game's full loop, built in slices from the buy terminal; faction models for tier-one infantry; headshot replay panels; punch in VFX and sound.
-- Next: a Lore check-in, the options menu, the flower rollout, the turret arc lines and the buy terminal.
+- Since the last snapshot (15 December, 13:30) the Unreal Assistant built four things: an in-game menu with graphics quality, the Leaper in Unreal walking on its own legs, the rifle's sound with ammo and a round-by-round reload, and the blockout of Map 01.
+- Astra rolled the comic flower heads out to all the urban flora.
+- 21 new questions came out of that work (Q37 to Q57). Mustafa answers them in a voice session on 16 December.
+- Next: the answers, a Lore check-in, the Leaper's Part 3 (gunner and leap), walking Map 01, and the menu's check after an editor restart.
 
 ## What the project is
 
@@ -22,8 +20,8 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Tool | Job |
 | --- | --- |
 | Mustafa | Designs levels and tunes in Unreal, and makes every decision. |
-| Unreal Assistant | Work inside Unreal, on Opus 5.5. It writes a file for every task in the project's `docs`. |
-| Astra (ChatGPT / Codex) | Blender modelling, texturing and audits. Since 14 December it also installs its work in Unreal and writes its own change-log entries. |
+| Unreal Assistant | Work inside Unreal, on Opus 5.5. It writes a file for every task in the project's `docs` and saves every prompt it gets in `docs/prompts`. |
+| Astra (ChatGPT / Codex) | Blender modelling, texturing and audits. It also installs its work in Unreal, writes its own change-log entries and saves its prompts in the project's `docs/prompts`. |
 | Nano Banana (Gemini) | Concept art. |
 | Advisor chat | Reviews reports and screenshots, checks them against the files, writes the prompts, keeps this repo. |
 | Voice chat | Talks open questions through with Mustafa and writes the session notes. |
@@ -33,81 +31,68 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 | Item | Status | Next step |
 | --- | --- | --- |
-| Camera | Works, written down in `unreal-project/CAMERA_BUILD.md` | None |
-| Comic look | Works. Motion blur off | Darker interiors behind open doors and windows (Q15) |
-| Vision rule | Works: eyes 165 cm, a 190° cone, height doesn't hide anyone. The shade is a debug view (key B) | A lower building and a roof enemy (Q32); teammates' green outline |
-| Seeing inside | Works in House B: near walls drop to 125 cm, floors above hide, a 250 cm circle. Aiming inside fixed | Every house; things on walls drop with them; real stairs |
-| Rifle | Version one; the aim line runs from its muzzle | Walk and strafe set, front hand fitted |
-| Hornet | In Unreal: drives, aims, fires | Looks (Q33, Q07), gun dip (Q34), turret arc lines |
-| The Gym (`Lvl_Design_01`) | Museum, wall gallery E1 to E7, vehicle spot, test houses A and B | None |
-| Townhouse kit | Up to date; roof proof A applied; sliding balconies; torn plaster decals | Colour per building (Q25), plinth (Q24) |
-| Brick variety | Proofs in Unreal: half and full mortar, a clean atlas, mark decals, raised bricks | Pick the rollout route (`OPEN.md`) |
-| Foliage | Leaf edges are a setting; the vines start from leaf knots | None |
-| Urban flora | V2 in Unreal (2048 textures); flower head proof liked | Rollout, on Mustafa's go |
-| Options menu | Planned: quality Low to Ultra, detail levels by quality | Prompt written; fix its texture line, then send |
-| Leaper | Stage 2 done; second pass prompted 14 December | Check what came back, then stage 3 and the import |
-| Damage set | Stage 1 passed; stage 2 folder exists at Astra | Check its report |
+| Camera | Works | The starting turn per base (Q42) |
+| Comic look | Works | Darker interiors (Q15) |
+| Vision rule | Works; the shade is a debug view (B) | Q32; teammates' green outline |
+| Seeing inside | Works in House B | Every house; things on walls; real stairs |
+| Rifle | Fires; magazine of 5, round-by-round reload, sound, bolt sounds | Listening test; Q50 to Q55; walk and strafe |
+| Hornet | Drives, aims, fires | Q33, Q07, Q34 |
+| Leaper | In Unreal; legs solved to Astra's rig; drives and walks | Part 3 after Q43 to Q49 |
+| Map 01 | Blockout built and checked | Walk it (Q37, Q38), then dress it |
+| Menu | Works; graphics quality Low to Ultra | Check after an editor restart; Q56, Q57 |
+| The Gym | Museum, wall gallery, test houses, vehicle spot, Leaper lane | None |
+| Townhouse kit | Up to date; roof A; balconies; decals | Colour per building (Q25), plinth (Q24) |
+| Brick variety | Proofs in Unreal | Pick the rollout route |
+| Foliage and flora | Leaf edges as a setting; leaf knots; Urban Flora V2 with petal lines | None |
+| Damage set | Stage 2 folder at Astra | Check its report |
 | Game loop | Decided: the browser game's loop, in slices | Buy terminal first |
 
-## What was done since 14 December, 16:15
+## What was done since 15 December, 13:30
 
-1. **Mansard roof:** proof A applied in Unreal (16:04), the green #75988A kept.
-2. **Astra in Unreal:** sliding balconies (17:39); a brick fidelity proof with half and full mortar (18:04); leaf edges as a setting and two vine-start proofs (19:03); leaf knots on all vines (19:33); brick variety with raised bricks, a clean atlas and mark decals (20:10); Urban Flora V2 (15 December, 10:31); the flower head proof (13:00).
-3. **Vision rule** (20:55), with the shade off by default (21:05).
-4. **Hornet** imported, driving and firing (22:30).
-5. **See-through** (23:40), fixed after Mustafa's test (15 December, 00:45): inside, he faces where you point, and the circle no longer cuts beyond him.
-6. **The Gym** (01:15): museum, wall gallery and vehicle spot; StreetProps and UrbanFlora brought in.
-7. **Aim line** from the muzzle of any weapon (12:50).
-8. **Voice session** (wrapped up 11:21): the loop, tier-one faction models, headshot panels, punch.
+1. **Flower heads** rolled out to the 14 urban flora meshes (Astra, 13:25): one shared petal material, 195 heads, each turned and mirrored on its own.
+2. **Menu** (14:30): Escape or P; Resume, Options with Graphics Quality, Main Menu as a placeholder; the game keeps running. The quality levels never shrink the resolution, the view distance or the foliage, and keep the sun's shadows. Detail levels are capped per level.
+3. **Leaper, Part 1** (23:35): exported from Astra's Blender file by script, imported with its 29 bones and four detail levels, team colour material, checked against her measurements to 0.0001 cm.
+4. **Leaper, Part 2** (16 December, 00:55): `CR_Leaper` solves each leg as Astra's rig does, to 0.0001°. `BP_Leaper` walks in diagonal pairs, its hull following the feet; planted feet slide at most 0.06 cm on flat ground. A test lane in the Gym.
+5. **The rifle's sound and reload** (11:35): the shot at the muzzle (long outdoors, short inside), bolt sounds after each shot, a magazine of 5, a reload on one clock that can change speed at any moment, which is ready for the active reload. You hear the game from the soldier, not the camera.
+6. **Map 01 blockout** (12:10): built by one script from the traced layout; 20.4 s from base C to the centre ramp; water that stops walking, not sight.
+7. **Prompt archive:** Astra saved her 28 prompts of 14 and 15 December word for word (15 December, 13:53); the Unreal Assistant saves each new prompt it gets. Both are copied into this repo at `docs/unreal-project/prompts/`.
 
 ## Decided
 
 The full, dated list is in `DECISIONS.md`. New since the last snapshot:
 
-- **Roof:** proof A. **Leaper gun:** the mount dips to 45°, the game limit starts at 35°.
-- **Foliage:** the leaf edge is a setting; the vines start from leaf knots.
-- **Brick:** three mortar looks, picked per wall; raised bricks back as an option.
-- **Vision:** you only see enemies your soldier sees; height doesn't hide; teammates show as a green outline; the shade is for debugging only.
-- **Seeing inside:** the near walls drop to sill height plus 30 cm, the floors above hide, a 250 cm circle for the rest, no transparency.
-- **Vehicles:** two subtle lines show the gun's turn limits while aiming.
-- **Aim line:** from the muzzle of the weapon in use, one rule for every weapon.
-- **Textures:** never below 2K. 2K for small things like flora, 4K for big ones like tanks and buildings; quality settings may drop 4K to 2K.
-- **Flower heads:** a subtle comic layer; the rollout on Mustafa's go.
-- **Menu:** basic for now, graphics only. Ultra LOD0, High LOD1, Medium LOD2, Low LOD3.
-- **Game:** the browser game's full loop, in slices; tier-one infantry with shared play and faction models; headshot replay panels; punch in VFX and sound.
+- **Headshot panels** follow the vision rule: the second angle never shows an enemy the shooter can't see (Q35, in part).
 
 ## Open questions
 
-The full questions are in `QUESTIONS.md`. Open right now:
+The full questions are in `QUESTIONS.md`. New on 16 December:
 
-- Q33 Which of the Hornet's looks stay?
-- Q07 How does the comic filter treat units with painted lines?
-- Q32 Does a lower building hide an enemy on a higher roof?
-- Q34 How far does the Hornet's gun dip: 17.5° or 25°?
-- Q35 Headshot replay panels: position and size.
-- Q36 Which tool makes the sound effects?
-- Q29 Does the Leaper's driver get a gun of his own?
+- **Map 01:** its scale (Q37), the heights (Q38), the centre harvester spots (Q39), which pad is the vehicle factory (Q40), the white square at the top tip (Q41), the camera's starting turn (Q42).
+- **Leaper:** the gunner seen or hidden (Q43), the leap's controls and numbers (Q44), health and the landing (Q45), speed over rubble (Q46), a shot channel (Q47), step height (Q48), the root bone's scale (Q49).
+- **AMK-9:** the short shot (Q50), the magazine (Q51), the active reload (Q52), bolt sounds (Q53), firing during a reload (Q54), how far sounds carry and whose room you hear (Q55).
+- **Menu:** textures (Q56), detail levels in a shipped game (Q57).
+- Still open from before: Q07, Q29, Q32, Q33, Q34, Q35 (position and size), Q36.
 
 ## To do, in order
 
 The full list is in `OPEN.md`.
 
-1. Check in to Lore, then delete the backup folder.
-2. Unreal Assistant: the options menu (prompt written; fix its texture line first).
-3. Astra: the flower head rollout, on Mustafa's go.
-4. Unreal Assistant: the turret arc lines, if that prompt hasn't run.
-5. Unreal Assistant: the buy terminal, the first slice of the loop.
-6. Brick variety: pick the rollout route.
-7. Leaper and damage set: check what Astra sent back.
-8. Colour per building, the plinth, the rifle's walk and strafe.
+1. Answer Q37 to Q57.
+2. Check in to Lore, then delete the backup folder.
+3. The Leaper's Part 3, with the answers to Q43 to Q49.
+4. Walk Map 01, then dress it.
+5. Restart the editor for the menu's check.
+6. Listen to the rifle (checklist in `unreal-project/WEAPON_AMK9_SOUND.md`).
+7. The buy terminal, the first slice of the loop.
 
 ## Risks and known problems
 
-- See-through works only in House B. Raised bricks, vines and decals don't drop with their wall yet, and inner walls beside him still get cut. It costs 1.3 ms of game thread while he is inside.
-- Every brick look as a full 8K atlas would mean four of them, about 180 MB.
-- The Hornet doesn't fit the kit's doorways.
-- Astra and the Unreal Assistant now both work in the editor, and twice a save came from outside a task.
-- The Lore store exists only on the PC, and a lot of new work is waiting for a check-in.
+- Shipping and Test builds have no `r.ForceLOD`, so the menu's detail caps for static meshes work only in the editor and Development builds (Q57); the texture rule is not in the menu yet (Q56).
+- Unreal puts the listener's room reverb on every sound, not the shooter's (Q55).
+- The Leaper's root bone has a scale of 100 since its import (Q49), and its legs block sight until there's a shot channel (Q47).
+- A rebuild of Map 01 deletes its `Map01` folders: dress it in other folders.
+- Astra and the Unreal Assistant both work in the editor.
+- The Lore store exists only on the PC, and a lot of work waits for a check-in.
 
 ## Numbers worth knowing
 
@@ -115,16 +100,17 @@ The full list is in `OPEN.md`.
 | --- | --- |
 | Camera | 24.5 m up, 34.7 m back, 13 degree vertical lens, 30.7 degrees down |
 | On screen at 1920 x 1080 | soldier 169 px tall, 1 m about 112 px, a rose about 18 px |
+| Soldier | runs 6.3 m/s, 3.47 m/s while aiming; eyes 165 cm |
 | Kit grid | bay 400 cm, storey 350 cm, wall 40 cm, mansard roof 250 cm, ground-floor sill 95 cm |
 | Climbing | steps up to 45 cm, ledges up to about 1 m |
 | Vision | eyes 165 cm, 190° cone, 0.1 s fade |
 | See-through | walls drop to 125 cm in 0.2 s, circle 250 cm |
 | Texture sizes | never below 2K; flora 2K, big things 4K |
 | Faction colours | Soviets #D41414, Allies #1F6FF0, Empire #993486 (starting point) |
-| World palette | ground #B8AD98, stone #D0C2A2, plaster #E6DDC8, timber #4A3A2E, roof tile #A98470, mansard roof metal #75988A, foliage #7A9A62 |
-| Rifle | 112 cm long, muzzle 86.4 cm ahead of the grip, one shot per 1.2 s, 50 damage |
+| Rifle | one shot per 1.2 s, 50 damage, magazine 5, reload from empty 3.97 s |
 | Hornet | 3.05 x 1.01 x 3.06 m; 12 m/s; gun ±60°, 40° up, 17.5° down |
-| Leaper | 6.50 m between leg tips, hull 5.01 m, 3.82 m tall; gunner's arc 120° |
+| Leaper | 6.50 m between the planted leg tips, 5.01 x 7.50 x 4.46 m with its legs; walks 6 m/s; steps up to 110 cm; gunner's arc 120° |
+| Map 01 | about 370 m across; centre and hills 3.5 m; 20.4 s from base C to the centre ramp |
 
 ## How Mustafa works
 

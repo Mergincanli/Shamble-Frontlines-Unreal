@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 15 December 2026, 13:30.
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 16 December 2026, 12:40.
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -86,7 +86,7 @@ For the Unreal Assistant:
 
 ## What this chat could reach
 
-- **Files on the PC**, read-only, through a device bridge: the Unreal project folder, its `docs` (writable), `D:\ChetGTP\outputs\Environment`, `D:\ChetGTP\outputs\Weapons\AMK9`, the two Astra skill folders and two download folders. Not reachable: `D:\ChetGTP\outputs\AGENTS.md` and the Hornet folder. If you have no such access, ask Mustafa to attach the files. What a session can reach changes: on the afternoon of 14 December only the Unreal project's `docs` was connected, and on 15 December the Unreal project folder, the Hornet folder and `Sickle_Stage1`.
+- **Files on the PC**, read-only, through a device bridge: the Unreal project folder, its `docs` (writable), `D:\ChetGTP\outputs\Environment`, `D:\ChetGTP\outputs\Weapons\AMK9`, the two Astra skill folders and two download folders. Not reachable: `D:\ChetGTP\outputs\AGENTS.md` and the Hornet folder. If you have no such access, ask Mustafa to attach the files. What a session can reach changes: on the afternoon of 14 December only the Unreal project's `docs` was connected, on 15 December the Unreal project folder, the Hornet folder and `Sickle_Stage1`, and on 16 December also the Leaper and `Sounds` folders (read-only) and the project's `docs` (to write the Map 01 layout).
 - **This repo**, with write access.
 - **How reports were checked:** by reading the FBX files directly (size, triangles, collision boxes, bone positions), by measuring colours and contrast on the render sheets, and by reading the tools' own audit files. The numbers in `STATE.md` come from that.
 
@@ -100,54 +100,55 @@ For the Unreal Assistant:
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
 | Rifle | `D:\ChetGTP\outputs\Weapons\AMK9` |
 | Hornet | `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`; in Unreal `/Game/Shamble/Vehicles/Empire/Hornet` |
-| Leaper (was Sickle) | Stage 1: `C:\Users\MErgi\Downloads\Sickle_Stage1`. Stage 2: Astra's cloud project (158 MB package). Their place: `D:\ChetGTP\outputs\Vehicles\The Soviets\Leaper` |
+| Leaper (was Sickle) | Astra's package: `D:\ChetGTP\outputs\Vehicles\The Soviets\Leaper` (with the `FBX` the Unreal Assistant exported); in Unreal `/Game/Shamble/Vehicles/Soviets/Leaper` |
+| Sounds | `D:\ChetGTP\outputs\Sounds` (the AMK-9 shots; `Springfield_01_Reload_Set` for the reload); in Unreal `/Game/Shamble/Audio` |
+| Map 01 | Layout traced from Mustafa's sketch: the project's `docs\Claude outputs\Map01` (`Map01_Layout.json` copied here to `unreal-project/Claude outputs/Map01/`); in Unreal `/Game/Shamble/Maps/Lvl_Map01_Blockout` |
 | Damage set | Stage 1: `D:\ChetGTP\outputs\Environment\Quarter_Damage_Blockout`. Stage 2 goes to `Quarter_Damage`, which exists (seen 15 December, 01:15; not checked) |
 | Roof proofs | `Quarter_UE\Textures\T_Kit_QuarterRoof_ProofA.png` and `_ProofB.png`; in Unreal `/Game/Shamble/Proofs/Roof`. Proof A was applied on 14 December, 16:04, so these can go |
 | The Unreal Assistant's handover | `docs/HANDOFF.md` in the project. Its `docs\Claude outputs` holds a copy of this file from 00:41 |
 | Design level, the Gym | `/Game/Shamble/Maps/Lvl_Design_01` |
-| Game systems | `/Game/Shamble/Core`: `Vision`, `SeeThrough`, `AimLine` |
+| Menu | `/Game/Shamble/UI/Menu`; quality levels in `Config/DefaultScalability.ini` |
+| Game systems | `/Game/Shamble/Core`: `Vision`, `SeeThrough`, `AimLine`, `Audio`, `HarvesterSpot` |
 | Proofs in Unreal | `/Game/Shamble/Proofs`: `Brick` (with `Brick/Variety`), `Foliage`, `Roof` |
 | Astra's placement guides | The project's `docs/Placement_Guides` (balconies, bricks, decals, the townhouse); the Markdown ones are copied to `unreal-project/Placement_Guides/` |
 
 ## Where each track stands
 
-- **Unreal project:** two levels; `Lvl_Design_01` is the Gym since 15 December (a museum of every asset, a wall gallery, a vehicle spot, the test houses). The camera, the comic look, the kit, a soldier with a rifle, the vision rule, see-through in House B, the Hornet and the aim line work. Details in `STATE.md`.
-- **Rifle:** version one; the aim line runs from its muzzle. No walk or strafe set, front hand not fitted, barrel does not swing sideways.
-- **Townhouse kit:** in Unreal and up to date; roof proof A applied; sliding balconies and torn plaster decals added. The brick fidelity and variety proofs are in; how to roll them out is open (`OPEN.md`). The plinth (Q24) and colour per building (Q25) are decided and not built.
-- **Foliage and flora:** leaf edges are a setting, the vines start from leaf knots, Urban Flora V2 is in, and Mustafa liked the flower head proof; its rollout waits for his go.
-- **Hornet:** in Unreal, drives and fires. Its looks (Q33, Q07) and its gun's dip (Q34) are open; the turret arc lines are not built.
-- **Leaper:** stage 2 done; the second pass was prompted on 14 December, 15:43. Nothing about it came back here since.
-- **Game loop:** decided on 15 December: the browser game's loop, built in slices, the buy terminal first.
-- **Open questions:** Q07, Q29, Q32, Q33, Q34, Q35, Q36.
+- **Unreal project:** three levels: the test street, `Lvl_Design_01` (the Gym) and `Lvl_Map01_Blockout`. The camera, the comic look, the kit, a soldier with a rifle (ammo, reload, sound), the vision rule, see-through in House B, the Hornet, the Leaper (walking, no gun or leap yet), the aim line and a menu work. Details in `STATE.md`.
+- **Map 01:** the blockout is built from the layout traced from Mustafa's sketch (`unreal-project/Claude outputs/Map01/Map01_Layout.json`). He walks it, answers Q37 to Q42, then dresses it himself.
+- **Leaper:** Parts 1 and 2 done; Part 3 (gunner, gun, leap, knock-down, arc lines) waits for "go" and the answers to Q43 to Q49.
+- **Rifle:** fires, magazine of 5, round-by-round reload on one clock (ready for the active reload), sound. No walk or strafe set, front hand not fitted, no reload animation.
+- **Menu:** works; its check per quality level waits for an editor restart; Q56 and Q57 decide textures and detail levels in a shipped game.
+- **Townhouse kit:** up to date; brick variety proofs wait for a rollout route; the plinth (Q24) and colour per building (Q25) are decided and not built; damage set stage 2 not checked.
+- **Foliage and flora:** done for now, petal lines included.
+- **Hornet:** drives and fires; Q33, Q07 and Q34 open.
+- **Game loop:** the buy terminal is the first slice; no prompt yet.
+- **Open questions:** Q37 to Q57 (asked 16 December), and Q07, Q29, Q32 to Q36.
 
 ## Not known here: ask Mustafa
 
 - Whether the Lore check-in happened.
-- What came back from the Leaper's second pass, and what Astra's damage set stage 2 (`Quarter_Damage`) holds.
-- Whether the prompts for the turret arc lines (14 December), the options menu and the flower head rollout (both 15 December) went out.
-- Whether the `AGENTS.md` brick-reference prompt was sent.
+- What came back from the Leaper's second pass in Blender beyond what the package shows, and what Astra's damage set stage 2 (`Quarter_Damage`) holds.
+- Whether the Unreal Assistant's bookkeeping prompt of 15 December (save the prompts already sent) went out. Astra's did: she saved her prompts of 14 and 15 December on 15 December, 13:53.
 
 ## Prompts given, results not back yet
 
-- Astra: the Leaper, stage 2, second pass (14 December, 15:43).
+- Unreal Assistant: the Leaper, Part 3 (in its chat; waits for "go").
 - Astra: the damage set, stage 2 (14 December, about 15:30).
-- Unreal Assistant: the turret arc lines (asked for on 14 December, 22:48). Not in the change log.
-- Unreal Assistant: the options menu (15 December, about 13:10). Before it goes out, its texture line becomes "4K textures drop to 2K below High, never lower than 2K."
-- Astra: the flower head rollout (15 December), on Mustafa's go.
+- Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
 
-Everything else prompted on 14 and 15 December is done: see the project's `docs/CHANGELOG.md`.
+Everything else prompted up to 16 December is done: see the project's `docs/CHANGELOG.md`.
 
 ## Other prompts that will be needed
 
 - **Buy terminal** (Unreal Assistant): the loop's first slice, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
 - **Brick variety rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas with a mortar slider and the mark decals, rather than a full 8K copy per look, and raised bricks that follow their wall and drop with the see-through.
 - **See-through for every house** (Unreal Assistant): House A and new houses into `Houses`, wall-mounted pieces dropping with their wall, a slab with an opening and real stairs.
-- **Colour per building** (Unreal Assistant): one material instance of the kit material per colour (the red, the orange of the old variation), the same instance on every piece of a house.
-- **The plinth** (Astra): a base band of real geometry along the foot of the wall; ask whether a separate plinth strip is cheaper.
-- **Damage set in Unreal** (Unreal Assistant), after checking Astra's stage 2: the proof pieces built into the six-bay run next to House B.
-- **Leaper, stage 3** (Astra), then the import at 2K or 4K, and the walk, the leap and the 120° gun arc built in Unreal with Mustafa.
-- **Rifle, next step** (Unreal Assistant): the eight-direction walk and jog set from `/Game/Characters/Mannequins/Anims/Rifle`, the front hand on the fore-end by hand IK to a `Grip_L` socket at about (40, 0, 2.5) cm, the barrel following the target sideways.
-- **Later:** the headshot replay panels (after Q35), the punch of the shots (after Q36), the teammates' green outline.
+- **The menu's follow-up** (Unreal Assistant), after Q56 and Q57: the texture route and the detail levels for a shipped game.
+- **Colour per building** (Unreal Assistant) and **the plinth** (Astra).
+- **Damage set in Unreal** (Unreal Assistant), after checking Astra's stage 2.
+- **Rifle, next step** (Unreal Assistant): the eight-direction walk and jog set from `/Game/Characters/Mannequins/Anims/Rifle`, the front hand on the fore-end, the barrel following the target sideways.
+- **Later:** the headshot replay panels (Q35), the active reload (Q52), the teammates' green outline, a shot channel (Q47).
 
 ## Lessons from this chat
 
@@ -163,3 +164,4 @@ Everything else prompted on 14 and 15 December is done: see the project's `docs/
 - A tool's number can be its own measuring error. The Unreal Assistant's "85 cm gap" in House B was one. Ask how a number was measured before building on it.
 - When the game hides or cuts geometry, every trace the aim uses must skip it too: inside houses the soldier faced backwards because the cursor ray hit hidden pieces.
 - A separate actor doesn't follow its wall. Raised bricks built as their own actor don't move with a wall or drop with the see-through unless that is built.
+- Keep a copy of every prompt you write in the chat's own workspace: a long chat gets summarised, and a prompt's text is gone afterwards. The Unreal Assistant and Astra now save the prompts they get, too (`unreal-project/prompts/`).

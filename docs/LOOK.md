@@ -21,7 +21,7 @@ The target is the "living comic" look from the Shamble look brief: ink lines, fl
   - Since 2026-12-14 the edge is a setting: Edge Width, Edge Colour and Edge Strength on one material instance per foliage family (`M_Fol_Edge`). The values above are the defaults.
   - The vines start from knots of their own leaves (2026-12-14), no longer from solid lumps.
   - Why: the edge gives a richer, lusher comic look, and the foliage still stays apart from units and buildings.
-- **Flower heads** (proof 2026-12-15; the rollout waits for Mustafa's go): two or three bold petal lines per head in a dark shade of the flower's own colour, never near-black, an outline that shows as the head turns, and darker hearts, each on a slider. Flora keep stencil 3, so the engine adds no ink.
+- **Flower heads** (rolled out 2026-12-15 to all the urban flora): two or three bold petal lines per head in a dark shade of the flower's own colour, never near-black, an outline that shows as the head turns, and darker hearts, each on a slider. Flora keep stencil 3, so the engine adds no ink.
 - **Raised bricks** (proof): custom depth off, so they get no ink line. Inked, they flickered.
 - **The aim line** is translucent and unlit, so the post-process neither inks nor bands it.
 - **Characters (stencil 2):** no hatching. Their textures already carry painted shading and ink, so engine shading on them should stay simple. Whether engine inner lines are switched off on painted units is the Shamble brief's open PAINT-TEST question, and the conscript is the live test for it.

@@ -30,7 +30,7 @@
 ## 4. Import into Unreal
 - Skeletal meshes: Skeleton = `SK_Mannequin`, and don't import animations.
 - Colour textures: sRGB on. Atlases with an unused alpha channel: "Compress Without Alpha" on, which halves the memory.
-- Texture sizes in the game (15 December, Q31): never below 2K, which doesn't mean everything at 2K. Small or far things such as foliage and flora: 2048. Big things such as tanks and buildings: 4096. Masters stay at 4096 (the kit atlas at 8192). Quality settings may drop 4K to 2K below High, never lower. The Hornet shows its 4096 masters at 2048; the Leaper goes in at 4096 or 2048 (Q27).
+- Texture sizes in the game (15 December, Q31): never below 2K, which doesn't mean everything at 2K. Small or far things such as foliage and flora: 2048. Big things such as tanks and buildings: 4096. Masters stay at 4096 (the kit atlas at 8192). Quality settings may drop 4K to 2K below High, never lower. The Hornet shows its 4096 masters at 2048; the Leaper is in at 4096. The menu can't lower textures this way as a scalability setting yet (Q56).
 - Kit meshes: collision from the supplied `UCX_` boxes, automatic collision off. Nanite off for the low-poly kit.
 - Foliage: Masked and Two Sided material, RGB to Base Color, alpha to Opacity Mask, clip value 0.333. No collision, LODs generated in Unreal.
 - Painted foliage gets no cull distance (0-0). The earlier 12 to 40 m distances hid it, because the camera is 42.5 m away (fixed 13 December). If a cull distance comes back, it has to clear the farthest ground in view for every camera preset: about 61 m at the default camera.
