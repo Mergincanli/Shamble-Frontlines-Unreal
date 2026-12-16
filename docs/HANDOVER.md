@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 16 December 2026, 15:20.
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 16 December 2026, 15:10.
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -133,7 +133,7 @@ For the Unreal Assistant:
 
 ## Prompts given, results not back yet
 
-- Unreal Assistant, written 16 December about 15:20, in this order: the AMK-9 pass (one round, the active reload, 130 m), the Leaper's Part 3 go, the gym pass (museum tidy, combos, wall join, sound range, the Hornet's gun reach), the vision change (Q32). Whether and when they were sent is not known here: check the project's `docs/prompts` and `docs/CHANGELOG.md`.
+- Unreal Assistant, written 16 December about 15:05, in this order: the AMK-9 pass (one round, the active reload, 130 m), the Leaper's Part 3 go, the gym pass (museum tidy, combos, wall join, sound range, the Hornet's gun reach), the vision change (Q32). Whether and when they were sent is not known here: check the project's `docs/prompts` and `docs/CHANGELOG.md`.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
 

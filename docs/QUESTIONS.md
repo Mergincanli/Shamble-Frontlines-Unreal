@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 16 December 2026, 15:20.
+Last updated: 16 December 2026, 15:10.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
