@@ -1,15 +1,15 @@
 # Latest status
 
-**Written: Wednesday 16 December 2026, 12:40 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
+**Written: Wednesday 16 December 2026, 15:20 (Amsterdam time).** By Claude, the advisor chat, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
 ## In short
 
-- Since the last snapshot (15 December, 13:30) the Unreal Assistant built four things: an in-game menu with graphics quality, the Leaper in Unreal walking on its own legs, the rifle's sound with ammo and a round-by-round reload, and the blockout of Map 01.
-- Astra rolled the comic flower heads out to all the urban flora.
-- 21 new questions came out of that work (Q37 to Q57). Mustafa answers them in a voice session on 16 December.
-- Next: the answers, a Lore check-in, the Leaper's Part 3 (gunner and leap), walking Map 01, and the menu's check after an editor restart.
+- On 15 and 16 December the Unreal Assistant built an in-game menu with graphics quality, the Leaper walking on its own legs, the rifle's sound with ammo and a round-by-round reload, and the blockout of Map 01. Astra rolled the comic flower heads out to all the urban flora.
+- Mustafa's walk of 16 December (wrapped up 14:50) answered about half of Q32 to Q57: one round for the AMK-9 with a Gears-style active reload, a 130 m reach for shots, the Leaper's gunner seen and shootable, open centre harvester spots with chip-in from anywhere, and lower buildings hiding roof enemies.
+- Four prompts for the Unreal Assistant came out of it (16 December, about 15:20): the AMK-9 pass, the Leaper's Part 3 go, a gym pass and the vision change.
+- The leap didn't fail on the walk; it isn't built yet. Part 3 hadn't run: nothing in the change log since Map 01 at 12:10.
 
 ## What the project is
 
@@ -33,14 +33,14 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | --- | --- | --- |
 | Camera | Works | The starting turn per base (Q42) |
 | Comic look | Works | Darker interiors (Q15) |
-| Vision rule | Works; the shade is a debug view (B) | Q32; teammates' green outline |
+| Vision rule | Works; the shade is a debug view (B) | Lower buildings hide roof enemies (prompted, Q32); teammates' green outline |
 | Seeing inside | Works in House B | Every house; things on walls; real stairs |
-| Rifle | Fires; magazine of 5, round-by-round reload, sound, bolt sounds | Listening test; Q50 to Q55; walk and strafe |
-| Hornet | Drives, aims, fires | Q33, Q07, Q34 |
-| Leaper | In Unreal; legs solved to Astra's rig; drives and walks | Part 3 after Q43 to Q49 |
-| Map 01 | Blockout built and checked | Walk it (Q37, Q38), then dress it |
+| Rifle | Fires; magazine of 5, round-by-round reload, sound, bolt sounds | One round, active reload, 130 m reach (prompted); walk and strafe |
+| Hornet | Drives, aims, fires; its look passes (Q33) | Its gun's reach view in the gym pass, then the dip (Q34) |
+| Leaper | In Unreal; legs solved to Astra's rig; drives and walks | Part 3 go prompted: gunner seen, the leap |
+| Map 01 | Blockout built and checked | Walk it (Q37, Q38), then dress it; refinery or silo (Q58) |
 | Menu | Works; graphics quality Low to Ultra | Check after an editor restart; Q56, Q57 |
-| The Gym | Museum, wall gallery, test houses, vehicle spot, Leaper lane | None |
+| The Gym | Museum, wall gallery, test houses, vehicle spot, Leaper lane | Gym pass prompted: tidy, combos, sound range, gun reach |
 | Townhouse kit | Up to date; roof A; balconies; decals | Colour per building (Q25), plinth (Q24) |
 | Brick variety | Proofs in Unreal | Pick the rollout route |
 | Foliage and flora | Leaf edges as a setting; leaf knots; Urban Flora V2 with petal lines | None |
@@ -55,35 +55,40 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 4. **Leaper, Part 2** (16 December, 00:55): `CR_Leaper` solves each leg as Astra's rig does, to 0.0001°. `BP_Leaper` walks in diagonal pairs, its hull following the feet; planted feet slide at most 0.06 cm on flat ground. A test lane in the Gym.
 5. **The rifle's sound and reload** (11:35): the shot at the muzzle (long outdoors, short inside), bolt sounds after each shot, a magazine of 5, a reload on one clock that can change speed at any moment, which is ready for the active reload. You hear the game from the soldier, not the camera.
 6. **Map 01 blockout** (12:10): built by one script from the traced layout; 20.4 s from base C to the centre ramp; water that stops walking, not sight.
-7. **Prompt archive:** Astra saved her 28 prompts of 14 and 15 December word for word (15 December, 13:53); the Unreal Assistant saves each new prompt it gets. Both are copied into this repo at `docs/unreal-project/prompts/`.
+7. **Walk answers** (14:50): see "Decided" below.
+8. **Prompt archive:** Astra saved her 28 prompts of 14 and 15 December word for word (15 December, 13:53); the Unreal Assistant saves each new prompt it gets. Both are copied into this repo at `docs/unreal-project/prompts/`.
 
 ## Decided
 
-The full, dated list is in `DECISIONS.md`. New since the last snapshot:
+The full, dated list is in `DECISIONS.md`. New since the last snapshot, all starting points:
 
-- **Headshot panels** follow the vision rule: the second angle never shows an enemy the shooter can't see (Q35, in part).
+- **Headshot panels** follow the vision rule (15 December); top right by default, full or half size, at most two (Q35).
+- **AMK-9:** one round; the long shot outside, the short one inside; the bolt sounds stay (Q50, Q51, Q53, Q54).
+- **Active reload,** Gears style: a bar at the bottom left that can be switched off, a yellow sweet spot at 70 to 75%, a perfect press finishes the reload almost at once, a miss flashes red and adds about 1 s (Q52).
+- **Sound reach:** shots full to 15 m and heard to 130 m, reloads heard to 30 m (Q55, first half).
+- **Leaper:** the gunner is seen and can be shot behind a shield that blocks shots from the front; the driver is safe inside and dies with it; no second player, no gunner. No extra damage on landing; health between the Hornet and the Hammer (Q43, Q45).
+- **Harvesters:** the centre spots are open to every team; the browser prices; chip-in from anywhere for harvesters (Y now, F5 later), repair bots stay local; a destroyed deposit costs half to rebuild; the first harvester is always free (Q39, Q40).
+- **Vision:** a lower building between you and a roof enemy hides him; the surface either of you stands on still doesn't (Q32).
+- **The Hornet's look passes** with stencil 2 (Q33, Q07). No sound tool to pick (Q36).
 
 ## Open questions
 
-The full questions are in `QUESTIONS.md`. New on 16 December:
+The full questions are in `QUESTIONS.md`.
 
-- **Map 01:** its scale (Q37), the heights (Q38), the centre harvester spots (Q39), which pad is the vehicle factory (Q40), the white square at the top tip (Q41), the camera's starting turn (Q42).
-- **Leaper:** the gunner seen or hidden (Q43), the leap's controls and numbers (Q44), health and the landing (Q45), speed over rubble (Q46), a shot channel (Q47), step height (Q48), the root bone's scale (Q49).
-- **AMK-9:** the short shot (Q50), the magazine (Q51), the active reload (Q52), bolt sounds (Q53), firing during a reload (Q54), how far sounds carry and whose room you hear (Q55).
-- **Menu:** textures (Q56), detail levels in a shipped game (Q57).
-- Still open from before: Q07, Q29, Q32, Q33, Q34, Q35 (position and size), Q36.
+- **After trying them in the engine:** Map 01's scale and heights (Q37, Q38), the leap (Q44), the Hornet's dip (Q34).
+- **Not discussed yet:** the camera's starting turn (Q42), the Leaper's rubble speed, shot channel, step height and root scale (Q46 to Q49), whose room's reverb you hear (Q55), the menu's routes (Q56, Q57), a gun for the Leaper's driver (Q29).
+- **New:** a refinery or a silo, and where the vehicle factory goes (Q58).
 
 ## To do, in order
 
 The full list is in `OPEN.md`.
 
-1. Answer Q37 to Q57.
+1. Send the four prompts: the AMK-9 pass, the Leaper's Part 3 go, the gym pass, the vision change.
 2. Check in to Lore, then delete the backup folder.
-3. The Leaper's Part 3, with the answers to Q43 to Q49.
-4. Walk Map 01, then dress it.
+3. Try in the engine: walk Map 01, the leap, the Hornet's dip, the sound range, the reload bar.
+4. Dress Map 01 once it feels right.
 5. Restart the editor for the menu's check.
-6. Listen to the rifle (checklist in `unreal-project/WEAPON_AMK9_SOUND.md`).
-7. The buy terminal, the first slice of the loop.
+6. The buy terminal, the first slice of the loop.
 
 ## Risks and known problems
 
@@ -107,7 +112,8 @@ The full list is in `OPEN.md`.
 | See-through | walls drop to 125 cm in 0.2 s, circle 250 cm |
 | Texture sizes | never below 2K; flora 2K, big things 4K |
 | Faction colours | Soviets #D41414, Allies #1F6FF0, Empire #993486 (starting point) |
-| Rifle | one shot per 1.2 s, 50 damage, magazine 5, reload from empty 3.97 s |
+| Rifle | 50 damage. As built: magazine 5, reload from empty 3.97 s. Decided: one round, about 2.5 s from shot to ready (about 2.0 s with a perfect reload, 3.5 s after a miss) |
+| Sound reach | shots full to 15 m, heard to 130 m (decided; built at 250 m); reloads heard to 30 m |
 | Hornet | 3.05 x 1.01 x 3.06 m; 12 m/s; gun ±60°, 40° up, 17.5° down |
 | Leaper | 6.50 m between the planted leg tips, 5.01 x 7.50 x 4.46 m with its legs; walks 6 m/s; steps up to 110 cm; gunner's arc 120° |
 | Map 01 | about 370 m across; centre and hills 3.5 m; 20.4 s from base C to the centre ramp |
