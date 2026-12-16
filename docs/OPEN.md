@@ -1,26 +1,29 @@
 # Open items and next steps
 
-Status as of 16 December 2026, 12:40. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 16 December 2026, 15:20. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 
-1. **Answer Q37 to Q57** (voice session of 16 December). Several of them change what comes next: Q37 and Q38 before Map 01 is dressed, Q43 to Q49 before the Leaper's Part 3.
+1. **Send the four prompts of 16 December** (Unreal Assistant), in this order. Each one works whichever runs first, and the Unreal Assistant saves each in its `docs/prompts`.
+   1. **AMK-9 pass:** one round, the active reload with its bar, the shot's reach of 130 m (Q50 to Q55).
+   2. **The Leaper, Part 3 go:** the gunner seen in his seat and shootable, the leap with two ways to aim it (Q43 to Q45).
+   3. **Gym pass:** the museum without the single leaves, a row of combos, the wall join, a sound range, the Hornet's gun reach with live dip keys and a 3.5 m ledge (Q34, Q55).
+   4. **Vision change:** lower buildings hide an enemy on a higher roof (Q32).
 2. **Check in to Lore.** Much is new since 14 December: the Gym, the vision rule, the Hornet, see-through, the aim line, the flora and petals, the menu, the Leaper, the rifle's sound and reload, and Map 01. Then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. Whether a check-in happened is not known here.
-3. **The Leaper, Part 3** (Unreal Assistant): the gunner's seat and gun, the leap and its knock-down, the arc lines (the Hornet gets them too). Its prompt is already in the Unreal Assistant's chat (`unreal-project/prompts/2026-12-15_unreal-assistant_leaper.md`); it waits for "go". Give it the answers to Q43 to Q49 with the go.
-4. **Map 01:** walk the blockout (Q37, Q38), then dress it, in folders other than `Map01`, which a rebuild deletes.
+3. **Try in the engine, then answer:** walk Map 01 on foot (Q37, Q38); the leap (Q44); the Hornet's dip with the reach view (Q34); the sound range (Q55); the active reload bar.
+4. **Map 01:** dress it once it feels right, in folders other than `Map01`, which a rebuild deletes.
 5. **The menu:** restart the editor, then let the Unreal Assistant run the check per quality level (`unreal-project/MENU.md`, section 7). Choose the routes for textures (Q56) and detail levels in a shipped game (Q57).
-6. **The rifle's sound:** Mustafa's listening checklist (`unreal-project/WEAPON_AMK9_SOUND.md`, section 9).
-7. **Buy terminal** (Unreal Assistant, prompt to write): the first slice of the loop, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
-8. **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
-9. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
-10. **Colour per building** (Q25) and **the plinth** (Q24).
-11. **Rifle:** the walk and strafe set, then the front hand fitted. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
+6. **Buy terminal** (Unreal Assistant, prompt to write): the first slice of the loop, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
+7. **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
+8. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
+9. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join (one brightness per building instead of per piece) feeds the first.
+10. **Rifle:** the walk and strafe set, then the front hand fitted. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
 
 ## Waiting for an answer
 
-- Q37 to Q57, asked on 16 December: Map 01, the Leaper, the AMK-9's sound and reload, the menu.
-- Q33 the Hornet's looks and Q07 ink on painted units: both can be judged from the Hornet's captures (`unreal-project/HORNET.md`, section 2).
-- Q34 the Hornet's gun dip; Q32 a lower building between you and an enemy on a higher roof; Q35 the headshot panels' position and size; Q36 the sound-effects tool; Q29 a gun for the Leaper's driver.
+- **After trying them in the engine:** Q37 and Q38 (Map 01's scale and heights), Q44 (the leap), Q34 (the Hornet's dip), Q55's first half once more by ear.
+- **Not discussed yet:** Q42 the camera's starting turn; Q46 to Q49 the Leaper's rubble speed, shot channel, step height and root scale; Q55 whose room's reverb you hear; Q56 and Q57 the menu's routes; Q29 a gun for the Leaper's driver.
+- **New:** Q58 a refinery or a silo, and with it where the vehicle factory goes.
 
 ## Small fixes
 
@@ -28,7 +31,8 @@ Status as of 16 December 2026, 12:40. The open questions are in `QUESTIONS.md`. 
 - The Leaper's exhaust stacks: about 10% shorter was decided on 14 December (Q26), after its second pass was prompted, and Astra's notes don't mention it. Check them on the model.
 - The vision shade and see-through exist only in `Lvl_Design_01`. Map 01 needs a copy of `PPV_Vision` with its tag `VisionShade`, and a `BP_SeeThrough` once it has houses.
 - Map 01 has no navigation mesh yet; harvesters and bots will need one. Its water plate also stops a shot aimed down into the water.
-- `WBP_AmmoReadout` and the R-again hook (`DebugActiveReload`) are for testing: remove them when the real HUD and the active reload come.
+- `WBP_AmmoReadout` is for testing: remove it when the real HUD comes. The AMK-9 pass moves it to the bottom left and removes the R-again hook (`DebugActiveReload`).
+- Map 01's three centre harvester spots are tagged as each base's third (`Spot_A_Third` and so on), but they're open to every team (Q39). Retag them at the next rebuild.
 - The project's `docs\Claude outputs\HANDOVER.md` is a copy of this repo's `HANDOVER.md` from 14 December, 00:41. The one here is the live one.
 - `ART_DIRECTION.md` here is the copy of 13 December, 16:57. Astra's `AGENTS.md` changed since. Copy it again when a chat can read `D:\ChetGTP\outputs\AGENTS.md`.
 - Prompts: the Unreal Assistant saves every prompt it gets since 15 December, and Astra saved hers of 14 and 15 December on 15 December, 13:53 (all in `unreal-project/prompts/`; her Leaper prompts are not among them). The Unreal Assistant's older ones that worked are still not saved: the vision rule, the Hornet, the see-through fixes, the aim line. Its bookkeeping prompt of 15 December would fetch them from its own logs.
@@ -45,7 +49,10 @@ Status as of 16 December 2026, 12:40. The open questions are in `QUESTIONS.md`. 
 - **Punch:** the rifle's shot is in; still to come are the comic sound words, the effects, a reverb per shot rather than per listener (Q55), and the other weapons (tool: Q36).
 - **Tier-one infantry:** one shared set of models first, the faction versions later. A role reads the same in every faction.
 - **Vaulting:** ledges up to about 1 m, so every ground-floor window is a way in (Q18). Climbable break variants for the damage set once vaulting is built.
-- **After the Leaper's Part 3:** its health and damage (Q45), the gunner seen in his seat if chosen (Q43), the leap's punch.
+- **After the Leaper's Part 3:** the leap's punch (sound, the comic word, effects).
+- **Vehicle health** for every vehicle, with the driver dying with his vehicle: the Leaper between the Hornet and the Hammer (Q45). None has a number yet.
+- **Harvester chip-in from anywhere** (Y while building, F5 later) and repair bots at the core, with the loop's slices (Q39).
+- **Active reload, parked:** a half circle under the crosshair in step with the bar. A dry click for firing while empty, once there's a file.
 - **An ability for every unit**, infantry included: an intention, with the strength each ability adds and the weakness it exposes.
 - **Architecture reference library:** on pause. Scope: Western, Northern, Central and Eastern Europe, before 1800 and from 1830 to 1945, with places such as Switzerland, Slovenia, northern France and Alsace-Lorraine. Opus gathers and sorts the sources, Fable makes the judgement calls. Check Opus usage before a big research run.
 - Rifle: spread and recoil, muzzle flash, the comic sound word, a moving bolt, a visible bullet, a reload animation, a channel for shots (Q47).

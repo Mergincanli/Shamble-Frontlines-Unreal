@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 16 December 2026, 12:40.
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 16 December 2026, 15:20.
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -115,15 +115,15 @@ For the Unreal Assistant:
 ## Where each track stands
 
 - **Unreal project:** three levels: the test street, `Lvl_Design_01` (the Gym) and `Lvl_Map01_Blockout`. The camera, the comic look, the kit, a soldier with a rifle (ammo, reload, sound), the vision rule, see-through in House B, the Hornet, the Leaper (walking, no gun or leap yet), the aim line and a menu work. Details in `STATE.md`.
-- **Map 01:** the blockout is built from the layout traced from Mustafa's sketch (`unreal-project/Claude outputs/Map01/Map01_Layout.json`). He walks it, answers Q37 to Q42, then dresses it himself.
-- **Leaper:** Parts 1 and 2 done; Part 3 (gunner, gun, leap, knock-down, arc lines) waits for "go" and the answers to Q43 to Q49.
-- **Rifle:** fires, magazine of 5, round-by-round reload on one clock (ready for the active reload), sound. No walk or strafe set, front hand not fitted, no reload animation.
+- **Map 01:** the blockout is built from the layout traced from Mustafa's sketch (`unreal-project/Claude outputs/Map01/Map01_Layout.json`). He walks it in Unreal (Q37, Q38), then dresses it himself. The refinery may become a silo (Q58).
+- **Leaper:** Parts 1 and 2 done. The go for Part 3 (gunner seen in his seat, gun, leap with two aiming modes, knock-down, arc lines) was written on 16 December with the answers to Q43 to Q45.
+- **Rifle:** fires, magazine of 5, round-by-round reload on one clock, sound. Decided on 16 December and prompted: one round, the active reload with its bar, a 130 m reach. No walk or strafe set, front hand not fitted, no reload animation.
 - **Menu:** works; its check per quality level waits for an editor restart; Q56 and Q57 decide textures and detail levels in a shipped game.
 - **Townhouse kit:** up to date; brick variety proofs wait for a rollout route; the plinth (Q24) and colour per building (Q25) are decided and not built; damage set stage 2 not checked.
 - **Foliage and flora:** done for now, petal lines included.
-- **Hornet:** drives and fires; Q33, Q07 and Q34 open.
+- **Hornet:** drives and fires; its look passes (Q33, Q07). Its dip (Q34) waits for the reach view in the gym pass.
 - **Game loop:** the buy terminal is the first slice; no prompt yet.
-- **Open questions:** Q37 to Q57 (asked 16 December), and Q07, Q29, Q32 to Q36.
+- **Open questions:** after the walk of 16 December: Q29, Q34, Q37, Q38, Q42, Q44, Q46 to Q49, Q55 (the reverb), Q56 to Q58.
 
 ## Not known here: ask Mustafa
 
@@ -133,7 +133,7 @@ For the Unreal Assistant:
 
 ## Prompts given, results not back yet
 
-- Unreal Assistant: the Leaper, Part 3 (in its chat; waits for "go").
+- Unreal Assistant, written 16 December about 15:20, in this order: the AMK-9 pass (one round, the active reload, 130 m), the Leaper's Part 3 go, the gym pass (museum tidy, combos, wall join, sound range, the Hornet's gun reach), the vision change (Q32). Whether and when they were sent is not known here: check the project's `docs/prompts` and `docs/CHANGELOG.md`.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
 
@@ -148,7 +148,8 @@ Everything else prompted up to 16 December is done: see the project's `docs/CHAN
 - **Colour per building** (Unreal Assistant) and **the plinth** (Astra).
 - **Damage set in Unreal** (Unreal Assistant), after checking Astra's stage 2.
 - **Rifle, next step** (Unreal Assistant): the eight-direction walk and jog set from `/Game/Characters/Mannequins/Anims/Rifle`, the front hand on the fore-end, the barrel following the target sideways.
-- **Later:** the headshot replay panels (Q35), the active reload (Q52), the teammates' green outline, a shot channel (Q47).
+- **Vehicle health** (Unreal Assistant): health for every vehicle, the driver dying with his vehicle, the Leaper between the Hornet and the Hammer (Q45).
+- **Later:** the headshot replay panels (Q35), the teammates' green outline, a shot channel (Q47), harvester chip-in from anywhere with the loop (Q39).
 
 ## Lessons from this chat
 

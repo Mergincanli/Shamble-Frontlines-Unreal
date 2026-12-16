@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 16 December 2026, 12:30.
+Last updated: 16 December 2026, 15:20.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -13,31 +13,27 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ## Open
 
-New on 16 December 2026 (Q37 to Q57), most urgent first. The work they come from is in `unreal-project/MAP01.md`, `LEAPER.md`, `WEAPON_AMK9_SOUND.md` and `MENU.md`.
+**After the walk of 16 December 2026** (wrapped up 14:50): Q32, Q33, Q07, Q35, Q36, Q39 to Q41, Q43, Q45 and Q50 to Q54 are answered and moved to "Answered"; Q55 is answered in part.
+- **Waiting for the engine:** Q37 and Q38 (walk Map 01), Q44 (the leap, once it's built), Q34 (the gun's reach view).
+- **Not discussed yet:** Q42, Q46 to Q49, Q56, Q57, Q29 and the reverb half of Q55.
+- **New:** Q58.
 
-### Map 01 (before Mustafa dresses it)
+### Map 01 and the loop
 
 **Q37. Is Map 01's scale right?** Asked 16 December 2026.
 - **Background:** the blockout is built. From start C it is 20.4 s to the foot of the nearest centre ramp and 43.6 s to start A, at 6.3 m/s; the map is about 370 m across. A rebuild at another scale is one number in the script, but anything placed by hand won't move with it.
 - **The advisor's lean:** walk it before dressing it.
+- **16 December (walk):** waits for the engine. Mustafa walks it in Unreal first; if it feels right there, it stays.
 - **Answer:** open.
 
 **Q38. How high are the centre and the hills?** Asked 16 December 2026.
 - **Background:** both 3.5 m (one storey), with ramps of 15°. A higher centre would command the bases more.
+- **16 December (walk):** waits for the same walk. 3.5 m stays for now.
 - **Answer:** open.
 
-**Q39. Who owns the centre harvester spots?** Asked 16 December 2026.
-- **Background:** each base has a first spot (in the base) and a second (beside its exit). The three on the centre are tagged as each base's third, the one nearest it.
-- **Options:** as tagged; or all three open to every team.
-- **Answer:** open.
-
-**Q40. Which $ pad is the vehicle factory?** Asked 16 December 2026.
-- **Background:** the sketch has two $-like icons per base. The blockout takes the one nearest the base exit as the vehicle factory (the car) and the other as the refinery.
-- **Answer:** open.
-
-**Q41. What is the white square at the top arm's tip?** Asked 16 December 2026.
-- **Background:** the other two tips are gold, as cover. The blockout treats all three as cover blocks.
-- **Options:** cover like the others; a landmark or a special building.
+**Q58. Does the base keep a refinery, or become a silo?** Asked 16 December 2026.
+- **Background:** on the walk Mustafa wasn't sure about a Renegade-style refinery. The idea: a big silo that gives the team passive income about every second; destroy it and that team loses the bonus. Harvesters earn at their spots either way (`DECISIONS.md`, 16 December).
+- **Also waits on it:** where the vehicle factory finally goes (Q40).
 - **Answer:** open.
 
 **Q42. Which way does the camera face at the start?** Asked 16 December 2026.
@@ -47,16 +43,10 @@ New on 16 December 2026 (Q37 to Q57), most urgent first. The work they come from
 
 ### The Leaper (before Part 3 runs)
 
-**Q43. The gunner: seen in his seat, or hidden?** Asked 16 December 2026.
-- **Background:** Astra's review shows him sitting behind the shield. The Hornet hides its driver.
-- **Answer:** open.
-
 **Q44. The leap's controls and numbers?** Asked 16 December 2026.
 - **Background:** Part 3's starting points: hold Space to aim a landing circle at the cursor, 5 to 20 m away, release to leap; about 1 s in the air, 5 m high; cooldown 12 s; soldiers within 6 m knocked down for 2.5 s; the Leaper can't move for about 0.5 s after it lands.
-- **Answer:** open.
-
-**Q45. Leaper health, and the landing as its weak moment?** Asked 16 December 2026.
-- **Background:** neither is built. "That moment is its weak spot" (14 December) can mean extra damage while it lands, or only that it can't move.
+- **16 December (walk):** not answered. Holding Space didn't leap, because the leap isn't built yet: Part 3 hadn't run (the Unreal Assistant's change log stops at Map 01, 12:10).
+- **The camera catch:** the screen shows about 20 m up but only about 9 m to each side and 2 to 3 m below the soldier, so a 20 m leap only fits upward. The Part 3 go of 16 December builds two aiming modes behind a switch: the camera slides toward the circle, or the circle stops at the edge of the screen.
 - **Answer:** open.
 
 **Q46. Leaper speed over rubble?** Asked 16 December 2026.
@@ -78,32 +68,12 @@ New on 16 December 2026 (Q37 to Q57), most urgent first. The work they come from
 
 ### The AMK-9: sound and reload
 
-**Q50. What is AMK9-Shot-Short for?** Asked 16 December 2026.
-- **Background:** built as the shot inside buildings (the muzzle in an Audio Volume tagged Indoor). It could also be a second take for variety, or the shot heard from far away.
-- **Answer:** open.
-
-**Q51. How big is the magazine?** Asked 16 December 2026.
-- **Background:** 5, loaded one round at a time; 3.97 s from empty. The browser AMK held 1 round with a 3.5 s reload, and its rhythm was to be fixed with a small magazine, the active reload or both.
-- **Answer:** open.
-
-**Q52. How does the active reload work with round-by-round loading?** Asked 16 December 2026.
-- **Background:** decided for the browser game: tap R at the right moment; a perfect reload is faster, a miss is a normal reload, no jam. The rifle's reload clock can already change speed or skip to the bolt closing at any moment.
-- **Open:** where the sweet spot sits (the start, every round, the bolt closing) and what a perfect one does (the rest faster, or every missing round at once).
-- **The advisor's lean:** one window at the start; a perfect one makes the rest 1.5× faster.
-- **Answer:** open.
-
-**Q53. The bolt sounds after every shot?** Asked 16 December 2026.
-- **Background:** on now, with a switch (`BoltCycleSounds`): bolt open, the case, bolt closed within the 1.2 s between shots, like the Springfield in Medal of Honor. The closing sound runs on 0.24 s past the 1.2 s.
-- **Answer:** open.
-
-**Q54. Firing during a reload?** Asked 16 December 2026.
-- **Background:** now the round being pushed still goes in, the bolt closes, then he can fire.
-- **Options:** as built; or firing cancels the reload at once.
-- **Answer:** open.
-
 **Q55. How far do sounds carry, and whose room do you hear?** Asked 16 December 2026.
 - **Background:** shots carry to 250 m (most of the map), reloads to 30 m. Unreal puts the reverb of the room you stand in on everything you hear, so inside a house an enemy's shot in the street gets that room's reverb too. A reverb per shot is possible, as a later step.
-- **Answer:** open.
+- **Answered in part, 16 December 2026, after the walk:** shots at full volume to 15 m and heard to 130 m (was 250 m); reloads heard to 30 m. Mustafa picked these on the voice chat's sound map of Map 01 (his screenshots of 14:53).
+- **What the map showed:** only 16% of the 30 m reload ring is on screen, so most reloads you hear, you can't see. With Unreal's natural falloff the far end of each ring is very quiet: a reload 20 m away is about −38 dB, a shot 100 m away about −44 dB.
+- **Prompted** 16 December: the 130 m reach in the AMK-9 pass, and a sound range in the gym pass.
+- **Answer:** open for the second half, whose room's reverb you hear (not discussed).
 
 ### The menu and graphics quality
 
@@ -117,57 +87,90 @@ New on 16 December 2026 (Q37 to Q57), most urgent first. The work they come from
 - **Options:** a minimum detail level per quality level on each mesh; or C++.
 - **Answer:** open.
 
-### Look and readability
-
-**Q33. Which of the Hornet's looks stay?** Asked 15 December 2026.
-- **Background:** the Unreal Assistant imported the Hornet on 14 December (22:30) and captured its looks at the game camera (`unreal-project/HORNET.md`, section 2).
-  - Plum on screen: #8E3E81, lit parts #964788 (Astra's lit reference #8A397A). Does cream plus plum read as Empire next to the conscript? That was Q05's check for the import.
-  - The painted halftone dots and glints are hardly visible at game size. At 0 the paint looks a little cleaner and flatter.
-  - Detail levels: LOD0 and LOD1 look the same at the game camera, and LOD2 has a simpler tread and trim. By the rule of 13 December (Q06) the 3,996-triangle level therefore does not become the main model. The game camera shows LOD1.
-  - The ink against its painted lines is Q07.
-- **In the meantime:** stencil 2, textures at 2048, halftone and glints at 1.
-- **Answer:** open.
-
-**Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026.
-- **Background:** the Hornet's texture already has drawn lines and dots, and the filter adds its own. The same question is open for the conscript (the PAINT-TEST question in `LOOK.md`), and it decides how the Leaper's painted bolts and seams meet the ink lines.
-- **Options:** stencil 2 (full ink rules, as for characters), stencil 4 (outer outline only, as for the kit), or a new value for painted units with a heavy outer line and no inner lines.
-- **Seen at the Hornet's import** (14 December): stencil 2 inks the painted panel lines and the outline more heavily, with about twice the dark pixels of stencil 4 (14,805 against 7,836). Stencil 4 leaves more of Astra's painted lines on their own. Stencil 2 is in use until this is answered.
-- **Answer:** open.
-
 ### Gameplay
-
-**Q32. Does a lower building between you and an enemy on a higher roof hide him?** Asked 14 December 2026.
-- **Background:** "height doesn't hide anyone" (`DECISIONS.md`, 14 December) is built like this: when the straight eye line is blocked, a second path goes straight up from the lower of the two soldiers and then level across. A building lower than the roof enemy therefore doesn't hide him (`unreal-project/VISION.md`). So every tall roof sees, and is seen by, the streets across the lower roofs around it.
-- **Options:** leave it as built; or let lower buildings hide him too, which costs a few more eye lines per enemy.
-- **The advisor's view:** hide him, so a block of houses stays cover.
-- **Answer:** open.
 
 **Q34. How far does the Hornet's gun dip: 17.5° or 25°?** Asked 15 December 2026.
 - **Background:** decided on 13 December (Q19): 25° down and 40° up, with Astra changing the mount where the model can't do it. Astra's model clears 17.5° down; at 20° the full-detail mesh clips, and its 25° version squeezed the side inset at game size. In Unreal the limit is 17.5° (`GunDownLimitDeg` on `BP_Hornet`).
 - **Options:** keep 17.5°; or Astra reworks the mount for 25°.
-- **Answer:** open.
-
-**Q35. Headshot replay panels: the details.** Asked 15 December 2026.
-- **Background:** the direction was decided in the voice session of 15 December (`DECISIONS.md`).
-- **Open:** the default position (top centre and bigger; top right and smaller; below the soldier as an option; never top left, where the chat lives) and the size (full, or about 50% smaller).
-- **The voice chat's flags:** with up to 48 players headshots can come often, so keep the panels small and quick. Below the soldier, a panel hides the ground right in front of him, where enemies often are, so top right makes the better default.
-- **The advisor's flag:** the second panel shows the victim from another angle. It must follow the vision rule, or it can show enemies the shooter can't see.
-- **Answered in part, 15 December 2026, 13:40:** yes, the panels follow the vision rule. The advisor's approach: still pictures taken once on the shooter's own PC, where enemies he can't see are already hidden; small render targets used again and again; the comic look's exposure copied into the capture.
-- **Ideas not discussed yet:** a close cinematic angle instead of the game camera; the same system for other big moments (a Leaper landing, a multi-kill, a tech box steal); the victim sees his own version.
-- **Answer:** open for the position and the size.
-
-**Q36. Which tool makes the sound effects?** Asked 15 December 2026.
-- **Background:** Astra hears audio and can judge and time sounds, but nothing shows it makes good effects itself. Nano Banana makes images only. Suno makes music, so it suits the soundtrack.
-- **Candidates for effects:** ElevenLabs' sound effects generator, and Sonniss' free yearly GDC bundle of recorded game audio. In Unreal, MetaSounds layer a shot and Audio Volumes switch the reverb between the street and the inside of buildings.
+- **16 December (walk):** parked. Degrees are hard to picture, so Mustafa wants a debug view first: while he holds right mouse, the gun's reach, green where it can hit and red where it can't. Then he tunes it by eye. Prompted in the gym pass.
+- **The advisor's note:** on flat ground the dip hardly matters: 17.5° already reaches a standing soldier's chest from about 1.7 m. Below a 3.5 m ledge, Map 01's height, it does: the gun misses everyone closer than about 13 m at 17.5°, and about 9 m at 25°.
 - **Answer:** open.
 
 **Q29. Does the Leaper's driver get a gun of his own?** Asked 14 December 2026.
 - **Background:** the driver is the playmaker: his leap knocks infantry down and gives the gunner his window (`DECISIONS.md`, 14 December).
+- **16 December (walk):** not discussed. "No second player means no gunner" (Q43) suggests no.
 - **Answer:** open.
 
 ## Answered
 
 Newest on top.
+
+The answers below are from the voice walk of Wednesday 16 December 2026, from about 12:30, wrapped up at 14:50, in the order discussed.
+
+**Q39. Who owns the centre harvester spots?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** all three are open to every team. The browser game's prices carry over: a team's first harvester is free, the second costs 1,000, and each one after that 500 more.
+- **Chip-in, split by purpose:**
+  - **Repair bots stay local:** stand in that building, walk to the bot and press E. The browser game's rules carry over: 300 each, half a player's repair speed, at most 4 per building, a 3 s hold at the core, E to buy alone or T for a team hologram, 50 at a time, repair pay split by share.
+  - **Harvesters take chip-in from anywhere:** a small pop-up at the edge of the screen ("Harvester: 400 of 1,000. Hold to chip in 50"), never on E. The key is F5 in the finished game and Y while building, because F5 is an editor view mode. In his words: "You don't want to walk all the way back just to press E to chip in." This changes the browser game's "no chip-in for harvesters".
+- **In the blockout** the three centre spots are still tagged as each base's third (`Spot_A_Third` and so on). Retag them at the next rebuild.
+
+**Q40. Which $ pad is the vehicle factory?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** as built. The $ pad is the refinery ("REF" on the sketch), and the car icon marks the vehicle factory. Where the factory finally goes waits on the refinery itself, now Q58.
+- **Harvesters earn at the green spots,** as in the browser game: each deploys a station (a dig site and a deposit) and shuttles between them, paying about every 30 s, never driving back to base. Mustafa thinks this beats driving back to base. It needs a playtest.
+- **Rebuilds:** if a harvester survives but its station is destroyed, a player redeploys it on the spot (the browser rule). A destroyed deposit costs half the harvester's price to rebuild (the browser game: the full price).
+- **The first harvester is always free,** its building and rebuilding included: the comeback floor for a team that's being crushed.
+
+**Q41. What is the white square at the top arm's tip?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** nothing. It's probably a glitch or a mark on the sketch, so ignore it. The map is symmetrical, so every arm tip is the same, as built (cover).
+
+**Q50. What is AMK9-Shot-Short for?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** as built: the long shot plays outside, the short one inside.
+
+**Q51. How big is the magazine?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** one round. The AMK-9 is a heavy long-range bolt-action rifle; 5 was only for testing. Other weapons come later (another rifle, an SMG, a semi-automatic), each with its own model and shot sounds.
+
+**Q52. How does the active reload work with round-by-round loading?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** a mini-game in the style of Gears of War:
+  - The bar sits at the bottom left by the ammo counter, and can be switched off.
+  - A yellow sweet spot at about 70 to 75% of the bar. Press R again in time and the bar finishes almost at once.
+  - A miss makes the bar flash red and shake for about a second. It then keeps filling more slowly, adding about 1 s. No jam. This changes the browser game's "a miss is a normal reload".
+  - Parked: a half circle under the crosshair, in step with the bar, as an option to keep clutter down.
+- **Checked by the advisor,** since Mustafa guessed the reload at 2.5 to 3 s: with one round, the reload as built takes 2.17 s and starts 0.3 s after the shot, so about 2.5 s from shot to ready. A perfect press makes that about 2.0 s; a miss about 3.5 s, the browser AMK's old reload.
+- **Prompted** 16 December: the AMK-9 pass (one round, the bar, the 130 m reach).
+
+**Q53. The bolt sounds after every shot?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** keep them. It's a bolt-action: round in, clack-clack, ready. With one round they come in the reload.
+
+**Q54. Firing during a reload?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** this falls away with one round. With a round in, R does nothing; firing when empty does nothing, perhaps with a dry click (no sound file yet). The question comes back with the SMG and the semi-automatic.
+
+**Q43. The gunner: seen in his seat, or hidden?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** seen, and he can be shot. His shield has its own collision and really blocks shots from the front.
+- **The driver** sits inside the hull and can't be hit directly. When the Leaper is destroyed, he dies with it.
+- **No second player means no gunner.** That's its main weakness, and it makes the Leaper a team vehicle.
+- **Prompted** 16 December: the go for Part 3, with the gunner seen.
+
+**Q45. Leaper health, and the landing as its weak moment?** Asked 16 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** no extra damage on landing. The Leaper turned out bigger than planned, more a medium vehicle than a light one, and it shouldn't grow any further.
+- **Health** sits between the Hornet's and the Hammer's, tuned by playing. None of the three has a number yet.
+- **Its weak points:** the exposed gunner, and no gunner when it's driven alone.
+
+**Q32. Does a lower building between you and an enemy on a higher roof hide him?** Asked 14 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** yes. If the eye line is blocked, he isn't seen, so a lower building between you and him hides him. The rule of 14 December stays: the floor, roof or ledge either of you stands on never hides him. Only buildings in between block. This was the advisor's option.
+- **Prompted** 16 December: the vision change. It replaces the built path straight up and then level across.
+
+**Q33. Which of the Hornet's looks stay?** Asked 15 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** the look passes as built. It's distinct and Mustafa likes it, more than the Leaper for now; the Leaper may get a tweak later.
+- **Which detail level shows:** LOD1 at the game camera (screen size about 0.46, also while holding right mouse; `unreal-project/HORNET.md`).
+
+**Q07. How does the comic filter treat units with painted lines?** Asked 13 December 2026. Answered 16 December 2026, on the walk.
+- **Answer** (with Q33): no ink change asked. The Hornet keeps stencil 2, the value in use for characters and vehicles.
+
+**Q35. Headshot replay panels: the details.** Asked 15 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** fine as set on 15 December: top right by default, full or about half size, at most two on screen.
+
+**Q36. Which tool makes the sound effects?** Asked 15 December 2026. Answered 16 December 2026, on the walk.
+- **Answer:** closed: there's no tool to pick. Mustafa tries different sources and hands over the files.
 
 **Q31. Does "never below 2K" also go for the Hornet?** Asked 14 December 2026. Answered 15 December 2026, about 13:05, in a voice call.
 - **Answer:** yes, and the rule is general now: never below 2K in the game, which doesn't mean everything at 2K. Foliage and flora at 2K, because they are small and far away; big things such as tanks and buildings at 4K. Quality settings may later drop 4K to 2K below High, never lower.
