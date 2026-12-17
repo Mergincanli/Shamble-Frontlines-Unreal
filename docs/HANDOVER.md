@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 16 December 2026, 15:10.
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11.
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -39,7 +39,7 @@ You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of 
 | Tool | What it does | How to address it |
 | --- | --- | --- |
 | Astra (ChatGPT / Codex) | Blender: models, textures, audits. Outputs in `D:\ChetGTP\outputs`. Since 14 December it also installs its work in Unreal and writes its own change-log entries | Start with the skill line, then "Read D:\ChetGTP\outputs\AGENTS.md first." |
-| Unreal Assistant (Claude Code inside the editor, on Opus 5.5 since 14 December) | Everything inside Unreal | Start with "Read docs/README.md first, then docs/HANDOFF.md", then the docs the task needs |
+| Unreal Assistant (Claude Code inside the editor, on Opus 5.5 since 14 December; on 17 December on Fable 5.2) | Everything inside Unreal | Start with "Read docs/README.md first, then docs/HANDOFF.md", then the docs the task needs |
 | Voice brainstorm chat | Talks open questions through with Mustafa | It reads `lateststatus.md` and `QUESTIONS.md` from this repo |
 | Nano Banana (Gemini) | Concept art | Mustafa prompts it himself |
 
@@ -114,30 +114,32 @@ For the Unreal Assistant:
 
 ## Where each track stands
 
-- **Unreal project:** three levels: the test street, `Lvl_Design_01` (the Gym) and `Lvl_Map01_Blockout`. The camera, the comic look, the kit, a soldier with a rifle (ammo, reload, sound), the vision rule, see-through in House B, the Hornet, the Leaper (walking, no gun or leap yet), the aim line and a menu work. Details in `STATE.md`.
-- **Map 01:** the blockout is built from the layout traced from Mustafa's sketch (`unreal-project/Claude outputs/Map01/Map01_Layout.json`). He walks it in Unreal (Q37, Q38), then dresses it himself. The refinery may become a silo (Q58).
-- **Leaper:** Parts 1 and 2 done. The go for Part 3 (gunner seen in his seat, gun, leap with two aiming modes, knock-down, arc lines) was written on 16 December with the answers to Q43 to Q45.
-- **Rifle:** fires, magazine of 5, round-by-round reload on one clock, sound. Decided on 16 December and prompted: one round, the active reload with its bar, a 130 m reach. No walk or strafe set, front hand not fitted, no reload animation.
-- **Menu:** works; its check per quality level waits for an editor restart; Q56 and Q57 decide textures and detail levels in a shipped game.
+- **Unreal project:** three levels: the test street, `Lvl_Design_01` (the Gym) and `Lvl_Map01_Blockout`. The camera, the comic look, the kit, a soldier with a rifle (ammo, reload, sound), the vision rule, see-through in House B, the Hornet, the Leaper (walking, no gun or leap yet), the aim line and a menu work. Since 17 December the soldier reads E for every vehicle (`IA_EnterVehicle`, `BPI_Vehicle`). The project's docs are in topic folders since 16 December; this repo's copy (`unreal-project/`) is still the flat one of 16 December, 12:40. Details in `STATE.md`.
+- **Map 01:** the blockout is built from the layout traced from Mustafa's sketch (`unreal-project/Claude outputs/Map01/Map01_Layout.json`). He has started dressing it (17 December); Q37 and Q38 ask whether its scale and heights hold for 48 players. The refinery may become a silo (Q58).
+- **Leaper:** Parts 1 and 2 done. The go for Part 3 (gunner seen in his seat, gun, leap with two aiming modes, knock-down, arc lines) was written on 16 December with the answers to Q43 to Q45. It needs an update for the shared seat system (17 December) and for E now going through the soldier; likely the next big task (Q60).
+- **Rifle:** one round, the active reload with its bar, a 130 m reach (16 December, 15:50), sound. How it feels: Q61. No walk or strafe set, front hand not fitted, no reload animation.
+- **Menu:** works, with "Reload bar: On / Off"; the editor has restarted, the check per quality level is still open; Q56 and Q57 decide textures and detail levels in a shipped game.
 - **Townhouse kit:** up to date; brick variety proofs wait for a rollout route; the plinth (Q24) and colour per building (Q25) are decided and not built; damage set stage 2 not checked.
 - **Foliage and flora:** done for now, petal lines included.
 - **Hornet:** drives and fires; its look passes (Q33, Q07). Its dip (Q34) waits for the reach view in the gym pass.
 - **Game loop:** the buy terminal is the first slice; no prompt yet.
-- **Open questions:** after the walk of 16 December: Q29, Q34, Q37, Q38, Q42, Q44, Q46 to Q49, Q55 (the reverb), Q56 to Q58.
+- **Open questions:** Q59 to Q62 are new for the walk of 18 December; still open are Q29, Q34, Q37, Q38, Q42, Q44, Q46 to Q49, Q55 (the reverb), Q56 to Q58.
 
 ## Not known here: ask Mustafa
 
-- Whether the Lore check-in happened.
+- Whether the Lore check-in happened. A save on 17 December showed Lore's Check Out window, so Lore is connected in the editor.
+- What the first three fixes of 17 December were: the Unreal Assistant's review before the four reported ones (the project's `CHANGELOG.md` has them).
+- Whether the three Leaper lane walls deleted on 16 December at 14:46 were kept or restored. The Gym had nothing unsaved on 17 December.
 - What came back from the Leaper's second pass in Blender beyond what the package shows, and what Astra's damage set stage 2 (`Quarter_Damage`) holds.
 - Whether the Unreal Assistant's bookkeeping prompt of 15 December (save the prompts already sent) went out. Astra's did: she saved her prompts of 14 and 15 December on 15 December, 13:53.
 
 ## Prompts given, results not back yet
 
-- Unreal Assistant, written 16 December about 15:05, in this order: the AMK-9 pass (one round, the active reload, 130 m), the Leaper's Part 3 go, the gym pass (museum tidy, combos, wall join, sound range, the Hornet's gun reach), the vision change (Q32). Whether and when they were sent is not known here: check the project's `docs/prompts` and `docs/CHANGELOG.md`.
+- Unreal Assistant, written 16 December: the Leaper's Part 3 go, the gym pass and the vision change (Q32), with their paths updated at 16:30 for the new doc folders. None of them is in the reports of 17 December. The AMK-9 pass (15:50) and the link fix after the folder move are done.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
 
-Everything else prompted up to 16 December is done: see the project's `docs/CHANGELOG.md`.
+Everything else prompted up to 16 December is done: see the project's `docs/CHANGELOG.md`. On 17 December Mustafa ran a review and fixes with the Unreal Assistant without a prompt from this chat.
 
 ## Other prompts that will be needed
 
@@ -166,3 +168,5 @@ Everything else prompted up to 16 December is done: see the project's `docs/CHAN
 - When the game hides or cuts geometry, every trace the aim uses must skip it too: inside houses the soldier faced backwards because the cursor ray hit hidden pieces.
 - A separate actor doesn't follow its wall. Raised bricks built as their own actor don't move with a wall or drop with the see-through unless that is built.
 - Keep a copy of every prompt you write in the chat's own workspace: a long chat gets summarised, and a prompt's text is gone afterwards. The Unreal Assistant and Astra now save the prompts they get, too (`unreal-project/prompts/`).
+- The PC can be out of reach (the desktop app closed or the computer asleep). Then work from the reports Mustafa pastes, say in every file what wasn't checked against the files, and sync the project docs later.
+- A fix can quietly change a decision: on 17 December hiding a hidden soldier's rifle also hid his tracer, against "shots are never hidden". Read fixes against `DECISIONS.md`.

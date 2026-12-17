@@ -1,29 +1,29 @@
 # Open items and next steps
 
-Status as of 16 December 2026, 15:10. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 
-1. **Send the four prompts of 16 December** (Unreal Assistant), in this order. Each one works whichever runs first, and the Unreal Assistant saves each in its `docs/prompts`.
-   1. **AMK-9 pass:** one round, the active reload with its bar, the shot's reach of 130 m (Q50 to Q55).
-   2. **The Leaper, Part 3 go:** the gunner seen in his seat and shootable, the leap with two ways to aim it (Q43 to Q45).
-   3. **Gym pass:** the museum without the single leaves, a row of combos, the wall join, a sound range, the Hornet's gun reach with live dip keys and a 3.5 m ledge (Q34, Q55).
-   4. **Vision change:** lower buildings hide an enemy on a higher roof (Q32).
-2. **Check in to Lore.** Much is new since 14 December: the Gym, the vision rule, the Hornet, see-through, the aim line, the flora and petals, the menu, the Leaper, the rifle's sound and reload, and Map 01. Then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. Whether a check-in happened is not known here.
-3. **Try in the engine, then answer:** walk Map 01 on foot (Q37, Q38); the leap (Q44); the Hornet's dip with the reach view (Q34); the sound range (Q55); the active reload bar.
-4. **Map 01:** dress it once it feels right, in folders other than `Map01`, which a rebuild deletes.
-5. **The menu:** restart the editor, then let the Unreal Assistant run the check per quality level (`unreal-project/MENU.md`, section 7). Choose the routes for textures (Q56) and detail levels in a shipped game (Q57).
-6. **Buy terminal** (Unreal Assistant, prompt to write): the first slice of the loop, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
-7. **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
-8. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
-9. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join (one brightness per building instead of per piece) feeds the first.
-10. **Rifle:** the walk and strafe set, then the front hand fitted. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
+1. **The walk of 18 December:** Q59 to Q62, then Map 01 (Q37, Q38, Q58, Q42) and the Leaper's open points (Q46 to Q49).
+2. **The big task** (Q60). The advisor's lean is the Leaper's Part 3 on the shared seat system. Its go of 16 December needs an update for the shared seat and for E going through the soldier: the advisor writes it after the walk.
+3. **Check in to Lore**, then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. A save on 17 December showed a Check Out window, so Lore is connected in the editor; whether a check-in happened is not known here.
+4. **The gym pass and the vision change** (Q32), both written on 16 December and not in the reports of 17 December. The gym pass builds the sound range and the Hornet gun's reach view, which Q55 and Q34 wait on.
+5. **Sync this repo's copy of the project docs** (`unreal-project/`) to the topic folders, once the advisor chat can reach the PC.
+6. **Map 01:** keep dressing it in folders other than `Map01`, which a rebuild deletes. Retag the centre spots (Q39).
+7. **The menu:** the check per quality level (the editor has restarted), then the routes for textures (Q56) and for detail levels in a shipped game (Q57).
+8. **Buy terminal** (Unreal Assistant, prompt to write): the first slice of the loop, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
+9. **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
+10. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
+11. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join (one brightness per building instead of per piece) feeds the first.
+12. **Rifle:** the walk and strafe set, then the front hand fitted. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
 
 ## Waiting for an answer
 
-- **After trying them in the engine:** Q37 and Q38 (Map 01's scale and heights), Q44 (the leap), Q34 (the Hornet's dip), Q55's first half once more by ear.
-- **Not discussed yet:** Q42 the camera's starting turn; Q46 to Q49 the Leaper's rubble speed, shot channel, step height and root scale; Q55 whose room's reverb you hear; Q56 and Q57 the menu's routes; Q29 a gun for the Leaper's driver.
-- **New:** Q58 a refinery or a silo, and with it where the vehicle factory goes.
+- **New, for the walk:** Q59 an unseen enemy's shots; Q60 the big task; Q61 how the active reload feels; Q62 the doc folders.
+- **Map 01:** Q37 and Q38, now for 48 players; Q58 a refinery or a silo; Q42 the camera's starting turn.
+- **The Leaper:** Q46 to Q49 (rubble speed, shot channel, step height, root scale); Q29 a gun for the driver.
+- **Not discussed yet:** Q55's reverb half; Q56 and Q57 the menu's routes.
+- **After a build:** Q44 the leap; Q34 the Hornet's dip.
 
 ## Small fixes
 
@@ -31,7 +31,8 @@ Status as of 16 December 2026, 15:10. The open questions are in `QUESTIONS.md`. 
 - The Leaper's exhaust stacks: about 10% shorter was decided on 14 December (Q26), after its second pass was prompted, and Astra's notes don't mention it. Check them on the model.
 - The vision shade and see-through exist only in `Lvl_Design_01`. Map 01 needs a copy of `PPV_Vision` with its tag `VisionShade`, and a `BP_SeeThrough` once it has houses.
 - Map 01 has no navigation mesh yet; harvesters and bots will need one. Its water plate also stops a shot aimed down into the water.
-- `WBP_AmmoReadout` is for testing: remove it when the real HUD comes. The AMK-9 pass moves it to the bottom left and removes the R-again hook (`DebugActiveReload`).
+- `WBP_AmmoReadout` ("1 / 1", bottom left) is for testing: remove it, and the two places in the rifle that use it, when the real HUD comes.
+- Not proven on 17 December: enemies hidden from the first frame of Play, and the menu-click retry against a freshly started editor.
 - Map 01's three centre harvester spots are tagged as each base's third (`Spot_A_Third` and so on), but they're open to every team (Q39). Retag them at the next rebuild.
 - The project's `docs\Claude outputs\HANDOVER.md` is a copy of this repo's `HANDOVER.md` from 14 December, 00:41. The one here is the live one.
 - `ART_DIRECTION.md` here is the copy of 13 December, 16:57. Astra's `AGENTS.md` changed since. Copy it again when a chat can read `D:\ChetGTP\outputs\AGENTS.md`.
