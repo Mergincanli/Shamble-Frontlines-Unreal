@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 16 December 2026, 15:10.
+Last updated: 18 December 2026, 00:11.
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -13,10 +13,39 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ## Open
 
-**After the walk of 16 December 2026** (wrapped up 14:50): Q32, Q33, Q07, Q35, Q36, Q39 to Q41, Q43, Q45 and Q50 to Q54 are answered and moved to "Answered"; Q55 is answered in part.
-- **Waiting for the engine:** Q37 and Q38 (walk Map 01), Q44 (the leap, once it's built), Q34 (the gun's reach view).
-- **Not discussed yet:** Q42, Q46 to Q49, Q56, Q57, Q29 and the reverb half of Q55.
-- **New:** Q58.
+**For the walk of 18 December 2026**, most urgent first:
+- **New:** Q59 (an unseen enemy's shots), Q60 (the big task), Q61 (how the active reload feels), Q62 (the doc folders).
+- **Map 01 with 48 players:** Q37 and Q38; Mustafa has started dressing it. Then Q58 (refinery or silo) and Q42.
+- **Before the Leaper's Part 3:** Q46 to Q49.
+- **Not discussed yet:** Q55's reverb half, Q56, Q57, Q29.
+- **Waiting for a build:** Q44 (the leap), Q34 (the Hornet gun's reach view).
+
+### New on 18 December
+
+**Q59. Do you see an unseen enemy's shots?** Asked 18 December 2026.
+- **Background:** the vision rule of 14 December says shots and sounds are never hidden, as in the browser game. On 17 December the Unreal Assistant made a hidden soldier's rifle hide with him, and with it his tracer and hit marks. It flagged this itself as a decision for later: nothing shoots at the player yet.
+- **The options:** (a) shots always show, as decided: a tracer from out of sight points back at the shooter, so firing gives you away; (b) as built now: only the sound tells you; (c) in between: the hit marks and the part of the tracer inside your sight show, the rest doesn't.
+- **The advisor's lean:** (a). Firing should give you away, and dying to a shooter you can neither see nor trace feels unfair in a game where walls hide everyone.
+- **Answer:** open.
+
+**Q60. Which big task comes next?** Asked 18 December 2026.
+- **Background:** after the fixes of 17 December the Unreal Assistant is "ready for the big task". As far as its reports show, waiting are: the Leaper's Part 3 (the gunner seen and shot, the leap with two ways to aim; the go of 16 December), now on the shared seat system of 17 December; the gym pass (the museum, the sound range, the Hornet gun's reach view); the vision change for lower buildings (Q32); and the buy terminal, the first slice of the loop.
+- **The advisor's lean:** the Leaper's Part 3, with the shared seat built first: `BPI_Vehicle` is in, and Q43 and Q44 wait on it. Its go needs an update for the shared seat and for E now going through the soldier; the advisor writes that after the walk.
+- **Answer:** open.
+
+**Q61. How does the active reload feel?** Asked 18 December 2026.
+- **Background:** built 16 December, 15:50: one round, the bar at the bottom left, a sweet spot from 70 to 75% of the bar (1.52 to 1.63 s). From shot to ready: 2.5 s with no press, 2.0 s with a perfect press, 3.5 s after a miss.
+- **Four points from the Unreal Assistant's report:**
+  - The window is about 0.11 s wide. If it's too tight, `SweetSpotEnd` widens it.
+  - A miss slows the rest of the reload, as Mustafa described, so the round goes in late too. Gears of War jams the gun instead: a pause, then the rest at normal speed.
+  - Out of a vehicle with an empty rifle, it doesn't reload on its own; R starts it. Should it reload by itself, like after a shot?
+  - The sounds don't speed up: after a perfect press the round's sound is still playing when the bolt closes.
+- **Answer:** open.
+
+**Q62. Are the doc folders final?** Asked 18 December 2026.
+- **Background:** the project's docs are sorted into topic folders, with `Camera/` and `Controls/` from Mustafa's own move and `Astra/` for her 32 saved prompts. The Unreal Assistant asks whether `Camera/`, `Controls/` and `Astra/` are final, and where Astra's two new prompts of 16 December go: to `D:\ChetGTP\outputs\Docs\Blender Modeler V1`, where Mustafa pointed it, or to `docs/Astra/prompts/` with the other 32. It also made `/Game/Shamble/Vehicles/Shared` for `BPI_Vehicle`, on the pattern of `Characters/Shared`.
+- **The advisor's lean:** keep the folders. Astra's two prompts go to `docs/Astra/prompts/`, so every prompt to her is in one place; her learnings stay in Blender Modeler V1. `Vehicles/Shared` is fine.
+- **Answer:** open.
 
 ### Map 01 and the loop
 
@@ -24,11 +53,13 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Background:** the blockout is built. From start C it is 20.4 s to the foot of the nearest centre ramp and 43.6 s to start A, at 6.3 m/s; the map is about 370 m across. A rebuild at another scale is one number in the script, but anything placed by hand won't move with it.
 - **The advisor's lean:** walk it before dressing it.
 - **16 December (walk):** waits for the engine. Mustafa walks it in Unreal first; if it feels right there, it stays.
+- **17 December:** three teams of 16 were decided, so the map has to hold 48 players. The Unreal Assistant's docs of 17 December say Mustafa has started dressing the level, so the walk in Unreal may have settled this.
 - **Answer:** open.
 
 **Q38. How high are the centre and the hills?** Asked 16 December 2026.
 - **Background:** both 3.5 m (one storey), with ramps of 15°. A higher centre would command the bases more.
 - **16 December (walk):** waits for the same walk. 3.5 m stays for now.
+- **17 December:** see Q37: dressing has started.
 - **Answer:** open.
 
 **Q58. Does the base keep a refinery, or become a silo?** Asked 16 December 2026.
@@ -56,6 +87,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 **Q47. A trace channel for shots?** Asked 16 December 2026.
 - **Background:** "the legs block shots only" needs a channel for shots, apart from sight. That is a project setting, and it matters for every weapon. Until then the legs block sight too.
+- **17 December:** with the gunner's shield (Q43), one channel for shots and sight means the shield also blocks sight. The Part 3 go works around it: a seated gunner shows and hides with his Leaper.
 - **Answer:** open.
 
 **Q48. How high can the Leaper step?** Asked 16 December 2026.

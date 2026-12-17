@@ -115,6 +115,8 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-16: The Hornet's look passes as built, with no ink change: it keeps stencil 2. The Leaper may get a look tweak later. (Q33, Q07)
 - 2026-12-16: Headshot panels: top right by default, full or about half size, at most two on screen. (Q35)
 - 2026-12-16: No sound-effects tool to pick: Mustafa tries different sources and hands over the files. (Q36)
+- 2026-12-17: Three teams of 16 players: 16 v 16 v 16. The vision shade stays a debugging view for now. Told to the Unreal Assistant; teams aren't built, and the vision rule still treats every dummy as an enemy.
+- 2026-12-17: Vehicles share one seat system: one shared piece handles getting in and out, and every seat sits on it; the Leaper's turret is its second seat. `BPI_Vehicle` (17 December) is the first step; the rest comes with the Leaper's Part 3.
 
 ## Pending
 
