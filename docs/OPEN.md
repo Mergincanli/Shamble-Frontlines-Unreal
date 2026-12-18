@@ -9,15 +9,17 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
    - **18 December, 19:55:** the gunner's seat is built (Mustafa's screenshots of 18:03), on the Leaper's own seat functions; **the shared seat piece of 17 December is not built** and still needs its task. Built the same evening, as reported: the camera's turn limit at the gun (Q63, Q64) and Part A of the gunner's pose (Q65). **Next:** Mustafa judges the pose against the sheet, then the go for Part B.
    - **Astra's rules, notes and skills on GitHub** (decisions of 18 December; Q66): `ART_DIRECTION.md` is the PC's `AGENTS.md` as of 18 December, 20:05, with a pointer in the repo's `AGENTS.md`. Her three handover notes are in `astra/` and her two skills in `.agents/skills/` at the top of the repo, both copied on 18 December, 20:12. Astra's chats on the PC change the notes almost daily, so the copies age: refresh them from the PC when a cloud chat needs the newest entries. Not copied: the notes' `checks/` folder and the pictures and pages they link to. Not tested yet: whether a cloud chat loads the skills by name.
 3. **Check in to Lore**, then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. A save on 17 December showed a Check Out window, so Lore is connected in the editor; whether a check-in happened is not known here.
-4. **The gym pass and the vision change** (Q32), both written on 16 December and not in the reports of 17 December. The gym pass builds the sound range and the Hornet gun's reach view, which Q55 and Q34 wait on.
+4. **The vision change** (Q32), written on 16 December and in no report so far.
+   - **The gym pass is done** (18 December, saved 21:45, reported): the museum tidied, the Combos row, the wall join measured, the sound range and the Hornet gun's reach view. Mustafa's to pick now: the dip by eye (Q34), the sounds' reach by ear (Q55), the wall join (Q67). Left over: the gun clipping into its mount past about 20° was not looked at, two combos are in no picture, the sound picture is out of date, and real mouse and keyboard were not tried.
 5. **Sync this repo's copy of the project docs** (`unreal-project/`) to the topic folders, once the advisor chat can reach the PC.
 6. **Map 01:** keep dressing it in folders other than `Map01`, which a rebuild deletes. Retag the centre spots (Q39).
 7. **The menu:** the check per quality level (the editor has restarted), then the routes for textures (Q56) and for detail levels in a shipped game (Q57).
 8. **Buy terminal** (Unreal Assistant, prompt to write): the first slice of the loop, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
 9. **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
 10. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
-11. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join (one brightness per building instead of per piece) feeds the first.
+11. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join feeds the first: the step on the cap is the brightness variation per piece, and one variation per building is one of four ways out (Q67).
 12. **Rifle:** the walk and strafe set, then the front hand fitted. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
+13. **A crisper soldier and rifle** (decision of 18 December, 22:04). In Mustafa's Play view the soldier and the rifle look soft, and the dark band under the rifle is as thick as the rifle. A prompt for the Unreal Assistant is written (22:20): it finds the cause without changing anything, then shows versions behind switches, and Mustafa picks. Mustafa called it a need, so it may come before the items above.
 
 ## Waiting for an answer
 
@@ -25,7 +27,8 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
 - **Map 01:** Q37 and Q38, now for 48 players; Q58 a refinery or a silo; Q42 the camera's starting turn.
 - **The Leaper:** Q46 to Q49 (rubble speed, shot channel, step height, root scale); Q29 a gun for the driver.
 - **Not discussed yet:** Q55's reverb half; Q56 and Q57 the menu's routes.
-- **After a build:** Q44 the leap; Q34 the Hornet's dip.
+- **Built on 18 December, Mustafa's to pick:** Q34 the Hornet's dip, by eye in the reach view; Q55 how far the sounds carry, by ear on the sound range; Q67 the wall join.
+- **After a build:** Q44 the leap.
 
 ## Small fixes
 

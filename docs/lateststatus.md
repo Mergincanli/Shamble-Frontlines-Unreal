@@ -8,13 +8,15 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 > **Added 18 December, 19:55:** the Leaper's gunner seat is built. Two decisions of this evening are built too, as the Unreal Assistant reports: at the gun the camera turns only as far as the gun can (60° to each side; Q63, Q64), and the gunner holds the handles instead of the rifle's aiming pose (Part A; Part B waits for Mustafa's go; Q65). The shared seat piece of 17 December is not built. Astra's first blockout of the Imperial soldier, the Empire's tier-one infantry, matches its artwork in outline; a second pass is prompted. Astra's rules, her handover notes and her two skills are on GitHub for her cloud chats (Q66; the notes and skills since 20:20). The rest of this page is from 00:11.
 
+> **Added 18 December, 22:30:** the gym pass is back (saved 21:45, as the Unreal Assistant reports): the museum is tidied, a Combos row shows seven ways the kit pieces join, the sound range stands on the Gym's east edge, and the Hornet's gun shows its reach in green and red. Three things are Mustafa's to pick now: the Hornet's dip (Q34), how far the sounds carry (Q55) and the wall join (Q67). New that evening: in his Play view the soldier and the rifle look soft and the line under the rifle is too heavy. He wants both crisp and that line thinner (decision of 18 December); a prompt for the Unreal Assistant is written.
+
 ## In short
 
 - **16 December:** the AMK-9 got one round and a Gears-style active reload with a bar, and its shot now carries 130 m. The project's docs were sorted into topic folders.
 - **17 December:** the Unreal Assistant, on Fable 5.2, reviewed the project and made seven fixes, among them timers set to 0, hidden enemies flashing at a refresh, E going through the soldier only, and the see-through's inner walls. Then it rewrote the docs to match the game as it stands.
 - **Decided:** three teams of 16, the vision shade stays a debug view, and one shared seat system for vehicles.
 - **For the walk of 18 December:** Q59 to Q62. Q59 is a clash with a decision: since 17 December an unseen enemy's tracer is hidden, while the decision of 14 December says shots never hide.
-- **Waiting:** the big task (Q60; most likely the Leaper's Part 3), the gym pass and the vision change for lower buildings.
+- **Waiting:** the big task (Q60; most likely the Leaper's Part 3) and the vision change for lower buildings. The gym pass is done since 18 December, 21:45.
 
 ## What the project is
 
@@ -41,11 +43,11 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Vision rule | Works; the shade stays a debug view (B); since 17 Dec no flash of hidden enemies | Unseen enemies' shots (Q59); lower buildings hide roof enemies (prompted, Q32); teammates' green outline |
 | Seeing inside | Works in House B; three inner-wall faults fixed, about 1.0 ms a frame (17 Dec) | Every house; things on walls; real stairs |
 | Rifle | One round, active reload with a bar, 130 m reach, sound | How it feels (Q61); walk and strafe |
-| Hornet | Drives, aims, fires; its look passes; E through the soldier | The gun's reach view (gym pass), then the dip (Q34) |
+| Hornet | Drives, aims, fires; its look passes; E through the soldier; the gun's reach view (18 Dec) | Mustafa picks the dip in the reach view (Q34) |
 | Leaper | Walks on its own legs; E through the soldier | Part 3 on the shared seat system: the gunner, the leap (Q60) |
 | Map 01 | Blockout built; Mustafa has started dressing it | Scale and heights for 48 players (Q37, Q38); refinery or silo (Q58) |
 | Menu | Graphics quality; "Reload bar: On / Off" | The check per quality level; Q56, Q57 |
-| The Gym | Museum, wall gallery, test houses, vehicle spot, Leaper lane | Gym pass (prompted): tidy, combos, sound range, gun reach |
+| The Gym | Museum, wall gallery, test houses, vehicle spot, Leaper lane; since 18 Dec the Combos row, the sound range and the gun reach block | The wall join (Q67); the sounds by ear (Q55) |
 | Townhouse kit | Up to date; roof A; balconies; decals | Colour per building (Q25), plinth (Q24) |
 | Brick variety | Proofs in Unreal | Pick the rollout route |
 | Foliage and flora | Leaf edges as a setting; leaf knots; Urban Flora V2 with petal lines | None |
@@ -86,7 +88,7 @@ The full list is in `OPEN.md`.
 1. The walk: Q59 to Q62, then the older ones.
 2. The big task (Q60). The advisor updates the Leaper's Part 3 go for the shared seat and E after the walk.
 3. Check in to Lore.
-4. The gym pass and the vision change.
+4. The vision change. The gym pass is done (18 December).
 5. Sync this repo's copy of the project docs when the PC is reachable.
 6. The buy terminal.
 
