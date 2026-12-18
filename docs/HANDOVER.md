@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11.
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December by a project thread in the advisor's role (the lines dated that day).
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -21,7 +21,7 @@ You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of 
 - **Write the prompts.** One ready-to-paste prompt per tool, in a code block.
 - **Advise honestly.** Say where you disagree, and own your own mistakes in one line.
 - **Keep this repo.** See "Standing rules".
-- **Decisions are Mustafa's.** Don't reverse one in `DECISIONS.md` without asking. If something contradicts one, say so.
+- **Decisions are Mustafa's.** Ask him before going against one in `DECISIONS.md`, and say so when something contradicts one. A quiet change to a decision is hard for him to spot later (the last of the "Lessons from this chat" is one that slipped through).
 
 ## How Mustafa wants answers
 
@@ -47,13 +47,14 @@ Astra's skill lines:
 
 - Units and weapons: `$senior-tech-artist (load the skill before doing anything)`
 - World and kits: `[$environment-tech-artist](C:\\Users\\MErgi\\.codex\\skills\\environment-tech-artist\\SKILL.md) (load the skill before doing anything)`
+- Character animation, since 18 December: `$animation-tech-artist (load the skill before doing anything)`
 
 ## Standing rules
 
 - **"Update the repo"** means: add the recent, useful project information to `docs/`, neat and without bloat. Rewrite `lateststatus.md`, and keep `STATE.md`, `OPEN.md`, `DECISIONS.md` and `QUESTIONS.md` in step.
 - **Questions file:** `QUESTIONS.md` is the one place for open questions. Add new ones at every update. A question keeps its number. When Mustafa brings an answer, write it under the question with the date and move it to "Answered". If it is a decision, add a dated line to `DECISIONS.md`.
-- **Settled means settled.** The foliage look is marked settled. Don't reopen it unless he asks.
-- **Text only in this repo.** No secrets, no keys, no binaries, nothing personal about Mustafa (Q10).
+- **Settled means settled.** The foliage look is marked settled: Mustafa chose it from the game camera after comparing versions, so it changes only when he asks.
+- **Text only in this repo.** It is public, so secrets, keys and anything personal about Mustafa stay out. Binaries stay out too: pictures go into presentation material (Q10).
 - **Prompts that worked** go under `prompts/`, each with two lines on what it produced. Mustafa's "good job" or "well done" is the signal, a soft one (Q11).
 - **How this chat changed the repo:** a branch, a pull request, a squash merge into `main`.
 
@@ -62,23 +63,24 @@ Astra's skill lines:
 For every prompt:
 
 - Plain words, short bullets, exact names and paths.
-- Say what must not change.
+- Say what stays as it is, and why in a few words.
 - Say what to show and what to report.
 - A check number becomes a target. Ask for the measured number; don't ask to hit it.
 - Say which pieces a rule applies to, and name the shape you mean ("square shafts", not "proper pillars").
+- Write a rule as a plain sentence with its reason ("leave the lighting as it is, because the look is judged under it"). No capitals and no "important" or "never" for weight: the newer Claude models apply a pushed rule too widely, and the reason tells the tool where the rule stops. From Anthropic's "Rethinking Claude Code best practices" (https://claude.dev/blog/rethinking-claude-code-best-practices/), applied to this repo on 18 December 2026.
 
 For Astra:
 
 - Big jobs run in stages with "Then stop" after each: a grey blockout with a fit or motion test, then final shapes with a paint proof on a few pieces, then paint and export.
 - Changes to existing assets happen in place, same folders and names, with one zip of the old version in `_archive` first.
-- Never trade an approved look for a budget without showing both.
+- When a budget would cost an approved look, ask for both versions side by side from the game camera. Mustafa approved the look by eye, so the trade is his to make.
 - Ask for the Blender version it saved with. Its cloud workspace runs 4.3.2, the PC runs 5.2.3.
 - Give it the artwork as a file at full size.
 
 For the Unreal Assistant:
 
 - A time budget in every prompt: "Budget: about 30 minutes. Use the smallest test that proves the point. If a step needs a new tool, a project-wide setting or more than N captures, stop and ask me first."
-- "Don't change" always lists: post-process, lighting, project-wide settings, and whatever the task doesn't own.
+- "Don't change" lists post-process, lighting, project-wide settings and whatever the task doesn't own, with the reason in a few words. The first three carry the look Mustafa judges by, and every before-and-after comparison depends on them staying fixed.
 - "Write it down": an entry on top of `docs/CHANGELOG.md` and the write-up the task needs.
 - End with: "When you're done, save the level and every changed asset."
 - State what the prompt builds on, and tell it to reload from disk what it changes when other chats were active.
@@ -96,7 +98,9 @@ For the Unreal Assistant:
 | --- | --- |
 | Unreal project | `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Its own docs | `docs` in that folder; text copy here in `unreal-project/` |
-| Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; older copy here in `ART_DIRECTION.md` |
+| Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; copy of 18 December, 20:05 here in `ART_DIRECTION.md`, for her cloud chats |
+| Astra's handover notes | `D:\ChetGTP\outputs\Docs\Blender Modeler V1` (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`); her chats on the PC change them almost daily. Copy of 18 December, 22:25 here in `astra/` |
+| Astra's skills | `D:\ChetGTP\outputs\.agents\skills`: three since 18 December (units, the world, character animation). Copy in `.agents/skills/` at the top of this repo; its `README.md` has the date of each |
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
 | Rifle | `D:\ChetGTP\outputs\Weapons\AMK9` |
 | Hornet | `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`; in Unreal `/Game/Shamble/Vehicles/Empire/Hornet` |
@@ -121,7 +125,7 @@ For the Unreal Assistant:
 - **Menu:** works, with "Reload bar: On / Off"; the editor has restarted, the check per quality level is still open; Q56 and Q57 decide textures and detail levels in a shipped game.
 - **Townhouse kit:** up to date; brick variety proofs wait for a rollout route; the plinth (Q24) and colour per building (Q25) are decided and not built; damage set stage 2 not checked.
 - **Foliage and flora:** done for now, petal lines included.
-- **Hornet:** drives and fires; its look passes (Q33, Q07). Its dip (Q34) waits for the reach view in the gym pass.
+- **Hornet:** drives and fires; its look passes (Q33, Q07). The reach view is built since 18 December (gym pass), so its dip (Q34) is Mustafa's to pick by eye.
 - **Game loop:** the buy terminal is the first slice; no prompt yet.
 - **Open questions:** Q59 to Q62 are new for the walk of 18 December; still open are Q29, Q34, Q37, Q38, Q42, Q44, Q46 to Q49, Q55 (the reverb), Q56 to Q58.
 
@@ -135,9 +139,16 @@ For the Unreal Assistant:
 
 ## Prompts given, results not back yet
 
-- Unreal Assistant, written 16 December: the Leaper's Part 3 go, the gym pass and the vision change (Q32), with their paths updated at 16:30 for the new doc folders. None of them is in the reports of 17 December. The AMK-9 pass (15:50) and the link fix after the folder move are done.
+- Unreal Assistant, written 16 December: the Leaper's Part 3 go, the gym pass and the vision change (Q32), with their paths updated at 16:30 for the new doc folders. None of them is in the reports of 17 December. The gym pass came back on 18 December (saved 21:45, reported): see `STATE.md`. The AMK-9 pass (15:50) and the link fix after the folder move are done.
+- Unreal Assistant, written 18 December, 18:30 by a project thread, not by the advisor chat: the camera's turn limit at the gun (done 19:23, reported) and the Leaper gunner's pose in two parts (Part A done 18:40, reported; the go for Part B is written and waits for Mustafa's look at the pose).
+- Astra, written 18 December, 19:35 by a project thread: the Imperial soldier's blockout, second pass (shape fixes and a comic preview, then stop). Next after it: final shapes with a paint proof on the helmet, one shoulder pad and the chest. Since 20:25 its first two lines point at the copies on GitHub, because that chat runs in the cloud.
+- Astra, written 18 December, 20:25 by a project thread: a starter for her cloud chats, the cloud version of "Open a new chat" in her handover `README.md`. It names the copies on GitHub (`ART_DIRECTION.md`, `astra/`, `.agents/skills/`) instead of `D:\` and asks for the date of the copies read. Not tried yet; it works once those copies are on `main`.
+- Unreal Assistant, written 18 December, 22:05 by a project thread: reword the rules in the project's docs that steer it, as plain sentences with their reason. Text only, about 20 minutes. Game rules and measured facts stay word for word, and so do the saved prompts and the old change-log entries. It reports a before-and-after table and the rules it left alone.
+- Unreal Assistant, written 18 December, 22:13 by a project thread: why the soldier and his rifle look soft in Mustafa's Play view, and why the dark band under the rifle is as thick as the rifle. Part A reads out what the Play view renders at and tests one cause at a time (the render size, the temporal pass, the ink before or after it, the texture mips), changing nothing. Part B shows versions behind switches. It leaves the soldier's own 3 px line, the other stencils and the project-wide settings as they are. Mustafa attaches his two screenshots and the mock-up when he sends it.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
+
+Back on 18 December, 22:03: Astra's animation chat wrote the third skill, `animation-tech-artist` (prompt of 21:45). It is copied to `.agents/skills/` here; what it holds and what it leaves open is in that folder's `README.md`.
 
 Everything else prompted up to 16 December is done: see the project's `docs/CHANGELOG.md`. On 17 December Mustafa ran a review and fixes with the Unreal Assistant without a prompt from this chat.
 

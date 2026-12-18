@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 18 December 2026, 00:11.
+Last updated: 18 December 2026, 22:30 (Q66's background at 22:30; Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,10 +15,12 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 **For the walk of 18 December 2026**, most urgent first:
 - **New:** Q59 (an unseen enemy's shots), Q60 (the big task), Q61 (how the active reload feels), Q62 (the doc folders).
+- **Added 18 December, 18:30 and 19:55:** Q63 and Q64 (the camera at the Leaper's gun), Q65 (the gunner's elbows), Q66 (where Astra's rules live).
 - **Map 01 with 48 players:** Q37 and Q38; Mustafa has started dressing it. Then Q58 (refinery or silo) and Q42.
 - **Before the Leaper's Part 3:** Q46 to Q49.
 - **Not discussed yet:** Q55's reverb half, Q56, Q57, Q29.
-- **Waiting for a build:** Q44 (the leap), Q34 (the Hornet gun's reach view).
+- **Built on 18 December, now Mustafa's to pick:** Q34 (the Hornet's dip, by eye in the reach view), Q55 (how far the sounds carry, by ear on the sound range), Q67 (the wall join).
+- **Waiting for a build:** Q44 (the leap).
 
 ### New on 18 December
 
@@ -45,6 +47,32 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 **Q62. Are the doc folders final?** Asked 18 December 2026.
 - **Background:** the project's docs are sorted into topic folders, with `Camera/` and `Controls/` from Mustafa's own move and `Astra/` for her 32 saved prompts. The Unreal Assistant asks whether `Camera/`, `Controls/` and `Astra/` are final, and where Astra's two new prompts of 16 December go: to `D:\ChetGTP\outputs\Docs\Blender Modeler V1`, where Mustafa pointed it, or to `docs/Astra/prompts/` with the other 32. It also made `/Game/Shamble/Vehicles/Shared` for `BPI_Vehicle`, on the pattern of `Characters/Shared`.
 - **The advisor's lean:** keep the folders. Astra's two prompts go to `docs/Astra/prompts/`, so every prompt to her is in one place; her learnings stay in Blender Modeler V1. `Vehicles/Shared` is fine.
+- **Answer:** open.
+**Q63. Does the Hornet get the camera's turn limit too?** Asked 18 December 2026.
+- **Background:** decided on 18 December: at the Leaper's gun the camera turns only as far as the gun can, 60° to each side of the hull's front. The Hornet's gun has the same arc, but its driver steers and shoots from one seat. The prompt of 18 December switches the limit on for the Leaper's gunner seat only and builds it so any gun seat can use it.
+- **The lean here:** not on the Hornet. A driver has to look where he drives, and his arc swings with every steering move.
+- **Answer:** open.
+
+**Q64. The gunner's camera while the hull turns: hold its direction, or turn with the hull?** Asked 18 December 2026.
+- **Background:** the gun's arc turns with the hull. The prompt of 18 December builds both behind one switch: (a) the camera keeps its direction in the world until an edge of the arc reaches it and carries it along, the default; (b) the camera keeps its angle to the hull and turns with it.
+- **The lean here:** (a): a steadier picture for aiming while the driver turns. Feel both in Play.
+- **18 December, 19:23 (reported):** built behind `bGunCameraTurnsWithHull` on the Leaper (Tuning → Seat), off by default, which is (a). With it off and the hull turning 97° away, the camera's direction in the world moved 0.0°; with it on the camera stayed at +60.0° to the hull. The Unreal Assistant recommends (a) too, from the numbers. To try (b): select `Leaper_Test`, Details → Tuning → Seat.
+- **Answer:** open, until Mustafa has played both.
+
+**Q65. The gunner's arms: back at the backrest, or sitting forward?** Asked 18 December 2026.
+- **Background:** Part A of the pose puts his palms on the grips and his back at the backrest. His elbows then open to 117°, where the pose sheet shows about 90°, because the grips are 46 cm in front of his shoulders. `PelvisFromBackCm` about 21 brings him 8 cm forward: elbows about 90°, his back off the backrest.
+- **The lean here:** look at the game camera first. From there a 27° difference at the elbow is a few pixels; if it reads fine, keep the backrest. Part B's go asks for both side by side.
+- **Answer:** open.
+
+**Q66. Where do Astra's rules live: on GitHub or on the PC?** Asked 18 December 2026.
+- **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here was refreshed from the PC on 18 December, 20:05 and again at 22:25. On 18 December, 20:10, Mustafa also picked the handover notes it tells Astra to read first (`Docs\Blender Modeler V1`) and her two skills (`.agents\skills`) for GitHub: they are in `astra/` and in `.agents/skills/` at the top of the repo. Astra's chats on the PC change those notes almost daily (on 18 December at 19:49, 20:04, 21:49 and 22:06), and the rules file changed that evening too. The third skill, `animation-tech-artist`, joined at 22:25, and the notes were refreshed with it.
+- **The lean here:** for the rules, one master on GitHub, as `docs/ART_DIRECTION.md`, with a pointer in the repo's own `AGENTS.md`; the PC's copy is refreshed from it whenever it changes. For the handover notes and the skills the PC stays the master, because Astra's chats there write them; the copies here are refreshed when Mustafa asks or when a cloud chat needs the newest entries.
+- **Answer:** open.
+
+**Q67. The wall join: how does the change of shade on the cap go away?** Asked 18 December 2026.
+- **Background:** the Gym pass looked at the join between two kit pieces. The colour step on the cap is the kit material's `Variation Brightness`, which differs per piece. At the game camera the step on the stone cap is 1.5% on the bare pair (0.2% with the variation at 0) and 4.8% on the pair with a pilaster (0.6%). These pairs are mild: the step belongs to the place and can reach 14% elsewhere. The pilaster hides the joint line, but not the change of shade. Nothing was changed.
+- **The options:** (a) one variation per building, which needs a change in both kit materials; (b) variation 0; (c) a smaller variation such as 0.02; (d) leave it and always use the pilaster.
+- **The advisor's lean:** (a). Q25's answer for colour was variety per building and not per piece, and this does the same for brightness: houses still differ from each other, and the step inside a house is gone. It is the larger change, so it fits the colour-per-building task. Until then (c) is one number.
 - **Answer:** open.
 
 ### Map 01 and the loop
@@ -105,7 +133,8 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answered in part, 16 December 2026, after the walk:** shots at full volume to 15 m and heard to 130 m (was 250 m); reloads heard to 30 m. Mustafa picked these on the voice chat's sound map of Map 01 (his screenshots of 14:53).
 - **What the map showed:** only 16% of the 30 m reload ring is on screen, so most reloads you hear, you can't see. With Unreal's natural falloff the far end of each ring is very quiet: a reload 20 m away is about −38 dB, a shot 100 m away about −44 dB.
 - **Prompted** 16 December: the 130 m reach in the AMK-9 pass, and a sound range in the gym pass.
-- **Answer:** open for the second half, whose room's reverb you hear (not discussed).
+- **18 December (Gym pass, reported):** the sound range is built in the Gym: posts at 15, 30, 60, 90, 130 and 150 m from a start mark on the east edge. Keys 1 to 6 play one post, 0 plays all, 9 drops a post where you point and 7 plays it; Map 01 has a drop-only post beside Start_C. Worked out from the attenuation, not heard: the shot is 0.0 dB at 15 m, −7.8 at 30 m, −23.5 at 60 m, −39.1 at 90 m and silent at 130 m; the reload is −26.7 dB at 15 m and silent from 30 m.
+- **Answer:** open for the second half, whose room's reverb you hear (not discussed). The first half is now Mustafa's to check by ear on the range: whether the sounds carry as far as he wants.
 
 ### The menu and graphics quality
 
@@ -126,7 +155,8 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Options:** keep 17.5°; or Astra reworks the mount for 25°.
 - **16 December (walk):** parked. Degrees are hard to picture, so Mustafa wants a debug view first: while he holds right mouse, the gun's reach, green where it can hit and red where it can't. Then he tunes it by eye. Prompted in the gym pass.
 - **The advisor's note:** on flat ground the dip hardly matters: 17.5° already reaches a standing soldier's chest from about 1.7 m. Below a 3.5 m ledge, Map 01's height, it does: the gun misses everyone closer than about 13 m at 17.5°, and about 9 m at 25°.
-- **Answer:** open.
+- **18 December, 21:45 (Gym pass, reported):** the view is built. While he rides and holds right mouse, the aim line is green where the gun can hit and red where it can't, with the reason on screen, and the ground out to 30 m shows green and red 2 m squares for a standing soldier. G switches the view; Page Down and Page Up change the lowest dip between 10° and 30° for that Play session. Measured: at 17.5° flat ground is reached from 4.20 m from the Hornet's middle, and below the 3.5 m block from 13.6 m out from its edge; at 25° from 3.25 m and 9.0 m. A block and a ramp stand about 12 m south-west of the vehicle spot. Not looked at: the gun clipping into its mount past about 20°, which is where Astra's model clips.
+- **Answer:** open. It is Mustafa's to pick by eye now.
 
 **Q29. Does the Leaper's driver get a gun of his own?** Asked 14 December 2026.
 - **Background:** the driver is the playmaker: his leap knocks infantry down and gives the gunner his window (`DECISIONS.md`, 14 December).
@@ -251,6 +281,7 @@ The six answers below are from the voice walk of Monday 14 December 2026, wrappe
 
 **Q17. How heavy is the outline on units?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
 - **Answer:** no heavier outline. The 3 px line stays; the heavier version looked uglier.
+- **18 December 2026:** for the weapon, Mustafa wants the line on its underside thinner, so the rifle reads (decision of that day). The soldier's own line was not part of that ask.
 - **Ties in with:** Q07, still open.
 
 **Q15. How do open doors and windows read as a way in?** Asked 13 December 2026. Answered 14 December 2026, 01:07.
