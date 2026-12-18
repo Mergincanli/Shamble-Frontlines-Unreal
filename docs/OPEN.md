@@ -6,7 +6,8 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
 
 1. **The walk of 18 December:** Q59 to Q62, then Map 01 (Q37, Q38, Q58, Q42) and the Leaper's open points (Q46 to Q49).
 2. **The big task** (Q60). The advisor's lean is the Leaper's Part 3 on the shared seat system. Its go of 16 December needs an update for the shared seat and for E going through the soldier: the advisor writes it after the walk.
-   - **18 December, 18:30:** Mustafa's screenshots of 18:03 show the gunner seated at the gun in the Gym, so the gunner's seat and its aim are built; the write-up isn't in this repo yet. Two follow-up prompts went to Mustafa for the Unreal Assistant, the pose first: the gunner's pose as on the pose sheet (he plays the rifle's aiming pose now), and the camera's turn limit at the gun (Q63, Q64).
+   - **18 December, 19:55:** the gunner's seat is built (Mustafa's screenshots of 18:03), on the Leaper's own seat functions; **the shared seat piece of 17 December is not built** and still needs its task. Built the same evening, as reported: the camera's turn limit at the gun (Q63, Q64) and Part A of the gunner's pose (Q65). **Next:** Mustafa judges the pose against the sheet, then the go for Part B.
+   - **Astra's rules on GitHub** (decision of 18 December; Q66): copy the PC's current `AGENTS.md` here, once a chat can read `D:\ChetGTP\outputs`.
 3. **Check in to Lore**, then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. A save on 17 December showed a Check Out window, so Lore is connected in the editor; whether a check-in happened is not known here.
 4. **The gym pass and the vision change** (Q32), both written on 16 December and not in the reports of 17 December. The gym pass builds the sound range and the Hornet gun's reach view, which Q55 and Q34 wait on.
 5. **Sync this repo's copy of the project docs** (`unreal-project/`) to the topic folders, once the advisor chat can reach the PC.

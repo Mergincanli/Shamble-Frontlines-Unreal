@@ -120,6 +120,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-18: The Leaper's gunner holds his gun as on the pose sheet of 14 December: seated upright, a hand on each rear handle, both boots on the footplate. Only the gun tips; he turns with the turret as one piece. The rifle's aiming pose is wrong at the gun. Prompted 18 December.
 - 2026-12-18: At a manned gun the camera turns only as far as the gun can. On foot the middle-mouse turn stays free; in the Leaper's gunner seat the camera's direction stays inside the gun's arc, 60° to each side of the hull's front. Read as: the whole time he is seated, with the gun's own limits as the one source. Whether the Hornet gets it too, and what the camera does while the hull turns: Q63, Q64. Prompted 18 December.
 - 2026-12-18: The Imperial soldier, the Empire's tier-one infantry model, follows its artwork closely, with two changes by Mustafa: a pad on both shoulders (the artwork has one) and centre lines on the helmet bowl. A blockout is judged on its outline, and its review pictures come in a comic preview (flat tones and a line) beside the plain render.
+- 2026-12-18: Astra's rules (`D:\ChetGTP\outputs\AGENTS.md`) go on GitHub, so her cloud chats can read them: some of her chats run on the PC and some in the cloud. Which copy is the master: Q66.
 
 ## Pending
 

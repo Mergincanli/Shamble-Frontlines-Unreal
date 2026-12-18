@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 18 December 2026, 18:30 (Q63 and Q64 added; the rest is from 00:11).
+Last updated: 18 December 2026, 19:55 (Q63 to Q66 added; the rest is from 00:11).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,7 +15,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 **For the walk of 18 December 2026**, most urgent first:
 - **New:** Q59 (an unseen enemy's shots), Q60 (the big task), Q61 (how the active reload feels), Q62 (the doc folders).
-- **Added 18 December, 18:30:** Q63 and Q64 (the camera at the Leaper's gun).
+- **Added 18 December, 18:30 and 19:55:** Q63 and Q64 (the camera at the Leaper's gun), Q65 (the gunner's elbows), Q66 (where Astra's rules live).
 - **Map 01 with 48 players:** Q37 and Q38; Mustafa has started dressing it. Then Q58 (refinery or silo) and Q42.
 - **Before the Leaper's Part 3:** Q46 to Q49.
 - **Not discussed yet:** Q55's reverb half, Q56, Q57, Q29.
@@ -55,7 +55,18 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 **Q64. The gunner's camera while the hull turns: hold its direction, or turn with the hull?** Asked 18 December 2026.
 - **Background:** the gun's arc turns with the hull. The prompt of 18 December builds both behind one switch: (a) the camera keeps its direction in the world until an edge of the arc reaches it and carries it along, the default; (b) the camera keeps its angle to the hull and turns with it.
 - **The lean here:** (a): a steadier picture for aiming while the driver turns. Feel both in Play.
-- **Answer:** open, after the build.
+- **18 December, 19:23 (reported):** built behind `bGunCameraTurnsWithHull` on the Leaper (Tuning → Seat), off by default, which is (a). With it off and the hull turning 97° away, the camera's direction in the world moved 0.0°; with it on the camera stayed at +60.0° to the hull. The Unreal Assistant recommends (a) too, from the numbers. To try (b): select `Leaper_Test`, Details → Tuning → Seat.
+- **Answer:** open, until Mustafa has played both.
+
+**Q65. The gunner's arms: back at the backrest, or sitting forward?** Asked 18 December 2026.
+- **Background:** Part A of the pose puts his palms on the grips and his back at the backrest. His elbows then open to 117°, where the pose sheet shows about 90°, because the grips are 46 cm in front of his shoulders. `PelvisFromBackCm` about 21 brings him 8 cm forward: elbows about 90°, his back off the backrest.
+- **The lean here:** look at the game camera first. From there a 27° difference at the elbow is a few pixels; if it reads fine, keep the backrest. Part B's go asks for both side by side.
+- **Answer:** open.
+
+**Q66. Where do Astra's rules live: on GitHub or on the PC?** Asked 18 December 2026.
+- **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here is the copy of 13 December and is out of date in two places.
+- **The lean here:** one master, on GitHub, as `docs/ART_DIRECTION.md`, with a pointer in the repo's own `AGENTS.md`; the PC's copy is refreshed from it whenever it changes.
+- **Answer:** open.
 
 ### Map 01 and the loop
 
