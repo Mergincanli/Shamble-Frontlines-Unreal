@@ -61,6 +61,7 @@ Last updated: 18 December 2026, 00:11. The entries of 17 December come from the 
 - Colour check after the earlier fix: coat (121, 20, 24), boots (33, 32, 35). His colour texture has an sRGB override.
 - A second conscript, `Conscript_ColourCheck`, stands in the test street next to the crate stack.
 - An earlier Claude-built version (`C:\Users\MErgi\Downloads\SKM_Conscript.fbx` and `.blend`) is superseded.
+- **Imperial soldier** (the Empire's tier-one infantry): artwork (front, side, back) and Astra's first coloured blockout exist since 18 December, seen here as two pictures only, not as files. Measured on the front views: the outline matches the artwork within 4% of body height except at the neck; the render's cream is greyer (#DFD6CA against #F2E5D3) and its skin darker (#AF734B against #F1B887); the plum is the project's. A second blockout pass is prompted: 14 shape fixes, a comic preview, the game-camera frame next to the conscript and a pose check on Manny's skeleton.
 
 ## Weapons
 

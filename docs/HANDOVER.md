@@ -137,6 +137,7 @@ For the Unreal Assistant:
 
 - Unreal Assistant, written 16 December: the Leaper's Part 3 go, the gym pass and the vision change (Q32), with their paths updated at 16:30 for the new doc folders. None of them is in the reports of 17 December. The AMK-9 pass (15:50) and the link fix after the folder move are done.
 - Unreal Assistant, written 18 December, 18:30 by a project thread, not by the advisor chat: the Leaper gunner's pose (as on the pose sheet of 14 December, in two parts with a stop) and the camera's turn limit at the gun. The Unreal Assistant saves them in the project's `docs/prompts`.
+- Astra, written 18 December, 19:35 by a project thread: the Imperial soldier's blockout, second pass (shape fixes and a comic preview, then stop). Next after it: final shapes with a paint proof on the helmet, one shoulder pad and the chest.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
 
