@@ -12,7 +12,7 @@ Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged o
 
 - The files are word for word, with one exception: one sentence of `senior-tech-artist/SKILL.md` that describes Mustafa instead of the work is left out here (this repo holds nothing personal, see `docs/HANDOVER.md`).
 - The skills tell Astra to read the project's `AGENTS.md` first. For Astra that file is `docs/ART_DIRECTION.md` in this repo. Where the animation skill names the handover under `Docs/Blender Modeler V1`, read `docs/astra/`.
-- The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. The animation skill has no scripts. The unit skill's `compare_paint.py` (19 December) only reads PNG maps and prints what changed; it changes no map and needs NumPy and Pillow.
+- The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. The animation skill has no scripts.
 - `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`). Not tested in a cloud chat yet. If the name does not load, read the `SKILL.md` as a file.
 
 ## The animation skill
@@ -36,7 +36,7 @@ What to keep in mind when reading it here:
 They came as a small companion to the Imperial soldier's character download of 19 December. Each skill got new files and one reading link in its `SKILL.md`; nothing else in the two skills changed.
 
 - `senior-tech-artist/references/paint-across-lods.md`: extending approved paint across moving detail levels. Save an approval mask before painting, bake contact shading per group of parts that move together, and prove that the protected texels stayed the same. Linked under "4. UVs, paint and repeatable bakes".
-- `senior-tech-artist/scripts/compare_paint.py`: compares two folders of PNG maps wherever a black-and-white approval mask is white and reports the changed pixels. Read-only.
+- `senior-tech-artist/scripts/compare_paint.py`: compares two folders of PNG maps wherever a black-and-white approval mask is white and reports the changed pixels. It only reads PNG files and prints its result; it changes no map and needs NumPy and Pillow.
 - `animation-tech-artist/references/armour-in-motion.md`: rigid armour over moving cloth. Isolate the fault, separate the skin change from the animation, and measure the surface the player sees. Linked under "4. Try to disprove the fix".
 
 Not copied from the download: the soldier's approval mask (`Approved.png`, a picture, so it stays out of this text-only repo and off the PC's skill folders), its installer (`UpdateSkills.py`, not needed once the files were in place) and its two notes (`README.md`, `Lessons.md`).
