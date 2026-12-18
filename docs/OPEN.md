@@ -19,7 +19,7 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
 10. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
 11. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join feeds the first: the step on the cap is the brightness variation per piece, and one variation per building is one of four ways out (Q67).
 12. **Rifle:** the walk and strafe set, then the front hand fitted. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
-13. **A crisper soldier and rifle** (decision of 18 December, 22:04). In Mustafa's Play view the soldier and the rifle look soft, and the dark band under the rifle is as thick as the rifle. A prompt for the Unreal Assistant is written (22:20): it finds the cause without changing anything, then shows versions behind switches, and Mustafa picks. Mustafa called it a need, so it may come before the items above.
+13. **A crisper soldier and rifle** (decision of 18 December, 22:04). In Mustafa's Play view the soldier and the rifle look soft, and the dark band under the rifle is as thick as the rifle. A prompt for the Unreal Assistant is written (22:13): it finds the cause without changing anything, then shows versions behind switches, and Mustafa picks. Mustafa called it a need, so it may come before the items above.
 
 ## Waiting for an answer
 

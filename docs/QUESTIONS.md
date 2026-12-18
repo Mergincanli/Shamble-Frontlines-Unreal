@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 18 December 2026, 22:30 (Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
+Last updated: 18 December 2026, 22:15 (Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
