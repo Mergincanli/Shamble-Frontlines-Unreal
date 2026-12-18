@@ -49,6 +49,12 @@ Astra's skill lines:
 - World and kits: `[$environment-tech-artist](C:\\Users\\MErgi\\.codex\\skills\\environment-tech-artist\\SKILL.md) (load the skill before doing anything)`
 - Character animation, since 18 December: `$animation-tech-artist (load the skill before doing anything)`
 
+In a cloud chat `$skill` does not load (Mustafa tried it on 18 December). There the chat gets the skill as a file to read from GitHub, one line before the task:
+
+- Units: `Before doing anything, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/.agents/skills/senior-tech-artist/SKILL.md in full and work by it as your skill for units (characters, vehicles, weapons). Where it says AGENTS.md, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/docs/ART_DIRECTION.md. If you can't open a file, tell me and stop.`
+- World: `Before doing anything, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/.agents/skills/environment-tech-artist/SKILL.md in full and work by it as your skill for the world (kits, foliage, props). Its references/ and scripts/ folders sit next to it at the same address: open them when the skill points there. Where it says AGENTS.md, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/docs/ART_DIRECTION.md. If you can't open a file, tell me and stop.`
+- Animation: `Before doing anything, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/.agents/skills/animation-tech-artist/SKILL.md in full and work by it as your skill for character animation. Its references/ folder sits next to it at the same address: open those guides when the skill points there. Where it says AGENTS.md, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/docs/ART_DIRECTION.md. If you can't open a file, tell me and stop.`
+
 ## Standing rules
 
 - **"Update the repo"** means: add the recent, useful project information to `docs/`, neat and without bloat. Rewrite `lateststatus.md`, and keep `STATE.md`, `OPEN.md`, `DECISIONS.md` and `QUESTIONS.md` in step.
