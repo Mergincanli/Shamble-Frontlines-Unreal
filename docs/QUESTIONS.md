@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 18 December 2026, 22:15 (Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
+Last updated: 18 December 2026, 22:30 (Q66's background at 22:30; Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -65,7 +65,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answer:** open.
 
 **Q66. Where do Astra's rules live: on GitHub or on the PC?** Asked 18 December 2026.
-- **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here was refreshed from the PC on 18 December, 20:05. On 18 December, 20:10, Mustafa also picked the handover notes it tells Astra to read first (`Docs\Blender Modeler V1`) and her two skills (`.agents\skills`) for GitHub: they are in `astra/` and in `.agents/skills/` at the top of the repo. Astra's chats on the PC change those notes almost daily (on 18 December last at 19:49 and 20:04).
+- **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here was refreshed from the PC on 18 December, 20:05 and again at 22:25. On 18 December, 20:10, Mustafa also picked the handover notes it tells Astra to read first (`Docs\Blender Modeler V1`) and her two skills (`.agents\skills`) for GitHub: they are in `astra/` and in `.agents/skills/` at the top of the repo. Astra's chats on the PC change those notes almost daily (on 18 December at 19:49, 20:04, 21:49 and 22:06), and the rules file changed that evening too. The third skill, `animation-tech-artist`, joined at 22:25, and the notes were refreshed with it.
 - **The lean here:** for the rules, one master on GitHub, as `docs/ART_DIRECTION.md`, with a pointer in the repo's own `AGENTS.md`; the PC's copy is refreshed from it whenever it changes. For the handover notes and the skills the PC stays the master, because Astra's chats there write them; the copies here are refreshed when Mustafa asks or when a cloud chat needs the newest entries.
 - **Answer:** open.
 

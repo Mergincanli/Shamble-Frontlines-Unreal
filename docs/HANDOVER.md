@@ -47,6 +47,7 @@ Astra's skill lines:
 
 - Units and weapons: `$senior-tech-artist (load the skill before doing anything)`
 - World and kits: `[$environment-tech-artist](C:\\Users\\MErgi\\.codex\\skills\\environment-tech-artist\\SKILL.md) (load the skill before doing anything)`
+- Character animation, since 18 December: `$animation-tech-artist (load the skill before doing anything)`
 
 ## Standing rules
 
@@ -98,8 +99,8 @@ For the Unreal Assistant:
 | Unreal project | `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Its own docs | `docs` in that folder; text copy here in `unreal-project/` |
 | Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; copy of 18 December, 20:05 here in `ART_DIRECTION.md`, for her cloud chats |
-| Astra's handover notes | `D:\ChetGTP\outputs\Docs\Blender Modeler V1` (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`); her chats on the PC change them almost daily. Copy of 18 December, 20:12 here in `astra/` |
-| Astra's skills | `D:\ChetGTP\outputs\.agents\skills`; copy of 18 December, 20:12 in `.agents/skills/` at the top of this repo |
+| Astra's handover notes | `D:\ChetGTP\outputs\Docs\Blender Modeler V1` (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`); her chats on the PC change them almost daily. Copy of 18 December, 22:25 here in `astra/` |
+| Astra's skills | `D:\ChetGTP\outputs\.agents\skills`: three since 18 December (units, the world, character animation). Copy in `.agents/skills/` at the top of this repo; its `README.md` has the date of each |
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
 | Rifle | `D:\ChetGTP\outputs\Weapons\AMK9` |
 | Hornet | `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`; in Unreal `/Game/Shamble/Vehicles/Empire/Hornet` |
@@ -142,11 +143,12 @@ For the Unreal Assistant:
 - Unreal Assistant, written 18 December, 18:30 by a project thread, not by the advisor chat: the camera's turn limit at the gun (done 19:23, reported) and the Leaper gunner's pose in two parts (Part A done 18:40, reported; the go for Part B is written and waits for Mustafa's look at the pose).
 - Astra, written 18 December, 19:35 by a project thread: the Imperial soldier's blockout, second pass (shape fixes and a comic preview, then stop). Next after it: final shapes with a paint proof on the helmet, one shoulder pad and the chest. Since 20:25 its first two lines point at the copies on GitHub, because that chat runs in the cloud.
 - Astra, written 18 December, 20:25 by a project thread: a starter for her cloud chats, the cloud version of "Open a new chat" in her handover `README.md`. It names the copies on GitHub (`ART_DIRECTION.md`, `astra/`, `.agents/skills/`) instead of `D:\` and asks for the date of the copies read. Not tried yet; it works once those copies are on `main`.
-- Astra's animation chat, written 18 December, 21:45 by a project thread: write a third skill from what it learned on the conscript's runs (the method as it works today, its mistakes and the checks that would have caught them, what got better, what is untested). Runs 03 to 07 still wait for Mustafa's review, so the prompt has them written as methods, not as approved looks. It delivers the skill folder and a report, and changes neither `AGENTS.md` nor the two existing skills. When it is back: copy the skill to `.agents/skills/` here.
 - Unreal Assistant, written 18 December, 22:05 by a project thread: reword the rules in the project's docs that steer it, as plain sentences with their reason. Text only, about 20 minutes. Game rules and measured facts stay word for word, and so do the saved prompts and the old change-log entries. It reports a before-and-after table and the rules it left alone.
 - Unreal Assistant, written 18 December, 22:13 by a project thread: why the soldier and his rifle look soft in Mustafa's Play view, and why the dark band under the rifle is as thick as the rifle. Part A reads out what the Play view renders at and tests one cause at a time (the render size, the temporal pass, the ink before or after it, the texture mips), changing nothing. Part B shows versions behind switches. It leaves the soldier's own 3 px line, the other stencils and the project-wide settings as they are. Mustafa attaches his two screenshots and the mock-up when he sends it.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
+
+Back on 18 December, 22:03: Astra's animation chat wrote the third skill, `animation-tech-artist` (prompt of 21:45). It is copied to `.agents/skills/` here; what it holds and what it leaves open is in that folder's `README.md`.
 
 Everything else prompted up to 16 December is done: see the project's `docs/CHANGELOG.md`. On 17 December Mustafa ran a review and fixes with the Unreal Assistant without a prompt from this chat.
 

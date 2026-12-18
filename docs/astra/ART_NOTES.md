@@ -1,4 +1,4 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Blender Modeler V1\ART_NOTES.md`, copied on 18 December 2026 at 20:12 (Amsterdam time); last changed on the PC that day at 19:49. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Blender Modeler V1\ART_NOTES.md`, copied on 18 December 2026 at 22:25 (Amsterdam time); last changed on the PC that day at 21:49. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
 
 # What makes this street work
 
@@ -35,6 +35,12 @@ I missed the thin brick return beside the pilaster. The proof compared mortar st
 **Three different repetition problems.** Compare adjacent parts of one plant, two copies of that plant, then the same plant across a camera turn and a LOD switch. Baked per-head variation solves the first. Copies still share a layout. Change placement or use an approved variant if that rhythm distracts. Motion calls for stable data and a playback check.
 
 ## Conscript in motion · 16 December 2026
+
+**Run 10 · 18 December 2026 · Awaiting review.** [New A](../../Character/Run_10/Review.html) keeps the Run 09 rifle dip and resolves its sleeve crossings. The right sleeve was cutting into the ribs and belt as the elbow folded. The support hand and left cuff met the padded shoulder at idle. Let the jacket compress under the forearm, keep the wrist seated and give the elbow a little more room. The right elbow reads slightly wider at rest. The previous internal elbow and underarm folds remain. B is unchanged. [Stop at 1× and ¼×](../../Character/Run_10/Views/A_Stop.mp4) · [Overhead section](../../Character/Run_10/Views/Section.png).
+
+**Run 09 · 18 December 2026 · Awaiting review.** [New A](../../Character/Run_09/Review.html#loop) supersedes the Run 08 lower grip pivot for this review. On frames 105–113 the chest dropped 4.48 cm but the old stock dropped only 2.31 cm, so it rose against the coat. The lower hand now carries the stock down 7.17 cm. The stock continues outward for two frames before it returns. Both grips stay attached. The tighter pass leaves 6.2 mm to the coat at its closest. B is unchanged. [Matched frames](../../Character/Run_09/Views/Rifle.jpg) · [Both grips](../../Character/Run_09/Views/Grips.jpg).
+
+**Run 08 · 18 December 2026 · Awaiting review.** [New A](../../Character/Run_08/Review.html) uses the existing shoulder turns with a two-tick delay and a six-degree rifle swing. The elbows yield around the two fixed grip points. The support arm opens a little to clear the mask. First-stride muzzle travel relative to the chest increased from 3.2 to 10.2 cm fore-aft. The right cuff still presses into the jacket at the folded elbow. A’s coat, steps and B stay unchanged. [Matched frames](../../Character/Run_08/Views/Rifle.jpg) · [Grips](../../Character/Run_08/Views/Grips.jpg). No live rollout.
 
 **Run 07 · 18 December 2026 · Awaiting review.** Mustafa found that B’s coat opened too high in Run 06. [Run 07](../../Character/Run_07/Review.html#match) changes only the front drape, using a wider fixed overlap that tapers toward the belt. The opening sits 8.3 cm lower on average in the straight-on running check. The fuller folds sometimes hide the knee in profile. The rear hem, B’s grip, footwork and A are unchanged. [Matched frames](../../Character/Run_07/Views/Coat.jpg) · [Thigh coverage](../../Character/Run_07/Blender/Thigh.png). No live rollout.
 

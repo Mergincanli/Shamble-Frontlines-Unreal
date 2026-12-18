@@ -1,12 +1,13 @@
-> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 18 December 2026, 20:05 (Amsterdam time). The file on the PC was last changed on 15 December 2026, 13:53. Below this note it is word for word.
+> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 18 December 2026, 22:25 (Amsterdam time). The file on the PC was last changed that day at 22:06, when the line about the animation skill was added. Below this note it is word for word.
 >
 > It is here so Astra's cloud chats can read it. Until Mustafa answers Q66 in `QUESTIONS.md`, the PC's file is the master: change it there and copy it here again.
 >
-> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/Blender Modeler V1/`) are in [`astra/`](astra/README.md) here, and the two skills are in `.agents/skills/` at the top of the repo. Both are copies of 18 December, 20:12.
+> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/Blender Modeler V1/`) are in [`astra/`](astra/README.md) here, and the three skills are in `.agents/skills/` at the top of the repo. The notes are copies of 18 December, 22:25; the date of each skill is in `.agents/skills/README.md`.
 
 # Shamble Frontlines · Art direction
 
 Apply these rules to art in this project. Both `$senior-tech-artist` for units and `$environment-tech-artist` for the world read this file before work. Use the latest explicit brief for the requested change. Keep standing decisions here, asset-specific settings beside the asset, and general techniques in the skills. When a project decision changes, update this file once and refresh the requested assets only.
+Use $animation-tech-artist for character animation, locomotion, weapon holds, animated clothing and Unreal motion proofs. Use $senior-tech-artist for unit construction and source asset changes.
 
 ## Task prompt archive
 
