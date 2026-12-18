@@ -122,6 +122,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-18: The Imperial soldier, the Empire's tier-one infantry model, follows its artwork closely, with two changes by Mustafa: a pad on both shoulders (the artwork has one) and centre lines on the helmet bowl. A blockout is judged on its outline, and its review pictures come in a comic preview (flat tones and a line) beside the plain render.
 - 2026-12-18: Astra's rules (`D:\ChetGTP\outputs\AGENTS.md`) go on GitHub, so her cloud chats can read them: some of her chats run on the PC and some in the cloud. Which copy is the master: Q66.
 - 2026-12-18: Astra's three handover notes (`README.md`, `ART_NOTES.md`, `WORKFLOW.md` from `Docs\Blender Modeler V1`) and her two skills go on GitHub too, for her cloud chats. Picked by Mustafa on 18 December, 20:10. They are in `docs/astra/` and in `.agents/skills/` at the top of the repo; the PC's files stay the master (Q66).
+- 2026-12-18: Astra gets a third skill, for animation. Her animation chat writes it from what it learned on the conscript's runs: its method, its mistakes and what got better. Prompted 18 December.
 
 ## Pending
 
