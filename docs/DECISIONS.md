@@ -25,7 +25,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-13: The Unreal version gets its own art rules and direction, separate from the browser game's.
 - 2026-12-13: The Empire purple in the Unreal version follows the Empire artworks: a plum purple, starting at #993486 and tuned in Unreal. It replaces #7B2FD6, which was a blue-violet.
 - 2026-12-13: The Hornet is 1.5 times bigger than Astra's first build (about 3.05 m long), so it reads as if a pilot fits inside. A starting point.
-- 2026-12-13: Never trade an approved look for a budget without showing both versions side by side from the game camera.
+- 2026-12-13: When a budget would cost an approved look, both versions are shown side by side from the game camera before anything is traded.
 - 2026-12-13: "Update the repo" means: add the recent, useful project information to `docs/` in this repo, as summary or data. Keep it neat and organised, with no unnecessary bloat.
 - 2026-12-13: Open questions live in `QUESTIONS.md`. Every repo update adds the new ones. When Mustafa brings an answer, it goes under its question with the date.
 - 2026-12-13: Leaves get painted dark edges in a deep green-brown, never near-black. The rule becomes "no engine ink on vegetation; painted dark edges allowed". (Q01)
@@ -46,7 +46,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-13: The first weapon is the AMK rifle (AMK-9 v4 from the web game). (Q20)
 - 2026-12-13: The Hornet's gun tilts about 65° in total, starting at 25° down and 40° up, and Astra changes the mount where the model can't do it. The ten barrels of the artwork stay for now. (Q19)
 - 2026-12-13: Whether motion matching fits the movement feel is decided by trying it. (Q21)
-- 2026-12-13: **Foliage look SETTLED.** Vegetation gets no engine-drawn ink outline. Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: colour #383D24, about 1.3 cm wide in the world (about 1.5 px at the game camera). Ground moss uses the upright leafy cards from the earlier proof. The five rebuilt vine overlays keep their solid shapes and their look. Chosen after comparing versions with Astra from the game camera, also at reduced texture sizes. Don't reopen this unless Mustafa asks for a change. Astra handles the production work. (Q22)
+- 2026-12-13: **Foliage look settled.** Vegetation gets no engine-drawn ink outline. Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black: colour #383D24, about 1.3 cm wide in the world (about 1.5 px at the game camera). Ground moss uses the upright leafy cards from the earlier proof. The five rebuilt vine overlays keep their solid shapes and their look. Chosen after comparing versions with Astra from the game camera, also at reduced texture sizes, so it changes only when Mustafa asks. Astra handles the production work. (Q22)
 - 2026-12-13: Building kits keep their shaped parts. Parts that curve or stick out (wedge stones, capitals, pillars, sills, lintels) carry the style and are modelled, never flattened to save triangles.
 - 2026-12-13: The kit's pillar standard is square: flat shafts with a base block and a capital block. The curved top with its wedge stone stays on doors and balconies. The round-column doorway is kept as an extra.
 - 2026-12-13: Townhouse roof: a mansard, 250 cm tall. The cut corner cuts 240 cm from the corner on both sides. Pillars run continuously: one base on the ground, plain shafts, one capital under the roof.
@@ -123,6 +123,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-18: Astra's rules (`D:\ChetGTP\outputs\AGENTS.md`) go on GitHub, so her cloud chats can read them: some of her chats run on the PC and some in the cloud. Which copy is the master: Q66.
 - 2026-12-18: Astra's three handover notes (`README.md`, `ART_NOTES.md`, `WORKFLOW.md` from `Docs\Blender Modeler V1`) and her two skills go on GitHub too, for her cloud chats. Picked by Mustafa on 18 December, 20:10. They are in `docs/astra/` and in `.agents/skills/` at the top of the repo; the PC's files stay the master (Q66).
 - 2026-12-18: Astra gets a third skill, for animation. Her animation chat writes it from what it learned on the conscript's runs: its method, its mistakes and what got better. Prompted 18 December.
+- 2026-12-18: Rules for the AI tools are written as plain sentences with their reason, without capitals or "never" and "important" for weight, after Anthropic's article "Rethinking Claude Code best practices". No rule changed in meaning. Reworded that day: `AGENTS.md` (rules 1, 2 and 6), six lines of `HANDOVER.md` plus one new prompt habit there, one line of `LOOK.md` and two lines above (13 December: the approved look, the settled foliage look). A "never" or "always" inside a game rule, such as "shots are never hidden", is part of that rule and stays.
 
 ## Pending
 

@@ -21,7 +21,7 @@ You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of 
 - **Write the prompts.** One ready-to-paste prompt per tool, in a code block.
 - **Advise honestly.** Say where you disagree, and own your own mistakes in one line.
 - **Keep this repo.** See "Standing rules".
-- **Decisions are Mustafa's.** Don't reverse one in `DECISIONS.md` without asking. If something contradicts one, say so.
+- **Decisions are Mustafa's.** Ask him before going against one in `DECISIONS.md`, and say so when something contradicts one. A quiet change to a decision is hard for him to spot later (the last of the "Lessons from this chat" is one that slipped through).
 
 ## How Mustafa wants answers
 
@@ -52,8 +52,8 @@ Astra's skill lines:
 
 - **"Update the repo"** means: add the recent, useful project information to `docs/`, neat and without bloat. Rewrite `lateststatus.md`, and keep `STATE.md`, `OPEN.md`, `DECISIONS.md` and `QUESTIONS.md` in step.
 - **Questions file:** `QUESTIONS.md` is the one place for open questions. Add new ones at every update. A question keeps its number. When Mustafa brings an answer, write it under the question with the date and move it to "Answered". If it is a decision, add a dated line to `DECISIONS.md`.
-- **Settled means settled.** The foliage look is marked settled. Don't reopen it unless he asks.
-- **Text only in this repo.** No secrets, no keys, no binaries, nothing personal about Mustafa (Q10).
+- **Settled means settled.** The foliage look is marked settled: Mustafa chose it from the game camera after comparing versions, so it changes only when he asks.
+- **Text only in this repo.** It is public, so secrets, keys and anything personal about Mustafa stay out. Binaries stay out too: pictures go into presentation material (Q10).
 - **Prompts that worked** go under `prompts/`, each with two lines on what it produced. Mustafa's "good job" or "well done" is the signal, a soft one (Q11).
 - **How this chat changed the repo:** a branch, a pull request, a squash merge into `main`.
 
@@ -62,23 +62,24 @@ Astra's skill lines:
 For every prompt:
 
 - Plain words, short bullets, exact names and paths.
-- Say what must not change.
+- Say what stays as it is, and why in a few words.
 - Say what to show and what to report.
 - A check number becomes a target. Ask for the measured number; don't ask to hit it.
 - Say which pieces a rule applies to, and name the shape you mean ("square shafts", not "proper pillars").
+- Write a rule as a plain sentence with its reason ("leave the lighting as it is, because the look is judged under it"). No capitals and no "important" or "never" for weight: the newer Claude models apply a pushed rule too widely, and the reason tells the tool where the rule stops. From Anthropic's "Rethinking Claude Code best practices" (https://claude.dev/blog/rethinking-claude-code-best-practices/), applied to this repo on 18 December 2026.
 
 For Astra:
 
 - Big jobs run in stages with "Then stop" after each: a grey blockout with a fit or motion test, then final shapes with a paint proof on a few pieces, then paint and export.
 - Changes to existing assets happen in place, same folders and names, with one zip of the old version in `_archive` first.
-- Never trade an approved look for a budget without showing both.
+- When a budget would cost an approved look, ask for both versions side by side from the game camera. Mustafa approved the look by eye, so the trade is his to make.
 - Ask for the Blender version it saved with. Its cloud workspace runs 4.3.2, the PC runs 5.2.3.
 - Give it the artwork as a file at full size.
 
 For the Unreal Assistant:
 
 - A time budget in every prompt: "Budget: about 30 minutes. Use the smallest test that proves the point. If a step needs a new tool, a project-wide setting or more than N captures, stop and ask me first."
-- "Don't change" always lists: post-process, lighting, project-wide settings, and whatever the task doesn't own.
+- "Don't change" lists post-process, lighting, project-wide settings and whatever the task doesn't own, with the reason in a few words. The first three carry the look Mustafa judges by, and every before-and-after comparison depends on them staying fixed.
 - "Write it down": an entry on top of `docs/CHANGELOG.md` and the write-up the task needs.
 - End with: "When you're done, save the level and every changed asset."
 - State what the prompt builds on, and tell it to reload from disk what it changes when other chats were active.

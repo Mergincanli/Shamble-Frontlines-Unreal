@@ -14,7 +14,7 @@ The target is the "living comic" look from the Shamble look brief: ink lines, fl
 ## Exceptions
 
 - **Vegetation gets no engine ink line.** This is a Shamble decision from 2026-11-11. Foliage is excluded from the ink with custom stencil value 3.
-- **Foliage look, settled 2026-12-13.** Don't reopen it unless Mustafa asks for a change.
+- **Foliage look, settled 2026-12-13.** Mustafa chose it from the game camera after comparing versions, so it changes only when he asks.
   - Leaves and foliage sprites may carry a painted edge in a deep green-brown, never near-black. The colour is #383D24.
   - The edge is about 1.3 cm wide in the world, about 1.5 px at the game camera.
   - Ground moss is built from upright leafy cards.
