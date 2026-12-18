@@ -139,7 +139,8 @@ For the Unreal Assistant:
 
 - Unreal Assistant, written 16 December: the Leaper's Part 3 go, the gym pass and the vision change (Q32), with their paths updated at 16:30 for the new doc folders. None of them is in the reports of 17 December. The AMK-9 pass (15:50) and the link fix after the folder move are done.
 - Unreal Assistant, written 18 December, 18:30 by a project thread, not by the advisor chat: the camera's turn limit at the gun (done 19:23, reported) and the Leaper gunner's pose in two parts (Part A done 18:40, reported; the go for Part B is written and waits for Mustafa's look at the pose).
-- Astra, written 18 December, 19:35 by a project thread: the Imperial soldier's blockout, second pass (shape fixes and a comic preview, then stop). Next after it: final shapes with a paint proof on the helmet, one shoulder pad and the chest.
+- Astra, written 18 December, 19:35 by a project thread: the Imperial soldier's blockout, second pass (shape fixes and a comic preview, then stop). Next after it: final shapes with a paint proof on the helmet, one shoulder pad and the chest. Since 20:25 its first two lines point at the copies on GitHub, because that chat runs in the cloud.
+- Astra, written 18 December, 20:25 by a project thread: a starter for her cloud chats, the cloud version of "Open a new chat" in her handover `README.md`. It names the copies on GitHub (`ART_DIRECTION.md`, `astra/`, `.agents/skills/`) instead of `D:\` and asks for the date of the copies read. Not tried yet; it works once those copies are on `main`.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
 
