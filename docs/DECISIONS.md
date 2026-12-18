@@ -117,6 +117,8 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-16: No sound-effects tool to pick: Mustafa tries different sources and hands over the files. (Q36)
 - 2026-12-17: Three teams of 16 players: 16 v 16 v 16. The vision shade stays a debugging view for now. Told to the Unreal Assistant; teams aren't built, and the vision rule still treats every dummy as an enemy.
 - 2026-12-17: Vehicles share one seat system: one shared piece handles getting in and out, and every seat sits on it; the Leaper's turret is its second seat. `BPI_Vehicle` (17 December) is the first step; the rest comes with the Leaper's Part 3.
+- 2026-12-18: The Leaper's gunner holds his gun as on the pose sheet of 14 December: seated upright, a hand on each rear handle, both boots on the footplate. Only the gun tips; he turns with the turret as one piece. The rifle's aiming pose is wrong at the gun. Prompted 18 December.
+- 2026-12-18: At a manned gun the camera turns only as far as the gun can. On foot the middle-mouse turn stays free; in the Leaper's gunner seat the camera's direction stays inside the gun's arc, 60° to each side of the hull's front. Read as: the whole time he is seated, with the gun's own limits as the one source. Whether the Hornet gets it too, and what the camera does while the hull turns: Q63, Q64. Prompted 18 December.
 
 ## Pending
 

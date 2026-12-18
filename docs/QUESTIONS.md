@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 18 December 2026, 00:11.
+Last updated: 18 December 2026, 18:30 (Q63 and Q64 added; the rest is from 00:11).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,6 +15,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 **For the walk of 18 December 2026**, most urgent first:
 - **New:** Q59 (an unseen enemy's shots), Q60 (the big task), Q61 (how the active reload feels), Q62 (the doc folders).
+- **Added 18 December, 18:30:** Q63 and Q64 (the camera at the Leaper's gun).
 - **Map 01 with 48 players:** Q37 and Q38; Mustafa has started dressing it. Then Q58 (refinery or silo) and Q42.
 - **Before the Leaper's Part 3:** Q46 to Q49.
 - **Not discussed yet:** Q55's reverb half, Q56, Q57, Q29.
@@ -46,6 +47,15 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Background:** the project's docs are sorted into topic folders, with `Camera/` and `Controls/` from Mustafa's own move and `Astra/` for her 32 saved prompts. The Unreal Assistant asks whether `Camera/`, `Controls/` and `Astra/` are final, and where Astra's two new prompts of 16 December go: to `D:\ChetGTP\outputs\Docs\Blender Modeler V1`, where Mustafa pointed it, or to `docs/Astra/prompts/` with the other 32. It also made `/Game/Shamble/Vehicles/Shared` for `BPI_Vehicle`, on the pattern of `Characters/Shared`.
 - **The advisor's lean:** keep the folders. Astra's two prompts go to `docs/Astra/prompts/`, so every prompt to her is in one place; her learnings stay in Blender Modeler V1. `Vehicles/Shared` is fine.
 - **Answer:** open.
+**Q63. Does the Hornet get the camera's turn limit too?** Asked 18 December 2026.
+- **Background:** decided on 18 December: at the Leaper's gun the camera turns only as far as the gun can, 60° to each side of the hull's front. The Hornet's gun has the same arc, but its driver steers and shoots from one seat. The prompt of 18 December switches the limit on for the Leaper's gunner seat only and builds it so any gun seat can use it.
+- **The lean here:** not on the Hornet. A driver has to look where he drives, and his arc swings with every steering move.
+- **Answer:** open.
+
+**Q64. The gunner's camera while the hull turns: hold its direction, or turn with the hull?** Asked 18 December 2026.
+- **Background:** the gun's arc turns with the hull. The prompt of 18 December builds both behind one switch: (a) the camera keeps its direction in the world until an edge of the arc reaches it and carries it along, the default; (b) the camera keeps its angle to the hull and turns with it.
+- **The lean here:** (a): a steadier picture for aiming while the driver turns. Feel both in Play.
+- **Answer:** open, after the build.
 
 ### Map 01 and the loop
 

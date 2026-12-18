@@ -6,6 +6,8 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 > The work of 17 December comes from the Unreal Assistant's two reports of that evening, as Mustafa pasted them. The advisor chat couldn't reach the PC on 18 December, so it wasn't checked against the files, and this repo's copy of the project docs (`unreal-project/`) is still from 16 December, 12:40, in the old flat layout.
 
+> **Added 18 December, 18:30:** Mustafa's screenshots show the Leaper's gunner seated at the gun. Two decisions followed: he holds the gun as on the pose sheet, not in the rifle's aiming pose, and at the gun the camera turns only as far as the gun can (60° to each side). Both are prompted for the Unreal Assistant; Q63 and Q64 are new. The rest of this page is from 00:11.
+
 ## In short
 
 - **16 December:** the AMK-9 got one round and a Gears-style active reload with a bar, and its shot now carries 130 m. The project's docs were sorted into topic folders.
