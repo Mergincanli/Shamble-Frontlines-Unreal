@@ -64,7 +64,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answer:** open.
 
 **Q66. Where do Astra's rules live: on GitHub or on the PC?** Asked 18 December 2026.
-- **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here is the copy of 13 December and is out of date in two places.
+- **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here was refreshed from the PC on 18 December, 20:05. Still only on the PC: the handover files it tells Astra to read first (`Docs\Blender Modeler V1`) and her two skills (`.agents\skills`).
 - **The lean here:** one master, on GitHub, as `docs/ART_DIRECTION.md`, with a pointer in the repo's own `AGENTS.md`; the PC's copy is refreshed from it whenever it changes.
 - **Answer:** open.
 

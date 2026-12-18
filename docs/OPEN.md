@@ -7,7 +7,7 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
 1. **The walk of 18 December:** Q59 to Q62, then Map 01 (Q37, Q38, Q58, Q42) and the Leaper's open points (Q46 to Q49).
 2. **The big task** (Q60). The advisor's lean is the Leaper's Part 3 on the shared seat system. Its go of 16 December needs an update for the shared seat and for E going through the soldier: the advisor writes it after the walk.
    - **18 December, 19:55:** the gunner's seat is built (Mustafa's screenshots of 18:03), on the Leaper's own seat functions; **the shared seat piece of 17 December is not built** and still needs its task. Built the same evening, as reported: the camera's turn limit at the gun (Q63, Q64) and Part A of the gunner's pose (Q65). **Next:** Mustafa judges the pose against the sheet, then the go for Part B.
-   - **Astra's rules on GitHub** (decision of 18 December; Q66): copy the PC's current `AGENTS.md` here, once a chat can read `D:\ChetGTP\outputs`.
+   - **Astra's rules on GitHub** (decision of 18 December; Q66): `ART_DIRECTION.md` is the PC's `AGENTS.md` as of 18 December, 20:05, with a pointer in the repo's `AGENTS.md`. Not on GitHub yet: the handover files it tells Astra to read first (`Docs\Blender Modeler V1`: `README.md`, `ART_NOTES.md`, `WORKFLOW.md`) and her two skills (`.agents\skills`). Mustafa decides whether they go up.
 3. **Check in to Lore**, then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. A save on 17 December showed a Check Out window, so Lore is connected in the editor; whether a check-in happened is not known here.
 4. **The gym pass and the vision change** (Q32), both written on 16 December and not in the reports of 17 December. The gym pass builds the sound range and the Hornet gun's reach view, which Q55 and Q34 wait on.
 5. **Sync this repo's copy of the project docs** (`unreal-project/`) to the topic folders, once the advisor chat can reach the PC.
@@ -37,7 +37,6 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
 - Not proven on 17 December: enemies hidden from the first frame of Play, and the menu-click retry against a freshly started editor.
 - Map 01's three centre harvester spots are tagged as each base's third (`Spot_A_Third` and so on), but they're open to every team (Q39). Retag them at the next rebuild.
 - The project's `docs\Claude outputs\HANDOVER.md` is a copy of this repo's `HANDOVER.md` from 14 December, 00:41. The one here is the live one.
-- `ART_DIRECTION.md` here is the copy of 13 December, 16:57. Astra's `AGENTS.md` changed since. Copy it again when a chat can read `D:\ChetGTP\outputs\AGENTS.md`.
 - Prompts: the Unreal Assistant saves every prompt it gets since 15 December, and Astra saved hers of 14 and 15 December on 15 December, 13:53 (all in `unreal-project/prompts/`; her Leaper prompts are not among them). The Unreal Assistant's older ones that worked are still not saved: the vision rule, the Hornet, the see-through fixes, the aim line. Its bookkeeping prompt of 15 December would fetch them from its own logs.
 - The doorway rows in `unreal-project/FOLIAGE_POPPING.md` describe a camera 3 m too high. A rerun is optional.
 - Four painted foliage pieces are buried under rubble or a ramp and can never be seen.

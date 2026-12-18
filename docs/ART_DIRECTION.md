@@ -1,10 +1,33 @@
-> Copy of Astra's project file `D:\ChetGTP\outputs\AGENTS.md`, taken 13 December 2026, 16:57. Astra reads the file on the PC, so change it there and copy it here again.
+> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 18 December 2026, 20:05 (Amsterdam time). The file on the PC was last changed on 15 December 2026, 13:53. Below this note it is word for word.
 >
-> Out of date in two places: on the PC the vegetation rule was replaced on 13 December (the settled rule is in `LOOK.md` under "Foliage look"), and the world palette got a row "Mansard roof metal #75988A" on 14 December.
+> It is here so Astra's cloud chats can read it. Until Mustafa answers Q66 in `QUESTIONS.md`, the PC's file is the master: change it there and copy it here again.
+>
+> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/Blender Modeler V1/`) are not on GitHub yet.
 
 # Shamble Frontlines · Art direction
 
 Apply these rules to art in this project. Both `$senior-tech-artist` for units and `$environment-tech-artist` for the world read this file before work. Use the latest explicit brief for the requested change. Keep standing decisions here, asset-specific settings beside the asset, and general techniques in the skills. When a project decision changes, update this file once and refresh the requested assets only.
+
+## Task prompt archive
+
+- Before starting each task, save the user's original task prompt in `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal\docs\prompts`. Do the same for each follow-up that adds or changes work.
+- Use one UTF-8 Markdown file per prompt, named `YYYY-MM-DD_astra_topic.md`. Use the date the user sent it in Europe/Amsterdam and a short, descriptive topic. Keep earlier files intact. If a different prompt would have the same name, add a number to the topic.
+- Copy the user's text verbatim, preserving spelling, punctuation, formatting and line breaks. Include any pasted task brief in full in the same file. Omit automatic attachment listings, interface text and assistant messages. Add no headings, summaries or commentary.
+- If the original is missing from the conversation, check the session logs and referenced pasted text. Report anything you cannot recover. Never reconstruct a prompt from memory.
+
+## Chat handover
+
+- At the start of every new chat, read the [current handover](Docs/Blender%20Modeler%20V1/README.md) before starting work. Read the relevant [art notes](Docs/Blender%20Modeler%20V1/ART_NOTES.md) and [workflow](Docs/Blender%20Modeler%20V1/WORKFLOW.md), then check the [visual references](Docs/Blender%20Modeler%20V1/index.html) for the work in scope. Carry forward settled decisions unless the latest brief changes them.
+- After every significant milestone, update the handover before reporting completion. Milestones include an approved proof, a rollout, a changed decision or a fix that teaches us how to prevent a repeat mistake. Date the update, explain what changed and why, link the evidence, and record what was verified and what remains open. Distinguish proofs, approvals and installed changes.
+- Keep the status in the handover README current. Add lessons and repeatable checks to the relevant notes and refresh affected visual links. Preserve useful earlier comparisons and label superseded guidance so the next chat can build on what worked.
+
+## Unreal installations
+
+These rules apply to every job that asks Astra to install or update anything in `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal`.
+
+- Never install while the Unreal Assistant is working in the editor. If you are unsure whether it is working, ask the user first and wait for confirmation that the editor is available.
+- Load each asset you intend to change fresh from disk. Preserve unsaved work and save only assets you added or changed.
+- Add a new entry at the top of the Unreal project's `docs/CHANGELOG.md`, marked **Astra**. List every asset added or changed and every setting switched, including asset settings such as **Never Stream**. Record which asset each setting applies to and its new value.
 
 ## Gameplay camera
 
@@ -26,11 +49,11 @@ The offsets give a pitch of about 30.73° down. A 1.8 m soldier should be about 
 
 The living comic direction is “XIII meets Red Alert 3, lit like Planetary Annihilation”. Keep scenes bright and readable, with bold ink and lush environments. Review the composition in this order.
 
-1. **World.** The calmest layer. Keep streets, structures and foliage legible without competing for attention. Keep environmental reds, blues and violets muted and light.
+1. **World.** The calmest layer. Keep streets, structures and foliage legible without competing for attention.
 2. **Units.** The strongest colour and contrast. Test the silhouettes and all three teams against representative street, plaster, roof and foliage backgrounds, in light and shadow.
 3. **Effects.** Glows and transient effects get the brightest values. Preserve readable unit shapes underneath them.
 
-Unreal Engine 5.9 provides ink, cel bands and shadow hatching through the project post-process. Keep view-dependent outlines out of base colour. Buildings carry black lines on edges and openings only. Unit contours are heavier. Trees and vegetation have no black outline. Screen strokes below about 1.5 px at the reference resolution can shimmer. Test movement and thin detail in the actual game.
+Unreal Engine 5.9 provides ink, cel bands and shadow hatching through the project post-process. Keep view-dependent outlines out of base colour. Buildings carry black lines on edges and openings only. Unit contours are heavier. Trees and vegetation use stencil 3 with no engine ink. Draw leaf edges in the foliage material. Default to 1.3 cm, deep green-brown #383D24 and strength 1, never near-black. For Townhouse vine starts, use the overlapping leaf knot in proof A as the shape reference. Screen strokes below about 1.5 px at the reference resolution can shimmer. Test movement and thin detail in the actual game.
 
 Default to warm sunlight, cool shadows and gentle contact darkening so interiors read from above. Keep gameplay preview materials light-responsive and avoid emission as a shadow lift. Treat stylised Blender reference renders as separate proofs. Judge final colour, line width and values in Unreal under the game grade.
 
@@ -57,7 +80,10 @@ Use these sRGB base colours. Keep weathering and local variation close enough to
 | Plaster | `#E6DDC8` |
 | Timber | `#4A3A2E` |
 | Roof tile | `#A98470` |
+| Mansard roof metal | `#75988A` |
 | Foliage | `#7A9A62` |
+
+Brick: the Townhouse Quarter brick as it is now (T_Kit_Quarter) is the reference for every brick kit. New brick buildings match it. Other colour variants of buildings come only when I ask for them, as variants beside it.
 
 ## Approved look and budgets
 
