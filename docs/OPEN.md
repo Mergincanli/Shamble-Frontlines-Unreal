@@ -41,7 +41,7 @@ Status as of 18 December 2026, 00:11. The open questions are in `QUESTIONS.md`. 
 - The doorway rows in `unreal-project/FOLIAGE_POPPING.md` describe a camera 3 m too high. A rerun is optional.
 - Four painted foliage pieces are buried under rubble or a ramp and can never be seen.
 - `Conscript_ColourCheck` and the crate stack still stand in the test street.
-- Wording of rules (18 December): this repo's own rules are plain sentences with their reason now. Not done: the Unreal Assistant's own docs in the project (`HANDOFF.md`, `HOW_TO_MEASURE.md` and others; changed in the project, not in the copy here), and Astra's rules and skills, which her chats on the PC own. The saved prompts keep their original words.
+- Wording of rules (18 December): this repo's own rules are plain sentences with their reason now. The Unreal Assistant's own docs in the project (`HANDOFF.md`, `HOW_TO_MEASURE.md` and others) are changed in the project, not in the copy here: a prompt for that sweep was written on 18 December, 22:05. Not done: Astra's rules and skills, which her chats on the PC own. The saved prompts keep their original words.
 
 ## Later
 
