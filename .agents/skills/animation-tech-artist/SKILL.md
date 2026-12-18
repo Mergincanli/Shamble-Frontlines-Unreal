@@ -28,6 +28,8 @@ Change the smallest layer that explains the fault. Keep stable layers as control
 
 ## 4. Try to disprove the fix
 
+For rigid guards over cloth, use [armour in motion](references/armour-in-motion.md). Separate the skin change from pose compensation and verify which correction reaches the game.
+
 Reopen the saved scene. Inspect the evaluated, visible surfaces through the whole take, including intermediate poses, seams and transitions. Repeat on the exported representation when in scope. Separate clearance, positive contact, timing and appearance. A clean collision count can coexist with a floating grip, a stiff rifle or a shrinking coat.
 
 Use the relevant failure history before showing a revision.
