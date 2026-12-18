@@ -2,7 +2,7 @@
 >
 > It is here so Astra's cloud chats can read it. Until Mustafa answers Q66 in `QUESTIONS.md`, the PC's file is the master: change it there and copy it here again.
 >
-> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/Blender Modeler V1/`) are not on GitHub yet.
+> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/Blender Modeler V1/`) are in [`astra/`](astra/README.md) here, and the two skills are in `.agents/skills/` at the top of the repo. Both are copies of 18 December, 20:12.
 
 # Shamble Frontlines · Art direction
 

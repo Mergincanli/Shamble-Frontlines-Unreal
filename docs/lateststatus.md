@@ -6,7 +6,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 
 > The work of 17 December comes from the Unreal Assistant's two reports of that evening, as Mustafa pasted them. The advisor chat couldn't reach the PC on 18 December, so it wasn't checked against the files, and this repo's copy of the project docs (`unreal-project/`) is still from 16 December, 12:40, in the old flat layout.
 
-> **Added 18 December, 19:55:** the Leaper's gunner seat is built. Two decisions of this evening are built too, as the Unreal Assistant reports: at the gun the camera turns only as far as the gun can (60° to each side; Q63, Q64), and the gunner holds the handles instead of the rifle's aiming pose (Part A; Part B waits for Mustafa's go; Q65). The shared seat piece of 17 December is not built. Astra's first blockout of the Imperial soldier, the Empire's tier-one infantry, matches its artwork in outline; a second pass is prompted. Astra's rules go on GitHub for her cloud chats (Q66). The rest of this page is from 00:11.
+> **Added 18 December, 19:55:** the Leaper's gunner seat is built. Two decisions of this evening are built too, as the Unreal Assistant reports: at the gun the camera turns only as far as the gun can (60° to each side; Q63, Q64), and the gunner holds the handles instead of the rifle's aiming pose (Part A; Part B waits for Mustafa's go; Q65). The shared seat piece of 17 December is not built. Astra's first blockout of the Imperial soldier, the Empire's tier-one infantry, matches its artwork in outline; a second pass is prompted. Astra's rules, her handover notes and her two skills are on GitHub for her cloud chats (Q66; the notes and skills since 20:20). The rest of this page is from 00:11.
 
 ## In short
 

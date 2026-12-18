@@ -1,0 +1,149 @@
+{
+  "tolerance_cm": 0.1,
+  "include_prefixes": [
+    "SM_Kit_Test_",
+    "SM_Test_"
+  ],
+  "camera": {
+    "object": "Camera_Gameplay",
+    "anchor": "Feet",
+    "grid_deg": 0,
+    "side": 1,
+    "proxy_m": 1.8
+  },
+  "atlases": [
+    {
+      "image": "T_Kit_Test",
+      "size": [
+        512,
+        512
+      ],
+      "space": "sRGB",
+      "format": "BC7"
+    }
+  ],
+  "assets": [
+    {
+      "name": "Panel",
+      "kind": "kit",
+      "levels": [
+        {
+          "object": "SM_Kit_Test_Panel",
+          "under": 1000
+        }
+      ],
+      "solid": true,
+      "uv": [
+        "UV0",
+        "Trim",
+        "Decal"
+      ],
+      "base_uv": "UV0",
+      "in_tile": [
+        "UV0"
+      ],
+      "size_cm": [
+        400,
+        40,
+        350
+      ],
+      "pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "M_Kit_Test"
+      ],
+      "atlas": "T_Kit_Test",
+      "collision": "boxes",
+      "box_count": 1,
+      "instances": [
+        6
+      ]
+    },
+    {
+      "name": "Grass",
+      "kind": "foliage",
+      "levels": [
+        {
+          "object": "SM_Test_Grass",
+          "max": 4
+        }
+      ],
+      "solid": false,
+      "wind": {
+        "attribute": "Wind",
+        "channel": 0,
+        "root_band_cm": 1,
+        "root_max": 0.01
+      },
+      "uv": [
+        "UV0"
+      ],
+      "in_tile": [
+        "UV0"
+      ],
+      "slot_max": 1,
+      "pivot_cm": [
+        25,
+        0,
+        0
+      ],
+      "collision": "none",
+      "instances": [
+        500
+      ]
+    },
+    {
+      "name": "Crate",
+      "kind": "prop",
+      "levels": [
+        {
+          "object": "SM_Test_Crate_LOD0",
+          "max": 24
+        },
+        {
+          "object": "SM_Test_Crate_LOD1",
+          "max": 12
+        }
+      ],
+      "uv": [
+        "UV0"
+      ],
+      "pivot_cm": [
+        50,
+        50,
+        0
+      ],
+      "collision": "boxes",
+      "box_count": 1,
+      "instances": [
+        3,
+        17
+      ],
+      "in_tile": [
+        "UV0"
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "name": "Panel to corner",
+      "markers": [
+        "Panel.End",
+        "Corner.Start"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "name": "Walkable ramp",
+      "markers": [
+        "Foot",
+        "Landing"
+      ],
+      "max_deg": 40
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > Since 14 December 2026, 00:44, all content lives under `/Game/Shamble/`. Asset paths in this file from before then are the old ones; the old-to-new table is in the project's `docs/FOLDERS.md`.
 
-Last updated: 18 December 2026, 19:55, for the Leaper's gunner, the camera's turn limit and the Imperial soldier (from the Unreal Assistant's two reports of that evening as Mustafa pasted them, and from pictures; not read from the files). The rest is from 00:11. The entries of 17 December come from the Unreal Assistant's two reports of that evening, as Mustafa pasted them: the advisor chat couldn't reach the PC on 18 December, so they weren't checked against the files. Earlier facts come from the files and reports checked from 13 to 16 December, since 14 December mostly from the project's change log and write-ups, with Astra's and the Unreal Assistant's numbers as they reported them. The comic-look slider values are from 12 December and were not read again. This repo's copy of the project docs (`unreal-project/`) is from 16 December, 12:40, before the docs were sorted into topic folders.
+Last updated: 18 December 2026, 20:20, for Astra's setup (read from the files on the PC), and 19:55 for the Leaper's gunner, the camera's turn limit and the Imperial soldier (from the Unreal Assistant's two reports of that evening as Mustafa pasted them, and from pictures; not read from the files). The rest is from 00:11. The entries of 17 December come from the Unreal Assistant's two reports of that evening, as Mustafa pasted them: the advisor chat couldn't reach the PC on 18 December, so they weren't checked against the files. Earlier facts come from the files and reports checked from 13 to 16 December, since 14 December mostly from the project's change log and write-ups, with Astra's and the Unreal Assistant's numbers as they reported them. The comic-look slider values are from 12 December and were not read again. This repo's copy of the project docs (`unreal-project/`) is from 16 December, 12:40, before the docs were sorted into topic folders.
 
 ## Unreal project
 
@@ -134,11 +134,13 @@ Last updated: 18 December 2026, 19:55, for the Leaper's gunner, the camera's tur
 
 ## Astra's setup
 
-- Project rules: `AGENTS.md` in `D:\ChetGTP\outputs`, with the game camera, the look order, the palettes and the construction rules. Copy here: `ART_DIRECTION.md`.
-- Two skills: `senior-tech-artist` for units and `environment-tech-artist` for the world. They exist in two folders on the PC (`C:\Users\MErgi\.codex\skills` and `D:\ChetGTP\outputs\.agents\skills`).
+- Project rules: `AGENTS.md` in `D:\ChetGTP\outputs`, with the game camera, the look order, the palettes and the construction rules. Copy here: `ART_DIRECTION.md` (18 December, 20:05).
+- Two skills: `senior-tech-artist` for units and `environment-tech-artist` for the world. They exist in two folders on the PC (`C:\Users\MErgi\.codex\skills` and `D:\ChetGTP\outputs\.agents\skills`). Copy of the second folder here: `.agents/skills/` at the top of the repo (18 December, 20:12). The environment skill carries seven guides and seven check scripts; the unit skill is one file.
+- Handover notes for the next chat: `README.md`, `ART_NOTES.md` and `WORKFLOW.md` in `D:\ChetGTP\outputs\Docs\Blender Modeler V1`. Astra's chats on the PC change them almost daily. Copy here: `astra/` (18 December, 20:12).
+- Some of Astra's chats run on the PC and some in the cloud (the Imperial soldier's does). A cloud chat can't reach `D:\`, so it reads the copies in this repo. Whether a cloud chat loads the skills by name from `.agents/skills/` is not tested.
 - The Hornet, the AMK-9 and the Leaper ran in Blender 4.3.2 in Astra's cloud workspace. The kit, the foliage, the roof proofs and the damage set ran in Blender 5.2.3 on the PC. A file saved in 5.2.3 may not open in 4.3.2 again.
 - Since 14 December Astra also installs its work in the Unreal project itself and writes its own entries in the project's change log: roof proof A, the balconies, the brick and foliage proofs, the leaf knots and the urban flora. It runs its Play comparisons in a separate copy of the level.
-- `AGENTS.md` got two changes on 13 and 14 December: the settled foliage rule, and a palette row "Mansard roof metal #75988A". A third change was prompted on 14 December: the "muted and light" line out, and the Townhouse brick as the reference (Q14). `ART_DIRECTION.md` here is still the copy of 13 December, 16:57.
+- `AGENTS.md` got two changes on 13 and 14 December: the settled foliage rule, and a palette row "Mansard roof metal #75988A". A third change was prompted on 14 December: the "muted and light" line out, and the Townhouse brick as the reference (Q14). `ART_DIRECTION.md` here was refreshed from the PC on 18 December, 20:05; the PC's file was last changed on 15 December, 13:53.
 
 ## Tools
 

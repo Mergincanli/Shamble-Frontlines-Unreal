@@ -97,6 +97,8 @@ For the Unreal Assistant:
 | Unreal project | `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Its own docs | `docs` in that folder; text copy here in `unreal-project/` |
 | Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; copy of 18 December, 20:05 here in `ART_DIRECTION.md`, for her cloud chats |
+| Astra's handover notes | `D:\ChetGTP\outputs\Docs\Blender Modeler V1` (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`); her chats on the PC change them almost daily. Copy of 18 December, 20:12 here in `astra/` |
+| Astra's skills | `D:\ChetGTP\outputs\.agents\skills`; copy of 18 December, 20:12 in `.agents/skills/` at the top of this repo |
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
 | Rifle | `D:\ChetGTP\outputs\Weapons\AMK9` |
 | Hornet | `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`; in Unreal `/Game/Shamble/Vehicles/Empire/Hornet` |

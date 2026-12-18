@@ -10,7 +10,7 @@
 - Ask for an audit table: triangles, material slots, collision, pivot, size, pass or fail.
 - Ask for a self-check loop: render from front, side, back and ¾; compare against the concept; test poses (head turned and tilted, arms down, walk, crouch); run a mesh-intersection check; fix; render again.
 - Limit deliverables (for example "no video unless I ask") to save usage.
-- Astra reads its project rules from `AGENTS.md` (copy: `ART_DIRECTION.md`). Call `$senior-tech-artist` for units and `$environment-tech-artist` for the world.
+- Astra reads its project rules from `AGENTS.md` (copy: `ART_DIRECTION.md`). Call `$senior-tech-artist` for units and `$environment-tech-artist` for the world. A cloud chat can't reach the PC and reads the copies in this repo: the rules in `ART_DIRECTION.md`, the handover notes in `astra/` and the skills in `.agents/skills/` at the top of the repo.
 - A check number in a prompt becomes a target. Ask Astra to report the number, not to hit it.
 - Say which pieces a rule applies to. "No card wider than 25 cm" was meant for the vines and got applied to every foliage piece.
 - For a look question, ask for a small proof on one or two pieces first, then stop for a choice.

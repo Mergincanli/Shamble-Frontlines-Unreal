@@ -7,4 +7,4 @@
 5. When a prompt works well, save it under `prompts/` and note what it produced.
 6. Never put secrets, API keys or binaries in this repo.
 7. Mustafa prefers short, back-and-forth answers over long walls of text.
-8. For art work in Blender (Astra): read `docs/ART_DIRECTION.md` first. It is the copy of Astra's own rules file on Mustafa's PC, kept here so cloud chats can read it.
+8. For art work in Blender (Astra): read `docs/ART_DIRECTION.md` first. It is the copy of Astra's own rules file on Mustafa's PC, kept here so cloud chats can read it. Her handover notes are in `docs/astra/` (start with its `README.md`) and her two skills in `.agents/skills/`.
