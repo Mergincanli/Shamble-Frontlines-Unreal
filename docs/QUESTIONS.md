@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 19 December 2026, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -19,6 +19,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **New from the answers:** Q80 (the ground kit after Astra's install of 15:55), Q77 (the Allies' soldier), Q79 (crouch, and what sets off run B), Q78 (the shotgun, and how a kit shows).
 - **Parked:** Q81 (the Leaper's tier), Q82 (progression).
 - **New that evening:** Q84 (the Imperial soldier after his import: nine points). Q83 (the standards file) is answered: Astra writes it.
+- **New at 20:20, from Astra's performance investigation:** Q85 (her list of decisions for Mustafa), Q86 (what the budgets count against: the machine, the resolution, the fight), Q87 (when Candidate C may go into the live project).
 
 ### For the PC
 
@@ -115,6 +116,39 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **To decide:** when Astra makes the shotgun; and whether a kit changes more of the soldier than his weapon and how he carries it.
 - **The advisor's lean:** weapon and carry only for the first test. The shotgun after the TYPE-69's fix, with the Testlines numbers as its start.
 - **Answer:** open.
+
+### New on the evening of 19 December, from Astra's performance investigation
+
+**Q85. Astra's list of decisions for 48 players: which of them get a go?** Asked 19 December 2026.
+- **Background:** her investigation ends with a list of what she may not do without Mustafa. Her report in chat has nine items and the standards file folds them into seven ("Owner decisions requested separately"), with different numbers, so they are named here by content:
+  1. Blueprint only, no visible change: the local player's parts run once (ownership, ticks, the see-through lookup).
+  2. Blueprint only, no visible change: the animation data taken off the game thread, and movement looked into.
+  3. The packaged build's shutdown failure (exit code 777003), found and fixed in isolation.
+  4. Candidate copies only: detail levels for the conscript's run mesh, compressed clips, a lower animation rate for far soldiers, and what a hidden soldier still does. Each of these can show.
+  5. A renderer trial per mesh: ray tracing, virtual shadow maps, wind on foliage.
+  6. A small C++ module with game and server targets. The project is Blueprint only so far.
+  7. Plugins and subsystems, one by one: the Animation Budget Allocator, a Significance Manager policy, Iris.
+  8. Project-wide settings: `DefaultEngine.ini`, the renderer and replication.
+  9. The budgets, and a packaged network test with 48 connections, at 30 against 60 server ticks a second (Q86).
+- **Mustafa's draft of 20:03** approves 1 to 3 in an isolated copy, with the approved visuals kept and a stop before the live project. The advisor's prompt of that evening is built on it. Item 1 was built that same evening as Candidate C.
+- **The advisor's lean:** 1 to 3 now, as he has it. Then 4 before 5: the run mesh has one detail level, so every soldier sends 41,688 triangles at every distance, and a side-by-side from the game camera costs nothing to look at. 6 to 8 wait until a network test is the next step: the decision of 19 December has C++ wait until networking or performance needs it, and her proxy test ran without it.
+- **Answer:** open.
+
+**Q86. What do the 48-player budgets count against: which machine, which resolution, which fight?** Asked 19 December 2026.
+- **Background:** Astra proposes limits (game thread and render thread 9 ms, RHI 8 ms and GPU 11 ms at the 95th percentile; a frame of 16.67 ms at the 99th with none over 20 ms; a dedicated server at 12 ms) and says herself that Mustafa has not signed them. Three things under them are open:
+  - **The machine.** Every number comes from his own laptop, a high-end one. A budget that only just holds there fails on most players' machines. She asks him for a "floor machine".
+  - **The resolution.** Measured at 1920 × 1080 on Epic. Mustafa plays at 2560 × 1440, which is 1.78 times the pixels.
+  - **The fight.** Her test puts all 48 soldiers inside one screen. The game camera shows roughly 18 by 20 m of ground (the advisor's estimate from the camera's numbers), and a match spreads 48 soldiers over a map. So that scene is the worst case, and nobody chose it. What a soldier off screen costs was not measured.
+- **To decide:** the weakest machine that has to hold 60 FPS, and at which quality level; whether 1440p on his own machine is a target of its own; and how many soldiers on one screen have to hold 60 FPS.
+- **Also asked by her second chat:** a second machine for network tests, so that server and client stop sharing one laptop.
+- **The advisor's lean:** a mid-range machine as the floor at the Medium quality level, with his laptop at Epic as the reference. Pick the size of the fight after her next report shows what a soldier on screen and a soldier off screen each cost; the prompt measures with 12 on screen as a placeholder and says so.
+- **Answer:** open.
+
+**Q87. When may Candidate C go into the live project?** Asked 19 December 2026.
+- **Background:** Mustafa to Astra at 19:55: "Keep the verified candidate separate until the full budget passes." Candidate C makes the local player's parts run once instead of on every soldier; in her checks the picture and the shots are unchanged. The full budget, 60 FPS with 48 players, will not pass from this candidate, nor from the three approved items together: movement, animation and the GPU are what is left, and part of that needs decisions he has not made (Q85). Meanwhile the TYPE-69 and Run 14 change the same Blueprints in the live project, and each such change makes putting the candidate in harder.
+- **The options:** (a) as decided: it waits for the full budget; (b) it gets a gate of its own: no visible change, the same gameplay results, and no slower in a measurement that can tell (stages 1 and 2 of the prompt), and it goes in when that passes, after the TYPE-69 and Run 14.
+- **The advisor's lean:** (b). The candidate also fixes what a multiplayer game needs anyway (in her proxy test the original server tried to read a local camera), and waiting gains nothing while the Blueprints under it move.
+- **Answer:** open. Until he says otherwise, (a) holds.
 
 **Q81. Is the Leaper a tier-two vehicle, swapped with the Babushka?** Asked 19 December 2026.
 - **Background:** on the walk Mustafa said the Leaper looks like a tier-two vehicle now and may swap places with the Babushka, a tier-two light tank. Tiers are labels until the buy terminal is in.

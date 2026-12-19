@@ -1,13 +1,17 @@
-> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 19 December 2026, 01:01 (Amsterdam time). The file on the PC was last changed that day at 00:50: it names `D:\ChetGTP\outputs` as the main local library for game assets, and its links to the handover notes moved with them from `Docs/Blender Modeler V1/` to `Docs/`. Below this note it is word for word.
+> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 19 December 2026, 20:20 (Amsterdam time). The file on the PC was last changed that day at 19:37: Astra added the section "UE 5.9 performance" after her profiling of 48 soldiers. The copy before this one was of 01:01 that day. Below this note it is word for word.
 >
 > It is here so Astra's cloud chats can read it. Since 19 December 2026 this file on GitHub's `main` is the master (Mustafa's answer to Q66). A change made on the PC is pushed here when it is ready, so the PC can be a step ahead in between; the routine is in `HANDOVER.md` under "Standing rules".
 >
-> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/README.md`, `Docs/ART_NOTES.md`, `Docs/WORKFLOW.md`) are in [`astra/`](astra/README.md) here, and the three skills are in `.agents/skills/` at the top of the repo. The notes are copies of 19 December, 01:01; the date of each skill is in `.agents/skills/README.md`.
+> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches four sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. "UE 5.9 performance" links to the standards file on the PC: its copy is [`PERFORMANCE_AND_UE59_STANDARDS.md`](PERFORMANCE_AND_UE59_STANDARDS.md) here, and [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md) is the page to read before it. The handover files that "Chat handover" links to (`Docs/README.md`, `Docs/ART_NOTES.md`, `Docs/WORKFLOW.md`) are in [`astra/`](astra/README.md) here, and the three skills are in `.agents/skills/` at the top of the repo. The notes are copies of 19 December, 20:20; the date of each skill is in `.agents/skills/README.md`.
 
 # Shamble Frontlines · Art direction
 
 Apply these rules to art in this project. Both `$senior-tech-artist` for units and `$environment-tech-artist` for the world read this file before work. Use the latest explicit brief for the requested change. Keep standing decisions here, asset-specific settings beside the asset, and general techniques in the skills. When a project decision changes, update this file once and refresh the requested assets only.
 Use $animation-tech-artist for character animation, locomotion, weapon holds, animated clothing and Unreal motion proofs. Use $senior-tech-artist for unit construction and source asset changes.
+
+## UE 5.9 performance
+
+Read the [UE 5.9 performance standards](file:///D:/Unreal%20Engine/Projects/Project%20DingerDoot/ShambleFrontlinesUnreal/docs/PERFORMANCE_AND_UE59_STANDARDS.md) before changing character ticks, animation, visibility, level density, rendering, networking or performance budgets. Keep those tables and the decisions log current after verification. The local 48-character evidence does not certify 48 networked players. A proposal grants no permission to edit the live game. Preserve the approved look and show matched comparisons before requesting a visual trade.
 
 ## Task prompt archive
 

@@ -1,4 +1,4 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\ART_NOTES.md`, copied on 19 December 2026 at 01:01 (Amsterdam time); last changed on the PC that day at 00:50. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\ART_NOTES.md`, copied on 19 December 2026 at 20:20 (Amsterdam time); last changed on the PC that day at 20:05. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
 
 # What makes this street work
 
@@ -8,6 +8,22 @@ Shamble Frontlines · Townhouse Quarter · reviewed 16 December 2026
 **Working on a unit?** [Vehicle appearance](#vehicle-appearance) covers Leaper’s stance, wear and knee bands and Hornet’s team colour.
 
 **Side-fed SMG · 18 December 2026 · Revision 02 for review.** Preserve the [original colour study](../Weapons/TYPE-69/Concept/SMG_Concept.png) for walnut, slate and the amber grip. The owner’s [top-view correction](../Weapons/TYPE-69/Review/Markup.png) supersedes its magazine curve. A downward stroke in perspective may represent depth. Verify [top, end and side](../Weapons/TYPE-69/Review/Orientation.png). The magazine extends sideways then curves towards the muzzle at constant height. Keep the notch, [grip profile](../Weapons/TYPE-69/Review/Grip.png), small pin and grain. The unit’s [sights must be above the steel and the amber grip below](../Weapons/TYPE-69/Review/Hold.png). Cross-check [the two-handed hold](../Weapons/TYPE-69/Review/Equipped.png) against the AMK-9. Judge colour in [sun and shade](../Weapons/TYPE-69/Review/Comparison.png).
+
+## GründerStreet · 19 December 2026 · Phase 2 proof
+
+The [daylight approach](../Environment/GruenderStreet/Views/UE_Daylight.png) pairs the existing 4 m fan granite and limestone fields with a cut joint at the turn. Keep the 3 cm lip readable from the gameplay camera. The two slim posts carry blank enamel or no signs. The café slates carry wiped chalk marks without lettering.
+
+The comic grade muted the original lamp panes even at high emission. For [dusk](../Environment/GruenderStreet/Views/UE_Dusk.png), keep daytime ironwork lit and override the glass instance alone to unlit. [Measured pane colours](../Environment/GruenderStreet/Checks/UE_Glass.json) confirm the warm ivory. The owner approved Phase 2 with the original spike after [motion review](../Environment/GruenderStreet/Views/UE_Daylight_Turn.mp4). A [3 cm terminal test](../Environment/GruenderStreet/Checks/Finial.png) increased the measured variation, so the proof keeps the 1.3 cm point.
+
+## A wall seen from above · 19 December 2026
+
+The approved [Gründerzeit casement](../Environment/Gruenderzeit/Views/Blender_Casement.png) has a continuous cream centre bar on the [street](../Environment/Gruenderzeit/Views/UE_Casement_Outside.png) and a brass grip on the [room side](../Environment/Gruenderzeit/Views/UE_Casement_Inside.png). Keep that orientation on the diagonal and paired inserts. The room is local +Y in Blender and −Y after Unreal axis conversion.
+
+In [Gründerzeit V1.1](../Environment/Gruenderzeit/Views/UE_Building_High.png), use the ridge as the datum for the stone drum. The [V1 roof](../Environment/Gruenderzeit/Reference/V1_UE_Roof.png) left a slate ledge below the window. Bring the drum faces out to the corner cornice, end the slate shoulders in the stone and keep the copper above the deck. Check the [full spire and lantern at dusk](../Environment/Gruenderzeit/Views/UE_Roof_High_Dusk.png) as well as the original camera.
+
+The [two finishes](../Environment/Gruenderzeit/Views/UE_Variants_SideBySide.png) put 20 Quarter beds or 28 Klinker beds into the same storey. Keep stone, slate and copper shared. [A deliberate 5 cm shift](../Environment/Gruenderzeit/Checks/Surfaces_13_Evidence.json) broke both mitres even though the geometry still fitted. Check height, contact and the turn in motion. Preserve the [approved breach](../Environment/Gruenderzeit/Views/UE_Variants_Breach.png) at 1,380 triangles with both finishes.
+
+The occupancy mask exposes the inside of a closed wall at intermediate heights. Inset stone sections close the [52.5 cm cut](../Environment/Gruenderzeit/Views/UE_Cutaway.png) and the [125 cm cut](../Environment/Gruenderzeit/Views/UE_Cutaway125.png). Check the arch and [timber landing](../Environment/Gruenderzeit/Views/Blender_Interior.png) at both heights. The V1 stair lost its edges against the walnut floor. V1.1 maps oak and brass to the rail and step edges. [Sampled rail luma](../Environment/Gruenderzeit/Checks/Stair_11.json) rose from 62 to 121 with the floor still at 57. Both cuts are staged.
 
 ## Judge it from the pavement
 
@@ -160,15 +176,29 @@ The old ruins changed brick scale and hue and ended trim exactly on the bay join
 
 [Stage 1](../Environment/Quarter_Damage_Blockout/Review.html) established the silhouettes. [Stage 2](../Environment/Quarter_Damage/Review.html) established the torn plaster, interior brick, local dust and stepped collision. Mustafa singled out the torn plaster and the stepped fit. Inspect [J3 from inside](../Environment/Quarter_Damage/Views/J3-inside-sun.png), where the continuous brick courses should read behind two broken skins. Keep soot and dust local, cracks short and stone bands broken in stone. Jagged breaks stay non-climbable. A future climbable break should read as rubble or steps at the agreed vault height. That height remains open.
 
-## Ground & verges · 18 December 2026
+## Performance and the approved look · 19 December 2026
 
-**Revision 02 · 18 December 2026.** The owner liked the verge, kerbs, crater, blossoms and shared packing. The loose pieces looked too large beside the fan courses. Compare the [unit-scale setts](../Environment/GroundEdge/Views/UE_Verge_Day.png) with the [earlier shot](../Environment/GroundEdge/Checks/Before/UE_Verge_Day.png). Their shoulders now span roughly 15 cm with the original height. The repair patch is dustier, forest earth is closer to its green surround and chartreuse moss is quieter. The [meadow](../Environment/GroundEdge/Views/UE_CloverBlossomMeadow_Day.png) and [40 m lawn](../Environment/GroundEdge/Views/Lawn40.png) use balanced underpaint and a second rotated sample. Inspect older dusk captures as references to the original pass.
+[Candidate C](../Performance/GT48/Review.html) preserves full-rate movement, carry and animation. The matched moving RGB difference was 0.1635/255 against 0.1633/255 for an unchanged repeat. Use the same camera and step through actual world time. Editor callbacks sometimes repeat a frame. The tested muzzle and impact matched at recorded precision. Keep this trial separate until the full budget passes.
 
-The [surface review](../Environment/GroundEdge/Review.html#height) shows why stone height and ink travel together. The 636 fan setts have separate crowns. Let mud cover the joints before the higher stones disappear. Apply the ink after the height blends so exposed soil does not keep a ghost of the road pattern. Inspect a four-way join and a whole 20 m patch separately.
+The [reversible body ray tracing test](../Performance/UE59_48/2026-12-19/Review.html) recovered 119.156 MiB of acceleration structures in a still crowd. The [pixel comparison](../Performance/UE59_48/2026-12-19/data/rt_pixels.json) showed similar variation between two control images. GPU savings and visual equivalence remain unproven. Keep the current look. Lock animation pose and temporal history before any candidate review. Match day, dusk, faction colours, ink, reveals, shadows and the coat in motion against the [UE 5.9 performance standards](file:///D:/Unreal%20Engine/Projects/Project%20DingerDoot/ShambleFrontlinesUnreal/docs/PERFORMANCE_AND_UE59_STANDARDS.md).
 
-An early grass-coloured crater rim still read as a ring. The outer vertices now carry a blue feather weight that brings the surrounding world-aligned grass onto the rim. [Blender detail](../Environment/GroundEdge/Views/Mesh_Crater.png). Keep that weight on reimport. The red wind channel belongs to the scatter pieces.
+## Ground & verges · 19 December 2026
 
-Compare [the Unreal verge](../Environment/GroundEdge/Views/UE_Verge_Day.png) with [dusk](../Environment/GroundEdge/Views/UE_Verge_Dusk.png). The [sun](../Environment/GroundEdge/Views/Palette_Sun.png) and [shade](../Environment/GroundEdge/Views/Palette_Shade.png) tests use one soldier silhouette and the three ground-brief accents. Red on shaded klinker is the closest pairing. These are colour studies only. They leave the Empire’s standing palette unchanged.
+**Second pass installed · 19 December 2026.** Check [the street](../Environment/GroundEdge/Views/Street_Day.png) and [the park at dusk](../Environment/GroundEdge/Views/Park_Dusk.png) in the [gameplay review](../Environment/GroundEdge/Review.html). Preserve the 400 cm sett field and scale 1 clusters. Keep kerb tops at +15 cm, sidewalk at +12 cm and road collision at zero. Blended ink now follows the disappearing stone crowns in both the Landscape and spline road. Use the paired colour and height volumes for contact, and retain the blue vertex feather around the crater.
+
+Keep the grass underpaint calm. The [6.2 m brush](../Environment/GroundEdge/Views/UE_Lawn40_Day_Brush.png) restores uneven sun and cool emerald strokes over the rotated sample. Compare [the plain lawn](../Environment/GroundEdge/Views/UE_Lawn40_Day_Plain.png) at the same scale. The [40 m tests](../Environment/GroundEdge/Checks/frequency.json) showed no positive 4 m peak in the enabled day and dusk views. The [three coat samples](../Environment/GroundEdge/Checks/Readability.json) used one mesh with colour overrides. Red and plum were closest at dusk. Recheck other unit silhouettes separately.
+
+**Review guide · 19 December 2026.** Use the [gameplay route](../Environment/GroundEdge/Review.html#crossing) and the [comparison controls](../Environment/GroundEdge/Review.html#lawn-day) for the owner review. The flat scorch on the left and the seated crater beside the soldier are different placements. See [both in Play](../Environment/GroundEdge/Views/Park_Day.png). The [separate source artwork](../Environment/GroundEdge/Source/Reference/Artwork.html) uses an earlier static figure. The current [Gym display](../Environment/GroundEdge/Views/Lvl_Design_01.png) uses the production socket. Keep interpolated normals for the 10°–24° slope blend to avoid triangular patches.
+
+### Earlier source references
+
+**Revision 02 · 18 December 2026.** The owner liked the verge, kerbs, crater, blossoms and shared packing. The loose pieces looked too large beside the fan courses. Compare the [unit-scale setts](../Environment/GroundEdge/Source/Reference/Views/UE_Verge_Day.png) with the [earlier shot](../Environment/GroundEdge/Source/Reference/Checks/Before/UE_Verge_Day.png). Their shoulders now span roughly 15 cm with the original height. The repair patch is dustier, forest earth is closer to its green surround and chartreuse moss is quieter. The [meadow](../Environment/GroundEdge/Source/Reference/Views/UE_CloverBlossomMeadow_Day.png) and [40 m lawn](../Environment/GroundEdge/Source/Reference/Views/Lawn40.png) use balanced underpaint and a second rotated sample. Inspect older dusk captures as references to the original pass.
+
+The [surface review](../Environment/GroundEdge/Source/Reference/Artwork.html#height) shows why stone height and ink travel together. The 636 fan setts have separate crowns. Let mud cover the joints before the higher stones disappear. Apply the ink after the height blends so exposed soil does not keep a ghost of the road pattern. Inspect a four-way join and a whole 20 m patch separately.
+
+An early grass-coloured crater rim still read as a ring. The outer vertices now carry a blue feather weight that brings the surrounding world-aligned grass onto the rim. [Blender detail](../Environment/GroundEdge/Source/Reference/Views/Mesh_Crater.png). Keep that weight on reimport. The red wind channel belongs to the scatter pieces.
+
+Compare [the Unreal verge](../Environment/GroundEdge/Source/Reference/Views/UE_Verge_Day.png) with [dusk](../Environment/GroundEdge/Source/Reference/Views/UE_Verge_Dusk.png). The [sun](../Environment/GroundEdge/Source/Reference/Views/Palette_Sun.png) and [shade](../Environment/GroundEdge/Source/Reference/Views/Palette_Shade.png) tests use one soldier silhouette and the three ground-brief accents. Red on shaded klinker is the closest pairing. These are colour studies only. They leave the Empire’s standing palette unchanged.
 
 ## 7 · Street infrastructure · 14 December 2026
 

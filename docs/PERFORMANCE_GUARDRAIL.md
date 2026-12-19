@@ -15,7 +15,7 @@ Before you design, build or import anything, read the project's performance and 
 
 It records three things: the verified findings, the budgets for 48 players, and the approved UE 5.9 architecture decisions. Work within all three.
 
-> **19 December 2026, 19:25:** the standards file is being written. Astra's performance chat creates it at the end of its profiling of 48 soldiers (Mustafa's prompt to her of 18:48 that day), and it was not at that path yet. Until it is there, say so in one line and work by the four rules below. Leave its budgets unguessed: a made-up number would be taken for a measured one. Its copy comes to this repo once it exists.
+> **19 December 2026, 20:20:** the standards file exists. Astra wrote it at 19:37 that day, at the end of her profiling of 48 soldiers, and its copy in this repo carries its own date on top, so it can be a step behind the file on the PC. Two things to know while you work by it. Its budgets are Astra's proposals and Mustafa has not signed them yet: use them as the yardstick and write "against the proposed budget". And its numbers come from one machine with one player and 47 local copies, not from 48 networked players. If you can't open the file, say so in one line and work by the four rules below, with its budgets left unguessed: a made-up number would be taken for a measured one.
 
 ## The four rules
 
