@@ -72,6 +72,8 @@ Reduce by component. Check that removing a trim or support piece exposes no hole
 
 ## 4. UVs, paint and repeatable bakes
 
+For an approved region, a moving costume or merged detail levels, use [paint across LODs](references/paint-across-lods.md). Check protected texels and compare the part at its actual switch distance.
+
 - Match unwraps to construction. Use discs for caps, continuous strips for curved bands and the tread bed, and distinct islands for legible text and asymmetric wear. Prioritise texel density on focal panels. Keep one shared UV0 atlas across comparable LODs when practical. Mark intentional stacking or multi-tile work explicitly.
 - Test checker distortion, seams, pixel density, empty space and mip bleed. Hornet used 4096² with 10 px extension per packed rectangle edge and 20 px between neighbours. Scale padding to resolution, filtering and target mips. Record actual UV coverage, smallest triangle area in texels and overlap pairs for each level.
 - Paint in order. Establish material values and team coverage, add permanent graphics, panel and contact shading, then local wear, ink dots and glints. Break up broad masses before adding fine grain. Protect lettering. Tie every wear cluster to cause, exposed material, duration, direction and intensity across large, medium and fine scales. Put runoff below a source, scuffs on contact edges and dust near the ground.
