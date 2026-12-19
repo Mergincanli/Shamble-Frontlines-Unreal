@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December by a project thread in the advisor's role (the lines dated that day).
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December and the night to 19 December by a project thread in the advisor's role (the lines dated those days).
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -104,11 +104,16 @@ For the Unreal Assistant:
 | --- | --- |
 | Unreal project | `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Its own docs | `docs` in that folder; text copy here in `unreal-project/` |
-| Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; copy of 18 December, 20:05 here in `ART_DIRECTION.md`, for her cloud chats |
-| Astra's handover notes | `D:\ChetGTP\outputs\Docs\Blender Modeler V1` (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`); her chats on the PC change them almost daily. Copy of 18 December, 22:25 here in `astra/` |
+| Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; copy of 19 December, 01:01 here in `ART_DIRECTION.md`, for her cloud chats |
+| Astra's handover notes | `D:\ChetGTP\outputs\Docs` since 19 December (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`, `Characters\Imperial_Soldier.md`; before that in its subfolder `Blender Modeler V1`); her chats on the PC change them almost daily. Copy of 19 December, 01:01 here in `astra/` |
+| The asset library | `D:\ChetGTP\outputs`, Mustafa's main local place for game assets before they go into Unreal (19 December): `Character\<faction>\<unit>`, `Vehicles\<faction>\<vehicle>`, `Weapons`, `Environment`, `Sounds`, `Docs`, `_archive` |
+| Conscript and his runs | `D:\ChetGTP\outputs\Character\The Soviets\Conscript` (the model, `Run_01` to `Run_14`); in Unreal `/Game/Shamble/Characters/Soviets/Conscript`, the installed runs in its `Run` folder |
+| Imperial soldier | `D:\ChetGTP\outputs\Character\The Empire\Imperial Soldier` (start with `README.md` and `Unreal\Unreal.md`); not in Unreal yet |
+| TYPE-69 (the SMG) | `D:\ChetGTP\outputs\Weapons\TYPE-69` (`HANDOFF.md`); its sounds in `D:\ChetGTP\outputs\Sounds\SMG_80ms_100ms`; not in Unreal yet |
+| Ground and verge kit | `D:\ChetGTP\outputs\Environment\GroundEdge` (`README.md`, `Review.html`, its own proof project in `UE59`); not in the game's project yet |
 | Astra's skills | `D:\ChetGTP\outputs\.agents\skills`: three since 18 December (units, the world, character animation). Copy in `.agents/skills/` at the top of this repo; its `README.md` has the date of each |
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
-| Rifle | `D:\ChetGTP\outputs\Weapons\AMK9` |
+| Rifle | `D:\ChetGTP\outputs\Weapons\AMK9`; in Unreal `/Game/Shamble/Weapons/AMK9` |
 | Hornet | `D:\ChetGTP\outputs\Vehicles\The Empire\Hornet`; in Unreal `/Game/Shamble/Vehicles/Empire/Hornet` |
 | Leaper (was Sickle) | Astra's package: `D:\ChetGTP\outputs\Vehicles\The Soviets\Leaper` (with the `FBX` the Unreal Assistant exported); in Unreal `/Game/Shamble/Vehicles/Soviets/Leaper` |
 | Sounds | `D:\ChetGTP\outputs\Sounds` (the AMK-9 shots; `Springfield_01_Reload_Set` for the reload); in Unreal `/Game/Shamble/Audio` |
@@ -151,8 +156,12 @@ For the Unreal Assistant:
 - Astra, written 18 December, 20:25 by a project thread: a starter for her cloud chats, the cloud version of "Open a new chat" in her handover `README.md`. It names the copies on GitHub (`ART_DIRECTION.md`, `astra/`, `.agents/skills/`) instead of `D:\` and asks for the date of the copies read. Not tried yet; it works once those copies are on `main`.
 - Unreal Assistant, written 18 December, 22:05 by a project thread: reword the rules in the project's docs that steer it, as plain sentences with their reason. Text only, about 20 minutes. Game rules and measured facts stay word for word, and so do the saved prompts and the old change-log entries. It reports a before-and-after table and the rules it left alone.
 - Unreal Assistant, written 18 December, 22:13 by a project thread: why the soldier and his rifle look soft in Mustafa's Play view, and why the dark band under the rifle is as thick as the rifle. Part A reads out what the Play view renders at and tests one cause at a time (the render size, the temporal pass, the ink before or after it, the texture mips), changing nothing. Part B shows versions behind switches. It leaves the soldier's own 3 px line, the other stencils and the project-wide settings as they are. Mustafa attaches his two screenshots and the mock-up when he sends it.
+- Unreal Assistant, written 19 December, 01:10 by a project thread: the Imperial soldier into the project. Step 0 runs Astra's export script for the four FBX; Part A imports him onto the shared skeleton and builds his material; Part B makes a test pawn (a child of the soldier, the level's default pawn unchanged) and measures every animation the conscript has for armour crossings, the fade, the detail levels and the cost; a last optional step tries Astra's two runs on him, bones only, and installs nothing. It reports first what the project already holds of him (Q75).
+- Unreal Assistant, written 19 December, 01:11 by a project thread: the TYPE-69 into the project. Step 0 exports the four FBX from Astra's Blender file, because her folder has none; Part A imports it on the AMK-9's pattern, checks which side the magazine lands on, and fits the hold without touching the shared socket or the rifle's stance values; Part B makes it fire, automatic, with its own sounds and placeholder numbers on a data asset (Q72). The AMK-9 stays the starting weapon.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
+
+Back on the night to 19 December, read on the PC: Astra's animation chat installed the conscript's Run 12 in the live project (23:19) and made the proofs Run 13 and Run 14; her cloud chat finished the Imperial soldier; the TYPE-69 is at revision 02 and the ground kit at revision 02. From the project's change log: the Leaper's Part 3 (18 December, 15:47) and the vision change (20:35) are done. `STATE.md` has each.
 
 Back on 18 December, 22:03: Astra's animation chat wrote the third skill, `animation-tech-artist` (prompt of 21:45). It is copied to `.agents/skills/` here; what it holds and what it leaves open is in that folder's `README.md`.
 

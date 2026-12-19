@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 18 December 2026, 22:30 (Q66's background at 22:30; Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
+Last updated: 19 December 2026, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night; notes under Q44, Q60, Q62 and Q66; before that 18 December, 22:30: Q66's background at 22:30; Q34 and Q55 brought up to date from the Gym pass, Q67 added, a note under Q17; Q66 brought up to date at 20:20; Q63 to Q66 added at 18:30 and 19:55; the rest is from 00:11).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -13,14 +13,67 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ## Open
 
-**For the walk of 18 December 2026**, most urgent first:
-- **New:** Q59 (an unseen enemy's shots), Q60 (the big task), Q61 (how the active reload feels), Q62 (the doc folders).
-- **Added 18 December, 18:30 and 19:55:** Q63 and Q64 (the camera at the Leaper's gun), Q65 (the gunner's elbows), Q66 (where Astra's rules live).
-- **Map 01 with 48 players:** Q37 and Q38; Mustafa has started dressing it. Then Q58 (refinery or silo) and Q42.
-- **Before the Leaper's Part 3:** Q46 to Q49.
-- **Not discussed yet:** Q55's reverb half, Q56, Q57, Q29.
-- **Built on 18 December, now Mustafa's to pick:** Q34 (the Hornet's dip, by eye in the reach view), Q55 (how far the sounds carry, by ear on the sound range), Q67 (the wall join).
-- **Waiting for a build:** Q44 (the leap).
+**For the walk of 19 December 2026**, most urgent first:
+- **New, from the night's deliveries:** Q75 (where the Imperial soldier's implementation is), Q69 (install Runs 13 and 14), Q68 (which run the game uses), Q70 (fitted runs for every soldier?), Q71 to Q73 (the TYPE-69: whose weapon, its numbers, its name and carry), Q74 (the Imperial soldier's size, texture and detail level), Q76 (the ground kit).
+- **Built, Mustafa's to pick:** Q34 (the Hornet's dip, by eye in the reach view), Q55 (how far the sounds carry, by ear on the sound range), Q67 (the wall join), Q65 (the gunner's elbows), Q64 (the gunner's camera while the hull turns), Q44 (the leap, built on 18 December).
+- **From 18 December, still open:** Q59 (an unseen enemy's shots), Q60 (what comes after these two imports), Q61 (how the active reload feels), Q62 (the doc folders), Q63 (the camera limit on the Hornet), Q66 (where Astra's rules live).
+- **Map 01 with 48 players:** Q37 and Q38, then Q58 (refinery or silo) and Q42.
+- **The Leaper:** Q46 to Q49, Q29.
+- **Not discussed yet:** Q55's reverb half, Q56, Q57.
+
+### New on 19 December
+
+**Q68. Which run does the conscript use: A, B, or each in its own moment?** Asked 19 December 2026.
+- **Background:** Astra's Run 12 is in the live project with both carries. A, two hands with the stock dipping, is the default. B, the low one-hand carry with the body bowed, sits behind the checkbox Low Carry on the soldier's `ConscriptRun` component. Mustafa asked for B to look "like its trying to avoid shots".
+- **The options:** (a) A always; (b) B always; (c) A as the normal run and B in a moment the game knows, such as a sprint or shots landing near him; (d) per unit type.
+- **The advisor's lean:** (c), later. B reads as "under fire", so it is worth more as a signal than as the everyday run. Until the game has such a moment, keep A and try B by the checkbox.
+- **Answer:** open.
+
+**Q69. Do Runs 13 and 14 go into the game?** Asked 19 December 2026.
+- **Background:** installed is Run 12. Run 13 fixes the feet in turns (a boot that slid 30.9 cm in one frame now moves 1.4 cm); Mustafa told Astra "Looks good". Run 14 keeps those turns and fixes B's straight stop (4.19 cm down to 0.03 cm) and waits for his review: `Run_14\Film\Catch\Review.html` on the PC. What they cost: in a hard turn the chest and rifle trail the cursor by 0.12 to 0.20 s; at B's stop the body shifts up to 12.75 cm over the supporting foot and back, and the free leg swings up fast for one frame (5.93 s in the film).
+- **The advisor's lean:** watch the stop at 5.47 s and the leg at 5.93 s. If the leg does not bother him, Astra installs Run 14's component, which holds Run 13's turns, the way she installed Run 12: a zip of the old packages first and a change-log entry. A Lore check-in before that gives a point to go back to.
+- **Answer:** open.
+
+**Q70. Fitted runs with their own mesh: the route for every soldier, or for the conscript only?** Asked 19 December 2026.
+- **Background:** the two runs work by swapping in a second mesh, `SKM_Conscript_Run`: 443 coat shapes and hands shaped for the two holds, about 187 MB before cooking, with one detail level. The swap back to the original mesh for aiming, strafing and jumping can show. The component acts on the conscript's meshes and the AMK-9 only, so the Imperial soldier and the TYPE-69 get the older shared animation. Astra did not measure crowds, network play or a packaged game, and the game is planned for 48 players.
+- **The options:** (a) this route for every unit and weapon, each fitted by Astra; (b) the conscript only, and the others on shared animation; (c) measure first: 48 conscripts running in the Gym, in ms and memory, and the cooked size, then decide.
+- **The advisor's lean:** (c). It is one short task, and it decides how much animation work every later unit costs. A fitted mesh with one detail level, times 48, is the number to see first.
+- **Answer:** open.
+
+**Q71. The TYPE-69: whose weapon is it, and how does a player get it?** Asked 19 December 2026.
+- **Background:** the SMG is finished in Blender and prompted for Unreal, where it is tried through a test switch only. Decided on 15 December: first infantry keeps the same weapons in every faction, and a role reads the same from the high camera. Q51's answer named an SMG and a semi-automatic as later weapons. The buy terminal is not built.
+- **The options:** (a) a second infantry role with the SMG, bought at the terminal, the same in every faction; (b) a second slot on every soldier; (c) a pickup or an upgrade.
+- **The advisor's lean:** (a). The side magazine is what tells him apart from a rifleman at the game camera, and that is worth most when it marks a role.
+- **Answer:** open.
+
+**Q72. The TYPE-69's numbers?** Asked 19 December 2026.
+- **Background:** the prompt builds placeholders: 30 rounds, a shot every 0.10 s (0.08 s as the other value: sounds exist for both, 600 and 750 rounds a minute), 10 damage, the rifle's range, no spread, fire only while aiming, firing ends a reload early, a reload of about 2.0 s with the active reload. With these the SMG does about 100 damage a second at any distance, against about 20 for the rifle (50 every 2.5 s), because nothing limits its reach yet.
+- **To decide:** the rate; the damage; what limits its reach (a spread cone, damage that drops with distance, or a shorter range); firing from the hip or only while aiming; whether a magazine weapon gets the active reload; its reload sound, which does not exist yet (Q36's tool).
+- **The advisor's lean:** 0.10 s, and a spread cone as the limit, because spread shows in the tracers and fits a comic look better than an invisible drop in damage. Fire only while aiming for now, as the rifle.
+- **Answer:** open.
+
+**Q73. The TYPE-69: its name in the game, and how he carries it?** Asked 19 December 2026.
+- **Background:** the folder is `Weapons\TYPE-69` since 19 December; Astra's files and her plan still say "SMG", with no designation given. The rifle is carried with the butt at the right hip and the muzzle up past the left shoulder. The prompt shows the SMG that way next to one other carry.
+- **To decide:** whether TYPE-69 is the name players see; and the carry.
+- **The advisor's lean:** a carry of its own, lower and more level, so the two roles differ in outline at the game camera and not only by the magazine.
+- **Answer:** open.
+
+**Q74. The Imperial soldier in the game: his height, his texture size, his detail level?** Asked 19 December 2026.
+- **Background:** he is 196 cm with the crest; the conscript is about 180. His maps are 4096; the rule is never below 2K, with small things at 2K. Astra's estimate is about 199 px at the game camera at 1080p, on LOD2 (3,952 triangles); in Mustafa's own Play view, where the conscript is about 250 px tall against 169, that is about 290 px, which her switches put on LOD1 (8,988). The prompt shows the sizes and levels side by side.
+- **To decide, after the sheets:** 2048 or 4096; which level the game camera shows; and whether a taller Empire soldier is only looks, with the same capsule and hit heights as the conscript.
+- **The advisor's lean:** 2048, the same capsule and hit heights for every faction, and the level picked by eye at his own view size.
+- **Answer:** open.
+
+**Q75. Where is the Imperial soldier's implementation?** Asked 19 December 2026.
+- **Background:** Mustafa told Astra that another chat implemented the soldier, and her note records it. On 19 December, about 01:00, the project folder on the PC held no Imperial asset (`Content/Shamble/Characters` has `Shared` and `Soviets`), and Astra's own check found none. So that work is in another copy of the project, was not saved, or is a chat's own report.
+- **Why it matters:** the import prompt reports what it finds first and stops if he is there. If the other chat's work exists somewhere, it should be the starting point, or be set aside on purpose.
+- **Answer:** open.
+
+**Q76. The ground kit: is revision 02 approved, and where does it go first?** Asked 19 December 2026.
+- **Background:** Mustafa approved 95% of the first version; revision 02 made his four fixes and waits for his look (`Environment\GroundEdge\Review.html` on the PC). The kit is an isolated proof; its integration is Mustafa's own prompt. Not built in it: a Landscape material, a scatter graph, splines. Its readability study used the old Empire purple `#7B2FD6`, not the plum `#993486`.
+- **To decide:** approve revision 02; the first place for it, a row in the Gym or Map 01's ground (a rebuild of Map 01 deletes its `Map01` folders); Landscape or ground meshes; the "Dual scale turf" switch on big fields, which costs a second texture sample.
+- **The advisor's lean:** the Gym first: the nine surfaces as a museum row and one 12 m verge under the game's own grade, with a conscript and an Imperial soldier on each surface. Then Map 01.
+- **Answer:** open.
 
 ### New on 18 December
 
@@ -33,6 +86,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 **Q60. Which big task comes next?** Asked 18 December 2026.
 - **Background:** after the fixes of 17 December the Unreal Assistant is "ready for the big task". As far as its reports show, waiting are: the Leaper's Part 3 (the gunner seen and shot, the leap with two ways to aim; the go of 16 December), now on the shared seat system of 17 December; the gym pass (the museum, the sound range, the Hornet gun's reach view); the vision change for lower buildings (Q32); and the buy terminal, the first slice of the loop.
 - **The advisor's lean:** the Leaper's Part 3, with the shared seat built first: `BPI_Vehicle` is in, and Q43 and Q44 wait on it. Its go needs an update for the shared seat and for E now going through the soldier; the advisor writes that after the walk.
+- **19 December 2026:** events answered most of this. The project's change log has the Leaper's Part 3 (18 December, 15:47), the vision change (20:35) and the gym pass (21:58) as done. Left from the list: the buy terminal. Mustafa's next two are the Imperial soldier and the TYPE-69 in Unreal (00:56). What follows them is the open part: the buy terminal, teams (the Imperial soldier is not an enemy until teams exist), or the ground on Map 01.
 - **Answer:** open.
 
 **Q61. How does the active reload feel?** Asked 18 December 2026.
@@ -47,6 +101,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 **Q62. Are the doc folders final?** Asked 18 December 2026.
 - **Background:** the project's docs are sorted into topic folders, with `Camera/` and `Controls/` from Mustafa's own move and `Astra/` for her 32 saved prompts. The Unreal Assistant asks whether `Camera/`, `Controls/` and `Astra/` are final, and where Astra's two new prompts of 16 December go: to `D:\ChetGTP\outputs\Docs\Blender Modeler V1`, where Mustafa pointed it, or to `docs/Astra/prompts/` with the other 32. It also made `/Game/Shamble/Vehicles/Shared` for `BPI_Vehicle`, on the pattern of `Characters/Shared`.
 - **The advisor's lean:** keep the folders. Astra's two prompts go to `docs/Astra/prompts/`, so every prompt to her is in one place; her learnings stay in Blender Modeler V1. `Vehicles/Shared` is fine.
+- **19 December 2026:** `Blender Modeler V1` is gone: Astra's notes sit directly in `D:\ChetGTP\outputs\Docs`, and Mustafa's prompt to her that night names that folder as where chats write their documentation. Her newer prompts are in the project's `docs/prompts/`, next to the Unreal Assistant's, not in `docs/Astra/prompts/`.
 - **Answer:** open.
 **Q63. Does the Hornet get the camera's turn limit too?** Asked 18 December 2026.
 - **Background:** decided on 18 December: at the Leaper's gun the camera turns only as far as the gun can, 60° to each side of the hull's front. The Hornet's gun has the same arc, but its driver steers and shoots from one seat. The prompt of 18 December switches the limit on for the Leaper's gunner seat only and builds it so any gun seat can use it.
@@ -67,6 +122,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 **Q66. Where do Astra's rules live: on GitHub or on the PC?** Asked 18 December 2026.
 - **Background:** some of Astra's chats run in the cloud (the Imperial soldier's does) and can't read `D:\ChetGTP\outputs\AGENTS.md`. Mustafa wants the file on GitHub (decision of 18 December). `ART_DIRECTION.md` here was refreshed from the PC on 18 December, 20:05 and again at 22:25. On 18 December, 20:10, Mustafa also picked the handover notes it tells Astra to read first (`Docs\Blender Modeler V1`) and her two skills (`.agents\skills`) for GitHub: they are in `astra/` and in `.agents/skills/` at the top of the repo. Astra's chats on the PC change those notes almost daily (on 18 December at 19:49, 20:04, 21:49 and 22:06), and the rules file changed that evening too. The third skill, `animation-tech-artist`, joined at 22:25, and the notes were refreshed with it.
 - **The lean here:** for the rules, one master on GitHub, as `docs/ART_DIRECTION.md`, with a pointer in the repo's own `AGENTS.md`; the PC's copy is refreshed from it whenever it changes. For the handover notes and the skills the PC stays the master, because Astra's chats there write them; the copies here are refreshed when Mustafa asks or when a cloud chat needs the newest entries.
+- **19 December 2026:** the copies aged again within hours. At 00:50 the rules file and all three notes changed on the PC and the notes moved up one folder; they were copied again at 01:01. At 00:47 another project thread had copied the Imperial soldier's skill additions here on its own (pull request 18). Two threads keeping the same copies fresh by hand will collide sooner or later: one owner for the refresh, or a line in Astra's rules that she says so when she changes these files, would help.
 - **Answer:** open.
 
 **Q67. The wall join: how does the change of shade on the cap go away?** Asked 18 December 2026.
@@ -107,6 +163,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **16 December (walk):** not answered. Holding Space didn't leap, because the leap isn't built yet: Part 3 hadn't run (the Unreal Assistant's change log stops at Map 01, 12:10).
 - **The camera catch:** the screen shows about 20 m up but only about 9 m to each side and 2 to 3 m below the soldier, so a 20 m leap only fits upward. The Part 3 go of 16 December builds two aiming modes behind a switch: the camera slides toward the circle, or the circle stops at the edge of the screen.
 - **Answer:** open.
+- **19 December 2026:** built. The project's change log has "The Leaper, Part 3: two seats, the gun, the leap, the knock-down" on 18 December, 15:47. Its numbers are in the project's `Vehicles/LEAPER.md`, which was not read here. Mustafa's to try and tune.
 
 **Q46. Leaper speed over rubble?** Asked 16 December 2026.
 - **Background:** at 6 m/s its feet slide up to 7 cm on rubble; at 5 m/s it is clean everywhere.

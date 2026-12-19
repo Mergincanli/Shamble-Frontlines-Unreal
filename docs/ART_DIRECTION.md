@@ -1,8 +1,8 @@
-> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 18 December 2026, 22:25 (Amsterdam time). The file on the PC was last changed that day at 22:06, when the line about the animation skill was added. Below this note it is word for word.
+> Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 19 December 2026, 01:01 (Amsterdam time). The file on the PC was last changed that day at 00:50: it names `D:\ChetGTP\outputs` as the main local library for game assets, and its links to the handover notes moved with them from `Docs/Blender Modeler V1/` to `Docs/`. Below this note it is word for word.
 >
 > It is here so Astra's cloud chats can read it. Until Mustafa answers Q66 in `QUESTIONS.md`, the PC's file is the master: change it there and copy it here again.
 >
-> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/Blender Modeler V1/`) are in [`astra/`](astra/README.md) here, and the three skills are in `.agents/skills/` at the top of the repo. The notes are copies of 18 December, 22:25; the date of each skill is in `.agents/skills/README.md`.
+> **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/README.md`, `Docs/ART_NOTES.md`, `Docs/WORKFLOW.md`) are in [`astra/`](astra/README.md) here, and the three skills are in `.agents/skills/` at the top of the repo. The notes are copies of 19 December, 01:01; the date of each skill is in `.agents/skills/README.md`.
 
 # Shamble Frontlines · Art direction
 
@@ -18,7 +18,9 @@ Use $animation-tech-artist for character animation, locomotion, weapon holds, an
 
 ## Chat handover
 
-- At the start of every new chat, read the [current handover](Docs/Blender%20Modeler%20V1/README.md) before starting work. Read the relevant [art notes](Docs/Blender%20Modeler%20V1/ART_NOTES.md) and [workflow](Docs/Blender%20Modeler%20V1/WORKFLOW.md), then check the [visual references](Docs/Blender%20Modeler%20V1/index.html) for the work in scope. Carry forward settled decisions unless the latest brief changes them.
+Use `D:\ChetGTP\outputs` as the main local library for game assets before Unreal import. Study existing work there for similar briefs. Keep shared project knowledge and source links in [Docs](Docs/README.md), with the detailed evidence beside each asset.
+
+- At the start of every new chat, read the [current handover](Docs/README.md) before starting work. Read the relevant [art notes](Docs/ART_NOTES.md) and [workflow](Docs/WORKFLOW.md), then check the [visual references](Docs/Links/ArtHandover.html) for the work in scope. Carry forward settled decisions unless the latest brief changes them.
 - After every significant milestone, update the handover before reporting completion. Milestones include an approved proof, a rollout, a changed decision or a fix that teaches us how to prevent a repeat mistake. Date the update, explain what changed and why, link the evidence, and record what was verified and what remains open. Distinguish proofs, approvals and installed changes.
 - Keep the status in the handover README current. Add lessons and repeatable checks to the relevant notes and refresh affected visual links. Preserve useful earlier comparisons and label superseded guidance so the next chat can build on what worked.
 
