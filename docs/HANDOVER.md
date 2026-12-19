@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December and the night to 19 December by a project thread in the advisor's role (the lines dated those days).
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December, the night to 19 December and 19 December, 16:11 (after the walk of that day) by a project thread in the advisor's role (the lines dated those days).
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -63,6 +63,12 @@ In a cloud chat `$skill` does not load (Mustafa tried it on 18 December). There 
 - **Text only in this repo.** It is public, so secrets, keys and anything personal about Mustafa stay out. Binaries stay out too: pictures go into presentation material (Q10).
 - **Prompts that worked** go under `prompts/`, each with two lines on what it produced. Mustafa's "good job" or "well done" is the signal, a soft one (Q11).
 - **How this chat changed the repo:** a branch, a pull request, a squash merge into `main`.
+- **Astra's rules, notes and skills: GitHub's `main` is the master** (Mustafa, 19 December, Q66). The copies are `ART_DIRECTION.md` (her rules), `astra/` (her notes) and `.agents/skills/` (her skills). Her chats on the PC keep working in `D:\ChetGTP\outputs`, her own folder (Q62), so the PC can be a step ahead in between. The routine:
+  - **From the PC to `main`:** when a local change is ready, Mustafa says so. A chat that can reach the PC fetches `main` first, because another chat may have pushed, compares the PC's files with it, reads the difference whole, and merges it as one pull request. Until then the change is a draft that cloud chats don't see.
+  - **From `main` to the PC:** when one of these files changes here first (a cloud chat's pull request, or an edit in this repo), the same chat copies it to the PC with Mustafa's go, because that writes in Astra's folder.
+  - **When the two differ and nobody said which is newer,** ask Mustafa before overwriting either side. On 18 December both changed within two hours of a copy.
+  - **Still to do on the PC:** a line in Astra's rules there, so her chats say in their report when they changed the rules, a note or a skill.
+  - **19 December, 16:05:** the PC is ahead. Astra's three notes changed there at 15:59 and 16:03, after her install of the ground kit; the copies here are from 01:01.
 
 ## Prompt habits that work
 
@@ -104,13 +110,13 @@ For the Unreal Assistant:
 | --- | --- |
 | Unreal project | `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Its own docs | `docs` in that folder; text copy here in `unreal-project/` |
-| Astra's rules | `D:\ChetGTP\outputs\AGENTS.md`; copy of 19 December, 01:01 here in `ART_DIRECTION.md`, for her cloud chats |
-| Astra's handover notes | `D:\ChetGTP\outputs\Docs` since 19 December (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`, `Characters\Imperial_Soldier.md`; before that in its subfolder `Blender Modeler V1`); her chats on the PC change them almost daily. Copy of 19 December, 01:01 here in `astra/` |
+| Astra's rules | `ART_DIRECTION.md` here, on `main`, is the master since 19 December (Q66); on the PC `D:\ChetGTP\outputs\AGENTS.md`. The two matched on 19 December, 01:01 |
+| Astra's handover notes | `D:\ChetGTP\outputs\Docs` since 19 December (`README.md`, `ART_NOTES.md`, `WORKFLOW.md`, `Characters\Imperial_Soldier.md`; before that in its subfolder `Blender Modeler V1`); her chats on the PC change them almost daily. Copy of 19 December, 01:01 here in `astra/`; the PC's were changed again on 19 December at 15:59 and 16:03 |
 | The asset library | `D:\ChetGTP\outputs`, Mustafa's main local place for game assets before they go into Unreal (19 December): `Character\<faction>\<unit>`, `Vehicles\<faction>\<vehicle>`, `Weapons`, `Environment`, `Sounds`, `Docs`, `_archive` |
 | Conscript and his runs | `D:\ChetGTP\outputs\Character\The Soviets\Conscript` (the model, `Run_01` to `Run_14`); in Unreal `/Game/Shamble/Characters/Soviets/Conscript`, the installed runs in its `Run` folder |
-| Imperial soldier | `D:\ChetGTP\outputs\Character\The Empire\Imperial Soldier` (start with `README.md` and `Unreal\Unreal.md`); not in Unreal yet |
+| Imperial soldier | `D:\ChetGTP\outputs\Character\The Empire\Imperial Soldier` (start with `README.md` and `Unreal\Unreal.md`); not in Unreal yet (19 December, 16:00), and no other copy exists (Q75) |
 | TYPE-69 (the SMG) | `D:\ChetGTP\outputs\Weapons\TYPE-69` (`HANDOFF.md`); its sounds in `D:\ChetGTP\outputs\Sounds\SMG_80ms_100ms`; not in Unreal yet |
-| Ground and verge kit | `D:\ChetGTP\outputs\Environment\GroundEdge` (`README.md`, `Review.html`, its own proof project in `UE59`); not in the game's project yet |
+| Ground and verge kit | `D:\ChetGTP\outputs\Environment\GroundEdge` (`README.md`, `Review.html`, its own proof project in `UE59`). In the game's project since 19 December, 15:55, installed by Astra: `/Game/Shamble/Level-Kit/Props/GroundEdge`, the levels `L_Ground_Day`, `L_Ground_Dusk`, `Lvl_GroundEdge_Landscape` and `Lvl_GroundEdge_Tools`, and a display in the Gym. Her write-up: the project's `docs/Astra/Placement_Guides/GroundEdge/GroundEdge.md` |
 | Astra's skills | `D:\ChetGTP\outputs\.agents\skills`: three since 18 December (units, the world, character animation). Copy in `.agents/skills/` at the top of this repo; its `README.md` has the date of each |
 | Townhouse kit | `D:\ChetGTP\outputs\Environment\Quarter_UE` (`FBX`, `Textures`, `Recipes`, `PLACEMENT.md`, `Audit_Roof.html`) |
 | Rifle | `D:\ChetGTP\outputs\Weapons\AMK9`; in Unreal `/Game/Shamble/Weapons/AMK9` |
@@ -121,7 +127,7 @@ For the Unreal Assistant:
 | Damage set | Stage 1: `D:\ChetGTP\outputs\Environment\Quarter_Damage_Blockout`. Stage 2 goes to `Quarter_Damage`, which exists (seen 15 December, 01:15; not checked) |
 | Roof proofs | `Quarter_UE\Textures\T_Kit_QuarterRoof_ProofA.png` and `_ProofB.png`; in Unreal `/Game/Shamble/Proofs/Roof`. Proof A was applied on 14 December, 16:04, so these can go |
 | The Unreal Assistant's handover | `docs/HANDOFF.md` in the project. Its `docs\Claude outputs` holds a copy of this file from 00:41 |
-| Design level, the Gym | `/Game/Shamble/Maps/Lvl_Design_01` |
+| Design level, the Gym | `/Game/Shamble/Maps/Lvl_Design_01`. The sound range is on its east edge; the ground kit's display is west of its floor, around (−9200, 0) |
 | Menu | `/Game/Shamble/UI/Menu`; quality levels in `Config/DefaultScalability.ini` |
 | Game systems | `/Game/Shamble/Core`: `Vision`, `SeeThrough`, `AimLine`, `Audio`, `HarvesterSpot` |
 | Proofs in Unreal | `/Game/Shamble/Proofs`: `Brick` (with `Brick/Variety`), `Foliage`, `Roof` |
@@ -129,6 +135,7 @@ For the Unreal Assistant:
 
 ## Where each track stands
 
+- **19 December, after the walk:** the order of work is the walk's task list on top of `OPEN.md`, and 27 questions were answered that day (`QUESTIONS.md`). The bullets below are older; where they differ from that list or from `STATE.md`, those two are right.
 - **Unreal project:** three levels: the test street, `Lvl_Design_01` (the Gym) and `Lvl_Map01_Blockout`. The camera, the comic look, the kit, a soldier with a rifle (ammo, reload, sound), the vision rule, see-through in House B, the Hornet, the Leaper (walking, no gun or leap yet), the aim line and a menu work. Since 17 December the soldier reads E for every vehicle (`IA_EnterVehicle`, `BPI_Vehicle`). The project's docs are in topic folders since 16 December; this repo's copy (`unreal-project/`) is still the flat one of 16 December, 12:40. Details in `STATE.md`.
 - **Map 01:** the blockout is built from the layout traced from Mustafa's sketch (`unreal-project/Claude outputs/Map01/Map01_Layout.json`). He has started dressing it (17 December); Q37 and Q38 ask whether its scale and heights hold for 48 players. The refinery may become a silo (Q58).
 - **Leaper:** Parts 1 and 2 done. The go for Part 3 (gunner seen in his seat, gun, leap with two aiming modes, knock-down, arc lines) was written on 16 December with the answers to Q43 to Q45. It needs an update for the shared seat system (17 December) and for E now going through the soldier; likely the next big task (Q60).
@@ -156,10 +163,14 @@ For the Unreal Assistant:
 - Astra, written 18 December, 20:25 by a project thread: a starter for her cloud chats, the cloud version of "Open a new chat" in her handover `README.md`. It names the copies on GitHub (`ART_DIRECTION.md`, `astra/`, `.agents/skills/`) instead of `D:\` and asks for the date of the copies read. Not tried yet; it works once those copies are on `main`.
 - Unreal Assistant, written 18 December, 22:05 by a project thread: reword the rules in the project's docs that steer it, as plain sentences with their reason. Text only, about 20 minutes. Game rules and measured facts stay word for word, and so do the saved prompts and the old change-log entries. It reports a before-and-after table and the rules it left alone.
 - Unreal Assistant, written 18 December, 22:13 by a project thread: why the soldier and his rifle look soft in Mustafa's Play view, and why the dark band under the rifle is as thick as the rifle. Part A reads out what the Play view renders at and tests one cause at a time (the render size, the temporal pass, the ink before or after it, the texture mips), changing nothing. Part B shows versions behind switches. It leaves the soldier's own 3 px line, the other stencils and the project-wide settings as they are. Mustafa attaches his two screenshots and the mock-up when he sends it.
-- Unreal Assistant, written 19 December, 01:10 by a project thread: the Imperial soldier into the project. Step 0 runs Astra's export script for the four FBX; Part A imports him onto the shared skeleton and builds his material; Part B makes a test pawn (a child of the soldier, the level's default pawn unchanged) and measures every animation the conscript has for armour crossings, the fade, the detail levels and the cost; a last optional step tries Astra's two runs on him, bones only, and installs nothing. It reports first what the project already holds of him (Q75).
-- Unreal Assistant, written 19 December, 01:11 by a project thread: the TYPE-69 into the project. Step 0 exports the four FBX from Astra's Blender file, because her folder has none; Part A imports it on the AMK-9's pattern, checks which side the magazine lands on, and fits the hold without touching the shared socket or the rifle's stance values; Part B makes it fire, automatic, with its own sounds and placeholder numbers on a data asset (Q72). The AMK-9 stays the starting weapon.
+- Unreal Assistant, written 19 December, 01:10 by a project thread and updated at 16:05 with the walk's answers: the Imperial soldier into the project. Step 0 runs Astra's export script for the four FBX; Part A imports him onto the shared skeleton and builds his material, with the four maps capped at 2048; Part B makes a test pawn (a child of the soldier, the level's default pawn unchanged) and measures every animation the conscript has for armour crossings, the fade, the detail levels and the cost. He keeps the conscript's capsule and hit heights, and the prompt asks where his head sits against the conscript's. Task 1 of the walk's list.
+- Unreal Assistant, written 19 December, 16:07: shots, project-wide. Part A adds a trace channel for shots, moves every bullet trace to it and proves nothing else changed, then lets the Leaper's legs and the gunner's shield stop shots without blocking sight, and lists where shot and sight could differ. Part B makes a hidden enemy's tracer and hit mark show again. One project setting changes. Task 2.
+- Unreal Assistant, written 19 December, 01:11 and updated at 16:06: the TYPE-69 into the project. Step 0 exports the four FBX from Astra's Blender file, because her folder has none; Part A imports it on the AMK-9's pattern, checks which side the magazine lands on, fits the hold, and switches run B on while it is held, without editing Astra's component; Part B makes it fire with the Testlines numbers as named values (0.072 s, 8 damage, 36 rounds, the spread, damage falling from 15 m to 35 m, range 55 m) and one sound per round. Task 3; it expects the shot channel of task 2.
+- Astra, written 19 December, 16:07: install Run 14. Stage 1 compares the installed files with what she delivered for Run 12 and names what Run 14 replaces, then waits for Mustafa's go; stage 2 installs and checks. It also asks what her component needs so the game can switch between A and B during a run and place a weapon other than the AMK-9. Task 4.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
+
+Back on 19 December, 15:55, read on the PC at 16:00: Astra installed the ground kit in the live project on Mustafa's prompt of 15:32 (114 assets, four levels, a display in the Gym). His walk that day answered 27 questions; the task list that came out of it is on top of `OPEN.md`.
 
 Back on the night to 19 December, read on the PC: Astra's animation chat installed the conscript's Run 12 in the live project (23:19) and made the proofs Run 13 and Run 14; her cloud chat finished the Imperial soldier; the TYPE-69 is at revision 02 and the ground kit at revision 02. From the project's change log: the Leaper's Part 3 (18 December, 15:47) and the vision change (20:35) are done. `STATE.md` has each.
 
@@ -169,6 +180,7 @@ Everything else prompted up to 16 December is done: see the project's `docs/CHAN
 
 ## Other prompts that will be needed
 
+- **First: tasks 5 to 16 of the walk's list** on top of `OPEN.md`, one at a time, in that order, each after the report of the one before. Mustafa asked for them that way on 19 December.
 - **Buy terminal** (Unreal Assistant): the loop's first slice, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
 - **Brick variety rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas with a mortar slider and the mark decals, rather than a full 8K copy per look, and raised bricks that follow their wall and drop with the see-through.
 - **See-through for every house** (Unreal Assistant): House A and new houses into `Houses`, wall-mounted pieces dropping with their wall, a slab with an opening and real stairs.
@@ -177,7 +189,7 @@ Everything else prompted up to 16 December is done: see the project's `docs/CHAN
 - **Damage set in Unreal** (Unreal Assistant), after checking Astra's stage 2.
 - **Rifle, next step** (Unreal Assistant): the eight-direction walk and jog set from `/Game/Characters/Mannequins/Anims/Rifle`, the front hand on the fore-end, the barrel following the target sideways.
 - **Vehicle health** (Unreal Assistant): health for every vehicle, the driver dying with his vehicle, the Leaper between the Hornet and the Hammer (Q45).
-- **Later:** the headshot replay panels (Q35), the teammates' green outline, a shot channel (Q47), harvester chip-in from anywhere with the loop (Q39).
+- **Later:** the headshot replay panels (Q35), the teammates' green outline, harvester chip-in from anywhere with the loop (Q39).
 
 ## Lessons from this chat
 

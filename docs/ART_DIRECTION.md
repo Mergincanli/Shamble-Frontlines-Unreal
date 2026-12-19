@@ -1,6 +1,6 @@
 > Copy of Astra's rules file `D:\ChetGTP\outputs\AGENTS.md`, taken 19 December 2026, 01:01 (Amsterdam time). The file on the PC was last changed that day at 00:50: it names `D:\ChetGTP\outputs` as the main local library for game assets, and its links to the handover notes moved with them from `Docs/Blender Modeler V1/` to `Docs/`. Below this note it is word for word.
 >
-> It is here so Astra's cloud chats can read it. Until Mustafa answers Q66 in `QUESTIONS.md`, the PC's file is the master: change it there and copy it here again.
+> It is here so Astra's cloud chats can read it. Since 19 December 2026 this file on GitHub's `main` is the master (Mustafa's answer to Q66). A change made on the PC is pushed here when it is ready, so the PC can be a step ahead in between; the routine is in `HANDOVER.md` under "Standing rules".
 >
 > **For a cloud chat:** nothing on `D:\` or `C:\` can be reached from the cloud. That touches three sections. "Task prompt archive" and "Unreal installations" need the PC: skip their steps and say so in your report. The handover files that "Chat handover" links to (`Docs/README.md`, `Docs/ART_NOTES.md`, `Docs/WORKFLOW.md`) are in [`astra/`](astra/README.md) here, and the three skills are in `.agents/skills/` at the top of the repo. The notes are copies of 19 December, 01:01; the date of each skill is in `.agents/skills/README.md`.
 
