@@ -1,47 +1,49 @@
 # Open items and next steps
 
-Status as of 19 December 2026, 01:22 for the block "First" and the lines dated 19 December; 18 December, 22:35 for the lines dated that day; the rest is from 18 December, 00:11. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 19 December 2026, 16:11: the list "Do next" is the task list of the walk of that day, and "Waiting for an answer" is what the walk left open. The lines under "From before the walk" and the small fixes are older, each with its own date. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 
-**First, from the night of 18 to 19 December:**
+**The task list of the walk of 19 December,** in Mustafa's order. "Claude" is the Unreal Assistant, on Fable 5.2 where marked. Astra's tasks can run next to Claude's. The advisor gives the prompts one at a time in this order and folds each report into the next prompt. The prompts written so far are in the project's shared files (`prompts/2026-12-19_...`) and listed in `HANDOVER.md`.
 
-- **Check in to Lore before the next imports.** Astra's install of Run 12 changed two gameplay Blueprints (`BP_ThirdPersonCharacter`, `ABP_Soldier_Rifle`) and added six packages, with no check-in. Her zip of the old packages is the only way back so far.
-- **Send the Imperial soldier's prompt** (Unreal Assistant, written 19 December, 01:10): the four FBX from Astra's export script, the import onto the shared skeleton, the material, then a test pawn and every animation the conscript has, measured for armour crossings. Before sending: Q75, where the implementation is that another chat reported.
-- **Send the TYPE-69's prompt** (Unreal Assistant, written 01:11): the FBX export, the model and the hold, then firing with placeholder numbers and its sounds. One prompt at a time: both read the soldier's Blueprint, and each tells the Unreal Assistant to reload it from disk.
-- **Look at Run 14's film**, then give Astra the go to install it, or not (Q69).
-- **The ground kit:** look at revision 02, then Mustafa's own integration prompt (Q76).
-- **Measure a crowd** before more fitted runs are made: 48 conscripts running in the Gym (Q70). A prompt for it is not written yet.
+0. **Mustafa: a Lore check-in before this batch.** Not checked in, as far as known here: Astra's Run 12 (18 December, 23:19) and her ground kit (19 December, 15:55: 114 assets, four levels, 141 actors added to the Gym).
+1. **Claude: import the Imperial soldier.** Prompt written 19 December, 01:10 and updated 16:05 with the walk's answers: no other copy exists (Q75); 2048 textures, the conscript's capsule and hit heights, the detail level by eye (Q74); the shared animations, not the fitted runs.
+2. **Claude: shots, project-wide.** Prompt written 16:07: a trace channel for shots (Q47), and an unseen enemy's tracers and hit marks drawn again (Q59). It changes one project setting, so `Config/DefaultEngine.ini` belongs in the check-in after it.
+3. **Claude: import the TYPE-69.** Prompt written 01:11 and updated 16:06: the name (Q73), the Testlines numbers with the spread and the damage falling with distance (Q72), fire only while aiming, run B as its carry for now.
+4. **Astra: install Run 14** (Q69). Prompt written 16:07. Its first stage compares the installed files with what she delivered and waits for Mustafa's go, so nothing is replaced while the Unreal Assistant has the editor busy. It also asks her what her component needs to switch between A and B during a run, which task 5 depends on.
+5. **Claude: the soldier's feel.** A turn speed while aiming; a smooth aim height; crouch; the run rule: A as normal, B for a second or two after rising from a crouch, after a vault, or under fire (Q68, Q79). Prompt not written: it waits for Astra's answer in task 4.
+6. **Claude: the Leaper and Hornet pass.** First the Leaper's re-import with root scale 1, after a check-in (Q49). Then slower steps and a little slower on rubble (Q46), the leap icon at the bottom left (Q44), the gunner's pose Part B (its go was written on 18 December; Q65), and the Hornet's camera limit, always on while driving (Q63). Prompt not written.
+7. **Astra: a punchier leap landing,** from Mustafa's Red Alert 3 clip, after the re-import (Q44). Prompt not written; it needs the clip.
+8. **Astra: the TYPE-69.** The fix for the magazine that points left, then the one-hand carry from the Band of Brothers clip (Q73). Prompt not written.
+9. **Claude, on Fable: the ground kit.** The walk's plan was a fresh ground museum gym with revision 02, then Map 01's ground in folders other than `Map01` (Q76). Astra installed the kit and a display in the Gym that afternoon (15:55), so what is left of this task is Q80. Prompt not written.
+10. **Claude: a sound gym,** a level only for sound, with the sound range moved in (Q55). Prompt not written.
+11. **Claude: the graphics menu.** The device profile for textures (Q56) and the minimum detail level per quality level on each mesh (Q57), with the rules in `DECISIONS.md`. Prompt not written.
+12. **Claude: the camera's starting turn per base** (Q42). Prompt not written.
+13. **Claude: teams,** with the faction rule: every player plays his own faction's soldier, with the shared kits rifle, SMG and shotgun (Q60, Q71). Before it: who the Allies play (Q77). Prompt not written.
+14. **Claude, on Fable: the optimization pass on Map 01.** 48 soldiers; what costs, and fixes that keep the look; then the decision on fitted runs for every soldier (Q70, Q38). Prompt not written.
+15. **Claude: the buy terminal** (Q60), then the silo (Q58) and where the factory goes (Q40). Prompt not written.
+16. **Astra, later:** the AMK-9's shot split into a dry shot and a tail (Q55); the Leaper's look pass as a tier-two vehicle (Q81); more weapons, starting with rifles.
+17. **The advisor, in the repo:** Astra's rules with GitHub's `main` as the master (Q66). The routine is written in `HANDOVER.md` since 19 December. Still to do on the PC: one line in Astra's rules there, so her chats say when they change these files.
 
-**Then, as before:**
+**Written before the walk and still waiting, outside this list:** the crisper soldier and rifle (prompt of 18 December, 22:13; by the walk's write-up it needs Mustafa's two screenshots), and the rewording of the rules in the project's own docs (prompt of 18 December, 22:05).
 
-1. **The walk of 19 December:** the new questions Q68 to Q76 first, then Q59 to Q62, Map 01 (Q37, Q38, Q58, Q42) and the Leaper's open points (Q46 to Q49). The order is on top of `QUESTIONS.md`.
-2. **The big task** (Q60). The advisor's lean is the Leaper's Part 3 on the shared seat system. Its go of 16 December needs an update for the shared seat and for E going through the soldier: the advisor writes it after the walk.
-   - **19 December:** the project's change log has the Leaper's Part 3 as done on 18 December, 15:47 (two seats, the gun, the leap, the knock-down). So Q60 is down to what follows the Imperial soldier and the TYPE-69, and the leap is Mustafa's to try (Q44).
-   - **18 December, 19:55:** the gunner's seat is built (Mustafa's screenshots of 18:03), on the Leaper's own seat functions; **the shared seat piece of 17 December is not built** and still needs its task. Built the same evening, as reported: the camera's turn limit at the gun (Q63, Q64) and Part A of the gunner's pose (Q65). **Next:** Mustafa judges the pose against the sheet, then the go for Part B.
-   - **Astra's rules, notes and skills on GitHub** (decisions of 18 December; Q66): `ART_DIRECTION.md` is the PC's `AGENTS.md` as of 18 December, 22:25, with a pointer in the repo's `AGENTS.md`. Her three handover notes are in `astra/` (copied 22:25) and her three skills in `.agents/skills/` at the top of the repo: the unit and the environment skill copied at 20:12, and the animation skill, written that evening, at 22:25. Astra's chats on the PC change the notes almost daily, so the copies age: refresh them from the PC when a cloud chat needs the newest entries. Not copied: the notes' `checks/` folder and the pictures and pages they link to. Not tested yet: whether a cloud chat loads the skills by name.
-3. **Check in to Lore**, then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. A save on 17 December showed a Check Out window, so Lore is connected in the editor; whether a check-in happened is not known here.
-4. **The vision change** (Q32) is built: 18 December, 20:35, by the project's change log (a lower building in between hides an enemy on a roof; `STATE.md`, Vision). Mustafa's to try: close under a building, an enemy who stands back from the roof's edge is now hidden.
-   - **The gym pass is done** (18 December, saved 21:45, reported): the museum tidied, the Combos row, the wall join measured, the sound range and the Hornet gun's reach view. Mustafa's to pick now: the dip by eye (Q34), the sounds' reach by ear (Q55), the wall join (Q67). Left over: the gun clipping into its mount past about 20° was not looked at, two combos are in no picture, the sound picture is out of date, and real mouse and keyboard were not tried.
-5. **Sync this repo's copy of the project docs** (`unreal-project/`) to the topic folders. A project thread could read the PC on 18 and 19 December while Mustafa's desktop app was on; the sync was not done.
-6. **Map 01:** keep dressing it in folders other than `Map01`, which a rebuild deletes. Retag the centre spots (Q39).
-7. **The menu:** the check per quality level (the editor has restarted), then the routes for textures (Q56) and for detail levels in a shipped game (Q57).
-8. **Buy terminal** (Unreal Assistant, prompt to write): the first slice of the loop, with the browser game's rules and numbers: start money, buying a unit, losing the unit on death while the money stays. The spawn moves inside a barracks.
-9. **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
-10. **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
-11. **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join feeds the first: the step on the cap is the brightness variation per piece, and one variation per building is one of four ways out (Q67).
-12. **Rifle:** Astra's two runs cover standing, running forward and stopping since 18 December (Run 12, installed). Still the older animation: walking, strafing, aiming and jumping. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
-13. **A crisper soldier and rifle** (decision of 18 December, 22:04). In Mustafa's Play view the soldier and the rifle look soft, and the dark band under the rifle is as thick as the rifle. A prompt for the Unreal Assistant is written (22:13): it finds the cause without changing anything, then shows versions behind switches, and Mustafa picks. Mustafa called it a need, so it may come before the items above.
+**From before the walk, still to do:**
+
+- **Check in to Lore**, then delete `_Backup_ShambleFrontlinesUnreal_2026-12-14_before_folder_move`. A save on 17 December showed a Check Out window, so Lore is connected in the editor; whether a check-in happened is not known here.
+- **Sync this repo's copy of the project docs** (`unreal-project/`) to the topic folders. A project thread could read the PC on 18 and 19 December while Mustafa's desktop app was on; the sync was not done.
+- **Map 01:** keep dressing it in folders other than `Map01`, which a rebuild deletes. Retag the centre spots (Q39).
+- **Brick variety, rollout** (Astra, then the Unreal Assistant), once Mustafa picks the route. The advisor's advice: one clean atlas plus a mortar slider in the material, and the mark decals, rather than a full 8K copy per look. Raised bricks must follow their wall and drop with the see-through. The mark decal texture is 1024: under the texture rule it goes to 2048, unless Mustafa makes an exception.
+- **Damage set** (Astra): its stage 2 folder `Quarter_Damage` exists. Check the report, then build the proof pieces into a run next to House B.
+- **Colour per building** (Q25) and **the plinth** (Q24). The gym pass's look at the wall join feeds the first: the step on the cap is the brightness variation per piece, and one variation per building is one of four ways out (Q67).
+- **Rifle:** Astra's two runs cover standing, running forward and stopping since 18 December (Run 12, installed). Still the older animation: walking, strafing, aiming and jumping. Then the Game Animation Sample, the conscript reimport and the half-timbered kit.
 
 ## Waiting for an answer
 
-- **New on 19 December:** Q75 where the Imperial soldier's implementation is; Q69 Runs 13 and 14 into the game; Q68 which run the game uses; Q70 fitted runs for every soldier; Q71 to Q73 the TYPE-69; Q74 the Imperial soldier's size, texture and detail level; Q76 the ground kit.
-- **New, for the walk:** Q59 an unseen enemy's shots; Q60 the big task; Q61 how the active reload feels; Q62 the doc folders.
-- **Map 01:** Q37 and Q38, now for 48 players; Q58 a refinery or a silo; Q42 the camera's starting turn.
-- **The Leaper:** Q46 to Q49 (rubble speed, shot channel, step height, root scale); Q29 a gun for the driver.
-- **Not discussed yet:** Q55's reverb half; Q56 and Q57 the menu's routes.
-- **Built on 18 December, Mustafa's to pick:** Q34 the Hornet's dip, by eye in the reach view; Q55 how far the sounds carry, by ear on the sound range; Q67 the wall join.
-- **Built, to try:** Q44 the leap (18 December, 15:47).
+- **For the PC:** Q34 the Hornet's dip, by eye in the reach view; Q55 how far the sounds carry, by ear, once the sound gym exists; Q67 the wall join.
+- **Answered in part:** Q72 the TYPE-69's spread while held, its hip fire, its active reload and its reload sound; Q70 fitted runs for every soldier, after the optimization pass.
+- **New from the walk's answers:** Q80 the ground kit after Astra's install; Q77 the Allies' soldier; Q79 crouch and what sets off run B; Q78 the shotgun and how a kit shows.
+- **Parked:** Q81 the Leaper's tier; Q82 progression.
+- **Mustafa's own to-dos from the walk:** give Astra the Red Alert 3 clip for the landing; try the spray tool and pick the TYPE-69's starting numbers.
 
 ## Small fixes
 
@@ -57,7 +59,9 @@ Status as of 19 December 2026, 01:22 for the block "First" and the lines dated 1
 - The doorway rows in `unreal-project/FOLIAGE_POPPING.md` describe a camera 3 m too high. A rerun is optional.
 - Four painted foliage pieces are buried under rubble or a ramp and can never be seen.
 - `Conscript_ColourCheck` and the crate stack still stand in the test street.
-- Astra's ground kit tested its colours against soldiers with the purple `#7B2FD6`; the Empire's colour is the plum `#993486` since 13 December. A recheck with the plum belongs in the kit's integration.
+- Astra's ground kit tested its colours against soldiers with the purple `#7B2FD6`; the Empire's colour is the plum `#993486` since 13 December. The kit is in the project since 19 December, 15:55; the recheck with the plum is part of Q80.
+- The ground kit's install added actors to `Lvl_Design_01` as external packages: Astra's write-up says to include the two `Content/__External*__/Shamble/Maps/Lvl_Design_01` groups when the additions are shared or checked in.
+- Astra's ground kit write-up calls the kerb standard (+15 cm, pavement +12 cm) "the Fable 5.2 kerb". It is Mustafa's standard of 18 December.
 - The TYPE-69's files at Astra still carry the name SMG (`SM_SMG_LOD0`, `M_SMG`, `T_SMG_BC`); the prompt renames on import.
 - The animation skill's guides still name the conscript's run folders at their old place and know nothing of Runs 11 to 14. Astra's animation chat owns that update.
 - Wording of rules (18 December): this repo's own rules are plain sentences with their reason now. The Unreal Assistant's own docs in the project (`HANDOFF.md`, `HOW_TO_MEASURE.md` and others) are changed in the project, not in the copy here: a prompt for that sweep was written on 18 December, 22:05. Not done: Astra's rules and skills, which her chats on the PC own. The saved prompts keep their original words.
