@@ -1,0 +1,418 @@
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, taken 19 December 2026, 20:20 (Amsterdam time). On the PC it was last changed that day at 20:07. Astra wrote it at 19:37, at the end of her profiling of 48 soldiers, and a second Astra chat added the Candidate C rows at 20:07. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+>
+> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and 47 copies on the same machine, in runs of a few seconds each; none of it is a 48-player network test. What Mustafa still has to decide is in [`QUESTIONS.md`](QUESTIONS.md) (Q85 to Q87), and the advisor's check of the findings is in [`STATE.md`](STATE.md) under "Tools".
+>
+> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out; they are in the PC's file. Links that start with `file:///D:/`, and relative links such as `VISION.md` or `Characters/...`, lead to files on the PC and don't open here. Some of those project docs have an older copy under [`unreal-project/`](unreal-project/).
+
+# Shamble Frontlines · UE 5.9 performance and engineering standards
+
+**19 December 2026 · Astra · Candidate C stays separate.** Mustafa authorised a Blueprint-only investigation with the approved look preserved. He explicitly requested that the candidate stay outside the live project until the full budget passes. This supersedes the earlier planning status only for the isolated trial. No release approval. [Comparison](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) · [Technical record](file:///D:/ChetGTP/outputs/Performance/GT48/Report.md)
+
+**19 December 2026 · Astra · Original profiling scope.** Mustafa requested this reference for all future chats. That earlier task approved profiling and planning only. Record new decisions below. [Read the investigation brief](Astra/prompts/2026-12-19_astra_ue59-48p-performance-plan.md) · [Interactive flame graphs](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Review.html) · [Capture inventory](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Evidence.md)
+
+## Current Verified Performance Baseline & Profiler Evidence
+
+**Decision.** Reject a 60 FPS sign-off. Start with a human-ownership trial and an instrumented cutaway fix. Movement and animation completion deserve separate experiments. The earlier PIE reading alone overstates what can be inferred about real player traffic. The packaged data also exposes GPU and frame-pacing pressure.
+
+**Sources.** Unreal 5.9.0, CL 61469031, Windows 11, [a high-end gaming laptop; its CPU, GPU and driver are named in the file on the PC]. Epic scalability groups at 3, 100% render scale, DX12 SM6, offscreen, no sound, no VSync. The original [GroundEdge audit](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Guides/Performance.md) measured **8.64 / 10.40 ms** solo GT and **14.77 / 17.68** stationary GT in PIE. This study uses the newer saved checkout including the Imperial soldier. It used the real player and map camera. Static pitch was −30.7267°, yaw −64°, horizontal FOV 22.90094° at 1920 × 1080 (13° vertical). Moving camera lag shifts the pitch by a fraction of a degree. No scripted fixed viewpoint was substituted.
+
+**Population.** One local human controller and 47 placed copies with AI controllers, all local authority. No behaviour tree, remote simulated proxies, 48 connections, real server, combat, latency or active vehicle fight. The two Lab maps are disposable variants of `L_GroundIntegration_Test`. The moving actor issues input to all 48 each frame and alternates direction. At the two packaged allocation-run samples all 48 were moving at 630 cm/s in opposite directions between samples. Nine fitted carries and 39 fallback bodies were visible to the animation readback at each sample. Still frames had 48 fitted bodies. Turning and strafing change the mesh mix. This is a mixed-direction test. It cannot certify 48 simultaneous forward carries.
+
+Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts frames over 20 ms. Depth means CustomDepth draws, prim counts all scene passes in millions, local means the engine’s local GPU memory counter in MiB, and RTAS is a separate point sample within the total. The near-zero PIE RT/RHI counters are unusable. See the trace lanes below.
+
+| Capture · 19 Dec 2026 | Frame 50/95/99 | GT | RT | RHI | GPU | Local MiB | RTAS | M prim | Draw / Depth / UI | >20 | Exit | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PIE CSV · solo | 16.67 / 16.70 / 16.79 | 8.24 / 10.32 | — | — | 6.67 / 8.15 | 5480 | — | 1.625 | 521 / 89 / 122 | 0 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieSoloBase.csv) |
+| PIE CSV · 48 stationary | 17.98 / 25.78 / 39.73 | 17.94 / 25.63 | — | — | 10.36 / 12.14 | 6223 | — | 7.860 | 750 / 183 / 122 | 45 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieIdleBase.csv) |
+| PIE CSV · 48 moving | 25.65 / 50.47 / 58.80 | 25.64 / 48.69 | — | — | 8.05 / 9.66 | 6102 | — | 6.607 | 739 / 175 / 122 | 194 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieMoveBase.csv) |
+| PIE detailed · solo | 16.67 / 16.68 / 16.71 | 9.07 / 11.11 | — | — | 6.67 / 7.59 | 5480 | — | 1.626 | 523 / 89 / 123 | 0 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieSolo.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pieSolo.utrace) |
+| PIE detailed · 48 stationary | 22.22 / 29.86 / 34.77 | 22.03 / 29.43 | — | — | 10.23 / 12.17 | 6223 | — | 7.861 | 753 / 183 / 123 | 117 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieIdle.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pieIdle.utrace) |
+| PIE detailed · 48 moving | 36.39 / 55.53 / 61.74 | 35.69 / 55.90 | — | — | 7.74 / 8.97 | 6169 | — | 6.527 | 743 / 175 / 123 | 145 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieMove.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pieMove.utrace) |
+| Standalone · solo | 17.36 / 24.79 / 27.84 | 3.14 / 3.65 | 17.35 / 24.76 | 4.77 / 5.78 | 9.77 / 17.00 | 3105 | 182 | 1.616 | 376 / 89 / 2 | 60 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/standSoloRepeat.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/standSoloRepeat.utrace) |
+| Standalone · 48 stationary | 23.84 / 32.86 / 37.80 | 13.75 / 17.03 | 23.81 / 32.82 | 6.99 / 8.26 | 19.69 / 28.16 | 3513 | 298 | 7.953 | 636 / 201 / 2 | 265 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/standIdleRepeat.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/standIdleRepeat.utrace) |
+| Standalone · 48 moving | 24.60 / 31.21 / 33.04 | 16.67 / 23.31 | 24.29 / 31.22 | 5.93 / 7.84 | 19.12 / 26.67 | 3456 | 427 | 6.547 | 610 / 179 / 2 | 326 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/standMoveRepeat.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/standMoveRepeat.utrace) |
+| Dev CSV · solo | 9.66 / 16.29 / 17.78 | 2.45 / 3.04 | 9.64 / 16.29 | 3.51 / 4.59 | 7.98 / 13.82 | 2970 | 179 | 1.639 | 376 / 89 / 2 | 0 | 777003 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgSoloBase.csv) |
+| Dev CSV · 48 stationary | 13.34 / 16.60 / 18.94 | 10.48 / 16.00 | 12.69 / 15.51 | 6.40 / 8.84 | 12.30 / 13.64 | 3482 | 295 | 7.929 | 606 / 183 / 2 | 1 | 777003 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgIdleBase.csv) |
+| Dev CSV · 48 moving | 12.32 / 16.50 / 20.69 | 12.21 / 16.57 | 7.04 / 12.35 | 5.54 / 7.26 | 10.16 / 11.87 | 3396 | 268 | 6.547 | 607 / 179 / 2 | 6 | 777003 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgMoveBase.csv) |
+| Dev CPU · solo | 8.40 / 12.20 / 13.97 | 2.70 / 3.52 | 8.39 / 12.19 | 4.42 / 6.56 | 6.96 / 8.00 | 2967 | 179 | 1.623 | 376 / 89 / 2 | 0 | 777003 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgSoloRepeat.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgSoloRepeat.utrace) |
+| Dev CPU · 48 stationary | 13.37 / 15.37 / 16.14 | 9.99 / 12.99 | 13.32 / 15.26 | 6.08 / 8.16 | 12.30 / 13.73 | 3481 | 295 | 7.979 | 606 / 183 / 2 | 0 | 777003 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgIdleRepeat.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgIdleRepeat.utrace) |
+| Dev CPU · 48 moving | 13.04 / 16.37 / 18.38 | 13.01 / 16.47 | 7.28 / 12.10 | 5.59 / 6.62 | 10.29 / 12.18 | 3375 | 268 | 6.450 | 596 / 178 / 2 | 0 | 777003 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgMoveRepeat.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgMoveRepeat.utrace) |
+| Dev full · solo | 16.03 / 20.29 / 20.90 | 4.68 / 6.17 | 16.12 / 20.30 | 7.79 / 11.43 | 6.12 / 6.85 | 2949 | 179 | 1.627 | 378 / 89 / 3 | 11 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgSoloFull.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgSoloFull.utrace) |
+| Dev full · 48 stationary | 21.07 / 27.59 / 30.39 | 21.02 / 27.61 | 13.34 / 18.57 | 10.42 / 13.53 | 10.06 / 11.60 | 3418 | 295 | 7.984 | 607 / 183 / 3 | 115 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgIdleFull.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgIdleFull.utrace) |
+| Dev full · 48 moving | 22.87 / 25.61 / 26.70 | 22.76 / 25.56 | 12.86 / 18.05 | 9.08 / 11.46 | 7.99 / 9.90 | 3415 | 268 | 6.626 | 609 / 179 / 3 | 166 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgMoveFull.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgMoveFull.utrace) |
+| Dev alloc · solo | 12.28 / 28.43 / 31.20 | 3.35 / 4.81 | 12.24 / 28.41 | 6.37 / 9.65 | 9.42 / 19.22 | 3050 | 179 | 1.648 | 376 / 89 / 2 | 99 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgSoloTimed.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgSoloTimed.utrace) |
+| Dev alloc · 48 stationary | 29.47 / 33.83 / 35.18 | 21.94 / 26.76 | 29.51 / 33.84 | 12.52 / 16.29 | 21.54 / 30.25 | 3467 | 295 | 7.929 | 606 / 183 / 2 | 349 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgIdleTimed.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgIdleTimed.utrace) |
+| Dev alloc · 48 moving | 28.91 / 33.33 / 34.37 | 27.59 / 32.45 | 14.79 / 32.86 | 11.09 / 14.39 | 19.47 / 28.84 | 3353 | 268 | 6.639 | 629 / 189 / 2 | 350 | 0 | [CSV](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pkgMoveTimed.csv) · [trace](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/traces/pkgMoveTimed.utrace) |
+
+**Trust boundaries**
+
+- PIE CSV windows retained 230 frames. The detailed windows retained 145 CSV frames and separately trimmed boundary events on the Game Frames track. Standalone used `UnrealEditor-Cmd -game`. Packaged used the staged Win64 Development game binary. PIE and Standalone used the original descriptor. Only the packaging copy restricted Canvas to Editor. This changes runtime plugin parity.
+- The Dev CPU and CSV rows **failed shutdown**. Code 777003 is `CrashReporterCrashed` in the installed engine. UE logged its exit request and closed the log. Those data files support diagnosis only. A successful export never changes their process status. Both full and memory-light allocation captures exited 0, with substantial measurement overhead. Full traced memory, stacks and verbose Blueprint names. Alloc used `memory_light` and omitted verbose names. Neither is a low-overhead floor measurement. CSV controls did not record timing events. The [inventory](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Evidence.md) lists all attempts.
+- The CSV profiler, LLM, memory call stacks, named events, offscreen scheduling and the host’s changing load all matter. CPU/GPU clocks and thermals were not controlled. Do not subtract timings from different runs and call the difference an optimisation win. RT includes queue pacing. GPU work can overlap across queues. No measurement here is a packaged network trial.
+- The preserved Play logs passed the project’s three Blueprint checks. There were unrelated diagnostics, including PIE automation conditions at startup, a busy local MCP listener in standalone and an invalid PerfToolset registration in packaged runs. The cook logged a hostname warning. Insights reported allocation tag or heap bookkeeping errors. Use the RHI and skin-cache counters for memory. Reject allocation lifetime and leak claims from these traces. This is not a globally warning-free release check.
+- [Project preservation record](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/protection.json) · [Measured breakdown and region exports](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Findings.md). The reference lives under the project’s Lore-managed docs. The multi-gigabyte local evidence stays outside `Saved` and the game Content folder.
+
+## Root-Cause Findings Log
+
+### 19 December 2026 · Astra · Isolated ownership fix
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Verified in test copy | 554 → 176 enabled ticks on the client. One camera, listener, aim line, vision update and HUD pair. Only movement, carry and mesh tick on each of 47 proxies. | One packaged local client connected to an editor server with 47 moving AI pawns. All three C trials had clean host and client script guards. The original host warned on missing camera access. |
+| Measured · presentation | Vision, listener, camera and aim line fell from 1.243 to 0.180 ms combined median GT work, saving 1.063 ms. Movement and animation remain the largest measured work. | [Insights pair](file:///D:/ChetGTP/outputs/Performance/GT48/Insights/comparison.json) on the local authority fixture. Client proxy p99 worsened in the separate [network test](file:///D:/ChetGTP/outputs/Performance/GT48/Network_tails.json). Keep the release blocked. |
+| Diagnostic · one connection | Median client GT 11.24 → 9.71 ms. Client GT p95 14.31 → 16.49 ms. Frame p99 16.21 → 20.20 ms. Frames over 20 ms 0 → 17 of 1,800. | Server and client shared one laptop. The original fails ownership checks. The moving fixture injects input and is excluded from delivery to live Content. |
+| Diagnostic · local authority | 603 → 225 ticks. GT median 11.30 → 10.60 ms, p95 15.52 → 13.47 ms. Frame p99 22.23 → 17.59 ms. Over 20 ms on 34 → 3 of 1,800 frames. | Three alternating runs per build. TickActors median fell 0.37–1.10 ms in each pair. The 9 ms GT and 16.67 ms frame thresholds still fail. |
+| Verified in recorded poses | 106 pawn pairs matched at recorded precision including the measured sockets. Shot target, muzzle, tracer impact and six reload events matched. 57 Gym checks passed with cutaway restoration and Hornet dismount. | Same camera and fixed world step. Mean absolute RGB delta 0.1635/255 versus 0.1633/255 in a control repeat. No rendering, animation or art option changed. Audio disabled. |
+| Rejected or open | Early build B lost the local view during network join. Use a valid local PlayerController and local pawn instead of depending on PlayerState at possession. Validate rendered camera, local widget ownership and line as well as actor counts. | Stock packaged shutdown code 777003 reproduced. Both sides used `-mimalloc` for diagnostic processes only. No project allocator switch. 48-client acceptance and the original shutdown cause remain open. |
+
+Values are medians of run percentiles over 600 frames per trial at 1920 × 1080 Epic, 100%, DX12 SM6. Retain the earlier measurements as historical controls. [Trial matrix](file:///D:/ChetGTP/outputs/Performance/GT48/Measured.json) · [Frame comparison](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) · [Reproduction, rejected runs and next gates](file:///D:/ChetGTP/outputs/Performance/GT48/Report.md) · [Protected packages](file:///D:/ChetGTP/outputs/Performance/GT48/Protection.json). Never use a single connection as proof of the required 3 × 16 test.
+
+### Ranked game-thread work
+
+The rank below uses standalone, the exit-0 comparison without allocation or verbose Blueprint instrumentation. [standSoloRepeat](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standSoloRepeat_gt.json) · [standIdleRepeat](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standIdleRepeat_gt.json) · [standMoveRepeat](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standMoveRepeat_gt.json). The packaged CPU diagnostic independently ranks movement, other animation and task dispatch first when moving. Standalone explicit waits were 14.48 / 10.27 / 7.79 ms at the median for solo / idle / moving. These are elapsed wait scopes, excluded from the work ranking. Separate the engine’s CSV game-thread work from the full frame. Do not count waited render time twice.
+
+| Game-thread family | Solo | 48 idle | 48 moving | Idle Δ50/47 | Move Δ50/47 | Move Δ95/47 |
+| --- | --- | --- | --- | --- | --- | --- |
+| CharacterMovement | 0.11 / 0.15 | 1.44 / 1.99 | 4.31 / 6.58 | 0.028 | 0.089 | 0.137 |
+| Other animation / mesh | 0.16 / 0.21 | 3.21 / 4.18 | 3.10 / 4.30 | 0.065 | 0.063 | 0.087 |
+| Task dispatch | 0.20 / 0.27 | 2.11 / 2.79 | 2.38 / 3.55 | 0.041 | 0.046 | 0.070 |
+| World update | 0.23 / 0.31 | 1.00 / 1.25 | 1.00 / 1.29 | 0.016 | 0.016 | 0.021 |
+| Tick / tasks | 0.54 / 0.70 | 0.85 / 1.08 | 0.85 / 1.10 | 0.006 | 0.006 | 0.008 |
+| Scene / render submit | 0.47 / 0.61 | 0.66 / 0.87 | 0.73 / 1.06 | 0.004 | 0.006 | 0.010 |
+| BPC_ConscriptRun | 0.04 / 0.06 | 0.85 / 1.17 | 0.62 / 1.10 | 0.017 | 0.012 | 0.022 |
+| ABP_Soldier_Rifle | 0.04 / 0.06 | 0.56 / 0.79 | 0.60 / 0.95 | 0.011 | 0.012 | 0.019 |
+| BPC_Vision | 0.03 / 0.04 | 0.49 / 0.70 | 0.45 / 0.75 | 0.010 | 0.009 | 0.015 |
+| CSV profiler | 0.46 / 0.58 | 0.39 / 0.54 | 0.45 / 0.57 | -0.001 | -0.000 | -0.000 |
+| BPC_AudioListener | 0.02 / 0.02 | 0.33 / 0.50 | 0.36 / 0.60 | 0.007 | 0.007 | 0.012 |
+| BP_Weapon_AMK9 | 0.05 / 0.06 | 0.39 / 0.57 | 0.28 / 0.46 | 0.007 | 0.005 | 0.009 |
+
+**Interpretation.** Families partition the self time of each measured scope using the labelled class or enclosing work. Explicit waits and unscoped gaps are reported separately in the machine-readable files. Dispatch and World update include residual and unlabelled work. They are investigation areas, not entirely removable overhead. The CSV profiler is instrumentation. Percentiles do not sum. For each family, Δ50/47 is (crowd median − solo median) / 47. Δ95 is the difference of p95 values, not the p95 of paired actors. The [marginal ledger](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standSoloRepeat_groups_marginals.csv) also shows the 48× extrapolation and the steady-to-moving difference per actor. Actual total time is in the three measured columns.
+
+| Inclusive per frame · median / p95 × calls | solo | 48 stationary | 48 moving |
+| --- | --- | --- | --- |
+| `UCharacterMovementComponent_TickComponent` | 0.1128 / 0.1515 × 1 | 1.4305 / 1.9763 × 48 | 4.2998 / 6.5614 × 48 |
+| `USkeletalMeshComponent_CompleteParallelAnimationEvaluation` | 0.1031 / 0.1430 × 1 | 2.4792 / 3.2585 × 48 | 2.3700 / 3.2679 × 48 |
+| `USkeletalMeshComponent_TickAnimation` | 0.0496 / 0.0675 × 1 | 0.6154 / 0.8609 × 48 | 0.6591 / 1.0220 × 48 |
+| `BlueprintUpdateAnimation` | 0.0139 / 0.0188 × 1 | 0.3002 / 0.4541 × 48 | 0.3048 / 0.5295 × 48 |
+| `ExecuteUbergraph_ABP_Soldier_Rifle` | 0.0120 / 0.0160 × 1 | 0.2652 / 0.3975 × 48 | 0.2689 / 0.4710 × 48 |
+| `ExecuteUbergraph_BPC_ConscriptRun` | 0.0374 / 0.0515 × 1 | 0.7853 / 1.1004 × 48 | 0.5638 / 1.0072 × 48 |
+| `DriveRun` | 0.0158 / 0.0213 × 1 | 0.3390 / 0.4893 × 48 | 0.1638 / 0.2979 × 9 |
+| `FollowStep` | — | — | 0.0717 / 0.1211 × 9 |
+| `ExecuteUbergraph_BP_ThirdPersonCharacter` | 0.0114 / 0.0151 × 1 | 0.1781 / 0.2572 × 48 | 0.1084 / 0.1694 × 48 |
+| `GetActorOfClass` | — | 0.0059 / 0.0081 × 1 | — |
+| `AimTrace` | — | — | — |
+| `UpdateVision` | 0.0219 / 0.0282 × 1 | 0.3201 / 0.4672 × 48 | 0.3004 / 0.5276 × 48 |
+| `ExecuteUbergraph_BPC_ShambleFollowCamera` | 0.0748 / 0.1011 × 1 | 0.1941 / 0.2928 × 48 | 0.1908 / 0.3172 × 48 |
+| `ExecuteUbergraph_BPC_AudioListener` | 0.0149 / 0.0199 × 1 | 0.2731 / 0.4098 × 48 | 0.3037 / 0.4992 × 48 |
+| `ExecuteUbergraph_BP_Weapon_AMK9` | 0.0255 / 0.0313 × 1 | 0.2804 / 0.3993 × 48 | 0.1935 / 0.3167 × 48 |
+| `FindShotTarget` | 0.0103 / 0.0134 × 1 | 0.1129 / 0.1584 × 48 | 0.0419 / 0.0661 × 48 |
+| `ExecuteUbergraph_BP_AimLine` | 0.0130 / 0.0177 × 1 | 0.1644 / 0.2630 × 48 | 0.1599 / 0.2893 × 48 |
+| `ExecuteUbergraph_BP_SyntheticInput` | — | — | 0.1282 / 0.1999 × 1 |
+| `GameThreadWaitForTask` | 14.1663 / 21.9229 × 1 | 10.0892 / 19.2211 × 1 | 7.5405 / 14.4405 × 1 |
+| `UpdateCoreCsvStats_BeginFrame` | 0.4602 / 0.5799 × 1 | 0.3902 / 0.5448 × 1 | 0.4487 / 0.5712 × 1 |
+
+These are **nested** timer totals per frame, followed by median call counts. They overlap the family table and each other. A dash means no independently resolved timer. For matching names, the parser uses the outermost same-name scope on a stack. Tiny events can round to zero width. The effective cost of one curve, one character’s skinning, or a single VSM page cannot be reconstructed by dividing scene totals. Direct sample counts, controls and attribution limits follow.
+
+### Findings and disposition
+
+| Status | Observation | Next decision |
+|---|---|---|
+| Open · transition hitch | [Ten transitions](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/swap.json) between House B (5240, 5760) and outdoors (5000, 4600). `SetSwap` called `SetMaterial` **418 times per transition**. Swap 9.47 / 13.04 ms, maximum 13.49. The ten affected Game frames took 36.98 / 45.09 ms. | Prioritise a per-building dirty list with reversible material state. Measure first crossing separately. The test teleported between points. Other work contributed to these frames. 418 calls are not 418 unique meshes. |
+| Open · movement | Standalone moving CMC was **4.30 / 6.56 ms** across 48, idle 1.43 / 1.98. The synthetic input graph added 0.128 / 0.200 ms. | Keep walkability and authoritative movement. Compare true proxies before changing movement code. |
+| Open · animation | Parallel completion on GT was **2.48 / 3.26** idle and **2.37 / 3.27** moving. Worker evaluation was active. URO was off on the measured components despite global a.URO.Enable = 1. | Compare completion, bone finalisation, mesh switching and worker work. Cache repeated inputs before considering visible cadence changes. |
+| Open · role leakage | Enabled ticks rose from **38 to 602**. Each of the 47 additional pawns contributed 12, including an AI controller and two handling clocks. Cameras, listeners, Vision, carry, weapon and aim-line ticks all reached 48. | Gate the presentation work first. The controller and CMC overhead of placed AI copies differs from actual proxies. |
+| Open · visibility | In the separate [32-dummy run](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieEnemies_gt.json), `CanSee` ran 32 times per frame. `UpdateVision` was 0.397 / 0.762 ms for one viewer, including 0.222 / 0.475 ms in `CanSee`. | Test 48 × 32 = 1,536 viewer/opponent pairs before cone and occlusion. Do not multiply a local visual update into a server estimate. |
+| Open · scene | [Gym](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieGym.json) contained a Hornet, a Leaper, 12 targets and a SeeThrough actor. Idle BP families measured 0.043 / 0.071 and 0.136 / 0.268 ms respectively. The [Map 01 run](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieMap.json) had no corresponding cutaway or vehicles. | Add a documented temporary fixture on each map for a future active test. Never attribute the Gym swap measurement to Map 01. |
+| Open · renderer | The packaged full capture used **3.031 → 145.488 MiB** of skin cache from solo to 48 idle. RTAS was **178.82 → 295.49 MiB** in the lighter CPU runs. | Test body RT separately. The earlier 201 MB estimate is not the measured saving here. |
+| Open · process health | The lighter packaged client repeatedly exited 777003. Named memory runs and standalone completed normally. | Reproduce and resolve before certifying or shipping. Distinguish the crash-reporting code from its unknown trigger. |
+
+### Why ownership comes first
+
+| Window | GT median / p95 | GPU median / p95 | Frames |
+| --- | --- | --- | --- |
+| [pieRolesBase](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieRolesBase.csv) | 15.84 / 18.01 | 11.16 / 14.71 | 230 |
+| [noLocal0Base](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/noLocal0Base.csv) | 15.11 / 17.69 | 11.79 / 15.88 | 230 |
+| [restore0Base](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/restore0Base.csv) | 17.41 / 26.36 | 11.49 / 15.02 | 230 |
+| [noLocal1Base](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/noLocal1Base.csv) | 15.43 / 17.74 | 11.51 / 13.20 | 230 |
+| [restore1Base](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/restore1Base.csv) | 16.83 / 19.52 | 11.71 / 13.72 | 230 |
+| [pieRoles](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/pieRoles.csv) | 17.19 / 19.25 | 11.90 / 13.30 | 145 |
+| [noLocalComponents](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/noLocalComponents.csv) | 16.05 / 18.53 | 12.07 / 14.20 | 145 |
+| [restored](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/csv/restored.csv) | 17.56 / 20.14 | 12.11 / 14.24 | 145 |
+
+For each off interval, compare with the immediately preceding on interval. The median GT differences were **0.73 and 1.98 ms**. Against the mean of the bracketing on medians they were 1.52 and 1.69 ms. The second control had a high p95. This small, noisy stationary PIE test cannot guarantee a packaged gain. The later named A/B/A verified **48 → 1 → 48** `UpdateVision` calls with medians 0.428 → 0.024 → 0.438 ms. Only 47 each of camera, vision and listener ticks changed temporarily. The rifle, actor tick, movement and carry remained intact.
+
+Only **one** ammo readout and **one** reload bar existed. All 48 weapons called `FindShotTarget`, but the trace inside it needs a valid aim point. The PIE player performed just one `GameplayStatics.GetActorOfClass` per frame in the stationary crowd (0.0055 / 0.0085 ms). There was no SeeThrough actor in the main map. In the Gym `AimTrace` was 0.142 / 0.225 ms inside and 0.029 / 0.059 outside. The inside run measured seven `GroundOf` calls at 0.064 / 0.092 ms total. Existing [vision logic](VISION.md) already caches the viewer lazily and tests dummy actors. There is no current per-connection server implementation.
+
+### Render, animation workers and diagnostic controls
+
+| Trace | RT work | RHI work | Submission work | Animation workers | Parallel evaluation | Control Rig |
+| --- | --- | --- | --- | --- | --- | --- |
+| [standSoloRepeat](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standSoloRepeat_offgt.json) | 6.06 / 7.37 | 4.55 / 5.35 | 3.51 / 4.43 | 0.39 / 0.52 | — | 0.27 / 0.35 |
+| [standIdleRepeat](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standIdleRepeat_offgt.json) | 6.67 / 8.12 | 6.69 / 8.27 | 4.18 / 5.11 | 12.46 / 16.17 | — | 8.05 / 10.89 |
+| [standMoveRepeat](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/standMoveRepeat_offgt.json) | 6.67 / 9.48 | 5.62 / 8.11 | 3.79 / 5.54 | 18.79 / 26.07 | — | 13.83 / 20.02 |
+| [pkgSoloFull](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pkgSoloFull_offgt.json) | 14.28 / 18.83 | 7.41 / 10.44 | 7.24 / 10.43 | 0.77 / 1.18 | 0.77 / 1.18 | 0.50 / 0.83 |
+| [pkgIdleFull](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pkgIdleFull_offgt.json) | 11.88 / 16.30 | 10.07 / 13.96 | 6.30 / 9.52 | 49.80 / 159.33 | 49.80 / 159.33 | 43.34 / 148.85 |
+| [pkgMoveFull](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pkgMoveFull_offgt.json) | 10.96 / 14.59 | 8.47 / 10.71 | 5.92 / 7.52 | 90.51 / 212.81 | 90.51 / 212.81 | 78.72 / 194.28 |
+| [pieSolo](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieSolo_offgt.json) | 7.14 / 8.60 | 4.35 / 5.24 | 3.35 / 4.31 | 0.44 / 0.69 | 0.44 / 0.69 | 0.21 / 0.32 |
+| [pieIdle](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieIdle_offgt.json) | 8.76 / 14.53 | 7.25 / 12.19 | 4.61 / 6.70 | 15.62 / 23.36 | 15.62 / 23.36 | 7.23 / 11.58 |
+| [pieMove](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieMove_offgt.json) | 10.03 / 15.99 | 7.20 / 10.37 | 5.61 / 7.53 | 27.67 / 38.44 | 27.67 / 38.44 | 12.04 / 18.07 |
+
+The RT, RHI and submission numbers are non-wait traced elapsed time clipped to the same Game frame intervals. Animation worker numbers are summed **thread-ms**, not critical-path delay. Parallel evaluation and Control Rig may nest. A dash marks an unavailable scope. The fuller named traces expose more timers and also cost more. The [detailed report](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Findings.md) separates GPU, RT, RHI and worker families, including CustomDepth, Lumen, VSM, SkinCache, morphs and Chaos.
+
+The [packaged stationary RHI snapshot](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pkgIdleFull_resources.csv) shows one shared 38.217 MiB MorphData buffer for SKM_Conscript_Run. Multiplying that buffer by 48 would overstate the cost. The 48 fitted bodies contribute 2,001,024 triangles in one complete pass. The scene counter includes multiple passes. In the full packaged trace the median morph span on the graphics queue rose from 0.022 ms solo to 1.137 ms stationary. None of these measurements isolates one clip.
+
+In Standalone the median render-thread VSM invalidation scope changed from 0.041 ms stationary to 0.040 ms moving. The graphics queue VSM span changed from 1.990 to 2.441 ms. These are elapsed scopes including possible queue stalls. Invalidated page counts require a separate capture.
+
+| Bodies in RT · A on, B off | GT | GPU | Local MiB | Draws |
+| --- | --- | --- | --- | --- |
+| [rtA](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/rtA.png) | 23.01 / 27.99 | 10.75 / 22.25 | 6249 | 751.0 |
+| [rtB](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/rtB.png) | 18.63 / 26.96 | 12.22 / 23.20 | 6119 | 757.0 |
+| [rtA2](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/rtA2.png) | 21.98 / 31.41 | 21.65 / 40.03 | 6118 | 750.5 |
+
+The temporary intervention changed **48 body flags only** and restored them. RTAS fell from 453.594 to 334.438 MiB and recovered to 453.594. The 119.156 MiB matches 48 fitted RTAS allocations of 2.4824 MiB each. The skin-cache counter remained 108.164 MiB in that PIE pass. Total VRAM did not return to its initial value on the same schedule. No reliable GPU saving was established. The [pixel comparison](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/rt_pixels.json) found 2.07% of pixels changing by over 10 code values in any channel A→B and 2.10% A→A. This controls for ordinary temporal noise without proving the images equivalent. Pose and temporal history still require a locked comparison.
+
+## Hard 48-Player UE 5.9 Budgets
+
+**Proposed acceptance limits.** Use these as stop conditions for a candidate. Mustafa has not signed off the performance targets or accepted any visual loss. Times are milliseconds of frame work. Never add parallel lanes. Evaluate the worst required scenario on the minimum laptop, on mains with a recorded power mode, after thermal steady state. Log the CPU, GPU, driver, RAM, VRAM and build. [This laptop's GPU] is a reference until Mustafa specifies the floor.
+
+| Area | Proposed limit | How to count |
+|---|---|---|
+| Client wall time | p99 ≤16.67, zero frames >20 | Per complete warmed trial. Also publish cold startup and traversal hitches separately. Include stalls and misses. |
+| Client threads | GT ≤9, RT ≤9, RHI ≤8 at p95 | Use engine counters and separate active/wait tracks. Report render pacing even if the scope mostly waits for GPU. |
+| GPU | ≤11 p95 at 1920 × 1080 Epic, 100% | Reserve 5.67 ms to the frame boundary for spikes. Validate presentation in a window or fullscreen. |
+| Dedicated server | ≤12 p95 active work, p99 within tick deadline | Start at 30 Hz. Record tick intervals, late ticks, visibility batches, movement, weapon validation and replication separately. |
+| Character GT | ≤4.0 p95 incremental for 47 extra soldiers | ≤0.085 ms each averaged across the crowd. Within this, target movement ≤1.6 ms, animation and carry ≤1.8 ms, weapons and remaining roles ≤0.6 ms. Check the joint p95 independently. |
+| Character ticks | One local camera, listener, aim line and HUD pair per local human. Zero remote presentation ticks. | Target ≤3 steady remote ticks per soldier for movement, mesh and state. No continuous hidden VFX or HUD polls. Log any required extra tick. |
+| Geometry | One visible body section, ≤1 body and ≤1 weapon submission per view per applicable pass | Candidate LOD and bone limits below. Active garment targets ≤2 A or ≤3 B as a review trigger, never a hard runtime clamp. Preserve all approved corrections at LOD0. |
+| Geometry passes | ≤2.01M body triangles per LOD0 pass, candidate ≤0.89M mixed. ≤650 RHI draws p95 on the crowd street, ≤900 in full combat | Include masked materials, attachments and every pass. Separate multipass scene primitives from source triangles. |
+| CustomDepth and shadows | ≤96 extra depth draws over solo, ≤0.5 GPU ms for CustomDepth. VSM ≤1.5 GPU ms, RT invalidation submission ≤0.2 ms p95 | Count stencil users by class. No unrelated idle page churn. Record pages and timing after a cold reveal. |
+| RT and skin | Added character RTAS ≤120 MiB. Skin cache ≤150 MiB in the idle reference. RTAS build target ≤1.25 GPU ms p95 | Track resident resource bytes and peak allocation separately. Keep ≥20% local GPU budget free. No cache overflow. |
+| Ground | Two RVT pool capacities ≤120 MiB combined, reference residency ≤64 MiB after the same route. ≤5 added PCG base-pass draws, ≤0.25 ms steady GT | Use the same 2,419-instance area. No regeneration or traversal collision during steady play. Pool sharing can change residency. |
+| HUD | ≤0.35 GT ms and ≤12 Slate UI draws p95 for the closed menu | Count the player view only. Record a separate open-menu pass. |
+| Combat and world | Reserve ≥2 GT ms for combat, effects, vehicles and building transitions, within the 9 ms ceiling | Measure mixed fire, both vehicles, smoke and roof changes concurrently. Require zero Blueprint warnings and zero privacy failures. |
+
+A/B success requires repeatable savings outside run-to-run variation, unchanged gameplay, zero new regressions and full-budget compliance. A faster isolated slice never certifies the whole game.
+
+## Mandatory Engineering Rules for Future Chats
+
+1. **Keep the approved look.** Never trade an approved look for a budget without showing both. Freeze the original, record its hashes, and show both at identical camera, pose, exposure, grade, resolution and displayed scale. Name the visible loss, measured gain and density. A visible change needs Mustafa’s decision even when it meets budget.
+2. **Own the work.** Bind local services once per local human. Handle unpossess, controller changes, restart, seat transitions, travel and EndPlay. AI or authority alone cannot qualify a pawn for human UI. Keep validation separate from prediction and presentation.
+3. **Account for every tick.** Document owner, frequency, prerequisites and stop condition. Default new services to events. No unguarded per-frame `GetActorOfClass`, retrying widget creation, per-pawn searches, broad polling or repeated global collections. Include a before/after `dumpticks` census. The synthetic input driver belongs only to diagnostics.
+4. **Protect the pose.** Snapshot plain data on the correct thread. Preserve movement → carry → animation ordering. Verify worker execution and Fast Path. Preserve sockets, actions, fractional poses, hit bones and authoritative muzzle transforms before any cadence, visibility, compression, LOD or bone change.
+5. **Treat visibility as authorisation.** Hidden actors still need gameplay collision and authoritative simulation. Filter state per connection, including dependent actors. Never use dormancy, distance or a render flag as proof of network secrecy. Test packet contents.
+6. **Keep diagnostic switches scoped.** Log and restore values. Preserve the renderer, character stencil, foliage stencil 3, grade, virtual shadows and installed plugins until approval. Validate both asset flags and actual GPU passes. Avoid global WPO or RT changes to solve one asset’s cost.
+7. **Preserve inspectability.** Keep tunables and gameplay events in named Blueprint categories for Mustafa. Any new C++, module, plugin, build target or project setting needs an explicit record. Keep disposable test assets outside live Content.
+
+
+## Approved Architectural Decisions Log
+
+| Date | Authority and scope | State |
+|---|---|---|
+| 19 Dec 2026 | Mustafa approved a fidelity-preserving optimisation trial and confirmed the editor was idle | Keep [C](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) isolated until the full budget passes. No live merge, native code, new plugins or changed settings. |
+| 19 Dec 2026 | Mustafa authorised profiling in a disposable copy, planning and these reference documents | Approved for this pass only. Live performance edits forbidden. |
+| 19 Dec 2026 | Existing project is Blueprint-only, UE 5.9.0. Project entries are ModelingToolsEditorMode (Editor), GameplayStateTree, ControlRig, FullBodyIK and UnrealCanvas. | Recorded baseline. Plugin mounts from engine dependencies are separate. No newly enabled plugins. |
+| 19 Dec 2026 | Existing DX12 SM6, SkinCache compile, ray tracing and project RT proxies, Substrate, Lumen GI and reflections, VSM, CustomDepth 3 | Retain. Per-mesh RT, shadow, WPO, silhouette, material and stencil changes deferred. |
+| 19 Dec 2026 | Dedicated server rate, Iris, Significance policy, Animation Budget Allocator, URO, LODs, animation compression, code and config | Proposed only. No approval inferred from this document or the profiling prompt. |
+
+### Owner decisions requested separately
+
+1. Allow a Blueprint-only trial of human-role gates, event bindings and registered SeeThrough lookup. Require zero visual change and the same shot results.
+2. Allow a separate Blueprint animation-data trial with no mesh, rate, timing or compression changes. Require zero visual change.
+3. Allow **candidate copies only** for LODs, compressed clips, pose cadence and hidden-state behaviour. Require matched visual review before adoption.
+4. Allow an isolated **renderer** experiment for per-mesh RT, VSM and WPO. Global renderer and `DefaultEngine.ini` edits need a separate explicit decision.
+5. Allow a minimal **C++** module, Game/Server targets and a controllable network harness. Specify the server-capable engine and test machines. This does not authorise plugins.
+6. Approve or decline **each plugin or subsystem** separately, including Animation Budget Allocator, a Significance Manager policy and Iris. Explicitly approve any associated build and configuration changes.
+7. Choose the floor machine, accept or revise these budgets, and authorise the network trials and 30/60 Hz comparison. A deployment or merge still requires a separate decision.
+
+### Engineering sequence and bounded savings
+
+**Original planning estimates.** The isolated ownership trial above has since run. All deployment decisions remain open. No savings below can be added together. A scope ceiling assumes complete removal and generally exceeds a realistic gain.
+
+| Priority | Candidate and implementation boundary | Evidence and saving to test | Visual gate |
+|---|---|---|---|
+| 1 | Human ownership and dormant presentation ticks · Blueprint | Reproduce 0.73–1.98 ms median GT improvement in the stationary control. Standalone moving vision, listener and camera families together span about 1.07 ms by summed medians, including the owner. Budget no more than the removed remote work. | Zero visual change required. Confirm aim, sound, reload, visibility and seats. |
+| 1 | Cutaway material updates · Blueprint registration, per-house dirty sets | Current nested swap costs 9.47 ms median on affected frames. Halving real work would release about 4.7 ms on transitions only if cost scaled linearly. Measure callback count and stutter before assigning credit. | Zero change required for an identical dirty-set result. Prebinding materials or spreading visible swaps across frames needs side-by-side approval. |
+| 2 | Simulated proxies and movement · Blueprint measurement first | 4.30 ms moving versus 1.43 idle in CMC. The 2.87 ms increment is exposure, including necessary collision. A 20% moving-cost sensitivity is 0.86 ms. No proxy saving measured. | Preserve prediction, sweeps and hit checks. Any altered interpolation requires side-by-side approval. |
+| 2 | Animation snapshot and Fast Path · Blueprint | 0.269 ms moving rifle EventGraph and 0.617 ms carry family are small next to 2.37 ms GT completion. A 25% completion reduction would be 0.59 ms. Trial threading before resampling. | Require pose identity. LOD, cadence, hidden mesh refresh and compression require matched approval. |
+| 3 | Network authority · Blueprint surfaces and separately approved C++/Iris | No network timing exists, credit 0 ms/MB. Measure authorisation, encoded bytes, correction counts and queue latency before selecting a backend. | No information disclosure or gameplay change. Test the fade and re-entry side by side. |
+| 4 | Per-body RT participation · component flag on test copies | **119.156 MiB RTAS** recovered in the reversible idle test. No reliable GPU or GT saving. CustomDepth, VSM, Lumen, SkinCache and PCG cuts have no demonstrated isolated win here. | Needs side-by-side approval. No global setting change. |
+| 5 | Controlled Development and Test runs · infrastructure | No speedup claimed. A new measured baseline is required after fixing shutdown. | Both performance and approved-look gates must pass. |
+
+Percent sensitivities are arithmetic scenarios for sizing tests. The only interventions measured here were the reversible role and RT probes. Work in a fresh branch or disposable copy, keep one reversible change per trial, and drop the candidate if it adds a hitch or fails its gate.
+
+### Tier 1 · Human ownership and tick lifetime
+
+**Blueprint-only candidate. Zero visual change required.** In [the character graphs](BLUEPRINTS_FOR_MUSTAFA.md), add one idempotent `RefreshLocalServices` event on possession, controller change, restart and seat changes. At EndPlay or possession loss, unbind UI and input, restore the audio listener and destroy local-only presentation objects. Test the human controller, `IsLocalController`, local pawn and non-dedicated world together. Local AI can also pass `IsLocallyControlled`.
+
+| Responsibility | Owning client | Other client proxies | Dedicated authority |
+|---|---|---|---|
+| Follow camera, audio listener, reticle line, ammo and reload widgets | One per local human. Bind on possession. | Never tick or create | Never tick or create |
+| Cursor, AimTrace, SeeThrough and shade | Deproject once. Register a level manager on load and invalidate on removal. Cache absence until registration. | Consume replicated aim and visible pose only | Validate accepted aim, legal muzzle and collision independently |
+| Vision | Render only authorised actors. Fade from the latest allowed state. | No separate observer loops | Evaluate per viewer. Cache support within one server step. |
+| Rifle, aim and reload | Predict local presentation. Refresh target only on changed input and actual shot. | Show authorised attachment and actions. Disable HUD polling. | Own fire, reload, seat cancellation and shot-time checks. Keep necessary weapon state. |
+| Movement and carry | Full player prediction | Simulated proxies and smoothed state | Authoritative movement. Preserve the pose or equivalent socket solution needed for hits. |
+
+Keep `ShambleCamera` available as a data source until carry and aiming read an explicit snapshot. Keep the vehicle override. Inspect `BPC_HandlingClock` twice per rifle before disabling any clock. Replace empty polling with activation on reload or bolt action and a completion notification. Cache the SeeThrough list by building and update changed components on transitions only if the transition measurement justifies it.
+
+**Decision test.** Repeat A/B/A at the same population. Require the registered tick counts to fall, one owner HUD, no remote controller-0 audio queries, no pointer traces on AI, unchanged predicted shot and reload results, and the same camera, ink and reveals. Take the change only if improvement survives a moving network replay. No HUD saving is credited for 47 widgets that did not exist.
+
+### Tier 2A · Movement and task completion
+
+**Blueprint and asset checks first.** Retain full movement collision, sweeps and the current walkable rules. On actual simulated proxies measure smoothing, floor-query frequency, tick prerequisites and duplicate transforms. Compare one fixed path with the same path under latency. Separate `UCharacterMovementComponent_TickComponent` from work already included in it. Log capsule corrections, kerb and crater traces, server moves, landing, jump and seat exits. Delay native batching until a call tree identifies repeated work. Do not solve this by reducing the local movement rate, forcing interpolation through walls or skipping authoritative movement.
+
+### Tier 2B · Keep the rifle, hand and coat in sync
+
+**Evidence from earlier single-soldier tests.** The [installed Conscript](Characters/Soviets/CONSCRIPT.md) still matches all eight hashes in [Run 12](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/Delivery/Installed.json). The fitted mesh has 444 available morph targets. Across [1,884 recorded Play poses](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/UEChecks/Release/), counting absolute weights above 1e−8 gave at most two active targets on A and three on B including LowGrip. Curve decompression can still process more tracks. The 186,870,551-byte editor asset is shared. Measure cooked size, resident buffers and per-instance skin cache separately.
+
+The [driver](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/UEChecks/BPC_Release.dsl) stores four 286 × 36 tables. During starts and stops it indexes adjacent samples in one row for up to 35 source ticks. It never scans the grid. Preserve fractional time, movement → driver → mesh order, and the 0.82 entry / 0.70 hold thresholds.
+
+**First proposal · Blueprint only · zero visual change required.** Keep mesh swaps, weapon transforms and world queries on the game thread. Replace direct camera dependence with a stable snapshot of aim, pitch, velocity, acceleration, grounding and carry state. Let `ABP_Soldier_Rifle` pull data via [Property Access](https://dev.epicgames.com/documentation/en-us/unreal-engine/property-access-in-unreal-engine). Move pure calculations into `BlueprintThreadSafeUpdateAnimation`. Bind graph pins directly, enable Warn About Blueprint Usage and verify Fast Path indicators. Check `a.ParallelAnimUpdate` and `a.ParallelAnimEvaluation` against actual worker events and completion waits. The fitted selector feeds the slot, then `CR_Mannequin_FootIK`. Count nested sphere traces and PBIK once.
+
+For [seated gunners](Vehicles/LEAPER.md), cache five socket targets in soldier mesh space on mount. Invalidate on socket, mesh or attachment changes. Let `ABP_Soldier_Seated` pull the targets and verify all four limb solves while turning and unseating.
+
+**Candidate asset budgets · side-by-side approval required.** Calibrate screen-size thresholds in Play at the 169 px reference. Keep local hands and critical action full rate. Target one body section and one draw per participating base or CustomDepth pass. Count weapons and extra passes separately.
+
+| Candidate | Body triangles | Mesh bone target | Morph policy |
+|---|---:|---:|---|
+| LOD0 · local reference | 41,688 | 89 | Preserve all corrections |
+| LOD1 · visible remote | 18,000 | 89 | Remap and validate all |
+| LOD2 · smaller remote | 9,000 | ≤73 | Preserve grip and drape, test distal finger reduction |
+| LOD3 · distant | 4,000 | ≤51 | Test simplified hands and silhouette corrections |
+
+One LOD0 plus 47 LOD1 bodies would submit 887,688 triangles per body pass, down 55.6%. Validate required bones after socket, IK and physics dependencies. The [Imperial comparison](Characters/Empire/IMPERIAL_SOLDIER.md) found over 8 cm of hand penetration at LOD2. Test the fallback mesh too.
+
+Both clips already reference [ACL](https://dev.epicgames.com/documentation/unreal-engine/animation-compression-library-in-unreal-engine). Compare duplicate bone and curve settings using the fitted Morph Target Source. Retain A’s 240 Hz wrist keys and B’s 60 Hz baseline. Require matched fractional stops, interruptions, grip, muzzle and [coat clearance](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/Readback/QA/Final.md) before accepting resampling.
+
+**Cadence requires approval.** Compare remote-only URO at 30 evaluations/s against full rate. A separate [Animation Budget Allocator](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator-in-unreal-engine) plugin trial uses SkeletalMeshComponentBudgeted, auto-registration, automatic significance and Enable Animation Budget. Registration disables URO. Reserve native Significance Manager callbacks for a separately approved C++ trial. After a confirmed vision hide, suppress client body, weapon, shadow, stencil and RT participation together. Test `OnlyTickPoseWhenRendered` and refresh before reveal. Preserve authoritative muzzle, movement, montage and hit validation on dedicated servers.
+
+
+### Tier 3 · Network roles and visibility
+
+Check the [dedicated server prerequisites](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-dedicated-servers-in-unreal-engine) and [Iris filtering model](https://dev.epicgames.com/documentation/en-us/unreal-engine/iris-filtering-in-unreal-engine) against the installed 5.9 source before building the network trial.
+
+**Proposed, awaiting approval.** Local copies exercise no client connections. Network savings in ms, MB and bandwidth are unmeasured. Keep the existing CharacterMovementComponent and the generic driver for the first network baseline. Preserve prediction, correction and collision. Test the simulated-proxy skip-prediction flag with `p.NetEnableSkipProxyPredictionOnNetUpdate`, smoothing times and correction counts under latency. Mover is experimental here and would require revalidating movement, seats and animation.
+
+1. **Blueprint first.** Keep Mustafa’s inspectable team, seat, weapon and HUD events. The server validates movement, aim, fire cadence, ammunition, hits, reloads and seat ownership. Replicate outcomes and aim pitch. The owner predicts presentation. Gate local services again after controller changes and restarts. On the generic driver compare 30 Hz active updates and a 10 Hz minimum with `net.UseAdaptiveNetUpdateFrequency=1`. Reserve dormancy for unchanged props. Flush before changing them. Never use dormancy to hide moving opponents.
+2. **Authorisation.** [Vision §§1 and 11](VISION.md) currently selects dummies. Three teams of 16 imply 1,536 directed opponent decisions per pass. Use the authoritative eye, vehicle override and ±95° horizontal cone without a distance limit. Test head then chest with the current standing-floor exceptions and intervening roof rule. Reset viewer ground once per viewer. Cache target support per simulation step, invalidating on movement, jumps, support changes and seats. Keep traces on the game thread initially. Unknown means hidden. Preserve collision, public tracer, impact and sound events. Deny new private transforms immediately. Fade a local last-authorised pose for 0.1 s. Audit rifles, attachments, shadows, stencil, RPCs and re-entry independently.
+3. **Native gate.** Approve a small server target and module for batched visibility and per-connection filtering. Expose counters and tuning to Blueprints. Generic relevancy alone can keep recently relevant channels for five seconds here. Hold public deployment until packet tests prove denial. Separately approve the beta Iris plugin, build support and config including `net.SubObjects.DefaultUseSubObjectReplicationList=1`. Compare `-UseIrisReplication=0` and `=1` on both ends. Combine broad-phase candidates and the per-connection allow mask in one `UNetObjectFilter`. A second `SetFilter` replaces the first. Disable the six-frame scope grace for protected objects. Use spatial grids and priority for ordinary props. Preserve distant valid sightlines. Require side-by-side approval for changes to reveal timing or smoothing.
+
+
+
+### Tier 4 · Rendering and image checks
+
+**Read the current stack as a dependency chain.** DX12 SM6 runs with `r.RayTracing=1`, project proxies, `r.Lumen.HardwareRayTracing=1`, `r.SkinCache.CompileShaders=1`, VSM, Substrate and CustomDepth 3. GI and reflection methods are both 1. RTAS and Lumen passes were present. Cel bands can still respond to indirect light, reflections, occlusion and silhouette edges. A flag, a resident buffer or a timer is insufficient proof that a feature can be removed.
+
+1. Trial only the per-mesh `Visible in Ray Tracing` flag on the body first. Compare the body, carried rifle, mirrors, reflective windows, emissive light in the street, vehicles and interiors. Check both player and shadow passes, plus RHI acceleration structure bytes. Keep the required skin cache while testing RT. No approval to disable either project-wide.
+2. Use the [Virtual Shadow Map](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine) cache visualisation and invalidating bounds. Count newly rendered pages while still, strafing and turning. Fix unbounded deformation or excessive bounds only after verifying all poses. A WPO disable distance for moving tufts requires distance-sweep and popping comparisons. Avoid forcing static shadows on moving objects.
+3. Preserve stencil semantics. Inspect duplicated or hidden submissions before changing draw grouping. A merge that breaks the deliberate character outline or foliage stencil 3 fails. The paired RVTs and five scatter components remain in place. Compare their existing hidden controls before assigning them budget.
+4. Changing Substrate, Lumen, RT proxies, GI, reflection mode or SkinCache requires an isolated shader-rebuild trial and separate configuration approval. This study does not provide an isolated millisecond estimate for those project switches.
+
+**Required look sheet.** Match 1920 × 1080 at 100%, 24.5 m elevation, 34.7 m setback, 4.5 m forward aim at 1.2 m, 13° vertical FOV, pitch −30.73°, heading 64°. Lock animation samples, camera, density, FX seed, exposure, grade, LOD, weather and temporal warmup. Deliver uncropped A/B and restored A plus a difference image at identical resolution. Reject any unexplained change beyond repeat noise until Mustafa compares both.
+
+| Sheet | Required check |
+|---|---|
+| Day / Dusk | Same street, meadow, interiors, wet stone and headlights. Dusk uses the [recorded lighting recipe](Astra/Placement_Guides/GroundEdge/Pass2/Register.md). Include shadows and ink when moving. |
+| Three factions | Same red `#D41414`, blue `#1F6FF0` and plum `#993486` inputs. Convert sampled lit sRGB to CIELAB and compare ΔE76 against the [same coat and ground regions](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Checks/Readability.json). Prior dusk red/plum separation was 21.92. Recheck actual unit shapes. |
+| SeeThrough / Vision | Entry, exit, upper floors, 190° boundary, roofs and seated eye. Verify hidden weapon, stencil, shadow, sound, collision, fade and authorised packet contents. |
+| ConscriptRun | Carry A and B at full speed, stops on either foot, restart, aim interruption, turn, landing and seat changes. Check boot slide, fingers, muzzle, coat and sleeves at gameplay size and close range. |
+| World | Walk and sprint over +15 cm kerb, +12 cm sidewalk and −23.5 cm pit. Compare 40 m lawn and meadow, 1.8 cm breeze, clover petals, contact seams and decal placement. |
+
+### Tier 5 · Acceptance procedure
+
+
+
+**Prerequisites.** This installed engine has Game and Editor receipts, no Win64 Server target. Use an approved server-capable 5.9 build and disposable checkout with Game and Server targets. Implement the proposed Development-only `-SFRun` and `-SFSeat` switches first. They must assign authenticated test seats, provide 48 collision-free spawn positions and drive reproducible input through real client movement and weapon paths. Verify standing-player hit rules first. The ordinary session limit is 16. Verify the override in the server log.
+
+Build both targets on the build host. Copy the staged tree to each test machine. Use unique output roots per trial.
+
+```powershell
+$P='D:\Lab\ShambleFrontlinesUnreal.uproject'
+$B='D:\Stage'
+$maps='/Game/Shamble/Maps/L_GroundIntegration_Test+/Game/Shamble/Maps/Lvl_Map01_Blockout'
+& 'D:\UE59\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$P" -nop4 -build -cook -stage -pak -iostore -server -platform=Win64 -serverplatform=Win64 -clientconfig=Development -serverconfig=Development "-map=$maps" "-stagingdirectory=$B"
+```
+
+Set the same trial ID and map on every host. Assign one role per host. Use six load hosts with first seats 1, 9, 17, 25, 33 and 41. Replace the server address with the lab address.
+
+```powershell
+$B='D:\Stage'
+$M='/Game/Shamble/Maps/L_GroundIntegration_Test'
+$Run='Ground30_A'
+$Addr='192.0.2.1:7777'
+$Role='server'  # server, player or load
+$First=1
+function Get-TrialFlags($Seat) {
+    $D="D:\Runs\$Run\$Seat"
+    New-Item -ItemType Directory -Path $D -ErrorAction Stop | Out-Null
+    @("-SFRun=$Run","-SFSeat=$Seat","-UserDir=$D","-abslog=$D\play.log",
+      '-unattended','-UseIrisReplication=0','-NetTrace=1','-statnamedevents',
+      '-trace=default,cpu,frame,counters,bookmark,gpu,memory,net',"-tracefile=$D\play.utrace")
+}
+$Game="$B\Windows\ShambleFrontlinesUnreal.exe"
+if ($Role -eq 'server') {
+    $F=Get-TrialFlags 'host'
+    & "$B\WindowsServer\ShambleFrontlinesUnrealServer.exe" "${M}?MaxPlayers=48" -port=7777 -nullrhi -nosound @F
+} elseif ($Role -eq 'player') {
+    $F=Get-TrialFlags 0
+    & $Game $Addr -windowed -ResX=1920 -ResY=1080 -d3d12 -novsync @F
+} elseif ($Role -eq 'load') {
+    foreach ($Seat in $First..([Math]::Min(47,$First+7))) {
+        Start-Process -FilePath $Game -WindowStyle Hidden -ArgumentList (@($Addr,'-nullrhi','-nosound') + (Get-TrialFlags $Seat))
+    }
+}
+```
+
+Start the server first. Gate the run on 48 distinct connections, 16 per faction, verified Epic settings and the correct camera. Warm 60 s. Synchronise `CsvProfile Start`, phase bookmarks and `CsvProfile Stop` through the harness. Run 180 s of movement, aim, firing, reloads, roof occlusion and vehicle entry, driving and exit. Wait for CSV flush. Repeat three times on each map, including `/Game/Shamble/Maps/Lvl_Map01_Blockout`. Record any added fixtures. Repeat with 80 ms RTT and 1% packet loss. Reject missing clients, saturated generators, leaked updates or script warnings. Compare lightweight runs separately from full traces.
+
+Start at 30 Hz, the installed IP driver's default. Require server work ≤12 ms p95 excluding pacing waits. Trial 60 Hz separately via approved `NetServerMaxTickRate` settings. Keep 60 only if the same budget holds, tick deadlines hold and measured input-to-hit latency improves. Check actual cadence. A 60 FPS client does not require a 60 Hz server.
+
+
+## How to Re-Verify & Update This File
+
+### Preserve evidence and prove the workload
+
+1. Read [the measurement rules](HOW_TO_MEASURE.md), [Blueprint guide](BLUEPRINTS_FOR_MUSTAFA.md), [vision rule](VISION.md), [Conscript](Characters/Soviets/CONSCRIPT.md) and [the approved art rule](file:///D:/ChetGTP/outputs/AGENTS.md). Check the editor and other Assistant work. Hash the live Content tree, Config and project descriptor. Use a fresh disposable copy of the saved files. Keep unsaved work in its own session. Record changelist, plugins, power state, clock speed, GPU driver, temperature, competing processes and scene hashes.
+2. Open the saved `/Game/Shamble/Maps/L_GroundIntegration_Test` for one character. For 48, reproduce the [test-only map generator](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/make.py) in a copy. Place 47 copies in eight columns at 140 cm spacing. For movement, `BP_SyntheticInput` broadcasts forced ±X input each Tick, direction `sign(sin(3.8 × game seconds))`. Preserve normal CMC acceleration, collision and animation gates. Verify speeds, actual mesh, controller, pitch, mouse override, visible actors and aim before comparing. Exclude the harness from estimates of shipping logic. Do not copy Lab content into the game.
+3. Use a unique capture directory per case. The [capture scripts](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/) record the full argument lists and path guards. The original workspace is a frozen study. Rebase the working and output roots to new empty folders first. The runner must refuse the live path. Use the same Epic settings and RHI. Run cold startup separately, prime PSOs, then alternate A/B/A and B/A/B. No shader compile, cook or Insights analysis should run during scored captures. Use thermal steady state and three or more independent trials for acceptance. In PIE, verify the game viewport size directly.
+4. Save `dumpticks`, `Trace.Status`, the active CVars, `stat unit`, `stat RHI`, `stat GPU`, `r.VT.ListPhysicalPools`, `r.VT.DumpPoolUsage`, `r.SkinCache.PrintMemorySummary 1` and `rhi.DumpResourceMemory all -csvfile` outside the scored window. Take matching screenshots after timing. Record `rhi.DumpMemory` for RTAS. Audit non-resident and marked-for-delete resources separately. Do not add a resource dump to the local usage number.
+
+### Capturing a Development build
+
+The real [packaging command](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/Package.ps1) ran Win64 Development BuildCookRun with typed map list, `-skipbuild -cook -stage -pak -iostore`, using the installed UnrealGame target. The first attempt required a generated target receipt because UnrealCanvasGraph has a runtime module. The cook-only descriptor scoped UnrealCanvas to Editor. The test did not author a gameplay module or enable a plugin. Check runtime parity with the intended final shipping plugin list before treating this as a release candidate.
+
+Use these commands on a new staged copy with the same layout. For each **separate** process, select one map and change the ID to match. Use a path without spaces for export. The first line below selects a working directory containing the staged Windows subfolder. The parent [trial runner](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/Play.ps1) records further CVar and actor checks.
+
+```powershell
+$B='D:\Stage\Windows'
+$id='SoloFull01'
+$D="D:\Runs\$id"
+$Map='/Game/Shamble/Maps/L_GroundIntegration_Test' # or /Game/Lab/Still or /Game/Lab/Moving
+New-Item -ItemType Directory -Path $D -ErrorAction Stop | Out-Null
+$Commands="24:scalability 3,26:r.ScreenPercentage 100,26:t.MaxFPS 0,26:r.VSync 0,100:stats.NamedEvents 1,102:bp.VerboseStats 1,210:dumpticks,210:Trace.Status,375:Trace.Bookmark Begin_$id,375:Trace.RegionBegin $id,555:Trace.RegionEnd $id,555:Trace.Bookmark End_$id,571:rhi.DumpResourceMemory all -csvfile,571:rhi.DumpMemory,620:Trace.Stop"
+Push-Location "$B\Engine\Binaries\Win64"
+try {
+  & '.\UnrealGame.exe' '../../../ShambleFrontlinesUnreal/ShambleFrontlinesUnreal.uproject' $Map -unattended -NoSound -nosplash -nop4 -NoSourceControl -NoAnalytics -NoSaveConfig -NoCrashDialog -DisablePlugins=ModelContextProtocol -RenderOffscreen -windowed -ForceRes -ResX=1920 -ResY=1080 -d3d12 -sm6 -novsync -NetTrace=1 "-UserDir=$D" "-abslog=$D\play.log" '-trace=default,cpu,frame,counters,bookmark,gpu,region,net,memory' "-tracefile=$D\$id.utrace" -csvCaptureFrames=640 "-csvExecCmds=$Commands" -csvCompression=0 -ExitAfterCsvProfiling | Out-Host
+  if ($LASTEXITCODE -ne 0) {throw "Process failed with $LASTEXITCODE"}
+} finally {Pop-Location}
+```
+
+`bookmark` is the engine’s channel spelling. `default` also includes it. `stats.NamedEvents 1` is the idempotent equivalent of toggling `stat namedevents` once. Verify the channel list and named-event state in the log. For a lower-overhead pass remove memory and the two named/verbose commands, use frames 375–735, stop after 820 frames and adjust all later commands consistently. For a no-Insights control omit trace arguments and file commands. CSV events supply the alignment. Capture a separate run without CSV to quantify measurement cost. Treat any nonzero exit as a failed process, even with usable timing data. Reproduce in a minimal stock project and collect a diagnostic stack before trusting the shutdown path.
+
+### Export, analyse and guard
+
+```powershell
+$UE='C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64'
+@("TimingInsights.ExportThreads $D/threads.csv",
+  "TimingInsights.ExportCounters $D/counters.csv",
+  "TimingInsights.ExportTimingEvents $D/events.tsv -columns=ThreadId,ThreadName,TimerId,TimerName,StartTime,EndTime,Duration,Depth -region=$id") |
+  Set-Content "$D\export.rsp" -Encoding ASCII
+& "$UE\UnrealInsights.exe" "-OpenTraceFile=$D\$id.utrace" "-ABSLOG=$D\analysis.log" -unattended -AutoQuit -NoUI -NullRHI "-ExecOnAnalysisCompleteCmd=@=$D/export.rsp" | Out-Host
+if ($LASTEXITCODE -ne 0) {throw "Insights export failed with $LASTEXITCODE"}
+```
+
+- Confirm the named region, thread list and event counts. Compare untrimmed stutters and trimmed steady state. Use [the GT parser](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/gt.py) and [other lanes](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/offgt.py) on exported TSV files. Test frame clipping, negative-time residuals and missing counters. Keep the work and wait lanes separate. Inspect Memory Insights errors before using heap data.
+- Run [play_guard.py](tools/play_guard.py) for every Play check. In the editor, call `pg.log_mark()` before and `await pg.log_since(mark)` after. For a closed dedicated log, use [the offline scanner](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/stats.py) against the full file through EOF. It executes the project scanner’s original warning logic without importing Unreal. Require zero LogScript warnings/errors, zero Blueprint runtime errors, no dropped clients, no GPU resets, no shader fallback and clean process exits. Audit other warning categories separately. A clean script guard alone cannot pass a build.
+- In the future network harness, set timestamps against server simulation step, correlate per-client GT with RPCs and the authority tick, and inspect hidden actor payloads including subobjects. Count corrections, bytes and lost acknowledgments per connection. Run memory captures on the server and focus client separately from the acceptance trials. Keep load generators lightly instrumented.
+- **Update before reporting completion** whenever a change touches movement, animation, tick ownership, visibility, level density, renderer, replication, packaging, camera, hardware or UE revision. Append a dated row here and in the findings log, keep the old evidence and compare the same scene. Include exact command line, fixture changes, traces, CSV, timings, image pairs, log counts, process exits, sign-off and rollback path. Record failed trials as failed. Use `Fixed` only when a change exists and `Verified` only after the required retest. Run `python docs/tools/check_links.py` from the project root and recheck the protected-file manifest.
+
+**19 December 2026 · Candidate C.** Repeat the [matched workload](file:///D:/ChetGTP/outputs/Performance/GT48/Report.md) and check [camera and controller ownership](file:///D:/ChetGTP/outputs/Performance/GT48/network/CProxy01/summary.json) before interpreting timings. For the release gate use the 48-connection protocol above.
