@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 19 December 2026, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 19 December 2026, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -18,7 +18,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answered in part:** Q72 (the TYPE-69: its spread while held, firing from the hip, the active reload, its reload sound), Q70 (fitted runs for every soldier: after the optimization pass).
 - **New from the answers:** Q80 (the ground kit after Astra's install of 15:55), Q77 (the Allies' soldier), Q79 (crouch, and what sets off run B), Q78 (the shotgun, and how a kit shows).
 - **Parked:** Q81 (the Leaper's tier), Q82 (progression).
-- **New that evening:** Q83 (the standards file that the 48-player guardrail names is not on the PC yet).
+- **New that evening:** Q83 (the standards file that the 48-player guardrail names is not on the PC yet), Q84 (the Imperial soldier after his import: nine points).
 
 ### For the PC
 
@@ -63,6 +63,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **What these numbers do** (the voice chat's sums, on 100 health and a body 0.6 m wide): a kill in 0.86 s up to 5 m, 1.8 s at 10 m and 4.5 s at 15 m; past 15 m it is weak. The voice chat built a spray tool for Mustafa (an artifact in his Claude account) that steps through a magazine shot by shot, with a slider for every number.
 - **A correction from that tool:** with these numbers the spread does not grow while the trigger is held. Between two shots the recovery takes back 0.0504 rad (0.7 rad/s × 0.072 s), against the 0.005 rad a shot adds. For a spread that opens up, the recovery has to drop below 0.069 rad/s, or each shot has to add more.
 - **Prompted** 19 December: the TYPE-69's import prompt carries these numbers as named values.
+- **19 December 2026, 18:44, from two screenshots of the spray tool:** the same numbers, with the hip's rest spread at 0.100 rad (±5.7°) in place of ±4.3°. Mustafa: "I want the shots (the bullet spread and such) be based on these values." The prompt's version 3 has them in radians and has the game compared with the tool's table: 100% of the bullets hit at 5 m, 50% at 10 m, 33% at 15 m, 20% at 25 m, 14% at 35 m; 100 damage takes 0.86 s, 1.80 s, 4.49 s, 11.14 s and 53.40 s. It adds a switch for firing from the hip, off.
 - **Still to decide:** whether the spread should open up while he holds the trigger, and by how much; firing from the hip (the numbers have a hip value, the game fires only while aiming); whether a magazine weapon gets the active reload; and its reload sound, which does not exist.
 - **Answer:** open for the four points above. The starting numbers are decided.
 
@@ -87,6 +88,20 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Background:** at 17:36 Mustafa gave the guardrail that every building chat reads first (`PERFORMANCE_GUARDRAIL.md`). It sends the chat on to `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with the findings, the budgets for 48 players and the approved decisions. At 17:37 and again at 17:41 that file was not in the project's `docs` folder, not in `docs\Claude outputs` and not in Astra's `outputs\Docs`. Until it exists a chat has the four rules and no budget table, and cloud chats have no copy here.
 - **To decide:** whether the file exists somewhere else, or which chat writes it. The optimization pass on Map 01 (task 14) is the task that measures 48 soldiers, so its numbers belong in that file.
 - **The advisor's lean:** the Unreal Assistant on Fable writes a first version now from what is already measured and decided (the texture rule, the detail levels, the comic look's settings, the fitted run mesh of about 187 MB, the menu's routes), with every budget that is not measured yet marked as open. Task 14 then fills in the numbers. The copy for cloud chats goes in this repo the same day.
+- **Answer:** open.
+
+**Q84. The Imperial soldier after his import: which detail level, and what goes to Astra?** Asked 19 December 2026.
+- **Background:** the Unreal Assistant imported him at 18:40 (the project's `docs/Characters/Empire/IMPERIAL_SOLDIER.md`, section 12, "Yours to decide"). Its nine points:
+  1. The level the game camera draws: LOD2 now. LOD1 costs the same on the game thread, has 2.3 times the triangles (8,988) and keeps his left hand on the rifle. It takes one change: LOD2's switch from 0.2779 to 0.20.
+  2. The left hand in the chest armour at LOD2 and LOD3: 8 cm inside the plate in the stance he stands in all day. Point 1 hides it, or Astra fixes the simpler hand.
+  3. The landing pushes the left hand 10 to 13 cm into the chest for a few frames, at every level.
+  4. The apron in the jog: the thigh comes 5.9 cm through the front panel each stride. That is weights, so Astra's.
+  5. The ink and his face at this size.
+  6. The rifle that stays when he is hidden, and the dark halfway state of the fade, before teams make him an enemy.
+  7. His own physics asset, or the conscript's as now.
+  8. Vision on the placed copy (its enemy class is empty, so dummies are not hidden from him).
+  9. Five more captures: the landing from the front, the see-through circle in House B, the doorway, the capsule from the side, and the conscript in the same carry stance.
+- **The advisor's lean:** LOD1 at the game camera: 8,988 triangles is still about a fifth of what the conscript's run mesh sends, and it settles point 2. Points 3 and 4 go to Astra with the write-up's pictures. Point 6 belongs to the shots and teams work, since the TYPE-69's prompt already checks it for the SMG. The rest can wait.
 - **Answer:** open.
 
 **Q77. The Allies' soldier: who is the peacekeeper, and what do the Allies play until he exists?** Asked 19 December 2026.

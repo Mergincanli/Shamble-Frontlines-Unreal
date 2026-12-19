@@ -1,6 +1,6 @@
 # Open items and next steps
 
-Status as of 19 December 2026, 17:44 (the 48-player guardrail added, and task 1 sent; the rest is from 16:11): the list "Do next" is the task list of the walk of that day, and "Waiting for an answer" is what the walk left open. The lines under "From before the walk" and the small fixes are older, each with its own date. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
+Status as of 19 December 2026, 18:53 (task 1 done, the TYPE-69 moved ahead of the shots task, and a fresh Unreal Assistant chat on Opus 5.5; before that 17:44 for the 48-player guardrail; the rest is from 16:11): the list "Do next" is the task list of the walk of that day, and "Waiting for an answer" is what the walk left open. The lines under "From before the walk" and the small fixes are older, each with its own date. The open questions are in `QUESTIONS.md`. A chat that takes over the advisor role starts with `HANDOVER.md`.
 
 ## Do next, in this order
 
@@ -9,9 +9,9 @@ Status as of 19 December 2026, 17:44 (the 48-player guardrail added, and task 1 
 **Since 19 December, 17:36, every prompt that opens a fresh building chat starts with the guardrail line** (`HANDOVER.md` has it; the page is `PERFORMANCE_GUARDRAIL.md`). The prompts for tasks 2, 3 and 4 carry it. Task 1 was sent just before and runs without it. The standards file the guardrail names is not on the PC yet (Q83).
 
 0. **Mustafa: a Lore check-in before this batch.** Not checked in, as far as known here: Astra's Run 12 (18 December, 23:19) and her ground kit (19 December, 15:55: 114 assets, four levels, 141 actors added to the Gym).
-1. **Claude: import the Imperial soldier.** **Sent on 19 December at about 17:32;** no report here yet. Prompt written 19 December, 01:10 and updated 16:05 with the walk's answers: no other copy exists (Q75); 2048 textures, the conscript's capsule and hit heights, the detail level by eye (Q74); the shared animations, not the fitted runs.
-2. **Claude: shots, project-wide.** Prompt written 16:07: a trace channel for shots (Q47), and an unseen enemy's tracers and hit marks drawn again (Q59). It changes one project setting, so `Config/DefaultEngine.ini` belongs in the check-in after it.
-3. **Claude: import the TYPE-69.** Prompt written 01:11 and updated 16:06: the name (Q73), the Testlines numbers with the spread and the damage falling with distance (Q72), fire only while aiming, run B as its carry for now.
+1. **Claude: import the Imperial soldier.** **Done on 19 December, 18:40** (the project's change log; his write-up is `docs/Characters/Empire/IMPERIAL_SOLDIER.md`). He is in the project as `BP_ImperialSoldier` with a test copy in `Lvl_Design_01`; nine points wait for Mustafa (Q84). Prompt written 19 December, 01:10 and updated 16:05 with the walk's answers: no other copy exists (Q75); 2048 textures, the conscript's capsule and hit heights, the detail level by eye (Q74); the shared animations, not the fitted runs.
+2. **Claude: shots, project-wide.** **Moved behind task 3 by Mustafa on 19 December, 18:44.** Prompt written 16:07: a trace channel for shots (Q47), and an unseen enemy's tracers and hit marks drawn again (Q59). It changes one project setting, so `Config/DefaultEngine.ini` belongs in the check-in after it.
+3. **Claude: import the TYPE-69.** **Next, in a fresh chat on Opus 5.5:** first the starter prompt (reading only), then version 3 of this prompt (18:50), with the numbers of Mustafa's spray tool screenshots and the tool's table by distance to match. It no longer waits for task 2: the weapon traces on the rifle's channel. Prompt written 01:11 and updated 16:06: the name (Q73), the Testlines numbers with the spread and the damage falling with distance (Q72), fire only while aiming, run B as its carry for now.
 4. **Astra: install Run 14** (Q69). Prompt written 16:07. Its first stage compares the installed files with what she delivered and waits for Mustafa's go, so nothing is replaced while the Unreal Assistant has the editor busy. It also asks her what her component needs to switch between A and B during a run, which task 5 depends on.
 5. **Claude: the soldier's feel.** A turn speed while aiming; a smooth aim height; crouch; the run rule: A as normal, B for a second or two after rising from a crouch, after a vault, or under fire (Q68, Q79). Prompt not written: it waits for Astra's answer in task 4.
 6. **Claude: the Leaper and Hornet pass.** First the Leaper's re-import with root scale 1, after a check-in (Q49). Then slower steps and a little slower on rubble (Q46), the leap icon at the bottom left (Q44), the gunner's pose Part B (its go was written on 18 December; Q65), and the Hornet's camera limit, always on while driving (Q63). Prompt not written.
@@ -45,7 +45,7 @@ Status as of 19 December 2026, 17:44 (the 48-player guardrail added, and task 1 
 - **Answered in part:** Q72 the TYPE-69's spread while held, its hip fire, its active reload and its reload sound; Q70 fitted runs for every soldier, after the optimization pass.
 - **New from the walk's answers:** Q80 the ground kit after Astra's install; Q77 the Allies' soldier; Q79 crouch and what sets off run B; Q78 the shotgun and how a kit shows.
 - **Parked:** Q81 the Leaper's tier; Q82 progression.
-- **New on the evening of 19 December:** Q83 where the standards file is that the 48-player guardrail names, or which chat writes it.
+- **New on the evening of 19 December:** Q83 where the standards file is that the 48-player guardrail names, or which chat writes it; Q84 the Imperial soldier after his import (the detail level at the game camera first).
 - **Mustafa's own to-dos from the walk:** give Astra the Red Alert 3 clip for the landing; try the spray tool and pick the TYPE-69's starting numbers.
 
 ## Small fixes
