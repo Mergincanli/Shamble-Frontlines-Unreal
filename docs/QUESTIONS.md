@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 19 December 2026, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 19 December 2026, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -18,6 +18,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answered in part:** Q72 (the TYPE-69: its spread while held, firing from the hip, the active reload, its reload sound), Q70 (fitted runs for every soldier: after the optimization pass).
 - **New from the answers:** Q80 (the ground kit after Astra's install of 15:55), Q77 (the Allies' soldier), Q79 (crouch, and what sets off run B), Q78 (the shotgun, and how a kit shows).
 - **Parked:** Q81 (the Leaper's tier), Q82 (progression).
+- **New that evening:** Q83 (the standards file that the 48-player guardrail names is not on the PC yet).
 
 ### For the PC
 
@@ -79,6 +80,13 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Background:** on the walk the plan was a fresh ground museum gym, built by the Unreal Assistant on Fable (Q76). At 15:32 Mustafa told Astra to implement the kit in the project, and at 15:55 it was in (the project's change log): 114 assets in `Level-Kit/Props/GroundEdge`, four levels (`L_Ground_Day`, `L_Ground_Dusk`, `Lvl_GroundEdge_Landscape`, `Lvl_GroundEdge_Tools`) and a display added to the Gym, west of its floor, with 141 actors in 11 folders. She built both routes: ground meshes with the master material, and a Landscape material with nine painted layers, a runtime virtual texture and four spline tools. Outside her checks, by her own write-up: a shipping cook, replication, a navigation rebuild, wind and a GPU budget.
 - **To decide:** whether her display counts as the museum, so the Unreal Assistant's task shrinks to a check under the game's camera (a conscript and an Imperial soldier on each surface, the Empire's plum `#993486` against the ground, the cost); and whether Map 01's ground is a Landscape or ground meshes.
 - **The advisor's lean:** her display is the museum. The Unreal Assistant checks it and measures what the Landscape with its virtual texture costs, and Map 01's route follows from that number.
+- **Since then (19 December, 16:38, from the project's change log):** on Mustafa's prompt of 16:05 Astra did a second pass. It added a test level `L_GroundIntegration_Test` with a Landscape, a pair of runtime virtual textures, a rain setup, road and kerb splines, two PCG graphs and six Blueprints; it changed the kit's opaque master material and the crater's material; it moved 28 of the Gym's actors off proof content; and it archived the Day and Dusk levels outside the project. Her write-up, with a page on performance, is in the project's `docs/Astra/Placement_Guides/GroundEdge/Pass2`. It was not read here. The question stands, and her test level is now the likelier candidate for the museum.
+- **Answer:** open.
+
+**Q83. Where is the standards file that the 48-player guardrail names?** Asked 19 December 2026.
+- **Background:** at 17:36 Mustafa gave the guardrail that every building chat reads first (`PERFORMANCE_GUARDRAIL.md`). It sends the chat on to `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with the findings, the budgets for 48 players and the approved decisions. At 17:37 and again at 17:41 that file was not in the project's `docs` folder, not in `docs\Claude outputs` and not in Astra's `outputs\Docs`. Until it exists a chat has the four rules and no budget table, and cloud chats have no copy here.
+- **To decide:** whether the file exists somewhere else, or which chat writes it. The optimization pass on Map 01 (task 14) is the task that measures 48 soldiers, so its numbers belong in that file.
+- **The advisor's lean:** the Unreal Assistant on Fable writes a first version now from what is already measured and decided (the texture rule, the detail levels, the comic look's settings, the fitted run mesh of about 187 MB, the menu's routes), with every budget that is not measured yet marked as open. Task 14 then fills in the numbers. The copy for cloud chats goes in this repo the same day.
 - **Answer:** open.
 
 **Q77. The Allies' soldier: who is the peacekeeper, and what do the Allies play until he exists?** Asked 19 December 2026.

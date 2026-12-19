@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Saturday 19 December 2026, 16:11 (Amsterdam time).** By Claude, in the advisor's role, for Mustafa.
+**Written: Saturday 19 December 2026, 16:11 (Amsterdam time), with the 48-player guardrail and what happened until then added at 17:44.** By Claude, in the advisor's role, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
@@ -12,7 +12,8 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 - **A rule change:** every faction plays its own soldier. Rifle, SMG and shotgun are kits that every faction gets.
 - **The ground kit is in the live project** since 15:55 that day, installed by Astra: 114 assets, four levels of its own and a display in the Gym.
 - **Still not in Unreal:** the Imperial soldier and the TYPE-69. Their prompts are written and carry the walk's answers. Run 12 of the conscript's runs is installed; Run 14 is approved and waits for Astra's install.
-- **Four prompts are written for the first four tasks,** two more from 18 December wait, and tasks 5 to 16 get theirs one at a time.
+- **Four prompts are written for the first four tasks,** two more from 18 December wait, and tasks 5 to 16 get theirs one at a time. Task 1, the Imperial soldier's import, was sent at about 17:32.
+- **A guardrail for every building chat** (17:36): 48 networked players, the budgets, no quiet trade of an approved look, and the standards kept up to date. It is `PERFORMANCE_GUARDRAIL.md`, with one line to paste at the start of a fresh chat. The standards file it names does not exist yet (Q83).
 - **Open for Mustafa:** the Hornet's dip (Q34), how far the sounds carry (Q55) and the wall join (Q67) at the PC; the rest of the TYPE-69's numbers (Q72); and six new questions, of which the ground kit (Q80) and the Allies' soldier (Q77) come first.
 
 ## What the project is
@@ -70,7 +71,9 @@ A voice session from 13:48, typed from 15:26, wrapped up at 15:45. Every answer 
 7. **Measure before more fitted runs:** an optimization pass with 48 soldiers on Map 01, led by the Unreal Assistant on Fable 5.2.
 8. **The menu:** textures through a device profile, detail levels through a minimum per mesh, no C++.
 9. **That afternoon, at 15:55, Astra installed the ground kit** in the live project on Mustafa's prompt of 15:32: 114 assets in `Level-Kit/Props/GroundEdge`, the levels `L_Ground_Day`, `L_Ground_Dusk`, `Lvl_GroundEdge_Landscape` and `Lvl_GroundEdge_Tools`, and 141 actors in the Gym west of its floor. By her write-up nothing existing changed. Not in her checks: a shipping cook, replication, navigation, wind, a GPU budget.
-10. **One correction from the walk's own tool:** with the Testlines numbers the TYPE-69's spread does not open while the trigger is held; the recovery outruns what a shot adds.
+10. **At 16:38 Astra finished a second pass on the ground kit** (Mustafa's prompt of 16:05): a test level `L_GroundIntegration_Test` with a Landscape, paired runtime virtual textures, a rain setup, road and kerb splines, two PCG graphs and six Blueprints. Two of the kit's materials changed, 28 Gym actors moved off proof content, and the Day and Dusk levels were archived outside the project. From the project's change log; her write-up was not read here.
+11. **At 17:36 Mustafa set the 48-player guardrail** for every chat that designs, builds or imports something. The page is `PERFORMANCE_GUARDRAIL.md`.
+12. **One correction from the walk's own tool:** with the Testlines numbers the TYPE-69's spread does not open while the trigger is held; the recovery outruns what a shot adds.
 
 ## What came in during the night of 18 to 19 December
 
@@ -116,6 +119,7 @@ Read on the PC on 19 December between 00:56 and 01:15. `STATE.md` has the detail
 
 The full, dated list is in `DECISIONS.md`. New on 19 December, from the walk:
 
+- **The 48-player guardrail** (that evening, after the walk): every chat that designs, builds or imports something for the Unreal project reads `PERFORMANCE_GUARDRAIL.md` and the standards file it names first, and updates the standards when its work changes a measured cost.
 - **Every faction plays its own soldier,** with rifle, SMG and shotgun as kits for all. A kit never turns a player into another faction's unit.
 - **The Imperial soldier:** imported from Astra's folder, 2048 textures, the conscript's capsule and hit heights, the shared animations.
 - **The conscript's runs:** Run 14 goes in. A is the normal run, and B plays in bursts: rising from a crouch, after a vault, under fire. Crouch gets built.
@@ -159,14 +163,15 @@ The full questions are in `QUESTIONS.md`.
 - **Answered in part:** Q72 the TYPE-69's spread while the trigger is held, its hip fire, its active reload and its reload sound; Q70 fitted runs for every soldier, after the optimization pass.
 - **New from the walk's answers:** Q80 the ground kit after Astra's install; Q77 who the Allies play until the peacekeeper exists; Q79 crouch and what sets off run B; Q78 the shotgun and how a kit shows.
 - **Parked:** Q81 the Leaper's tier; Q82 progression.
+- **New that evening:** Q83 where the standards file is that the guardrail names, or which chat writes it.
 
 ## Prompts ready to send
 
-`HANDOVER.md` lists what each one asks for. The first four are tasks 1 to 4 of the walk's list, in that order.
+`HANDOVER.md` lists what each one asks for. The first four are tasks 1 to 4 of the walk's list, in that order. Tasks 2, 3 and 4 start with the guardrail line; a fresh building chat gets that line first (`HANDOVER.md` has it).
 
 | For | Prompt | Waits on |
 | --- | --- | --- |
-| Unreal Assistant | 1. The Imperial soldier: FBX export, import, material, a test pawn and every animation measured (19 Dec, 01:10, updated 16:05) | A Lore check-in first |
+| Unreal Assistant | 1. The Imperial soldier: FBX export, import, material, a test pawn and every animation measured (19 Dec, 01:10, updated 16:05) | **Sent at about 17:32;** its report |
 | Unreal Assistant | 2. Shots, project-wide: a trace channel for shots, and every shot shows (19 Dec, 16:07) | Task 1 done |
 | Unreal Assistant | 3. The TYPE-69: FBX export, the model and the hold, run B as its carry, firing with the Testlines numbers (19 Dec, 01:11, updated 16:06) | Task 2 done |
 | Astra | 4. Install Run 14 (19 Dec, 16:07). Its first stage only compares, then waits for Mustafa's go | The go when the editor is idle |
@@ -180,7 +185,7 @@ The full questions are in `QUESTIONS.md`.
 The full list, with every task of the walk, is in `OPEN.md`.
 
 0. A Lore check-in: Astra's Run 12 and her ground kit are not checked in, as far as known here.
-1. Import the Imperial soldier (prompt written).
+1. Import the Imperial soldier (prompt sent on 19 December, about 17:32).
 2. Shots, project-wide (prompt written).
 3. Import the TYPE-69 (prompt written).
 4. Astra installs Run 14 (prompt written).
@@ -191,6 +196,7 @@ The full list, with every task of the walk, is in `OPEN.md`.
 
 ## Risks and known problems
 
+- The 48-player guardrail points at a standards file that does not exist yet (Q83): a chat that reads it has the four rules and no budgets. The game has only been built and played with one player so far.
 - The soldier and the rifle look soft in Mustafa's Play view, and the cause is not known. The Unreal Assistant's captures are 1920 x 1080; his view is bigger.
 - Since 17 December an unseen enemy's tracer and hit marks are hidden, against the rule of 14 December. Decided on 19 December: back to the rule. The prompt is written (task 2); until it runs, the game still hides them.
 - The shared seat system decided on 17 December is not built, as far as the reports show; the Leaper's seats run on the Leaper's own functions.
