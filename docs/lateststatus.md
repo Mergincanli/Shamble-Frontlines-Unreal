@@ -1,6 +1,6 @@
 # Latest status
 
-**Written: Saturday 19 December 2026, 16:11 (Amsterdam time), with the 48-player guardrail and what happened until then added at 17:44, and the Imperial soldier's import and the TYPE-69's new prompt at 18:53.** By Claude, in the advisor's role, for Mustafa.
+**Written: Saturday 19 December 2026, 16:11 (Amsterdam time), with the 48-player guardrail and what happened until then added at 17:44, the Imperial soldier's import and the TYPE-69's new prompt at 18:53, and Astra's work on the 48-player cost at 19:25.** By Claude, in the advisor's role, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
@@ -14,7 +14,7 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 - **The Imperial soldier is in the project** since 18:40 on 19 December, as `BP_ImperialSoldier` with a test copy in `Lvl_Design_01`. Nine points wait for Mustafa (Q84); the first is the detail level at the game camera.
 - **Still not in Unreal:** the TYPE-69. It is next, in a fresh Unreal Assistant chat on Opus 5.5, with the numbers of Mustafa's spray tool and ahead of the shots task. Run 12 of the conscript's runs is installed; Run 14 is approved and waits for Astra's install.
 - **Four prompts are written for the first four tasks,** two more from 18 December wait, and tasks 5 to 16 get theirs one at a time. Task 1, the Imperial soldier's import, was sent at about 17:32.
-- **A guardrail for every building chat** (17:36): 48 networked players, the budgets, no quiet trade of an approved look, and the standards kept up to date. It is `PERFORMANCE_GUARDRAIL.md`, with one line to paste at the start of a fresh chat. The standards file it names does not exist yet (Q83).
+- **A guardrail for every building chat** (17:36): 48 networked players, the budgets, no quiet trade of an approved look, and the standards kept up to date. It is `PERFORMANCE_GUARDRAIL.md`, with one line to paste at the start of a fresh chat. The standards file it names is Astra's to write: Mustafa has her profiling 48 soldiers since 18:48, and the file did not exist yet at 19:23. A copy of the guardrail page is in the project's `docs` folder on the PC.
 - **Open for Mustafa:** the Hornet's dip (Q34), how far the sounds carry (Q55) and the wall join (Q67) at the PC; the rest of the TYPE-69's numbers (Q72); and six new questions, of which the ground kit (Q80) and the Allies' soldier (Q77) come first.
 
 ## What the project is
@@ -164,7 +164,7 @@ The full questions are in `QUESTIONS.md`.
 - **Answered in part:** Q72 the TYPE-69's spread while the trigger is held, its hip fire, its active reload and its reload sound; Q70 fitted runs for every soldier, after the optimization pass.
 - **New from the walk's answers:** Q80 the ground kit after Astra's install; Q77 who the Allies play until the peacekeeper exists; Q79 crouch and what sets off run B; Q78 the shotgun and how a kit shows.
 - **Parked:** Q81 the Leaper's tier; Q82 progression.
-- **New that evening:** Q83 where the standards file is that the guardrail names, or which chat writes it; Q84 the Imperial soldier after his import.
+- **New that evening:** Q84 the Imperial soldier after his import. Q83 is answered: Astra writes the standards file.
 
 ## Prompts ready to send
 
@@ -176,7 +176,7 @@ The full questions are in `QUESTIONS.md`.
 | Unreal Assistant | 2. Shots, project-wide: a trace channel for shots, and every shot shows (19 Dec, 16:07) | The TYPE-69 (Mustafa's order of 19 Dec, 18:44) |
 | Unreal Assistant | The starter for a fresh chat on Opus 5.5: reading only, then a short report (19 Dec, 18:48) | Nothing; it goes first |
 | Unreal Assistant | 3. The TYPE-69, version 3: FBX export, the model and the hold, run B as its carry, firing with the numbers of Mustafa's spray tool and its table by distance to match (19 Dec, 18:50) | The starter's report |
-| Astra | 4. Install Run 14 (19 Dec, 16:07). Its first stage only compares, then waits for Mustafa's go | The go when the editor is idle |
+| Astra | 4. Install Run 14 (19 Dec, 16:07). Its first stage only compares, then waits for Mustafa's go | **Sent 19 Dec, 18:58;** her comparison, then his go |
 | Unreal Assistant | A crisper soldier and rifle: find the cause, then show versions (18 Dec) | Mustafa attaches his two screenshots and the mock-up |
 | Unreal Assistant | The gunner's pose, Part B (18 Dec); it becomes part of task 6 | Task 6 |
 | Unreal Assistant | Reword the rules in the project's own docs (18 Dec) | Nothing |
@@ -198,7 +198,9 @@ The full list, with every task of the walk, is in `OPEN.md`.
 
 ## Risks and known problems
 
-- The 48-player guardrail points at a standards file that does not exist yet (Q83): a chat that reads it has the four rules and no budgets. The game has only been built and played with one player so far.
+- The 48-player guardrail points at a standards file that Astra is still writing (19 December, 19:23): until it exists, a chat that reads the guardrail has the four rules and no budgets. The game has only been built and played with one player so far.
+- Astra's optimization (Mustafa's go of 19 December, 19:15) and the TYPE-69's import would both change the soldier's Blueprint and the rifle. Run them one after the other, or one chat overwrites the other's save.
+- By Astra's numbers in Mustafa's prompt of 18:48, 48 standing soldiers already cost 14.77 ms of game thread in the editor, mostly from parts meant for one local player running on every soldier and from the conscript's fitted run mesh. Not checked here.
 - The soldier and the rifle look soft in Mustafa's Play view, and the cause is not known. The Unreal Assistant's captures are 1920 x 1080; his view is bigger.
 - Since 17 December an unseen enemy's tracer and hit marks are hidden, against the rule of 14 December. Decided on 19 December: back to the rule. The prompt is written (task 2); until it runs, the game still hides them.
 - The shared seat system decided on 17 December is not built, as far as the reports show; the Leaper's seats run on the Leaper's own functions.

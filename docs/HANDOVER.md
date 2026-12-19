@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December, the night to 19 December and 19 December, 16:11, 17:44 and 18:53 (after the walk of that day) by a project thread in the advisor's role (the lines dated those days).
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December, the night to 19 December and 19 December, 16:11, 17:44, 18:53 and 19:25 (after the walk of that day) by a project thread in the advisor's role (the lines dated those days).
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
@@ -59,7 +59,11 @@ The guardrail line, since 19 December, for every chat that designs, builds or im
 
 - `Before you design, build or import anything for Shamble Frontlines, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/docs/PERFORMANCE_GUARDRAIL.md in full and work by it. It names the standards file to read next. Tell me first if you can't open either.`
 
-It points at `PERFORMANCE_GUARDRAIL.md` here: four rules for a game of 48 networked players, and the standards file a chat reads before it builds (`docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with a copy here for cloud chats). On 19 December, 17:41, that standards file was not on the PC yet (Q83).
+For a chat that runs on the PC, the same line with the local copy, which needs no internet:
+
+- `Before you design, build or import anything for Shamble Frontlines, read D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal\docs\PERFORMANCE_GUARDRAIL.md in full and work by it. It names the standards file to read next. Tell me first if you can't open either.`
+
+Both point at `PERFORMANCE_GUARDRAIL.md`: four rules for a game of 48 networked players, and the standards file a chat reads before it builds (`docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with a copy here for cloud chats). The page here is the master; its copy in the project's `docs` folder is refreshed by hand when the page changes (first put there on 19 December). **The standards file is Astra's to write:** Mustafa's prompt to her of 19 December, 18:48 asks for it at the end of her profiling of 48 soldiers, with six sections (baseline, findings, budgets, rules, approved decisions, how to re-verify). At 19:23 her profiling was running (`D:\ChetGTP\outputs\Performance\UE59_48`) and the file did not exist yet. When it exists, read it whole and copy it to `docs/` here (Q83).
 
 ## Standing rules
 
@@ -178,6 +182,8 @@ For the Unreal Assistant:
 - Astra, written 19 December, 16:07: install Run 14. Stage 1 compares the installed files with what she delivered for Run 12 and names what Run 14 replaces, then waits for Mustafa's go; stage 2 installs and checks. It also asks what her component needs so the game can switch between A and B during a run and place a weapon other than the AMK-9. Task 4.
 - Astra: the damage set, stage 2 (14 December, about 15:30).
 - Unreal Assistant: the bookkeeping prompt that saves its older prompts word for word (15 December), if sent.
+
+Back on 19 December, 19:23, read on the PC from the prompts the project saved: Mustafa has Astra on the 48-player cost. At 18:48 he asked her for a profiling pass in a disposable copy of the project (her ground-kit check had shown a game thread of 14.77 ms median and 17.68 ms at the 95th percentile with 48 standing soldiers in the editor), a phased plan, a go/no-go list and the standards file, with nothing changed in the live project. At 19:15 he gave her the guardrail and wrote: "Go ahead and investigate the 48-player game-thread bottleneck, optimize it for a stable 60 FPS without compromising any of the approved visuals." That overlaps the walk's task 14, and her fixes would touch the soldier's Blueprint and the rifle, which the TYPE-69 task also touches: run the two one after the other. At 18:58 he also sent her the Run 14 install (task 4), without the guardrail line.
 
 Back on 19 December, 16:38, read on the PC at 17:37 from the project's change log: Astra's second pass on the ground kit, on Mustafa's prompts of 16:01 and 16:05. It added `L_GroundIntegration_Test` with a Landscape, paired virtual textures, rain collection, road and kerb splines, two PCG graphs and six Blueprints, moved 28 Gym actors off the proof content, and archived the levels `L_Ground_Day` and `L_Ground_Dusk` outside the project. Her write-up, with a performance page: the project's `docs/Astra/Placement_Guides/GroundEdge/Pass2`. Not read whole here.
 

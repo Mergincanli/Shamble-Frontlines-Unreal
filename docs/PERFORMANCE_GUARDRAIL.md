@@ -2,6 +2,8 @@
 
 For every chat that designs, builds or imports something for `ShambleFrontlinesUnreal`: Astra, the Unreal Assistant (Claude) and Gemini. From Mustafa, 19 December 2026, 17:36 (Amsterdam time). He sends a chat one line that points here, the way he loads a skill; the line is in `HANDOVER.md` under "The tools and their chats".
 
+Where this page lives: in the GitHub repo `Mergincanli/Shamble-Frontlines-Unreal` as `docs/PERFORMANCE_GUARDRAIL.md`, and as a copy in the Unreal project's own `docs` folder on Mustafa's PC, next to the standards file. The repo's page is the master, and "this repo" below means the GitHub repo.
+
 Why this page exists: the game is three teams of 16 on one map, and so far it has been built and played with one player. A cost that looks small on one soldier is paid 48 times, and logic written for the one local player breaks on the 47 others.
 
 ## Read the standards first
@@ -13,7 +15,7 @@ Before you design, build or import anything, read the project's performance and 
 
 It records three things: the verified findings, the budgets for 48 players, and the approved UE 5.9 architecture decisions. Work within all three.
 
-> **19 December 2026, 17:41:** the file was not at that path on the PC yet, so this repo has no copy either. If you can't open it, tell Mustafa before you build, and work by the four rules below. Leave its budgets unguessed: a made-up number would be taken for a measured one.
+> **19 December 2026, 19:25:** the standards file is being written. Astra's performance chat creates it at the end of its profiling of 48 soldiers (Mustafa's prompt to her of 18:48 that day), and it was not at that path yet. Until it is there, say so in one line and work by the four rules below. Leave its budgets unguessed: a made-up number would be taken for a measured one. Its copy comes to this repo once it exists.
 
 ## The four rules
 

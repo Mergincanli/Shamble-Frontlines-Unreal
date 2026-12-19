@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 19 December 2026, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 19 December 2026, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -18,7 +18,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answered in part:** Q72 (the TYPE-69: its spread while held, firing from the hip, the active reload, its reload sound), Q70 (fitted runs for every soldier: after the optimization pass).
 - **New from the answers:** Q80 (the ground kit after Astra's install of 15:55), Q77 (the Allies' soldier), Q79 (crouch, and what sets off run B), Q78 (the shotgun, and how a kit shows).
 - **Parked:** Q81 (the Leaper's tier), Q82 (progression).
-- **New that evening:** Q83 (the standards file that the 48-player guardrail names is not on the PC yet), Q84 (the Imperial soldier after his import: nine points).
+- **New that evening:** Q84 (the Imperial soldier after his import: nine points). Q83 (the standards file) is answered: Astra writes it.
 
 ### For the PC
 
@@ -84,12 +84,6 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Since then (19 December, 16:38, from the project's change log):** on Mustafa's prompt of 16:05 Astra did a second pass. It added a test level `L_GroundIntegration_Test` with a Landscape, a pair of runtime virtual textures, a rain setup, road and kerb splines, two PCG graphs and six Blueprints; it changed the kit's opaque master material and the crater's material; it moved 28 of the Gym's actors off proof content; and it archived the Day and Dusk levels outside the project. Her write-up, with a page on performance, is in the project's `docs/Astra/Placement_Guides/GroundEdge/Pass2`. It was not read here. The question stands, and her test level is now the likelier candidate for the museum.
 - **Answer:** open.
 
-**Q83. Where is the standards file that the 48-player guardrail names?** Asked 19 December 2026.
-- **Background:** at 17:36 Mustafa gave the guardrail that every building chat reads first (`PERFORMANCE_GUARDRAIL.md`). It sends the chat on to `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with the findings, the budgets for 48 players and the approved decisions. At 17:37 and again at 17:41 that file was not in the project's `docs` folder, not in `docs\Claude outputs` and not in Astra's `outputs\Docs`. Until it exists a chat has the four rules and no budget table, and cloud chats have no copy here.
-- **To decide:** whether the file exists somewhere else, or which chat writes it. The optimization pass on Map 01 (task 14) is the task that measures 48 soldiers, so its numbers belong in that file.
-- **The advisor's lean:** the Unreal Assistant on Fable writes a first version now from what is already measured and decided (the texture rule, the detail levels, the comic look's settings, the fitted run mesh of about 187 MB, the menu's routes), with every budget that is not measured yet marked as open. Task 14 then fills in the numbers. The copy for cloud chats goes in this repo the same day.
-- **Answer:** open.
-
 **Q84. The Imperial soldier after his import: which detail level, and what goes to Astra?** Asked 19 December 2026.
 - **Background:** the Unreal Assistant imported him at 18:40 (the project's `docs/Characters/Empire/IMPERIAL_SOLDIER.md`, section 12, "Yours to decide"). Its nine points:
   1. The level the game camera draws: LOD2 now. LOD1 costs the same on the game thread, has 2.3 times the triangles (8,988) and keeps his left hand on the rifle. It takes one change: LOD2's switch from 0.2779 to 0.20.
@@ -134,6 +128,12 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 ## Answered
 
 Newest on top.
+
+**Q83. Where is the standards file that the 48-player guardrail names?** Asked 19 December 2026. Answered 19 December 2026, from what the PC shows.
+- **Background:** at 17:36 Mustafa gave the guardrail that every building chat reads first (`PERFORMANCE_GUARDRAIL.md`). It sends the chat on to `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with the findings, the budgets for 48 players and the approved decisions. At 17:37 and again at 17:41 that file was not in the project's `docs` folder, not in `docs\Claude outputs` and not in Astra's `outputs\Docs`. Until it exists a chat has the four rules and no budget table, and cloud chats have no copy here.
+- **To decide:** whether the file exists somewhere else, or which chat writes it. The optimization pass on Map 01 (task 14) is the task that measures 48 soldiers, so its numbers belong in that file.
+- **The advisor's lean:** the Unreal Assistant on Fable writes a first version now from what is already measured and decided (the texture rule, the detail levels, the comic look's settings, the fitted run mesh of about 187 MB, the menu's routes), with every budget that is not measured yet marked as open. Task 14 then fills in the numbers. The copy for cloud chats goes in this repo the same day.
+- **Answer:** Astra writes it. Mustafa's prompt to her of 18:48 (the project's `docs/prompts/2026-12-19_astra_ue59-48p-performance-plan.md`) asks for `docs/PERFORMANCE_AND_UE59_STANDARDS.md` at the end of her profiling of 48 soldiers, with six sections: the verified baseline, the findings, the budgets, the rules for future chats, the approved decisions, and how to re-verify. At 19:23 her profiling was running and the file did not exist yet, so the fresh Unreal Assistant chat reported it missing on the PC and on GitHub. At 19:22 Mustafa asked for both pages in both places. The guardrail page went into the project's `docs` folder that evening; the standards file is copied here as soon as Astra has written it.
 
 The answers below are from the walk of Saturday 19 December 2026: a voice session from 13:48, typed from 15:26 and wrapped up at 15:45, in the order discussed. The advisor chat did not hear it: they come from the write-up that Mustafa brought back (`Walk_answers_2026-12-19.md`). Every number is a starting point that he tunes. Each decision also has a line in `DECISIONS.md`.
 
