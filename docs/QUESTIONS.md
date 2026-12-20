@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 20 December 2026, 02:05 (Q87 answered by Mustafa's prompts to Astra that night; Q85 and Q72 brought up to date; Q88 and Q89 added from the TYPE-69's report). Before that 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 20 December 2026, 14:23 (Q85 answered in part and moved: Mustafa sent the performance prompt at about 11:53, which approves its first three items by name; Q86 with Stage 1's numbers and its two new points, the power mode and the fight size). Before that 20 December 2026, 02:05 (Q87 answered by Mustafa's prompts to Astra that night; Q85 and Q72 brought up to date; Q88 and Q89 added from the TYPE-69's report). Before that 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,11 +15,11 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 **What is open after the walk of 19 December 2026:**
 - **For the PC, by eye and ear:** Q34 (the Hornet's dip, in the reach view), Q55 (how far the sounds carry, once the sound gym exists), Q67 (the wall join).
-- **Answered in part:** Q72 (the TYPE-69 fires with the spray tool's numbers since 19 December; open: whether its spread builds while held, firing from the hip, the active reload, its sound), Q70 (fitted runs for every soldier: after the optimization pass).
+- **Answered in part:** Q72 (the TYPE-69 fires with the spray tool's numbers since 19 December; open: whether its spread builds while held, firing from the hip, the active reload, its sound), Q70 (fitted runs for every soldier: after the optimization pass), Q85 (Astra's list for 48 players: the first three items have his go in isolation since 20 December; the rest are open).
 - **New from the answers:** Q80 (the ground kit after Astra's install of 15:55), Q77 (the Allies' soldier), Q79 (crouch, and what sets off run B), Q78 (the shotgun, and how a kit shows).
 - **Parked:** Q81 (the Leaper's tier), Q82 (progression).
 - **New that evening:** Q84 (the Imperial soldier after his import: nine points). Q83 (the standards file) is answered: Astra writes it.
-- **From Astra's performance investigation:** Q85 (her list of decisions for Mustafa; the ownership item is installed), Q86 (what the budgets count against: the machine, the resolution, the fight). Q87 is answered: the ownership fix went into the live project on 19 December, 21:32.
+- **From Astra's performance investigation:** Q86 (what the budgets count against: the machine, the resolution, the fight; since her Stage 1 also the power mode for the next runs). Q85, her list of decisions, is answered in part (above). Q87 is answered: the ownership fix went into the live project on 19 December, 21:32.
 - **New on 20 December, from the TYPE-69's report:** Q88 (one parent for all weapons), Q89 (the TYPE-69 at the game camera).
 
 ### For the PC
@@ -51,6 +51,23 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answer:** open. Mustafa looks at it at the PC.
 
 ### Answered in part
+
+**Q85. Astra's list of decisions for 48 players: which of them get a go?** Asked 19 December 2026.
+- **Background:** her investigation ends with a list of what she may not do without Mustafa. Her report in chat has nine items and the standards file folds them into seven ("Owner decisions requested separately"), with different numbers, so they are named here by content:
+  1. Blueprint only, no visible change: the local player's parts run once (ownership, ticks, the see-through lookup).
+  2. Blueprint only, no visible change: the animation data taken off the game thread, and movement looked into.
+  3. The packaged build's shutdown failure (exit code 777003), found and fixed in isolation.
+  4. Candidate copies only: detail levels for the conscript's run mesh, compressed clips, a lower animation rate for far soldiers, and what a hidden soldier still does. Each of these can show.
+  5. A renderer trial per mesh: ray tracing, virtual shadow maps, wind on foliage.
+  6. A small C++ module with game and server targets. The project is Blueprint only so far.
+  7. Plugins and subsystems, one by one: the Animation Budget Allocator, a Significance Manager policy, Iris.
+  8. Project-wide settings: `DefaultEngine.ini`, the renderer and replication.
+  9. The budgets, and a packaged network test with 48 connections, at 30 against 60 server ticks a second (Q86).
+- **Mustafa's draft of 20:03** approves 1 to 3 in an isolated copy, with the approved visuals kept and a stop before the live project. The advisor's prompt of that evening is built on it. Item 1 was built that same evening as Candidate C.
+- **19 December, 21:32:** item 1 is installed in the live project, on Mustafa's prompts to Astra's street-set chat (Q87). Items 2 to 9 are open. Whether the advisor's prompt for her next pass was sent is not known here; its stage 2 assumed the candidate was still separate, and a correction is written (`HANDOVER.md`, "Prompts given").
+- **The advisor's lean:** 1 to 3 now, as he has it. Then 4 before 5: the run mesh has one detail level, so every soldier sends 41,688 triangles at every distance, and a side-by-side from the game camera costs nothing to look at. 6 to 8 wait until a network test is the next step: the decision of 19 December has C++ wait until networking or performance needs it, and her proxy test ran without it.
+- **20 December, about 11:53:** Mustafa sent the advisor's prompt to her investigation chat, so 1 to 3 have his go by name, each in an isolated copy (`DECISIONS.md`). 4 to 8 are not approved, and she does not prepare them on the side; 9 stays a proposal. Her Stage 1 was back at 13:11 (`STATE.md` under "Tools"): the shutdown failure is the engine's own, with a launch flag that exits cleanly for measuring. Stages 2 and 3 are to come. The correction of 02:04 did not go with the prompt, and her report still plans Stage 2 on the historical Candidate C; the Stage 2 prompt (`HANDOVER.md`, "Prompts given") points it at the installed fix.
+- **Answer:** in part, 20 December 2026: a go for 1 to 3, each in an isolated copy, with no visible change and a stop before the live project (Mustafa's prompt to Astra, sent at about 11:53). Open: 4 to 9.
 
 **Q72. The TYPE-69's numbers?** Asked 19 December 2026.
 - **Background:** the prompt builds placeholders: 30 rounds, a shot every 0.10 s (0.08 s as the other value: sounds exist for both, 600 and 750 rounds a minute), 10 damage, the rifle's range, no spread, fire only while aiming, firing ends a reload early, a reload of about 2.0 s with the active reload. With these the SMG does about 100 damage a second at any distance, against about 20 for the rifle (50 every 2.5 s), because nothing limits its reach yet.
@@ -121,30 +138,15 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 ### New on the evening of 19 December, from Astra's performance investigation
 
-**Q85. Astra's list of decisions for 48 players: which of them get a go?** Asked 19 December 2026.
-- **Background:** her investigation ends with a list of what she may not do without Mustafa. Her report in chat has nine items and the standards file folds them into seven ("Owner decisions requested separately"), with different numbers, so they are named here by content:
-  1. Blueprint only, no visible change: the local player's parts run once (ownership, ticks, the see-through lookup).
-  2. Blueprint only, no visible change: the animation data taken off the game thread, and movement looked into.
-  3. The packaged build's shutdown failure (exit code 777003), found and fixed in isolation.
-  4. Candidate copies only: detail levels for the conscript's run mesh, compressed clips, a lower animation rate for far soldiers, and what a hidden soldier still does. Each of these can show.
-  5. A renderer trial per mesh: ray tracing, virtual shadow maps, wind on foliage.
-  6. A small C++ module with game and server targets. The project is Blueprint only so far.
-  7. Plugins and subsystems, one by one: the Animation Budget Allocator, a Significance Manager policy, Iris.
-  8. Project-wide settings: `DefaultEngine.ini`, the renderer and replication.
-  9. The budgets, and a packaged network test with 48 connections, at 30 against 60 server ticks a second (Q86).
-- **Mustafa's draft of 20:03** approves 1 to 3 in an isolated copy, with the approved visuals kept and a stop before the live project. The advisor's prompt of that evening is built on it. Item 1 was built that same evening as Candidate C.
-- **19 December, 21:32:** item 1 is installed in the live project, on Mustafa's prompts to Astra's street-set chat (Q87). Items 2 to 9 are open. Whether the advisor's prompt for her next pass was sent is not known here; its stage 2 assumed the candidate was still separate, and a correction is written (`HANDOVER.md`, "Prompts given").
-- **The advisor's lean:** 1 to 3 now, as he has it. Then 4 before 5: the run mesh has one detail level, so every soldier sends 41,688 triangles at every distance, and a side-by-side from the game camera costs nothing to look at. 6 to 8 wait until a network test is the next step: the decision of 19 December has C++ wait until networking or performance needs it, and her proxy test ran without it.
-- **Answer:** open.
-
 **Q86. What do the 48-player budgets count against: which machine, which resolution, which fight?** Asked 19 December 2026.
 - **Background:** Astra proposes limits (game thread and render thread 9 ms, RHI 8 ms and GPU 11 ms at the 95th percentile; a frame of 16.67 ms at the 99th with none over 20 ms; a dedicated server at 12 ms) and says herself that Mustafa has not signed them. Three things under them are open:
   - **The machine.** Every number comes from his own laptop, a high-end one. A budget that only just holds there fails on most players' machines. She asks him for a "floor machine".
   - **The resolution.** Measured at 1920 × 1080 on Epic. Mustafa plays at 2560 × 1440, which is 1.78 times the pixels.
   - **The fight.** Her test puts all 48 soldiers inside one screen. The game camera shows roughly 18 by 20 m of ground (the advisor's estimate from the camera's numbers), and a match spreads 48 soldiers over a map. So that scene is the worst case, and nobody chose it. What a soldier off screen costs was not measured.
-- **To decide:** the weakest machine that has to hold 60 FPS, and at which quality level; whether 1440p on his own machine is a target of its own; and how many soldiers on one screen have to hold 60 FPS.
+- **To decide:** the weakest machine that has to hold 60 FPS, and at which quality level; whether 1440p on his own machine is a target of its own; how many soldiers on one screen have to hold 60 FPS; and, since Stage 1, the power mode for her next matched runs.
 - **Also asked by her second chat:** a second machine for network tests, so that server and client stop sharing one laptop.
-- **The advisor's lean:** a mid-range machine as the floor at the Medium quality level, with his laptop at Epic as the reference. Pick the size of the fight after her next report shows what a soldier on screen and a soldier off screen each cost; the prompt measures with 12 on screen as a placeholder and says so.
+- **20 December, from her Stage 1** (13:11; the historical original, packaged, three runs of 180 measured seconds per scene, game thread median / 95th percentile): 48 running in the carry 9.63 / 13.94 ms, and 12 on screen with 36 outside 7.66 / 11.12 ms, against her proposed 9 ms at the 95th. An extra soldier on screen costs about 0.15 ms of game thread and one outside about 0.11 ms (single runs). At 2560 × 1440 the game thread rose by about 1 ms, and the GPU's 95th percentile was 18.1 ms, over a whole frame at 60 FPS. The laptop ran on mains in Balanced, the GPU at 84 to 88 °C, with thermal slowdown reported. Her report leaves two things to Mustafa: the power mode for the next matched runs, and the size of the fight that has to hold 60 FPS (twelve on screen is still the placeholder).
+- **The advisor's lean:** a mid-range machine as the floor at the Medium quality level, with his laptop at Epic as the reference. Pick the size of the fight after her next report shows what a soldier on screen and a soldier off screen each cost; the prompt measures with 12 on screen as a placeholder and says so. Stage 1 has those costs now, from single runs: keep 12 until Stage 2 repeats them. For the power mode: keep Stage 1's setting (mains, Balanced) through Stage 2, so the two stages compare; her pairs are interleaved, so both sides of a pair run in the same heat.
 - **Answer:** open.
 
 **Q81. Is the Leaper a tier-two vehicle, swapped with the Babushka?** Asked 19 December 2026.
