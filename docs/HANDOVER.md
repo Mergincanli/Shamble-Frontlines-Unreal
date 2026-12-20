@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December, the night to 19 December and 19 December, 16:11, 17:44, 18:53, 19:25 (after the walk of that day) and 20:20, and 20 December, 02:05, 14:23, 15:38 and 19:20, by a project thread in the advisor's role (the lines dated those days).
+Written Monday 14 December 2026, 00:50 (Amsterdam time), by the advisor chat that ran from 13 December, for the chat that takes over. Updated 18 December 2026, 00:11, and on the evening of 18 December, the night to 19 December and 19 December, 16:11, 17:44, 18:53, 19:25 (after the walk of that day) and 20:20, and 20 December, 02:05, 14:23, 15:38 and 19:18, by a project thread in the advisor's role (the lines dated those days).
 
 You are taking over as Mustafa's right hand on the Unreal Engine 5.9 version of Shamble Frontlines. This file tells you how the work runs. The state of the project is in the other files of this folder.
 
