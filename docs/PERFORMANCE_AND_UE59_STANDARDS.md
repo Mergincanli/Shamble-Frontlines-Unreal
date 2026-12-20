@@ -1,8 +1,8 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, read from the PC on 20 December 2026 at 00:46 (Amsterdam time) and copied here at 01:51. On the PC it was last changed on 20 December at 00:46. Astra wrote it on 19 December at 19:37, at the end of her profiling of 48 soldiers; her chats and the Unreal Assistant add rows to it as they build (the ownership fix as installed at 21:32, the TYPE-69, Run 16, the railway kit and the district). The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, read from the PC on 20 December 2026 at 14:06 (Amsterdam time) and copied here at 14:23. On the PC it was last changed on 20 December at 13:11. Astra wrote it on 19 December at 19:37, at the end of her profiling of 48 soldiers; her chats and the Unreal Assistant add rows to it as they build (the ownership fix as installed at 21:32, the TYPE-69, Run 16, the railway kit and the district, and on 20 December the district at dusk in Klinker and Stage 1 of her performance pass, with Mustafa's approvals by name and a method for measuring changes near 1 ms). The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
-> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and 47 copies on the same machine, in runs of a few seconds each; none of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven. What Mustafa still has to decide is in [`QUESTIONS.md`](QUESTIONS.md) (Q85 and Q86), and the advisor's check of the findings is in [`STATE.md`](STATE.md) under "Tools".
+> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and 47 copies on the same machine: the runs of 19 December lasted a few seconds each, and Stage 1 of 20 December measured three runs of 180 seconds per scene. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven. What Mustafa still has to decide is in [`QUESTIONS.md`](QUESTIONS.md) (Q85 and Q86), and the advisor's check of the findings is in [`STATE.md`](STATE.md) under "Tools".
 >
-> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out; they are in the PC's file. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Some of those project docs have a copy under [`unreal-project/`](unreal-project/), most of them older; the TYPE-69's write-up is [`unreal-project/WEAPON_TYPE69.md`](unreal-project/WEAPON_TYPE69.md).
+> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out; they are in the PC's file. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Some of those project docs have a copy under [`unreal-project/`](unreal-project/), most of them older; the TYPE-69's write-up is [`unreal-project/WEAPON_TYPE69.md`](unreal-project/WEAPON_TYPE69.md). The brief that its permission list names (`prompts/2026-12-20_astra_48p_measurement.md`) is the advisor's prompt of 19 December, 20:20, as Mustafa sent it on 20 December at about 11:53; [`HANDOVER.md`](HANDOVER.md) describes it under "Prompts given". Her guides for that pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
 
 # Shamble Frontlines · UE 5.9 performance and engineering standards
 
@@ -54,6 +54,28 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 
 ## Root-Cause Findings Log
 
+### 20 December 2026 · Astra · Stage 1 original against original
+
+**3 dense and 3 spread repeats.** Historical Run 12 AMK-9, packaged Development Win64, fixed input, `-mimalloc`, 60 real seconds warm-up and 180 measured. Local authorities. The TYPE-69 merge and Run 16 were already on disk and were kept separate. The laptop was on mains with Balanced power and varying clocks. NVIDIA reported software thermal slowdown during the single 1440p control. A roughly 1 ms win remains unresolved. [Results with clock and temperature samples](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Report.md) · [Inspect the runs](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Review.html) · [Version and ownership guide](file:///D:/ChetGTP/outputs/Docs/Optimization/README.md)
+
+Milliseconds, median / p95 / p99. The central value of each percentile across original runs is followed by its full max−min range. These are measurements against the proposed budget.
+
+| Scene | Game thread | GT repeat range | Whole frame | Frame repeat range |
+|---|---|---|---|---|
+| 48 in fitted carry | 9.632 / 13.942 / 16.500 | 0.941 / 3.053 / 5.795 | 9.724 / 14.979 / 41.583 | 1.227 / 5.833 / 52.780 |
+| 12 visible and 36 outside | 7.659 / 11.121 / 13.132 | 2.145 / 3.061 / 4.985 | 7.695 / 11.490 / 18.437 | 2.151 / 3.162 / 5.076 |
+
+| Status | New evidence | Limit |
+|---|---|---|
+| Verified trigger and workaround · shutdown | UE 5.9.0 CL 61469031 returned 777003 after CSV shutdown. [Game](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Fault/G14_stack.txt) and [stock Blank](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Fault/S07_stack.txt) hit an access violation in the same CSV worker TLS cleanup. [Binned2](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Fault/G25_stack.txt) also reproduced. | [Both clean launch paths](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Fault/README.md) are process only. Keep one allocator. No production or engine change. |
+| Observed · A/A | The new 1080p rows supersede use of the short historical captures as a noise estimate. A 1440p diagnostic is separate. Prior proxy tails and 34 → 3 slow frames are observations. | No candidate comparison or network sign-off in this stage. |
+| Estimate · visibility | Fixed-step GT differences per extra authority soldier were +0.1487 ms on screen and +0.1065 ms outside. Compare twelve with one, then the spread with twelve. | Single auxiliary controls, shared workload. No owner, proxy or server attribution. |
+| Open · cutaway | Earlier [Gym transitions](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/swap.json) recorded 418 slot writes, 9.47 / 13.04 ms. The existing SeeThrough registration does not restrict SetSwap by house. | First and later walks and teleports still need matched end-state checks. No change or new gain claimed. |
+
+### 20 December 2026 · Astra · Klinker dusk
+
+The [fourth district example](Astra/Placement_Guides/GruenderDistrict/Report.md#klinker-at-dusk) keeps the 646 kit actors, 322 kit stencil-4 participants, 21 point lights, four directional lights and post process from Quarter dusk. Only 264 Element 0 assignments differ. Live Play found zero enabled actor or mesh ticks on the kit and dressing. No new passes, runtime systems or change to existing maps. No frame-time comparison or 48-client certification. The earlier baseline and budget remain unchanged.
+
 ### 20 December 2026 · Astra · Combined district examples
 
 The [three new district levels](Astra/Placement_Guides/GruenderDistrict/index.html) each use 646 static kit actors with 202,444 LOD0 triangles, 729 sections and 1,443 convex hulls before culling and batching. Of those actors, 322 use stencil 4 and 324 road and paving surfaces have CustomDepth off. Planting and grates add 43,213 LOD0 triangles, 25 stencil-3 actors and two stencil-4 actors. Four separate contact wire splines and a ground surround sit outside those counts. The dusk example adds 21 movable shadow-casting point lights. Profile that setup before using it at match density.
@@ -85,7 +107,7 @@ The visual correction ended before weight transfer. Extend the support, hold it 
 | Saved-project Play · 48 local characters | 650 → 225 enabled ticks. Seven presentation groups went from 48 to 1 each. Idle handling clocks went from 96 to 0. All 48 movement → carry → mesh chains remained active. | A single valid local human controller owns the view. The AMK-9 checks active actions for seat cancellation. The TYPE-69 retains its own aim input. |
 | [First pair](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Performance/Saved01/summary.json) · original first | GT median 21.91 → 15.62 ms, p95 31.33 → 26.36 ms. Frame p99 35.59 → 31.12 ms. Over 20 ms 282 → 65 of 430. GPU p95 9.35 → 9.71 ms. | Variable-step editor Play at 1920 × 1080 Epic, 100%, DX12 SM6. Local player with 47 moving AI. Includes editor and Python input. |
 | [Reverse pair](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Performance/Saved02/summary.json) · installed first | GT median 24.09 → 15.87 ms, p95 32.94 → 21.37 ms. Frame p99 40.00 → 23.54 ms. Over 20 ms 385 → 40 of 430. GPU p95 9.74 → 10.21 ms. | Both pairs improved median GT and missed the GT and frame budgets. Movement phase and machine load vary. Separate 48-connection certification remains open. |
-| [Gameplay verification](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/comparison.json) | 166 checks passed. The two HUD pairs on switching to the TYPE-69 became one. Both weapons retained shot and reload behavior. All 217 poses, 1,736 socket positions and 29 camera samples matched at recorded precision. | Fixed-step tests on exact saved copies. No audio output or physical input. The prior 47-proxy regression below remains relevant. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md) |
+| [Gameplay verification](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/comparison.json) | 166 checks passed. The two HUD pairs on switching to the TYPE-69 became one. Both weapons retained shot and reload behavior. All 217 poses, 1,736 socket positions and 29 camera samples matched at recorded precision. | Fixed-step tests on exact saved copies. No audio output or physical input. The short proxy runs below do not establish a regression. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md) |
 
 ### 19 December 2026 · Unreal Assistant · The TYPE-69, a new weapon class
 
@@ -106,7 +128,7 @@ The visual correction ended before weight transfer. Extend the support, hold it 
 | Diagnostic · one connection | Median client GT 11.24 → 9.71 ms. Client GT p95 14.31 → 16.49 ms. Frame p99 16.21 → 20.20 ms. Frames over 20 ms 0 → 17 of 1,800. | Server and client shared one laptop. The original fails ownership checks. The moving fixture injects input and is excluded from delivery to live Content. |
 | Diagnostic · local authority | 603 → 225 ticks. GT median 11.30 → 10.60 ms, p95 15.52 → 13.47 ms. Frame p99 22.23 → 17.59 ms. Over 20 ms on 34 → 3 of 1,800 frames. | Three alternating runs per build. TickActors median fell 0.37–1.10 ms in each pair. The 9 ms GT and 16.67 ms frame thresholds still fail. |
 | Verified in recorded poses | 106 pawn pairs matched at recorded precision including the measured sockets. Shot target, muzzle, tracer impact and six reload events matched. 57 Gym checks passed with cutaway restoration and Hornet dismount. | Same camera and fixed world step. Mean absolute RGB delta 0.1635/255 versus 0.1633/255 in a control repeat. No rendering, animation or art option changed. Audio disabled. |
-| Rejected or open | Early build B lost the local view during network join. Use a valid local PlayerController and local pawn instead of depending on PlayerState at possession. Validate rendered camera, local widget ownership and line as well as actor counts. | Stock packaged shutdown code 777003 reproduced. Both sides used `-mimalloc` for diagnostic processes only. No project allocator switch. 48-client acceptance and the original shutdown cause remain open. |
+| Rejected or open | Early build B lost the local view during network join. Use a valid local PlayerController and local pawn instead of depending on PlayerState at possession. Validate rendered camera, local widget ownership and line as well as actor counts. | Stock packaged shutdown code 777003 reproduced. Both sides used `-mimalloc` for diagnostic processes only. No project allocator switch. 48-client acceptance remains open. See the 20 December shutdown investigation above. |
 
 Values are medians of run percentiles over 600 frames per trial at 1920 × 1080 Epic, 100%, DX12 SM6. Retain the earlier measurements as historical controls. [Trial matrix](file:///D:/ChetGTP/outputs/Performance/GT48/Measured.json) · [Frame comparison](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) · [Reproduction, rejected runs and next gates](file:///D:/ChetGTP/outputs/Performance/GT48/Report.md) · [Protected packages](file:///D:/ChetGTP/outputs/Performance/GT48/Protection.json). Never use a single connection as proof of the required 3 × 16 test.
 
@@ -167,7 +189,7 @@ These are **nested** timer totals per frame, followed by median call counts. The
 | Open · visibility | In the separate [32-dummy run](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieEnemies_gt.json), `CanSee` ran 32 times per frame. `UpdateVision` was 0.397 / 0.762 ms for one viewer, including 0.222 / 0.475 ms in `CanSee`. | Test 48 × 32 = 1,536 viewer/opponent pairs before cone and occlusion. Do not multiply a local visual update into a server estimate. |
 | Open · scene | [Gym](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieGym.json) contained a Hornet, a Leaper, 12 targets and a SeeThrough actor. Idle BP families measured 0.043 / 0.071 and 0.136 / 0.268 ms respectively. The [Map 01 run](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/pieMap.json) had no corresponding cutaway or vehicles. | Add a documented temporary fixture on each map for a future active test. Never attribute the Gym swap measurement to Map 01. |
 | Open · renderer | The packaged full capture used **3.031 → 145.488 MiB** of skin cache from solo to 48 idle. RTAS was **178.82 → 295.49 MiB** in the lighter CPU runs. | Test body RT separately. The earlier 201 MB estimate is not the measured saving here. |
-| Open · process health | The lighter packaged client repeatedly exited 777003. Named memory runs and standalone completed normally. | Reproduce and resolve before certifying or shipping. Distinguish the crash-reporting code from its unknown trigger. |
+| Historical · process health | The lighter packaged client repeatedly exited 777003. Named memory runs and standalone completed normally. | The 20 December stock control isolates CSV worker shutdown. A process workaround does not certify default allocator stability. |
 
 ### Why ownership comes first
 
@@ -251,6 +273,11 @@ A/B success requires repeatable savings outside run-to-run variation, unchanged 
 
 | Date | Authority and scope | State |
 |---|---|---|
+| 20 Dec 2026 | Mustafa approved A · packaged shutdown failure | Private diagnosis and clean capture launches. CSV worker failure reproduced and process-only workarounds verified. |
+| 20 Dec 2026 | Mustafa approved B · local-player ownership, tick lifetime and SeeThrough, including material swap | Isolated Blueprint-only, unchanged gameplay and picture. Historical candidate and installed merge remain distinct. Stage 2 pending. |
+| 20 Dec 2026 | Mustafa approved C · movement investigation and animation data | Isolated Tier 2A and first Tier 2B proposal only. No visible change. Stage 3 pending. |
+| 20 Dec 2026 | Approval by name only | No live game edits. The budgets remain proposed. No permission for excluded work or for preparing it on the side. |
+| 20 Dec 2026 | Mustafa approved the first three district examples and requested Klinker at dusk | Added [a fourth standalone map](Astra/Placement_Guides/GruenderDistrict/index.html#klinker-dusk) with existing materials and unchanged lighting. |
 | 20 Dec 2026 | Mustafa requested the remaining approved Phase 1 and 2 kits and all three phases together in both brick finishes | Added 46 [district packages](Astra/Placement_Guides/GruenderDistrict/Report.md) in separate examples. Retained all earlier content and settings. |
 | 20 Dec 2026 | Mustafa requested the remainder of approved Phase 3 and both finishes | Added 34 [railway and factory packages](Astra/Placement_Guides/Viaduct/Works/Report.md), including the wall pieces needed by the factory. All existing maps and settings preserved. |
 | 19 Dec 2026 | Mustafa approved both curved hands and requested installation | Two reusable [example levels and 25 supporting assets](Astra/Placement_Guides/Viaduct/Assets.md). Existing maps, renderer, game mode, performance limits and project defaults unchanged. |
@@ -264,13 +291,17 @@ A/B success requires repeatable savings outside run-to-run variation, unchanged 
 
 ### Owner decisions requested separately
 
-1. Allow a Blueprint-only trial of human-role gates, event bindings and registered SeeThrough lookup. Require zero visual change and the same shot results.
-2. Allow a separate Blueprint animation-data trial with no mesh, rate, timing or compression changes. Require zero visual change.
-3. Allow **candidate copies only** for LODs, compressed clips, pose cadence and hidden-state behaviour. Require matched visual review before adoption.
-4. Allow an isolated **renderer** experiment for per-mesh RT, VSM and WPO. Global renderer and `DefaultEngine.ini` edits need a separate explicit decision.
-5. Allow a minimal **C++** module, Game/Server targets and a controllable network harness. Specify the server-capable engine and test machines. This does not authorise plugins.
-6. Approve or decline **each plugin or subsystem** separately, including Animation Budget Allocator, a Significance Manager policy and Iris. Explicitly approve any associated build and configuration changes.
-7. Choose the floor machine, accept or revise these budgets, and authorise the network trials and 30/60 Hz comparison. A deployment or merge still requires a separate decision.
+The numbered list follows the 19 December report. Mustafa grants permission **by name**. The [20 December brief](prompts/2026-12-20_astra_48p_measurement.md) governs this pass. Earlier installs remain part of the recorded history. Nothing in this list grants a new live install.
+
+1. **Ownership, tick lifetime and SeeThrough** — B approved in isolation. Review the existing C graphs, preserve the later TYPE-69 merge, and measure same-frame material changes per house. Require identical outcomes.
+2. **Animation data and movement investigation** — C approved in isolation. Measure by role first. Only the first, pose-identical Blueprint data proposal in Tier 2B is in scope. Keep the movement and carry rules of each frozen version.
+3. **Packaged shutdown failure** — A approved in isolation. Reproduction, cause and clean measurement launches only. No engine patch or persistent changes.
+4. **LOD, compression, pose cadence, URO and hidden-state behaviour** — no approval. Do not prepare candidates.
+5. **Per-mesh ray tracing, VSM and WPO** — no approval. Preserve appearance, materials, stencils and rendering.
+6. **C++ and server targets** — no approval.
+7. **Plugins and new subsystems** — no approval.
+8. **Project and engine settings** — no approval. No `DefaultEngine.ini` edits or saved allocator changes.
+9. **Budgets and full networked acceptance harness** — remain proposals. B permits the existing one-client proxy diagnostic in isolation. Do not present it as 48 connections.
 
 ### Engineering sequence and bounded savings
 
@@ -416,6 +447,14 @@ Start at 30 Hz, the installed IP driver's default. Require server work ≤12 ms 
 
 
 ## How to Re-Verify & Update This File
+
+### Measuring changes near one millisecond · 20 December 2026
+
+1. Record the exact source SHA-256 manifest, engine revision, cooked inputs, allocator, resolution, camera, fixed simulation step, power source, plan and GPU clocks and temperatures throughout each scored run. Preserve Windows settings. Surface clock variation or battery operation at the top of the report. Split by power condition and keep thermal warm-up separate.
+2. Measure the unchanged original repeatedly first. Publish individual runs and the full range of their game-thread and frame medians, p95s and p99s, including failed attempts. Use **60 s warm-up and 180 s measured** for each scored repetition. Keep a second fixed-index comparison for matched poses. Fixed simulation seconds and elapsed seconds are different. Record the actual CSV interval. Compare only like scenes, build types, roles, allocators and controls.
+3. Keep the synthetic input indexed by simulation step. Check fitted bodies, speeds, pose phase, owner, camera and on-screen counts at both ends. Include dense carry, 12 visible plus 36 off-screen, and the 1440p diagnostic. Keep continuity captures separate. When testing proxies also log the host's frame times next to every client trial.
+4. Run at least **five interleaved original/candidate pairs per scored condition**. Use paired differences and publish the noise range beside each. Do not call a win or regression from a difference within the original range, inconsistent pairs or a shift in workload or clocks. Compare whole runs as independent observations. Avoid treating correlated frames as independent experiments. Quote results against the proposed budget.
+5. Use `-mimalloc` consistently for the current asynchronous CSV study. Keep verification with `-csvNoProcessingThread` separate because it changes where work runs. Require closed logs, exit 0, full windows, and zero project script-guard findings. Keep failure captures. Do not rely on the presence of a CSV or the last log line alone.
 
 ### Preserve evidence and prove the workload
 
