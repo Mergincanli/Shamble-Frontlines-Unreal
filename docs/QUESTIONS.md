@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 20 December 2026, 19:18 (Q88 is in front of Mustafa on a card, with a prompt written for it). Before that 20 December 2026, 19:09 (Q77 and Q78 answered in part, because the Peacekeeper and the SP-70 exist and are being installed; Q88 due, with a sharper lean; Q92 answered in part). Before that 20 December 2026, 19:00 (Q96 added, from the fix of the Gründerzeit district; a note under Q78, because Astra built a shotgun). Before that 20 December 2026, 17:02 (Q95 added, and Q90 to Q92 and Q94 brought up to date with what the PC showed at 16:55). Before that 20 December 2026, 16:55 (Q90 to Q94 added, from the check and the cleanup of Astra's Environment library on the PC that afternoon). Before that 20 December 2026, 14:23 (Q85 answered in part and moved: Mustafa sent the performance prompt at about 11:53, which approves its first three items by name; Q86 with Stage 1's numbers and its two new points, the power mode and the fight size). Before that 20 December 2026, 02:05 (Q87 answered by Mustafa's prompts to Astra that night; Q85 and Q72 brought up to date; Q88 and Q89 added from the TYPE-69's report). Before that 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 20 December 2026, 20:14 (the walk of 20 December: Q77, Q80, Q81, Q88 and Q89 answered; Q72, Q78, Q79, Q82, Q84 and Q86 moved on; Q97 to Q103 added). Before that 20 December 2026, 19:18 (Q88 is in front of Mustafa on a card, with a prompt written for it). Before that 20 December 2026, 19:09 (Q77 and Q78 answered in part, because the Peacekeeper and the SP-70 exist and are being installed; Q88 due, with a sharper lean; Q92 answered in part). Before that 20 December 2026, 19:00 (Q96 added, from the fix of the Gründerzeit district; a note under Q78, because Astra built a shotgun). Before that 20 December 2026, 17:02 (Q95 added, and Q90 to Q92 and Q94 brought up to date with what the PC showed at 16:55). Before that 20 December 2026, 16:55 (Q90 to Q94 added, from the check and the cleanup of Astra's Environment library on the PC that afternoon). Before that 20 December 2026, 14:23 (Q85 answered in part and moved: Mustafa sent the performance prompt at about 11:53, which approves its first three items by name; Q86 with Stage 1's numbers and its two new points, the power mode and the fight size). Before that 20 December 2026, 02:05 (Q87 answered by Mustafa's prompts to Astra that night; Q85 and Q72 brought up to date; Q88 and Q89 added from the TYPE-69's report). Before that 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -12,6 +12,13 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - Numbers and colours are starting points that Mustafa tunes.
 
 ## Open
+
+**What is open after the walk of 20 December 2026** (a voice session, wrapped up at 19:50; its answers are under "Answered" and under the questions below):
+- **For the PC, by eye and ear:** Q34, Q55 (once the sound range has a home, Q97) and Q67.
+- **Answered in part on the walk:** Q72 (Mustafa sorts out the TYPE-69's feel himself, with the spray tool), Q78 (how a kit shows on the soldier), Q79 (what counts as "under fire"), Q84 (LOD1 is decided; points 3 to 9 are open), Q86 (the floor machine is decided; the size of the fight and 1440p are open).
+- **New from the walk and the PC:** Q97 (the one showcase level), Q98 (who makes the crouched walk), Q99 (the faction traits), Q102 (the SP-70's numbers), Q103 (the roster's build order).
+- **Parked:** Q82 (progression, now with weapon levels as its start), Q100 (what higher tiers add), Q101 (beasts and heroes).
+- **Not reached on the walk:** Q85 (Astra's items 4 to 9), Q90 to Q95 (the library housekeeping; Q92 is answered in part by events) and Q96 (the district's own comic-look materials).
 
 **What is open after the walk of 19 December 2026:**
 - **For the PC, by eye and ear:** Q34 (the Hornet's dip, in the reach view), Q55 (how far the sounds carry, once the sound gym exists), Q67 (the wall join).
@@ -87,6 +94,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Built and measured, 19 December** (the Unreal Assistant's report, pasted on 20 December, 00:45): every number sits in `DA_TYPE69_Handling`, and the game gives the tool's results. 36 held shots in 2.521 s; hits at 5, 10, 15, 25 and 35 m of 99.8, 48.8, 30.8, 18.0 and 15.8 % against the tool's 100, 50, 33, 20 and 14 %, and damage per hit of 8, 8, 8, 4.87 and 1.67 against 8, 8, 8, 4.8 and 1.6. As the tool predicted, the spread stayed at 0.060 for all 144 shots. Still open, and Mustafa's: whether the spread should build while held (the recovery below 0.069 rad/s, or more per shot); firing from the hip (`AllowHipFire`, built, off, not tried); the active reload on a magazine weapon (on, not tried with the TYPE-69); and how 833 rounds a minute sound from three single shots of 0.84 s, of which about nine overlap. There is no indoor version of the shot and no reload sound, and the sound range doesn't play it yet.
 - **19 December 2026, 18:44, from two screenshots of the spray tool:** the same numbers, with the hip's rest spread at 0.100 rad (±5.7°) in place of ±4.3°. Mustafa: "I want the shots (the bullet spread and such) be based on these values." The prompt's version 3 has them in radians and has the game compared with the tool's table: 100% of the bullets hit at 5 m, 50% at 10 m, 33% at 15 m, 20% at 25 m, 14% at 35 m; 100 damage takes 0.86 s, 1.80 s, 4.49 s, 11.14 s and 53.40 s. It adds a switch for firing from the hip, off.
 - **Still to decide:** whether the spread should open up while he holds the trigger, and by how much; firing from the hip (the numbers have a hip value, the game fires only while aiming); whether a magazine weapon gets the active reload; and its reload sound, which does not exist.
+- **20 December 2026, on the walk:** these are Mustafa's to sort out. He used the spray tool with his own values on 19 December to find the feel: "something I will sort out on my own."
 - **Answer:** open for the four points above. The starting numbers are decided.
 
 **Q70. Fitted runs with their own mesh: the route for every soldier, or for the conscript only?** Asked 19 December 2026.
@@ -98,13 +106,6 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Answer:** open until the optimization pass is back. Then: fitted runs for every soldier, or for the conscript only.
 
 ### New on 19 December, from the walk's answers
-
-**Q80. The ground kit after Astra's install: is her display the museum, and what does Map 01's ground use?** Asked 19 December 2026.
-- **Background:** on the walk the plan was a fresh ground museum gym, built by the Unreal Assistant on Fable (Q76). At 15:32 Mustafa told Astra to implement the kit in the project, and at 15:55 it was in (the project's change log): 114 assets in `Level-Kit/Props/GroundEdge`, four levels (`L_Ground_Day`, `L_Ground_Dusk`, `Lvl_GroundEdge_Landscape`, `Lvl_GroundEdge_Tools`) and a display added to the Gym, west of its floor, with 141 actors in 11 folders. She built both routes: ground meshes with the master material, and a Landscape material with nine painted layers, a runtime virtual texture and four spline tools. Outside her checks, by her own write-up: a shipping cook, replication, a navigation rebuild, wind and a GPU budget.
-- **To decide:** whether her display counts as the museum, so the Unreal Assistant's task shrinks to a check under the game's camera (a conscript and an Imperial soldier on each surface, the Empire's plum `#993486` against the ground, the cost); and whether Map 01's ground is a Landscape or ground meshes.
-- **The advisor's lean:** her display is the museum. The Unreal Assistant checks it and measures what the Landscape with its virtual texture costs, and Map 01's route follows from that number.
-- **Since then (19 December, 16:38, from the project's change log):** on Mustafa's prompt of 16:05 Astra did a second pass. It added a test level `L_GroundIntegration_Test` with a Landscape, a pair of runtime virtual textures, a rain setup, road and kerb splines, two PCG graphs and six Blueprints; it changed the kit's opaque master material and the crater's material; it moved 28 of the Gym's actors off proof content; and it archived the Day and Dusk levels outside the project. Her write-up, with a page on performance, is in the project's `docs/Astra/Placement_Guides/GroundEdge/Pass2`. It was not read here. The question stands, and her test level is now the likelier candidate for the museum.
-- **Answer:** open.
 
 **Q84. The Imperial soldier after his import: which detail level, and what goes to Astra?** Asked 19 December 2026.
 - **Background:** the Unreal Assistant imported him at 18:40 (the project's `docs/Characters/Empire/IMPERIAL_SOLDIER.md`, section 12, "Yours to decide"). Its nine points:
@@ -118,20 +119,16 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
   8. Vision on the placed copy (its enemy class is empty, so dummies are not hidden from him).
   9. Five more captures: the landing from the front, the see-through circle in House B, the doorway, the capsule from the side, and the conscript in the same carry stance.
 - **The advisor's lean:** LOD1 at the game camera: 8,988 triangles is still about a fifth of what the conscript's run mesh sends, and it settles point 2. Points 3 and 4 go to Astra with the write-up's pictures. Point 6 belongs to the shots and teams work, since the TYPE-69's prompt already checks it for the SMG. The rest can wait.
-- **Answer:** open.
-
-**Q77. The Allies' soldier: who is the peacekeeper, and what do the Allies play until he exists?** Asked 19 December 2026.
-- **Background:** decided on 19 December: every faction plays its own soldier. The Soviets have the conscript and the Empire's soldier is ready to import. The Allies' soldier, the peacekeeper (a working name), has no model, and no artwork of him is known here. Teams are the next big task, with three teams.
-- **The options:** (a) teams start with two factions until Astra has made him; (b) the Allies play a stand-in until then, such as the conscript with a blue palette, marked as a stand-in; (c) the engine's mannequin.
-- **The advisor's lean:** (b), and his artwork as Astra's next character. Three teams can then be tested at once, and a stand-in in the conscript's outline keeps the capsule and the animations the same.
-- **20 December 2026, read on the PC at 19:04:** the Peacekeeper exists. V3.1 is in Astra's library since 18:22 (`D:\ChetGTP\outputs\Character\The Allies\Peacekeeper`; made in a cloud chat, by its own note): four detail levels, 186 cm, on the conscript's skeleton; slate-navy with cobalt and gold, broad shoulder guards and an Altyn helmet with a visor. Mustafa's prompt of 18:32 ("The peacekeeper model is ready") has Astra install him as `BP_AlliedPeacekeeper`, with the SP-70 as his default weapon. The job was still running in a test copy at 19:04. `STATE.md` under "Characters" has the details.
-- **Answer:** in part, 20 December 2026: the model is made and Mustafa has it installed. If the install passes, no stand-in is needed. Open until he is in the game and seen at the game camera.
+- **20 December 2026, on the walk:** LOD1 for now, the next model up, instead of fixing the hand that sinks into the chest on the far model. It is one change: LOD2's switch from 0.2779 to 0.20 (task 5 of that walk's list; on the PC at 19:57 it was still 0.2779).
+- **Answer:** in part, 20 December 2026: point 1 is LOD1, which also hides point 2. Open: points 3 to 9.
 
 **Q79. Crouch, and what sets off run B?** Asked 19 December 2026.
 - **Background:** decided on 19 December: crouch gets built, and run B plays for a second or two when he rises from a crouch into a run, after a vault (later) and under fire. The vision rule puts his eyes at 165 cm, and shots are aimed at chest height.
 - **To decide:** hold or toggle, and the key; his speed while crouched; whether his eyes and his hit height drop with him, so a low wall hides him and what is behind it; and what counts as "under fire": a hit, a shot passing close, or both.
 - **The advisor's lean:** hold to crouch, half speed, eyes and hit height drop with him, because that is what makes low cover worth using. Under fire: a hit, or a shot passing within 3 m. The prompt builds these as starting points with a named value each.
-- **Answer:** open.
+- **20 December 2026, on the walk:** yes to the lean: hold to crouch, half speed, and it lowers both his eyes and his hit height. It is a task for the Unreal Assistant, with a check first: Mustafa saw in Astra's chat on 19 December that she built a crouch, with run B playing after it. "I don't want it to build something that's already there." What counts as "under fire" was not discussed.
+- **Read on the PC, 20 December, 19:57:** holding Left Ctrl already crouches him, and his capsule's half-height drops from 90 to 70 cm. His speed while crouched is 0, so he can't move, and his eye height is a fixed 165 cm, with no note that it drops. So the task adds half speed (315 of 630 cm/s), the eyes and the hit height, and no second crouch. Moving while crouched needs a walk for it (Q98).
+- **Answer:** in part, 20 December 2026: hold, half speed, eyes and hit height lower; the Unreal Assistant checks what Astra built and adds only what is missing. Open: what counts as "under fire" (the lean was a hit, or a shot passing within 3 m), and who makes the crouched walk (Q98).
 
 **Q78. The shotgun, and how a kit shows on the soldier?** Asked 19 December 2026.
 - **Background:** the first three kits are rifle, SMG and shotgun (19 December). The rifle and the SMG exist as models; the shotgun does not. The Testlines has numbers for all three. Mustafa on kits: distinct looks per kit may need modelling, and "I just want to test it out like that."
@@ -139,7 +136,8 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **The advisor's lean:** weapon and carry only for the first test. The shotgun after the TYPE-69's fix, with the Testlines numbers as its start.
 - **20 December 2026, read on the PC at 17:55:** Astra has built one, the SP-70 combat shotgun, in `D:\ChetGTP\outputs\Weapons\SP70` (17:01 to 17:23). Its handover calls it an isolated library build, so it is not in the game. Not looked at here.
 - **20 December 2026, read on the PC at 19:04:** Mustafa's prompt of 18:32 ("The shotgun is also ready") has Astra install the SP-70 together with the Allies' Peacekeeper, with proper holds for all three soldiers in four stances; the Peacekeeper gets it as his default weapon. Still running in a test copy at 19:04. Its gun logic is a later job (Q88).
-- **Answer:** in part, 20 December 2026: the shotgun is the SP-70, and it goes in now. For this first test a kit changes the weapon and the hold, as the lean said. Open: whether a kit ever changes more of the soldier.
+- **20 December 2026, on the walk and by events:** the shotgun is built and in the game since 19:26, so all three Tier 1 guns exist. How a kit shows on the soldier is open: Mustafa is weighing small look variants per kit, such as armour pads on the Peacekeeper with the shotgun (the faction flavour, Q99).
+- **Answer:** in part, 20 December 2026: the shotgun is the SP-70, in the game since 19:26. Open: how a kit shows on the soldier (with Q99).
 
 ### New on the evening of 19 December, from Astra's performance investigation
 
@@ -152,33 +150,14 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Also asked by her second chat:** a second machine for network tests, so that server and client stop sharing one laptop.
 - **20 December, from her Stage 1** (13:11; the historical original, packaged, three runs of 180 measured seconds per scene, game thread median / 95th percentile): 48 running in the carry 9.63 / 13.94 ms, and 12 on screen with 36 outside 7.66 / 11.12 ms, against her proposed 9 ms at the 95th. An extra soldier on screen costs about 0.15 ms of game thread and one outside about 0.11 ms (single runs). At 2560 × 1440 the game thread rose by about 1 ms, and the GPU's 95th percentile was 18.1 ms, over a whole frame at 60 FPS. The laptop ran on mains in Balanced, the GPU at 84 to 88 °C, with thermal slowdown reported. Her report leaves two things to Mustafa: the power mode for the next matched runs, and the size of the fight that has to hold 60 FPS (twelve on screen is still the placeholder).
 - **The advisor's lean:** a mid-range machine as the floor at the Medium quality level, with his laptop at Epic as the reference. Pick the size of the fight after her next report shows what a soldier on screen and a soldier off screen each cost; the prompt measures with 12 on screen as a placeholder and says so. Stage 1 has those costs now, from single runs: keep 12 until Stage 2 repeats them. For the power mode: keep Stage 1's setting (mains, Balanced) through Stage 2, so the two stages compare; her pairs are interleaved, so both sides of a pair run in the same heat.
-- **Answer:** open.
-
-**Q81. Is the Leaper a tier-two vehicle, swapped with the Babushka?** Asked 19 December 2026.
-- **Background:** on the walk Mustafa said the Leaper looks like a tier-two vehicle now and may swap places with the Babushka, a tier-two light tank. Tiers are labels until the buy terminal is in.
-- **The advisor's lean:** decide it with the terminal's price list.
-- **Answer:** open, parked.
+- **20 December 2026, on the walk:** the floor is a mid-range PC at the Medium quality level, with his laptop at Epic as the reference. Mid-range here means a PC of three or four years ago: a six-core CPU like a Ryzen 5 5600, an RTX 3060 and 16 GB of RAM, roughly the middle of what Steam players have. He may have a machine close to that to test on.
+- **20 December, from Astra's install of the SP-70** (read on the PC at 19:57): her editor test with 48 pawns in the shotgun scene took 26.2 ms of game thread at the median and 31.9 ms at the 95th percentile, against her proposed 9 ms. It was a short editor test, so it doesn't say how a match runs.
+- **Answer:** in part, 20 December 2026: the floor machine is a mid-range PC at Medium (above). Open: how many soldiers on one screen have to hold 60 FPS (after Astra's Stage 2), 1440p as a target of its own, and the power mode for her next runs.
 
 **Q82. Progression: what is in its brainstorm?** Asked 19 December 2026.
 - **Background:** Mustafa wants a brainstorm of its own, later: roguelike buffs for playing a unit well, and tech boxes. He also said the game needs far more weapons and infantry.
+- **20 December 2026, on the walk, as a start for this brainstorm:** weapons level up during a match when you play well with them: an extended magazine, less spread on the SMG, a faster reload on the AMK-9, and at a higher level the shotgun might fire slugs (the examples are illustrative). A dropped gun keeps its level, so whoever kills you takes it upgraded: "even more rewarding". It turns a hot player into a bounty and works as a comeback. While someone carries it there is no marking: the sound and the effects give the level away. Open: how a dropped gun shows, hovering like a Quake pickup with a subtle colour by level, or only an insignia in the UI when you walk over it. The direction is decided (`DECISIONS.md`); it is design, not build yet.
 - **Answer:** open, parked.
-
-### New on 20 December, from the TYPE-69's report
-
-**Q88. One parent for all weapons, or `WeaponClass` with each weapon on its own?** Asked 20 December 2026.
-- **Background:** the soldier kept his gun in `Weapon`, a variable typed to the AMK-9, and fire, R, the knock-down, the aim line, the animation Blueprint's aim pitch, Astra's run component and both vehicles reach the gun only through it. The TYPE-69 can't go there, so the Unreal Assistant gave the soldier a `WeaponClass` (default the AMK-9) and fills `Weapon` through a cast. The TYPE-69 binds its own keys and HUD, writes its left hand and aim pitch into its holder's animation Blueprint, and carries copies of eleven of the rifle's functions; `BP_AimLine` got a fallback. Still tied to the AMK-9: the vehicles hide only `Weapon`, so a TYPE-69 holder keeps his gun in his hand in a seat; the knock-down empties only `Weapon`; and Astra's installed run component drives only an AMK-9 holder. Astra's ownership install of 21:32 added `ServiceWeapon`, which remembers either gun. Every placed soldier still carries the AMK-9, and its reload check gave its old results.
-- **The options:** (a) keep `WeaponClass`, each weapon on its own; (b) a parent class for weapons, with one copy of the shared functions, the parts and the local-only HUD, and `Weapon` typed to it; (c) an interface the soldier talks to, each weapon still its own class.
-- **The advisor's lean:** (b), as a task of its own before the third weapon (the shotgun, Q78) and before teams. Otherwise every new weapon copies the functions and the 48-player rules again (input and HUD for the local player only, nothing ticking while idle), and the vehicles, the knock-down and the run component need a fix per weapon. The AMK-9's reload check and the TYPE-69's test against the spray tool are the guard that nothing changed.
-- **20 December 2026, read on the PC at 19:04:** the third weapon is on its way in, as a third copy. Mustafa's prompt of 18:32 has Astra install the SP-70 after the TYPE-69's pattern, with his note that Claude on Fable implements "the logic for the guns, damage, spread etc." In her test copy `BP_Weapon_SP70` is a copy of the TYPE-69's Blueprint and handling data, a class of its own from Actor, with the TYPE-69's input, timings, damage, spread and sound as placeholders. So option (a) is what happens unless the gun-logic job says otherwise. A shotgun also needs what neither gun has: several pellets a shot, and its own reload.
-- **The advisor's lean, sharper:** make the gun-logic job the parent's job: one parent with the shared functions, the three weapons as its children, and the shotgun's pellets and reload as the first new behaviour on it. It starts when Astra's install is in the live project and she is out of the editor.
-- **Asked on a card, 20 December 2026, 19:10,** in the consulting thread: one parent in the gun-logic job (the lean), shotgun values only, or park it for the voice session. The prompt for the first choice is written (`HANDOVER.md`, "Prompts given, results not back yet"); its second stage alone serves the second choice.
-- **Answer:** open.
-
-**Q89. The TYPE-69 at the game camera: does it read?** Asked 20 December 2026.
-- **Background** (the Unreal Assistant's captures of 19 December, in the project's `docs\weapons\type69`): the game camera draws detail level 1 for both guns, at 1080 and at 1440. In carry the magazine faces his chest, so the TYPE-69 reads as amber wood and a short dark barrel; in aim the side magazine tells the two guns apart. The steel turns nearly black against the coat, and the heavy dark band under the rifle shows under the SMG too. There is one tracer per gun: each line shows about 72 ms before the next shot moves it, so a held burst shows one line jumping. No fire animation yet; the rifle's would shake him at 14 shots a second.
-- **To decide:** whether that reads well enough; whether a held burst gets two or three tracers at once; a recoil of its own.
-- **The advisor's lean:** look at the captures at 2560 × 1440 first. The band and the dark steel are the same as the rifle's, which the prompt of 18 December, 22:13 (the soft soldier and rifle) is about, so one fix serves both.
-- **Answer:** open.
 
 ### New on 20 December, from the cleanup of Astra's library
 
@@ -227,9 +206,75 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **The advisor's lean:** look first, in one district map next to the Gym at the game camera and close up. Whichever way it goes, one look for the whole game: a kit that needs its own post-process to look right will not look right in Map 01.
 - **Answer:** open.
 
+### New on 20 December, from the walk and from what the PC showed that evening
+
+**Q97. The one showcase level: which levels go in, what about dusk and the second brick, and does the sound range join?** Asked 20 December 2026.
+- **Background:** decided on the walk (Q80): the showcase levels go into one museum level with a zone per kit; Map 01 stays its own level and the first gym stays as it is. The walk counted eight or nine levels. The PC has twelve kit levels (read at 19:57): four of the district, two of the works, two bends, one of curves and three of the ground. Several are the same scene in the other brick finish or at dusk. A level has one set of lights, so day and dusk can't simply share one. Open from the walk: whether the sound range moves in too, or keeps the separate sound gym decided on 19 December (Q55).
+- **The options:** (a) one daytime level in the Quarter brick with a small Klinker sample beside it, and the dusk versions stay as separate levels; (b) one daytime level with both finishes in full, dusk separate; (c) one level that holds both a day and a dusk set of lights, switched by hand.
+- **The advisor's lean:** (a). It is the smallest level that shows every kit, and the dusk levels keep the lighting they were judged under. The sound range keeps its own gym, because a quiet level is easier to judge by ear.
+- **Answer:** open.
+
+**Q98. Crouch at half speed: who makes the crouched walk?** Asked 20 December 2026.
+- **Background:** decided on the walk (Q79): hold to crouch, half speed, eyes and hit height lower. On the PC the crouch exists (hold Left Ctrl, the capsule from 90 to 70 cm), built by Astra for standing still: his speed while crouched is 0. Moving at 315 cm/s needs a crouched walk, or his feet slide.
+- **The options:** (a) Astra makes the crouched walk first, with the three weapons, and the Unreal Assistant then switches the speed on; (b) the Unreal Assistant builds all of it now with a placeholder walk, and Astra replaces it later; (c) crouch stays a standing pose for now.
+- **The advisor's lean:** (a). The Unreal Assistant's part that needs no animation, the eyes and the hit height, goes ahead in task 4. Astra can make the walk while the weapon parent is built, because she works in a copy.
+- **Answer:** open.
+
+**Q99. The faction traits: which trait for which soldier, and does a kit show on him?** Asked 20 December 2026.
+- **Background:** decided on the walk: the gun decides the role, and the faction decides how you play it. The Tier 1 guns are the same for everyone, with the same numbers, and each faction's soldier gets one trait of his own, whatever gun he carries. The voice side gave two example sets: the conscript cheap, the Peacekeeper tough but slower, the Imperial fast but fragile; or the conscript tanky, the Imperial fast, the Peacekeeper steady. Mustafa leans towards faction strengths and weaknesses. He is also weighing small look variants per kit (Q78).
+- **The advisor's lean:** start with traits that cost no art: health and price. All three soldiers share one capsule and one set of animations today, and the conscript's runs are fitted to 630 cm/s, so a speed trait changes how every run looks until the animations are made for it.
+- **Answer:** open.
+
+**Q100. What do higher tiers add: new tricks, or more strength?** Asked 20 December 2026.
+- **Background:** not thought through yet, by Mustafa's own word. The voice side's picture: Tier 1 shoots; Tier 2 shoots plus one trick, such as a grenade or a dash; Tier 3 changes how you play. Decided the same evening: from Tier 2 up, weapons are faction-only.
+- **Answer:** open, parked.
+
+**Q101. Beasts and heroes?** Asked 20 December 2026.
+- **Background:** from the roster brainstorm. Mustafa is not sure about animals yet: he wants to see how they would play, and how the game feels first.
+- **Answer:** open, parked until the core game works.
+
+**Q102. The SP-70's numbers, and a sweet spot on a shell-by-shell reload?** Asked 20 December 2026.
+- **Background:** the gun-logic prompt of 20:00 gives the shotgun the advisor's starting numbers, marked as such: 8 pellets of 13 damage, a fan of ±4°, full damage to 8 m and a quarter at 20 m, 0.9 s between shells, 6 shells, a reload of 0.5 s a shell. With them one shell takes 100 health up to about 4.5 m and two shells up to about 8.5 m. The Testlines has a shotgun with numbers of its own, which are not in this repo. The active reload is off for the SP-70 until he decides where a sweet spot sits when shells go in one by one. Holding the button fires again after each pump, as a switch.
+- **To decide:** his own numbers or these; one sweet spot on the whole reload, one per shell, or none; hold to repeat or a press per shell.
+- **The advisor's lean:** the Testlines' numbers if he has them, as for the TYPE-69. One sweet spot on the whole bar, as on the other two guns.
+- **Answer:** open.
+
+**Q103. The roster's build order, and the Babushka?** Asked 20 December 2026.
+- **Background:** decided on the walk: the Leaper is Tier 2 and the Babushka Tier 1 (Q81); Tier 2 vehicles ignore normal bullets, so an anti-tank answer becomes a must from Tier 2; every faction has its specialties; the themes are lightning, cryo and prism, and psionics. The order in which the roster gets built is open. On the PC there is no Babushka: no asset and no note (19:57). With the Leaper in Tier 2 the Soviets have no Tier 1 vehicle in the game until it exists.
+- **The advisor's lean:** the damage table first (task 3), then the Babushka as Astra's next vehicle, then an anti-tank weapon for infantry before a second Tier 2 vehicle goes in.
+- **Answer:** open.
+
 ## Answered
 
 Newest on top.
+
+The answers below are from the walk of Sunday 20 December 2026: a voice session in the evening, wrapped up at 19:50, in the order discussed. The advisor did not hear it: they come from the write-up that Mustafa brought back (`Walk_answers_2026-12-20.md`). Every number is a starting point that he tunes. Each decision also has a line in `DECISIONS.md`. The walk also went through a roster brainstorm (a document from Gemini, "16v16v16 RPS balance, weapon pacing and faction roster"): its decisions have no question numbers and are in `DECISIONS.md` under 20 December. Answered in part on the same walk, and still under "Open": Q72, Q78, Q79, Q82, Q84 and Q86.
+
+**Q80. The ground kit after Astra's install: is her display the museum, and what does Map 01's ground use?** Asked 19 December 2026. Answered 20 December 2026, on the walk.
+- **Answer, the museum:** no separate ground museum. The showcase levels go into one museum level with a zone per kit (the Townhouse kit, the Gründerzeit district, the ground kit, the weapons), and the ground kit's examples go there. Map 01 stays its own level, as the real game map. The first gym (`Lvl_Design_01`) has become too big and cluttered: it stays as it is for now, and Mustafa gives it a pass himself later.
+- **Answer, Map 01's ground:** both routes. The open ground is painted on a Landscape with Astra's ground textures as paint layers, because he wants to paint it with a brush: pick a texture and apply it. Her meshes are for the edges a brush can't make: kerbs, pavement lips and cobble borders.
+- **On the PC** (read 20 December, 19:57): Astra already made a paintable Landscape material with nine ground layers and a test level, `Lvl_GroundEdge_Landscape`, so the task reuses them. There are twelve kit levels, not eight or nine.
+- **Left open, now Q97:** which levels go into the one level, what happens with dusk and the second brick finish, and whether the sound range joins it.
+
+**Q77. The Allies' soldier: who is the peacekeeper, and what do the Allies play until he exists?** Asked 19 December 2026. Answered 20 December 2026, on the walk and by events.
+- **Answer:** no stand-in is needed. The Peacekeeper (V3.1) was installed while Mustafa walked, together with the SP-70 shotgun: in the game since 19:26 (the project's change log, entry 19:34; `STATE.md` under "Characters").
+- **The voice side's note:** in Gemini's roster document the Peacekeeper is a shotgun-and-shield unit. Under the rule of 19 December he is the Allies' everyday soldier, who carries any of the three kits, so a riot shield would fit later as an ability or a higher-tier piece.
+
+**Q88. One parent for all weapons, or `WeaponClass` with each weapon on its own?** Asked 20 December 2026. Answered 20 December 2026, on the walk.
+- **Answer:** one parent, "definitely". A parent Blueprint holds the shared logic (firing, reload, ammo, the damage type), and each gun is a child that changes only what differs. Enums cover the fire mode (single or automatic) and the damage type. The numbers sit in a data table, so he tunes the guns side by side: "Cleaner, more efficient, easier to adjust."
+- **Each gun keeps its own effects, sounds, look and shots:** the parent has empty slots for the muzzle flash, the tracer, the sound and the model, and each gun fills its own.
+- **Why it was due:** Astra's install of 19:26 built `BP_Weapon_SP70` as a copy of the TYPE-69's Blueprint, with its numbers and sound as placeholders, so the rifle's shared functions existed three times.
+- **Prompted** 20 December, 20:00 (`HANDOVER.md`): three stages with a stop after each. The parent with the behaviour unchanged; then the table, the enums and the slots; then the SP-70's own gun logic.
+- **The advisor's note on the table:** in a Blueprint-only project a data table needs a user-defined struct, and changing such a struct later can reset values in the assets that use it. So the prompt has the field list settled first, every row read back after a change, and the three tested data assets kept until Mustafa says the table is right.
+
+**Q81. Is the Leaper a tier-two vehicle, swapped with the Babushka?** Asked 19 December 2026. Answered 20 December 2026, on the walk.
+- **Answer:** yes. The Leaper goes to Tier 2: its look and size make it a medium vehicle rather than the light one he intended. The Babushka goes to Tier 1: the Soviets' chunky, round tank, so they get a more armoured, light-to-medium tank early. Its downside is its price.
+- **With it:** armour comes in tiers (`DECISIONS.md`): Tier 1 vehicles take damage from normal bullets, Tier 2 vehicles don't. The Babushka's numbers (its armour against bullets, its price) wait for the damage table.
+- **On the PC** (read 20 December, 19:57): the Leaper is in the game; no Babushka asset or note exists. So for now this is a change of tier and price with the buy terminal's list (Q103).
+
+**Q89. The TYPE-69 at the game camera: does it read?** Asked 20 December 2026. Answered 20 December 2026, on the walk.
+- **Answer:** "Yeah, it reads." It is not as distinct as the AMK-9. Its animations looked a bit odd and are being tweaked; he hasn't tested the latest. Fine for now.
+- **Not discussed:** two or three tracers in a held burst, and a recoil of its own.
 
 **Q87. When may Candidate C go into the live project?** Asked 19 December 2026. Answered 19 December 2026, by Mustafa's prompts to Astra.
 - **Background:** Mustafa to Astra at 19:55: "Keep the verified candidate separate until the full budget passes." Candidate C makes the local player's parts run once instead of on every soldier; in her checks the picture and the shots are unchanged. The full budget, 60 FPS with 48 players, will not pass from this candidate, nor from the three approved items together: movement, animation and the GPU are what is left, and part of that needs decisions he has not made (Q85). Meanwhile the TYPE-69 and Run 14 change the same Blueprints in the live project, and each such change makes putting the candidate in harder.
