@@ -1,18 +1,18 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, taken 19 December 2026, 20:20 (Amsterdam time). On the PC it was last changed that day at 20:07. Astra wrote it at 19:37, at the end of her profiling of 48 soldiers, and a second Astra chat added the Candidate C rows at 20:07. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, read from the PC on 20 December 2026 at 00:46 (Amsterdam time) and copied here at 01:51. On the PC it was last changed on 20 December at 00:46. Astra wrote it on 19 December at 19:37, at the end of her profiling of 48 soldiers; her chats and the Unreal Assistant add rows to it as they build (the ownership fix as installed at 21:32, the TYPE-69, Run 16, the railway kit and the district). The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
-> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and 47 copies on the same machine, in runs of a few seconds each; none of it is a 48-player network test. What Mustafa still has to decide is in [`QUESTIONS.md`](QUESTIONS.md) (Q85 to Q87), and the advisor's check of the findings is in [`STATE.md`](STATE.md) under "Tools".
+> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and 47 copies on the same machine, in runs of a few seconds each; none of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven. What Mustafa still has to decide is in [`QUESTIONS.md`](QUESTIONS.md) (Q85 and Q86), and the advisor's check of the findings is in [`STATE.md`](STATE.md) under "Tools".
 >
-> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out; they are in the PC's file. Links that start with `file:///D:/`, and relative links such as `VISION.md` or `Characters/...`, lead to files on the PC and don't open here. Some of those project docs have an older copy under [`unreal-project/`](unreal-project/).
+> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out; they are in the PC's file. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Some of those project docs have a copy under [`unreal-project/`](unreal-project/), most of them older; the TYPE-69's write-up is [`unreal-project/WEAPON_TYPE69.md`](unreal-project/WEAPON_TYPE69.md).
 
 # Shamble Frontlines · UE 5.9 performance and engineering standards
 
-**19 December 2026 · Astra · Candidate C stays separate.** Mustafa authorised a Blueprint-only investigation with the approved look preserved. He explicitly requested that the candidate stay outside the live project until the full budget passes. This supersedes the earlier planning status only for the isolated trial. No release approval. [Comparison](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) · [Technical record](file:///D:/ChetGTP/outputs/Performance/GT48/Report.md)
+**19 December 2026 · Astra · Installed local player services.** Mustafa [authorized the merge](prompts/2026-12-19_astra_48player_install_resume.md) with the latest TYPE-69 changes. This supersedes the earlier instruction to hold the trial. The approved visual settings remain in force. Stable 60 FPS with 48 clients is still unverified. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md)
 
 **19 December 2026 · Astra · Original profiling scope.** Mustafa requested this reference for all future chats. That earlier task approved profiling and planning only. Record new decisions below. [Read the investigation brief](Astra/prompts/2026-12-19_astra_ue59-48p-performance-plan.md) · [Interactive flame graphs](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Review.html) · [Capture inventory](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Evidence.md)
 
 ## Current Verified Performance Baseline & Profiler Evidence
 
-**Decision.** Reject a 60 FPS sign-off. Start with a human-ownership trial and an instrumented cutaway fix. Movement and animation completion deserve separate experiments. The earlier PIE reading alone overstates what can be inferred about real player traffic. The packaged data also exposes GPU and frame-pacing pressure.
+**Decision.** Reject a 60 FPS sign-off. The ownership changes are installed. Profile the remaining cutaway cost separately. Movement and animation completion deserve separate experiments. The earlier PIE reading alone overstates what can be inferred about real player traffic. The packaged data also exposes GPU and frame-pacing pressure.
 
 **Sources.** Unreal 5.9.0, CL 61469031, Windows 11, [a high-end gaming laptop; its CPU, GPU and driver are named in the file on the PC]. Epic scalability groups at 3, 100% render scale, DX12 SM6, offscreen, no sound, no VSync. The original [GroundEdge audit](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Guides/Performance.md) measured **8.64 / 10.40 ms** solo GT and **14.77 / 17.68** stationary GT in PIE. This study uses the newer saved checkout including the Imperial soldier. It used the real player and map camera. Static pitch was −30.7267°, yaw −64°, horizontal FOV 22.90094° at 1920 × 1080 (13° vertical). Moving camera lag shifts the pitch by a fraction of a degree. No scripted fixed viewpoint was substituted.
 
@@ -53,6 +53,49 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 - [Project preservation record](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/protection.json) · [Measured breakdown and region exports](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Findings.md). The reference lives under the project’s Lore-managed docs. The multi-gigabyte local evidence stays outside `Saved` and the game Content folder.
 
 ## Root-Cause Findings Log
+
+### 20 December 2026 · Astra · Combined district examples
+
+The [three new district levels](Astra/Placement_Guides/GruenderDistrict/index.html) each use 646 static kit actors with 202,444 LOD0 triangles, 729 sections and 1,443 convex hulls before culling and batching. Of those actors, 322 use stencil 4 and 324 road and paving surfaces have CustomDepth off. Planting and grates add 43,213 LOD0 triangles, 25 stencil-3 actors and two stencil-4 actors. Four separate contact wire splines and a ground surround sit outside those counts. The dusk example adds 21 movable shadow-casting point lights. Profile that setup before using it at match density.
+
+The [live Play checks](Astra/Placement_Guides/GruenderDistrict/Report.md#verification-on-20-december-2026) found no enabled actor or mesh ticks on the kit or dressing. No new shader pass, gameplay systems, project defaults or changes to existing levels. The dusk map uses a local instance of the current grade. No change to measured baselines or budgets. GPU, game-thread and 48-client frame times remain unmeasured for these examples.
+
+### 20 December 2026 · Astra · Phase 3 works and ground rail examples
+
+[Two Works levels and one ground curve level](Astra/Placement_Guides/Viaduct/Works/index.html) reuse the default pawn, grade and renderer. Each Works example has 85 static kit actors, 85,668 LOD0 triangles, 102 sections and 393 hulls. Curves has 43 actors, 46,396 triangles, 43 sections and 267 hulls. All kit actors use stencil 4. Live Play found zero enabled actor or mesh ticks on these pieces. No new pass, game service or existing map density change. Counts are before culling and batching. Frame timings and 48-client acceptance remain open. No benchmark or budget revision. [Play views, command lines, log checks, two startup conditions and recovery](Astra/Placement_Guides/Viaduct/Works/Report.md)
+
+### 19 December 2026 · Astra · Curved viaduct example levels
+
+Only the two new [assembly maps](Astra/Placement_Guides/Viaduct/index.html) use the bridge. Each adds 67 static mesh actors, 88,496 LOD0 triangles, 865 convex shapes and 67 stencil-4 participants before culling. In live Play the 67 actors and their mesh components had **zero enabled ticks** on both maps. The 15 Klinker overrides use the same positions and geometry. No added shader pass or player logic. These counts do not measure draws or frame cost. [Existing maps and settings](file:///D:/ChetGTP/outputs/Environment/ViaductInd/Installation/protection.json) retained their hashes. No change to the measured benchmark workload, no fresh frame timings and no 48-player certification. [Arguments, Play views, log checks, two startup conditions and recovery](file:///D:/ChetGTP/outputs/Environment/ViaductInd/Installation/Report.md)
+
+### 19 December 2026 · Astra · Conscript B final support
+
+| Check | Before → installed pair | Scope |
+|---|---|---|
+| B lateral stop, sole displacement at 205→206 | 1.37534 cm → under 0.001 cm | Median of 40 material points in isolated Play. [Matched film](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/Film/Review.html) and [audit](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/QA/README.md) |
+| Tick census, matched course | 45 → 45 enabled of 58 | Original Run 16 proof and corrected pair. No new ticking service. The existing component follows movement and drives the fitted branch before mesh evaluation. |
+| Current Gym, actual player camera | 13 Play routes on a current copy and live | [Copy measurements](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/CopyCheck.json) · [Live checks](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/LiveCheck.json) · [Process settings](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/Live.arguments.txt) |
+
+The visual correction ended before weight transfer. Extend the support, hold it through the loaded restart and release in flight. Compare the longer standing stop separately. The shared Blueprint adds fitted pose work. No cadence, budget, significance, LOD, renderer or gameplay setting changed. The 60 Hz replay measures motion. No new variable-rate performance trace, worker-thread analysis, CSV timing, network or 48-player sign-off. Earlier timing tables remain historical. [Scope, log counts, limitations and rollback](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/README.md).
+
+### 19 December 2026 · Astra · Installed local player services
+
+| Evidence | Before → installed | Interpretation |
+|---|---|---|
+| Saved-project Play · 48 local characters | 650 → 225 enabled ticks. Seven presentation groups went from 48 to 1 each. Idle handling clocks went from 96 to 0. All 48 movement → carry → mesh chains remained active. | A single valid local human controller owns the view. The AMK-9 checks active actions for seat cancellation. The TYPE-69 retains its own aim input. |
+| [First pair](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Performance/Saved01/summary.json) · original first | GT median 21.91 → 15.62 ms, p95 31.33 → 26.36 ms. Frame p99 35.59 → 31.12 ms. Over 20 ms 282 → 65 of 430. GPU p95 9.35 → 9.71 ms. | Variable-step editor Play at 1920 × 1080 Epic, 100%, DX12 SM6. Local player with 47 moving AI. Includes editor and Python input. |
+| [Reverse pair](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Performance/Saved02/summary.json) · installed first | GT median 24.09 → 15.87 ms, p95 32.94 → 21.37 ms. Frame p99 40.00 → 23.54 ms. Over 20 ms 385 → 40 of 430. GPU p95 9.74 → 10.21 ms. | Both pairs improved median GT and missed the GT and frame budgets. Movement phase and machine load vary. Separate 48-connection certification remains open. |
+| [Gameplay verification](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/comparison.json) | 166 checks passed. The two HUD pairs on switching to the TYPE-69 became one. Both weapons retained shot and reload behavior. All 217 poses, 1,736 socket positions and 29 camera samples matched at recorded precision. | Fixed-step tests on exact saved copies. No audio output or physical input. The prior 47-proxy regression below remains relevant. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md) |
+
+### 19 December 2026 · Unreal Assistant · The TYPE-69, a new weapon class
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · one weapon in PIE | One shot (two traces, damage, tracer, hit mark, sound) 0.066 ms GT, timed over 200 shots less the Python call. While one TYPE-69 fired a magazine, the timers' line of `stat dumpave` rose from 0.006 to 0.133 ms a frame (stats on, editor at 35 to 40 fps): the upper bound. | `Lvl_Design_01`, one played soldier. [WEAPON_TYPE69.md](weapons/WEAPON_TYPE69.md) section 11 |
+| Measured · ticks | Not firing and not aiming: no tick (the actor's tick is off at start; its `ReloadClock` ticks only from a reload's start to Ready). While its local player aims: its tick works out the aim and the arm pitch (not timed). Input, the ammo readout and the reload bar exist only for the locally controlled, player-controlled holder. | At the original TYPE-69 measurement every rifle ran **FindShotTarget**. After the ownership merge the local view drives that work and its HUD |
+| Estimate, not measured | 8 TYPE-69s firing at once: about 0.12 ms a frame at 60 fps from the per-shot cost, about 1 ms from the timers' upper bound. | No crowd test was run |
+| Measured · audio | At most 9 of one TYPE-69's shots play at once (`ShotVoiceCount`, audio components used in turn); all gunshots stay under `CON_Gunshot` (12). | 36 started for 36 shots in a held magazine |
+| Open | Network: nothing is replicated. A shot decided by the server needs server-side trigger and fire clock, the spread stream's seed from the server, and the shot split into deciding and showing. | WEAPON_TYPE69.md section 12 |
 
 ### 19 December 2026 · Astra · Isolated ownership fix
 
@@ -208,7 +251,12 @@ A/B success requires repeatable savings outside run-to-run variation, unchanged 
 
 | Date | Authority and scope | State |
 |---|---|---|
-| 19 Dec 2026 | Mustafa approved a fidelity-preserving optimisation trial and confirmed the editor was idle | Keep [C](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) isolated until the full budget passes. No live merge, native code, new plugins or changed settings. |
+| 20 Dec 2026 | Mustafa requested the remaining approved Phase 1 and 2 kits and all three phases together in both brick finishes | Added 46 [district packages](Astra/Placement_Guides/GruenderDistrict/Report.md) in separate examples. Retained all earlier content and settings. |
+| 20 Dec 2026 | Mustafa requested the remainder of approved Phase 3 and both finishes | Added 34 [railway and factory packages](Astra/Placement_Guides/Viaduct/Works/Report.md), including the wall pieces needed by the factory. All existing maps and settings preserved. |
+| 19 Dec 2026 | Mustafa approved both curved hands and requested installation | Two reusable [example levels and 25 supporting assets](Astra/Placement_Guides/Viaduct/Assets.md). Existing maps, renderer, game mode, performance limits and project defaults unchanged. |
+| 19 Dec 2026 | Mustafa approved the Run 16 pair and B stop after Lore check-in | Installed two Blueprints. Preserve both combat services and AMK-9 defaults. Performance and network gates remain open. |
+| 19 Dec 2026 | Mustafa explicitly approved installation, preserving the TYPE-69 and approved look, followed by cleanup after testing | Five existing Blueprints updated in place. Retired the separate candidate. No new native code, project settings or plugins. The release budget is unchanged. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md) |
+| 19 Dec 2026 | Earlier trial decision, superseded for this installation | [Candidate C](file:///D:/ChetGTP/outputs/Performance/GT48/Review.html) was initially held outside the game pending the full budget. |
 | 19 Dec 2026 | Mustafa authorised profiling in a disposable copy, planning and these reference documents | Approved for this pass only. Live performance edits forbidden. |
 | 19 Dec 2026 | Existing project is Blueprint-only, UE 5.9.0. Project entries are ModelingToolsEditorMode (Editor), GameplayStateTree, ControlRig, FullBodyIK and UnrealCanvas. | Recorded baseline. Plugin mounts from engine dependencies are separate. No newly enabled plugins. |
 | 19 Dec 2026 | Existing DX12 SM6, SkinCache compile, ray tracing and project RT proxies, Substrate, Lumen GI and reflections, VSM, CustomDepth 3 | Retain. Per-mesh RT, shadow, WPO, silhouette, material and stencil changes deferred. |
@@ -226,7 +274,7 @@ A/B success requires repeatable savings outside run-to-run variation, unchanged 
 
 ### Engineering sequence and bounded savings
 
-**Original planning estimates.** The isolated ownership trial above has since run. All deployment decisions remain open. No savings below can be added together. A scope ceiling assumes complete removal and generally exceeds a realistic gain.
+**Original planning estimates.** The ownership trial and approved merge have since run. The remaining proposals are open. No savings below can be added together. A scope ceiling assumes complete removal and generally exceeds a realistic gain.
 
 | Priority | Candidate and implementation boundary | Evidence and saving to test | Visual gate |
 |---|---|---|---|
@@ -242,7 +290,7 @@ Percent sensitivities are arithmetic scenarios for sizing tests. The only interv
 
 ### Tier 1 · Human ownership and tick lifetime
 
-**Blueprint-only candidate. Zero visual change required.** In [the character graphs](BLUEPRINTS_FOR_MUSTAFA.md), add one idempotent `RefreshLocalServices` event on possession, controller change, restart and seat changes. At EndPlay or possession loss, unbind UI and input, restore the audio listener and destroy local-only presentation objects. Test the human controller, `IsLocalController`, local pawn and non-dedicated world together. Local AI can also pass `IsLocallyControlled`.
+**Original design for the ownership change.** See the installed behavior and remaining validation above. In [the character graphs](BLUEPRINTS_FOR_MUSTAFA.md), add one idempotent `RefreshLocalServices` event on possession, controller change, restart and seat changes. At EndPlay or possession loss, unbind UI and input, restore the audio listener and destroy local-only presentation objects. Test the human controller, `IsLocalController`, local pawn and non-dedicated world together. Local AI can also pass `IsLocallyControlled`.
 
 | Responsibility | Owning client | Other client proxies | Dedicated authority |
 |---|---|---|---|
@@ -254,7 +302,7 @@ Percent sensitivities are arithmetic scenarios for sizing tests. The only interv
 
 Keep `ShambleCamera` available as a data source until carry and aiming read an explicit snapshot. Keep the vehicle override. Inspect `BPC_HandlingClock` twice per rifle before disabling any clock. Replace empty polling with activation on reload or bolt action and a completion notification. Cache the SeeThrough list by building and update changed components on transitions only if the transition measurement justifies it.
 
-**Decision test.** Repeat A/B/A at the same population. Require the registered tick counts to fall, one owner HUD, no remote controller-0 audio queries, no pointer traces on AI, unchanged predicted shot and reload results, and the same camera, ink and reveals. Take the change only if improvement survives a moving network replay. No HUD saving is credited for 47 widgets that did not exist.
+**Decision test.** Repeat A/B/A at the same population. Check enabled tick counts separately from registered ones and require enabled counts to fall, one owner HUD, no remote controller-0 audio queries, no pointer traces on AI, unchanged predicted shot and reload results, and the same camera, ink and reveals. Require a moving network replay before signing off on performance. No HUD saving is credited for 47 widgets that did not exist.
 
 ### Tier 2A · Movement and task completion
 
@@ -414,5 +462,7 @@ if ($LASTEXITCODE -ne 0) {throw "Insights export failed with $LASTEXITCODE"}
 - Run [play_guard.py](tools/play_guard.py) for every Play check. In the editor, call `pg.log_mark()` before and `await pg.log_since(mark)` after. For a closed dedicated log, use [the offline scanner](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/scripts/stats.py) against the full file through EOF. It executes the project scanner’s original warning logic without importing Unreal. Require zero LogScript warnings/errors, zero Blueprint runtime errors, no dropped clients, no GPU resets, no shader fallback and clean process exits. Audit other warning categories separately. A clean script guard alone cannot pass a build.
 - In the future network harness, set timestamps against server simulation step, correlate per-client GT with RPCs and the authority tick, and inspect hidden actor payloads including subobjects. Count corrections, bytes and lost acknowledgments per connection. Run memory captures on the server and focus client separately from the acceptance trials. Keep load generators lightly instrumented.
 - **Update before reporting completion** whenever a change touches movement, animation, tick ownership, visibility, level density, renderer, replication, packaging, camera, hardware or UE revision. Append a dated row here and in the findings log, keep the old evidence and compare the same scene. Include exact command line, fixture changes, traces, CSV, timings, image pairs, log counts, process exits, sign-off and rollback path. Record failed trials as failed. Use `Fixed` only when a change exists and `Verified` only after the required retest. Run `python docs/tools/check_links.py` from the project root and recheck the protected-file manifest.
+
+**19 December 2026 · Installed merge.** Replay both weapons on the saved Gym and GroundIntegration copies. Select the TYPE-69 attached at HandGrip_R and verify any loose gun stays inactive. Compare cold graph exports, shot and reload timings, per-owner UI, enabled ticks and matched poses. Repeat the timed crowd test in both orders. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md)
 
 **19 December 2026 · Candidate C.** Repeat the [matched workload](file:///D:/ChetGTP/outputs/Performance/GT48/Report.md) and check [camera and controller ownership](file:///D:/ChetGTP/outputs/Performance/GT48/network/CProxy01/summary.json) before interpreting timings. For the release gate use the 48-connection protocol above.

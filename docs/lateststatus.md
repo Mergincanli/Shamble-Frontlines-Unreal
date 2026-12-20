@@ -1,24 +1,26 @@
 # Latest status
 
-**Written: Saturday 19 December 2026, 16:11 (Amsterdam time), with the 48-player guardrail and what happened until then added at 17:44, the Imperial soldier's import and the TYPE-69's new prompt at 18:53, Astra's work on the 48-player cost at 19:25, and her investigation's results with the prompt for her next pass at 20:20.** By Claude, in the advisor's role, for Mustafa.
+**Written: Sunday 20 December 2026, 02:05 (Amsterdam time), for the night of 19 to 20 December: the TYPE-69 in the project, Astra's installs and the refreshed copies of her notes and the standards file. Before that Saturday 19 December 2026, 16:11, with the 48-player guardrail and what happened until then added at 17:44, the Imperial soldier's import and the TYPE-69's new prompt at 18:53, Astra's work on the 48-player cost at 19:25, and her investigation's results with the prompt for her next pass at 20:20.** By Claude, in the advisor's role, for Mustafa.
 
 This is a one-page snapshot for a new chat that needs the context: what has been done, where each thing stands and what comes next. It is rewritten at every repo update. The details live in `STATE.md` (assets and settings), `OPEN.md` (next steps), `QUESTIONS.md` (open questions) and `DECISIONS.md`. A chat that takes over the advisor role reads `HANDOVER.md` first.
 
-> **Where this page's facts come from.** The answers of the walk of 19 December come from the write-up Mustafa brought back; the advisor chat did not hear the walk. Astra's install of the ground kit that afternoon was read on the PC at 16:00, from the project's change log and her write-up, and not checked in Play. The work in Unreal of 17 and 18 December comes from the Unreal Assistant's reports as Mustafa pasted them, and from his screenshots; three entries of the project's own change log were read on the PC on 19 December (the Leaper's Part 3, the vision change, Astra's install). What Astra's chats delivered in the night to 19 December was read from her folders on the PC, `D:\ChetGTP\outputs`, and the install of Run 12 was checked against the project's files. This repo's copy of the project docs (`unreal-project/`) is still from 16 December, 12:40, in the old flat layout.
+> **Where this page's facts come from.** The answers of the walk of 19 December come from the write-up Mustafa brought back; the advisor chat did not hear the walk. Astra's install of the ground kit that afternoon was read on the PC at 16:00, from the project's change log and her write-up, and not checked in Play. The work in Unreal of 17 and 18 December comes from the Unreal Assistant's reports as Mustafa pasted them, and from his screenshots; three entries of the project's own change log were read on the PC on 19 December (the Leaper's Part 3, the vision change, Astra's install). What Astra's chats delivered in the night to 19 December was read from her folders on the PC, `D:\ChetGTP\outputs`, and the install of Run 12 was checked against the project's files. The night of 19 to 20 December was read on the PC at 00:46 on 20 December: the project's change log and write-ups, Mustafa's prompts to Astra that the project saved, her notes and reports, and the file times in `Content`. His PC went offline at about 01:46, before a second look. The Unreal Assistant's report on the TYPE-69 came as Mustafa pasted it; where its clock times after 21:00 differ from the files, this page goes by the files. This repo's copy of the project docs (`unreal-project/`) is still from 16 December, 12:40, in the old flat layout, apart from the TYPE-69's write-up (copied 20 December).
 
 ## In short
 
+- **The TYPE-69 is in the project** (the Unreal Assistant on Opus 5.5, 19 December, last saved at 21:04). It fires with the numbers of Mustafa's spray tool, and the game's hits and damage match the tool's table within about two points at every distance. Not done: run B as its carry, and the left hand in aim, 7 cm off the grip. For Mustafa: the rest of Q72, one parent for all weapons (Q88), and how it reads at the game camera (Q89).
+- **Astra's ownership fix is in the live project** since 21:32 that evening, on Mustafa's word and merged with the TYPE-69's support: the parts meant for the local player no longer run on every soldier. 166 checks passed; with 48 local soldiers the enabled ticks went from 650 to 225, and the editor's median game thread from about 22 to 24 ms to about 16 ms, still over her proposed budget. That answers Q87.
+- **Run 16 is installed** (21:55): Run 13's turns and B's sideways stop. Run 14 never went in on its own. Runs 17 and 18 (crouch into B; the TYPE-69 in B only, with its own aiming grip) are review copies, and Run 19 (the elbow and the fingers) was begun at 00:45.
+- **Astra's kits are in the project:** the ground kit since 19 December, 15:55 (114 assets, four levels, a display in the Gym), and since that night the Gründerzeit district and the railway kit as example levels (23:51 to 00:39: her three approved kits in two brick finishes, eight levels, 105 packages, and a dusk version with 21 shadow-casting lights). Not measured with 48 players.
+- **A new Astra chat for logos, decals and effects** began with the Allies, who are Europe and the USA in Mustafa's scenario: a flag and insignia, version 1, wait for his look.
 - **Mustafa's walk of 19 December answered 27 questions and set the order of work.** The task list is on top of `OPEN.md`: the Imperial soldier's import, shots project-wide, the TYPE-69's import, Run 14, the soldier's feel, a Leaper and Hornet pass, and on to teams, an optimization pass and the buy terminal.
 - **A rule change:** every faction plays its own soldier. Rifle, SMG and shotgun are kits that every faction gets.
-- **The ground kit is in the live project** since 15:55 that day, installed by Astra: 114 assets, four levels of its own and a display in the Gym.
 - **The Imperial soldier is in the project** since 18:40 on 19 December, as `BP_ImperialSoldier` with a test copy in `Lvl_Design_01`. Nine points wait for Mustafa (Q84); the first is the detail level at the game camera.
-- **Still not in Unreal:** the TYPE-69. It is next, in a fresh Unreal Assistant chat on Opus 5.5, with the numbers of Mustafa's spray tool and ahead of the shots task. Run 12 of the conscript's runs is installed; Run 14 is approved and waits for Astra's install.
-- **Four prompts are written for the first four tasks,** two more from 18 December wait, and tasks 5 to 16 get theirs one at a time. Task 1, the Imperial soldier's import, was sent at about 17:32.
-- **A guardrail for every building chat** (17:36): 48 networked players, the budgets, no quiet trade of an approved look, and the standards kept up to date. It is `PERFORMANCE_GUARDRAIL.md`, with one line to paste at the start of a fresh chat. The standards file it names exists since 19:37 (Astra) and is copied here as `PERFORMANCE_AND_UE59_STANDARDS.md`; its budgets are her proposals, not signed by Mustafa. A copy of the guardrail page is in the project's `docs` folder on the PC.
-- **48 players, measured** (Astra, the evening of 19 December; one player and 47 copies on one laptop): in the packaged build the game thread is at about 10 to 13 ms with 48 moving soldiers, against her proposed 9 ms; the editor shows 17 to 26 ms. Movement and animation are the two big costs. The fix for the local player's parts running on every soldier exists as "Candidate C" in an isolated copy (about 1.1 ms saved, no visible change in her checks) and stays out of the live project on Mustafa's word. Walking into House B costs a frame of about 37 ms, from the see-through's material swap.
-- **The advisor's check of it:** her runs last a few seconds on a laptop in the Balanced power plan, and the same build measured 8.4 and 11.8 ms, so a change of 1 ms can't be shown yet. The realistic packaged runs are the ones ruled out by a failed exit. The three items Mustafa means to approve do not reach 60 FPS by themselves. The prompt for her next pass is written and starts with the measuring. Three questions for Mustafa: Q85, Q86 and Q87.
-- **Two more kits from Astra,** approved in isolation and not installed: the Gründerzeit building kit and the GründerStreet street set.
-- **Open for Mustafa:** the Hornet's dip (Q34), how far the sounds carry (Q55) and the wall join (Q67) at the PC; the rest of the TYPE-69's numbers (Q72); and six new questions, of which the ground kit (Q80) and the Allies' soldier (Q77) come first. Since that evening also Q85 to Q87, on performance.
+- **Of the walk's list,** tasks 1 and 3 are done (the TYPE-69 in part), task 4 was overtaken by Run 16, and task 2, shots project-wide, is next for the Unreal Assistant. Two prompts from 18 December still wait, and tasks 5 to 16 get theirs one at a time.
+- **A guardrail for every building chat** (17:36): 48 networked players, the budgets, no quiet trade of an approved look, and the standards kept up to date. It is `PERFORMANCE_GUARDRAIL.md`, with one line to paste at the start of a fresh chat. The standards file it names exists since 19:37 (Astra) and is copied here as `PERFORMANCE_AND_UE59_STANDARDS.md` (refreshed from the PC's file of 00:46 on 20 December); its budgets are her proposals, not signed by Mustafa. A copy of the guardrail page is in the project's `docs` folder on the PC.
+- **48 players, measured** (Astra, the evening of 19 December; one player and 47 copies on one laptop): in the packaged build the game thread is at about 10 to 13 ms with 48 moving soldiers, against her proposed 9 ms; the editor shows 17 to 26 ms. Movement and animation are the two big costs. Walking into House B costs a frame of about 37 ms, from the see-through's material swap.
+- **The advisor's check of it:** her runs last a few seconds on a laptop in the Balanced power plan, and the same build measured 8.4 and 11.8 ms, so a change of 1 ms can't be shown yet. The realistic packaged runs are the ones ruled out by a failed exit. The prompt for her next pass (19 December, 20:20) starts with the measuring; since the fix it calls a candidate is installed, it needs the correction `prompts/2026-12-20_astra_performance-next-pass-update.md` (the project's shared files). Q85 and Q86 are Mustafa's.
+- **Open for Mustafa:** the Hornet's dip (Q34), how far the sounds carry (Q55) and the wall join (Q67) at the PC; the rest of the TYPE-69's numbers (Q72); and six new questions, of which the ground kit (Q80) and the Allies' soldier (Q77) come first. Since that evening also Q85 and Q86, on performance, and since 20 December Q88 and Q89, on the TYPE-69.
 
 ## What the project is
 
@@ -45,11 +47,11 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Vision rule | Works; the shade stays a debug view (B); since 17 Dec no flash of hidden enemies; since 18 Dec a lower building in between hides an enemy on a roof | An unseen enemy's shots show again, and shots get their own trace channel (decided 19 Dec; prompt written, task 2); teammates' green outline |
 | Seeing inside | Works in House B; three inner-wall faults fixed, about 1.0 ms a frame (17 Dec) | Every house; things on walls; real stairs |
 | Rifle | One round, active reload with a bar, 130 m reach, sound | The reload stays as built until playtests (19 Dec); a thinner line underneath; more rifles wanted |
-| Conscript's animation | Astra's two rifle runs are in the live game since 18 Dec, 23:19 (Run 12): A with two hands, B a low one-hand carry, on a fitted second mesh, for standing, running forward and stopping. Run 13 (turns) and Run 14 (B's stop) are proofs | Astra installs Run 14 (decided 19 Dec; prompt written, task 4). Then the soldier's feel: a turn speed while aiming, a smooth aim height, crouch, and B in bursts (task 5) |
+| Conscript's animation | Astra's two rifle runs are in the live game since 18 Dec, 23:19 (Run 12): A with two hands, B a low one-hand carry, on a fitted second mesh, for standing, running forward and stopping. Since 19 Dec, 21:55 Run 16: Run 13's turns and B's sideways stop. Runs 17 and 18 are review copies, Run 19 is begun | Mustafa's look at Runs 17 to 19 (crouch into B, the TYPE-69 in B, the aiming grip, the elbow and fingers). Then the soldier's feel: a turn speed while aiming, a smooth aim height, crouch, and B in bursts (task 5) |
 | Hornet | Drives, aims, fires; its look passes; E through the soldier; the gun's reach view (18 Dec) | Mustafa picks the dip in the reach view (Q34); the camera's turn limit, always on while driving (task 6) |
 | Leaper | Walks on its own legs; Part 3 built on 18 Dec (two seats, the gun, the leap, the knock-down); the gunner's camera limit; the gunner's pose, Part A | One pass (task 6): the re-import with root scale 1, slower steps and slower on rubble, a leap icon, the gunner's pose Part B. A punchier landing from Astra (task 7) |
 | Imperial soldier | In the project since 19 Dec, 18:40: `BP_ImperialSoldier`, a child of the soldier's Blueprint, with 2048 textures, the conscript's capsule and the shared animations; a test copy stands in `Lvl_Design_01`. The game camera draws LOD2, where his left hand sits 8 cm inside the chest armour | Mustafa's nine points (Q84): LOD1 or LOD2 at the game camera; the apron and the landing go to Astra |
-| TYPE-69 (SMG) | Finished in Blender (18 Dec, revision 02): four detail levels, 88 cm, a side magazine that bends forward; shot sounds at 80 and 100 ms. Not in Unreal; no FBX yet. Its name and its starting numbers are decided (19 Dec) | The import prompt (task 3), after the shots task. Astra moves the magazine and animates a one-hand carry (task 8). The rest of its numbers (Q72) |
+| TYPE-69 (SMG) | In the project since 19 Dec (the Unreal Assistant; last saved 21:04): `BP_Weapon_TYPE69` through the soldier's `WeaponClass`, firing with the spray tool's numbers and matching its table. LOD1 at the game camera. No run B yet, and the left hand sits 7 cm off the grip in aim | Mustafa: Q72's rest, one weapon parent (Q88), the look (Q89). Astra: B as its carry and its own aiming grip (Run 18, a review copy) |
 | Ground and verges | Astra's first ground kit, revision 02, approved on 19 Dec. In the live project since 19 Dec, 15:55: 114 assets, four levels, a display in the Gym, a Landscape material and spline tools | Mustafa's look; whether her display is the museum he meant, and what Map 01's ground uses (Q80, task 9) |
 | Map 01 | Blockout built; Mustafa has started dressing it; a drop-only sound post beside Start_C. Scale and heights stay (19 Dec); the base gets a silo | The optimization pass with 48 soldiers runs here (task 14); the ground (Q80) |
 | Menu | Graphics quality; "Reload bar: On / Off" | Textures by device profile and a minimum detail level per mesh (decided 19 Dec, task 11); the check per quality level |
@@ -59,8 +61,23 @@ This is a one-page snapshot for a new chat that needs the context: what has been
 | Foliage and flora | Leaf edges as a setting; leaf knots; Urban Flora V2 with petal lines | None |
 | Damage set | Stage 2 folder at Astra | Check its report |
 | Game loop | Decided: the browser game's loop, in slices; three teams of 16; every faction plays its own soldier, with shared kits (19 Dec) | Teams (task 13), then the buy terminal and the silo (task 15) |
-| Astra's rules, notes and skills | On GitHub for her cloud chats: `ART_DIRECTION.md`, `astra/`, `.agents/skills/` (rules and notes copied 19 Dec, 01:01). Since 19 Dec `main` is the master and the PC may be a step ahead; it is: her notes changed at 15:59 and 16:03 | A push when Mustafa says the notes are ready; one line in her rules on the PC (task 17) |
+| Astra's rules, notes and skills | On GitHub for her cloud chats: `ART_DIRECTION.md`, `astra/`, `.agents/skills/`. Notes refreshed 20 Dec from the PC's files of 00:45, with her guides for the district kits and the 48-player optimization; rules and skills unchanged on the PC. Since 19 Dec `main` is the master and the PC may be a step ahead | One line in her rules on the PC (task 17) |
 | Project docs | Sorted into topic folders; 631 links checked, none broken (17 Dec). The folders stay, and Astra keeps her own (19 Dec) | Sync this repo's copy |
+
+## The night of 19 to 20 December
+
+Read on the PC at 00:46 on 20 December. `STATE.md` has the details.
+
+1. **The TYPE-69 went into the project** (the Unreal Assistant on Opus 5.5, after its starter; saves at 20:16, 20:55 and 21:04).
+   - `SM_TYPE69` with four detail levels (3,068 down to 508 triangles), `M_TYPE69`, `BP_Weapon_TYPE69` and its sounds, and a test soldier in the Gym, `TYPE69_Test` (set Auto Possess Player to Player 0 on him to play it). The soldier got a `WeaponClass` (the AMK-9 by default), and the TYPE-69 binds its own keys and HUD (Q88).
+   - Against the spray tool: 36 shots in 2.521 s, the spread at 0.060 for all 144 shots, hits at 5, 10, 15, 25 and 35 m of 99.8, 48.8, 30.8, 18.0 and 15.8 % against the tool's 100, 50, 33, 20 and 14 %, damage per hit as in the tool. A shot costs about 0.066 ms, and nothing ticks while it is idle.
+   - Open: run B as its carry (Astra's component drives only an AMK-9 holder), the left hand in aim, the look at the game camera (Q89), and the rest of Q72: bloom, hip fire, the active reload and the sound at this rate.
+   - Its report's clock times after 21:00 are later than the files show (it ends at "23:45" and counts about 3 h 40 min); by the files and Astra's log its work ended before 21:32.
+2. **Astra's ownership fix went live** (21:32, on Mustafa's prompts of about 20:53 and 21:20, "implement the improved version" and "preserve the TYPE-69 changes and all approved visuals"). Five Blueprints changed in place: the soldier, `BPC_Vision`, `BP_SeeThrough`, the AMK-9 and `BPC_HandlingClock`. The cursor, camera, listener, vision, aim line and HUD run for the controlled soldier only, and idle rifles on the others stop ticking. 166 checks passed on both weapons, and the picture and 217 poses are unchanged. Enabled ticks with 48 local soldiers: 650 to 225. Two editor pairs of 430 frames: median game thread 21.91 to 15.62 and 24.09 to 15.87 ms, frames over 20 ms 282 to 65 and 385 to 40, the GPU slightly up. The candidate copies are retired and a rollback archive is kept. The stable 60 FPS and a network sign-off stay open.
+3. **Run 16 went live** (21:55, on his go of about 21:36, given "after Lore check-in" by her log): Run 13's turns and B's sideways stop, where a boot slid 1.375 cm in one frame and now moves less than 0.001 cm. Two Blueprints: `BPC_ConscriptRun` and `ABP_Soldier_Rifle`. After it, three review copies: Run 17 (crouch, then B straight out of it), Run 18 (the TYPE-69 in B only, a blend from the run into aiming, a separate aiming grip) and Run 19 (begun 00:45: the elbow with the TYPE-69, and the "hideously long sausage fingers").
+4. **The railway and district kits went in as example levels:** the curved viaduct (23:51; `L_Viaduct_Bends` and its Klinker version), the Phase 3 works (00:17; `L_Viaduct_Works`, its Klinker version and `L_Viaduct_Curves`) and the three-phase Gründerzeit district (00:39; `L_Gruender_District` in day, Klinker and dusk, 646 actors each). 105 packages, no kit ticks, existing maps and settings unchanged by her logs. Not measured: frame cost and 48 players; she says to profile the dusk lights before using them at match density.
+5. **A new Astra chat for logos, decals and effects** began with the Allies, who are Europe and the USA in Mustafa's scenario: a flag and insignia, version 1, in her `Insignia\Allies\V01`.
+6. **Astra's notes and the standards file changed** (00:45 and 00:46). The copies here were refreshed from those files, with two new guides (the district kits and the viaduct) and her write-up of the 48-player optimization.
 
 ## The walk of 19 December, and that afternoon
 
@@ -167,7 +184,8 @@ The full questions are in `QUESTIONS.md`.
 - **Answered in part:** Q72 the TYPE-69's spread while the trigger is held, its hip fire, its active reload and its reload sound; Q70 fitted runs for every soldier, after the optimization pass.
 - **New from the walk's answers:** Q80 the ground kit after Astra's install; Q77 who the Allies play until the peacekeeper exists; Q79 crouch and what sets off run B; Q78 the shotgun and how a kit shows.
 - **Parked:** Q81 the Leaper's tier; Q82 progression.
-- **New that evening:** Q84 the Imperial soldier after his import. Q83 is answered: Astra writes the standards file.
+- **New that evening:** Q84 the Imperial soldier after his import; Q85 Astra's list of decisions; Q86 what the budgets count against. Q83 is answered: Astra writes the standards file. Q87 is answered: the ownership fix went in at 21:32.
+- **New on 20 December, from the TYPE-69's report:** Q88 one parent for all weapons (the advisor leans towards one, before the shotgun); Q89 the TYPE-69 at the game camera.
 
 ## Prompts ready to send
 
@@ -176,10 +194,12 @@ The full questions are in `QUESTIONS.md`.
 | For | Prompt | Waits on |
 | --- | --- | --- |
 | Unreal Assistant | 1. The Imperial soldier: FBX export, import, material, a test pawn and every animation measured (19 Dec, 01:10, updated 16:05) | **Sent at about 17:32;** its report |
-| Unreal Assistant | 2. Shots, project-wide: a trace channel for shots, and every shot shows (19 Dec, 16:07) | The TYPE-69 (Mustafa's order of 19 Dec, 18:44) |
-| Unreal Assistant | The starter for a fresh chat on Opus 5.5: reading only, then a short report (19 Dec, 18:48) | Nothing; it goes first |
-| Unreal Assistant | 3. The TYPE-69, version 3: FBX export, the model and the hold, run B as its carry, firing with the numbers of Mustafa's spray tool and its table by distance to match (19 Dec, 18:50) | The starter's report |
-| Astra | 4. Install Run 14 (19 Dec, 16:07). Its first stage only compares, then waits for Mustafa's go | **Sent 19 Dec, 18:58;** her comparison, then his go |
+| Unreal Assistant | 2. Shots, project-wide: a trace channel for shots, and every shot shows (19 Dec, 16:07) | The advisor folds the TYPE-69 in first (its `ShotChannel`); then it is next |
+| Unreal Assistant | The starter for a fresh chat on Opus 5.5: reading only, then a short report (19 Dec, 18:48) | **Sent;** used again for the next fresh chat |
+| Unreal Assistant | 3. The TYPE-69, version 3: FBX export, the model and the hold, run B as its carry, firing with the numbers of Mustafa's spray tool and its table by distance to match (19 Dec, 18:50) | **Done in part;** its report came on 20 Dec |
+| Astra | 4. Install Run 14 (19 Dec, 16:07). Its first stage only compares, then waits for Mustafa's go | **Overtaken:** Run 16 went in instead (21:55) |
+| Astra | Performance, the next pass: three stages in an isolated copy (19 Dec, 20:20) | Not known whether sent; it needs the correction below |
+| Astra | Performance, the correction: the ownership fix is installed, so stage 2 scores the installed version (20 Dec) | Goes after the prompt above, or with it |
 | Unreal Assistant | A crisper soldier and rifle: find the cause, then show versions (18 Dec) | Mustafa attaches his two screenshots and the mock-up |
 | Unreal Assistant | The gunner's pose, Part B (18 Dec); it becomes part of task 6 | Task 6 |
 | Unreal Assistant | Reword the rules in the project's own docs (18 Dec) | Nothing |
@@ -189,11 +209,11 @@ The full questions are in `QUESTIONS.md`.
 
 The full list, with every task of the walk, is in `OPEN.md`.
 
-0. A Lore check-in: Astra's Run 12 and her ground kit are not checked in, as far as known here.
+0. A Lore check-in: one happened on 19 December before Run 16 (Astra's log); Run 16 and the railway and district kits came after it.
 1. Import the Imperial soldier: done on 19 December, 18:40.
-2. Shots, project-wide (prompt written); moved behind task 3 on 19 December.
-3. Import the TYPE-69: next, in a fresh chat on Opus 5.5 (the starter, then version 3 of the prompt).
-4. Astra installs Run 14 (prompt written).
+2. Shots, project-wide (prompt written): next for the Unreal Assistant.
+3. Import the TYPE-69: done in part on 19 December (run B and the left hand in aim are open).
+4. Astra installs Run 14: overtaken by Run 16 (19 December, 21:55).
 5. The soldier's feel: turning while aiming, aim height, crouch, the run rule.
 6. The Leaper and Hornet pass. 7 and 8 are Astra's: the leap's landing, and the TYPE-69's magazine and carry.
 9. The ground kit: what is left after Astra's install (Q80). 10. A sound gym. 11. The graphics menu. 12. The camera's starting turn per base.
@@ -201,19 +221,18 @@ The full list, with every task of the walk, is in `OPEN.md`.
 
 ## Risks and known problems
 
-- The 48-player guardrail points at a standards file that Astra is still writing (19 December, 19:23): until it exists, a chat that reads the guardrail has the four rules and no budgets. The game has only been built and played with one player so far.
-- Astra's optimization (Mustafa's go of 19 December, 19:15) and the TYPE-69's import would both change the soldier's Blueprint and the rifle. Run them one after the other, or one chat overwrites the other's save.
+- The game has only been built and played with one player so far. The 48-player numbers come from one laptop with 47 copies, mostly in the editor, and the ownership fix has no network sign-off.
+- Several chats change the same Blueprints: on 19 December the TYPE-69's import, Astra's ownership fix and Run 16 all touched the soldier, the rifle or the run component within an hour. They went in one after the other; keep it so, and check the newest change-log entries before a prompt that names a Blueprint.
 - By Astra's numbers in Mustafa's prompt of 18:48, 48 standing soldiers already cost 14.77 ms of game thread in the editor, mostly from parts meant for one local player running on every soldier and from the conscript's fitted run mesh. Not checked here.
 - The soldier and the rifle look soft in Mustafa's Play view, and the cause is not known. The Unreal Assistant's captures are 1920 x 1080; his view is bigger.
 - Since 17 December an unseen enemy's tracer and hit marks are hidden, against the rule of 14 December. Decided on 19 December: back to the rule. The prompt is written (task 2); until it runs, the game still hides them.
 - The shared seat system decided on 17 December is not built, as far as the reports show; the Leaper's seats run on the Leaper's own functions.
 - The copies of Astra's notes here age within hours: her chats on the PC changed them at least four times on 18 December and again at 00:50 on 19 December, when they also moved folder. Go by the date on top of each copy. Two project threads refreshed copies in the same hour that night.
 - The conscript's runs swap in a fitted mesh of about 187 MB with one detail level, and the cost of 48 soldiers is not measured (Q70). The swap back to the original mesh can show on a quick change of stance.
-- Not checked in to Lore, as far as known here: Astra's install of Run 12 (two gameplay Blueprints changed; her zip of the old packages is the way back) and her ground kit of 19 December (114 assets, four levels, and 141 actors added to the Gym as external packages).
-- The runs act on the conscript's meshes and the AMK-9 only, and the carry is set before Play. The walk's plan asks more of them: B in bursts during a run, and B as the TYPE-69's carry. Astra's install prompt asks what her component needs for that; the soldier's feel task waits for her answer.
-- The Imperial soldier and the TYPE-69 have no FBX: each import starts with an export from Blender.
+- Not checked in to Lore, as far as known here: Run 16 (19 December, 21:55) and the railway and district kits (105 packages, eight levels). A check-in happened before Run 16, by Astra's log.
+- The installed runs act on the conscript's meshes and the AMK-9 only, and the carry is set before Play. The walk's plan asks more of them: B in bursts during a run, and B as the TYPE-69's carry. Astra's Runs 17 and 18 work on both, as review copies.
 - The Allies have no soldier: the peacekeeper is a working name without a model, and teams are the next big task (Q77). The shotgun, the third kit, has no model either (Q78).
-- With its starting numbers the TYPE-69's spread does not open while the trigger is held (Q72), and at 72 ms between shots none of its burst sounds fit, so it fires one sound per round.
+- The TYPE-69's spread does not open while the trigger is held (Q72), and it fires one sound per round: about nine overlap, against a limit of 9 voices per gun and 12 for `CON_Gunshot`. A held burst shows one tracer jumping (Q89).
 - Astra and the Unreal Assistant work in the same project on the same day: the ground kit went in at 15:55 while the import prompts were being prepared. Each prompt says to reload from disk, and Astra's install of Run 14 waits for Mustafa's go.
 - Shipping and Test builds have no `r.ForceLOD`, so the menu's detail caps work only in the editor and Development builds, and the texture rule is not in the menu yet. Both routes are decided (19 December) and not built: a minimum detail level per mesh, and a device profile.
 - Unreal puts the listener's room reverb on every sound, not the shooter's (Q55).
@@ -221,7 +240,8 @@ The full list, with every task of the walk, is in `OPEN.md`.
 - A rebuild of Map 01 deletes its `Map01` folders: dress it in other folders.
 - Several chats and Astra work in the same editor. On 17 December a save that wasn't the Unreal Assistant's ran in the middle of its task; nothing half-done went to disk.
 - The Lore store exists only on the PC.
-- This repo's copy of the project docs is behind: 16 December, in the old layout.
+- This repo's copy of the project docs is behind: 16 December, in the old layout, apart from the TYPE-69's write-up.
+- The Unreal Assistant's report on the TYPE-69 gives clock times after 21:00 that the files contradict. Go by the file times.
 
 ## Numbers worth knowing
 
@@ -238,7 +258,7 @@ The full list, with every task of the walk, is in `OPEN.md`.
 | Texture sizes | never below 2K; flora 2K, big things 4K. Medium and Low quality: 4K drops to 2K, 2K stays (decided 19 December) |
 | Faction colours | Soviets #D41414, Allies #1F6FF0, Empire #993486 (starting point) |
 | Rifle | 50 damage; one round; 2.49 s from shot to ready (2.00 to 2.06 s with a perfect press, about 3.5 s after a miss); sweet spot 70 to 75% of the bar |
-| TYPE-69 (starting numbers of 19 December, from the Testlines) | 36 rounds; a shot every 0.072 s; 8 damage; a 1.9 s reload; spread ±3.4° aiming, up to ±9.2°; damage falls from 15 m to 35 m down to 20%; range 55 m; 88 cm long against the rifle's 112 |
+| TYPE-69 (Mustafa's spray tool, 19 December; as built) | 36 rounds in 2.521 s; 8 damage, falling past 15 m to 1.67 at 35 m; the reload ready at 1.910 s; spread 0.060 rad while aiming; hits at 5 / 10 / 15 / 25 / 35 m: 99.8 / 48.8 / 30.8 / 18.0 / 15.8 % (tool 100 / 50 / 33 / 20 / 14); 0.066 ms a shot; 88 cm long against the rifle's 112 |
 | Conscript's runs | both at 630 cm/s; A 1,333 keys at 240 Hz, B 334 at 60 Hz; 443 coat shapes |
 | Imperial soldier | 196 cm with the crest; 17,994 / 8,988 / 3,952 / 1,496 triangles; about 199 px at the game camera at 1080p (Astra's estimate) |
 | Ground kit | surfaces repeat every 4 m at 5.12 px per cm; kerb +15 cm, pavement +12 cm |

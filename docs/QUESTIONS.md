@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
+Last updated: 20 December 2026, 02:05 (Q87 answered by Mustafa's prompts to Astra that night; Q85 and Q72 brought up to date; Q88 and Q89 added from the TYPE-69's report). Before that 19 December 2026, 20:20 (Q85 to Q87 added from Astra's performance investigation and the ownership candidate). Before that 19 December, 19:25 (Q83 answered from what the PC shows: Astra writes the standards file). Before that 19 December, 18:53 (Q84 added from the Imperial soldier's import; the hip value under Q72). Before that 19 December, 17:44 (Q83 added, about the standards file the 48-player guardrail names; a note under Q80 on Astra's second pass). Before that 19 December, 16:11 (the answers of the walk of 19 December written under their questions: 27 answered, Q70 and Q72 answered in part, Q34, Q55 and Q67 kept for the PC; Q77 to Q82 added). Before that 19 December, 01:22 (Q68 to Q76 added from what Astra's chats delivered that night).
 
 Questions that need Mustafa's answer before work can go on, or that are worth talking through first. This is the one place for them.
 
@@ -15,11 +15,12 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 
 **What is open after the walk of 19 December 2026:**
 - **For the PC, by eye and ear:** Q34 (the Hornet's dip, in the reach view), Q55 (how far the sounds carry, once the sound gym exists), Q67 (the wall join).
-- **Answered in part:** Q72 (the TYPE-69: its spread while held, firing from the hip, the active reload, its reload sound), Q70 (fitted runs for every soldier: after the optimization pass).
+- **Answered in part:** Q72 (the TYPE-69 fires with the spray tool's numbers since 19 December; open: whether its spread builds while held, firing from the hip, the active reload, its sound), Q70 (fitted runs for every soldier: after the optimization pass).
 - **New from the answers:** Q80 (the ground kit after Astra's install of 15:55), Q77 (the Allies' soldier), Q79 (crouch, and what sets off run B), Q78 (the shotgun, and how a kit shows).
 - **Parked:** Q81 (the Leaper's tier), Q82 (progression).
 - **New that evening:** Q84 (the Imperial soldier after his import: nine points). Q83 (the standards file) is answered: Astra writes it.
-- **New at 20:20, from Astra's performance investigation:** Q85 (her list of decisions for Mustafa), Q86 (what the budgets count against: the machine, the resolution, the fight), Q87 (when Candidate C may go into the live project).
+- **From Astra's performance investigation:** Q85 (her list of decisions for Mustafa; the ownership item is installed), Q86 (what the budgets count against: the machine, the resolution, the fight). Q87 is answered: the ownership fix went into the live project on 19 December, 21:32.
+- **New on 20 December, from the TYPE-69's report:** Q88 (one parent for all weapons), Q89 (the TYPE-69 at the game camera).
 
 ### For the PC
 
@@ -64,6 +65,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **What these numbers do** (the voice chat's sums, on 100 health and a body 0.6 m wide): a kill in 0.86 s up to 5 m, 1.8 s at 10 m and 4.5 s at 15 m; past 15 m it is weak. The voice chat built a spray tool for Mustafa (an artifact in his Claude account) that steps through a magazine shot by shot, with a slider for every number.
 - **A correction from that tool:** with these numbers the spread does not grow while the trigger is held. Between two shots the recovery takes back 0.0504 rad (0.7 rad/s × 0.072 s), against the 0.005 rad a shot adds. For a spread that opens up, the recovery has to drop below 0.069 rad/s, or each shot has to add more.
 - **Prompted** 19 December: the TYPE-69's import prompt carries these numbers as named values.
+- **Built and measured, 19 December** (the Unreal Assistant's report, pasted on 20 December, 00:45): every number sits in `DA_TYPE69_Handling`, and the game gives the tool's results. 36 held shots in 2.521 s; hits at 5, 10, 15, 25 and 35 m of 99.8, 48.8, 30.8, 18.0 and 15.8 % against the tool's 100, 50, 33, 20 and 14 %, and damage per hit of 8, 8, 8, 4.87 and 1.67 against 8, 8, 8, 4.8 and 1.6. As the tool predicted, the spread stayed at 0.060 for all 144 shots. Still open, and Mustafa's: whether the spread should build while held (the recovery below 0.069 rad/s, or more per shot); firing from the hip (`AllowHipFire`, built, off, not tried); the active reload on a magazine weapon (on, not tried with the TYPE-69); and how 833 rounds a minute sound from three single shots of 0.84 s, of which about nine overlap. There is no indoor version of the shot and no reload sound, and the sound range doesn't play it yet.
 - **19 December 2026, 18:44, from two screenshots of the spray tool:** the same numbers, with the hip's rest spread at 0.100 rad (±5.7°) in place of ±4.3°. Mustafa: "I want the shots (the bullet spread and such) be based on these values." The prompt's version 3 has them in radians and has the game compared with the tool's table: 100% of the bullets hit at 5 m, 50% at 10 m, 33% at 15 m, 20% at 25 m, 14% at 35 m; 100 damage takes 0.86 s, 1.80 s, 4.49 s, 11.14 s and 53.40 s. It adds a switch for firing from the hip, off.
 - **Still to decide:** whether the spread should open up while he holds the trigger, and by how much; firing from the hip (the numbers have a hip value, the game fires only while aiming); whether a magazine weapon gets the active reload; and its reload sound, which does not exist.
 - **Answer:** open for the four points above. The starting numbers are decided.
@@ -131,6 +133,7 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
   8. Project-wide settings: `DefaultEngine.ini`, the renderer and replication.
   9. The budgets, and a packaged network test with 48 connections, at 30 against 60 server ticks a second (Q86).
 - **Mustafa's draft of 20:03** approves 1 to 3 in an isolated copy, with the approved visuals kept and a stop before the live project. The advisor's prompt of that evening is built on it. Item 1 was built that same evening as Candidate C.
+- **19 December, 21:32:** item 1 is installed in the live project, on Mustafa's prompts to Astra's street-set chat (Q87). Items 2 to 9 are open. Whether the advisor's prompt for her next pass was sent is not known here; its stage 2 assumed the candidate was still separate, and a correction is written (`HANDOVER.md`, "Prompts given").
 - **The advisor's lean:** 1 to 3 now, as he has it. Then 4 before 5: the run mesh has one detail level, so every soldier sends 41,688 triangles at every distance, and a side-by-side from the game camera costs nothing to look at. 6 to 8 wait until a network test is the next step: the decision of 19 December has C++ wait until networking or performance needs it, and her proxy test ran without it.
 - **Answer:** open.
 
@@ -144,12 +147,6 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **The advisor's lean:** a mid-range machine as the floor at the Medium quality level, with his laptop at Epic as the reference. Pick the size of the fight after her next report shows what a soldier on screen and a soldier off screen each cost; the prompt measures with 12 on screen as a placeholder and says so.
 - **Answer:** open.
 
-**Q87. When may Candidate C go into the live project?** Asked 19 December 2026.
-- **Background:** Mustafa to Astra at 19:55: "Keep the verified candidate separate until the full budget passes." Candidate C makes the local player's parts run once instead of on every soldier; in her checks the picture and the shots are unchanged. The full budget, 60 FPS with 48 players, will not pass from this candidate, nor from the three approved items together: movement, animation and the GPU are what is left, and part of that needs decisions he has not made (Q85). Meanwhile the TYPE-69 and Run 14 change the same Blueprints in the live project, and each such change makes putting the candidate in harder.
-- **The options:** (a) as decided: it waits for the full budget; (b) it gets a gate of its own: no visible change, the same gameplay results, and no slower in a measurement that can tell (stages 1 and 2 of the prompt), and it goes in when that passes, after the TYPE-69 and Run 14.
-- **The advisor's lean:** (b). The candidate also fixes what a multiplayer game needs anyway (in her proxy test the original server tried to read a local camera), and waiting gains nothing while the Blueprints under it move.
-- **Answer:** open. Until he says otherwise, (a) holds.
-
 **Q81. Is the Leaper a tier-two vehicle, swapped with the Babushka?** Asked 19 December 2026.
 - **Background:** on the walk Mustafa said the Leaper looks like a tier-two vehicle now and may swap places with the Babushka, a tier-two light tank. Tiers are labels until the buy terminal is in.
 - **The advisor's lean:** decide it with the terminal's price list.
@@ -159,9 +156,29 @@ Questions that need Mustafa's answer before work can go on, or that are worth ta
 - **Background:** Mustafa wants a brainstorm of its own, later: roguelike buffs for playing a unit well, and tech boxes. He also said the game needs far more weapons and infantry.
 - **Answer:** open, parked.
 
+### New on 20 December, from the TYPE-69's report
+
+**Q88. One parent for all weapons, or `WeaponClass` with each weapon on its own?** Asked 20 December 2026.
+- **Background:** the soldier kept his gun in `Weapon`, a variable typed to the AMK-9, and fire, R, the knock-down, the aim line, the animation Blueprint's aim pitch, Astra's run component and both vehicles reach the gun only through it. The TYPE-69 can't go there, so the Unreal Assistant gave the soldier a `WeaponClass` (default the AMK-9) and fills `Weapon` through a cast. The TYPE-69 binds its own keys and HUD, writes its left hand and aim pitch into its holder's animation Blueprint, and carries copies of eleven of the rifle's functions; `BP_AimLine` got a fallback. Still tied to the AMK-9: the vehicles hide only `Weapon`, so a TYPE-69 holder keeps his gun in his hand in a seat; the knock-down empties only `Weapon`; and Astra's installed run component drives only an AMK-9 holder. Astra's ownership install of 21:32 added `ServiceWeapon`, which remembers either gun. Every placed soldier still carries the AMK-9, and its reload check gave its old results.
+- **The options:** (a) keep `WeaponClass`, each weapon on its own; (b) a parent class for weapons, with one copy of the shared functions, the parts and the local-only HUD, and `Weapon` typed to it; (c) an interface the soldier talks to, each weapon still its own class.
+- **The advisor's lean:** (b), as a task of its own before the third weapon (the shotgun, Q78) and before teams. Otherwise every new weapon copies the functions and the 48-player rules again (input and HUD for the local player only, nothing ticking while idle), and the vehicles, the knock-down and the run component need a fix per weapon. The AMK-9's reload check and the TYPE-69's test against the spray tool are the guard that nothing changed.
+- **Answer:** open.
+
+**Q89. The TYPE-69 at the game camera: does it read?** Asked 20 December 2026.
+- **Background** (the Unreal Assistant's captures of 19 December, in the project's `docs\weapons\type69`): the game camera draws detail level 1 for both guns, at 1080 and at 1440. In carry the magazine faces his chest, so the TYPE-69 reads as amber wood and a short dark barrel; in aim the side magazine tells the two guns apart. The steel turns nearly black against the coat, and the heavy dark band under the rifle shows under the SMG too. There is one tracer per gun: each line shows about 72 ms before the next shot moves it, so a held burst shows one line jumping. No fire animation yet; the rifle's would shake him at 14 shots a second.
+- **To decide:** whether that reads well enough; whether a held burst gets two or three tracers at once; a recoil of its own.
+- **The advisor's lean:** look at the captures at 2560 × 1440 first. The band and the dark steel are the same as the rifle's, which the prompt of 18 December, 22:13 (the soft soldier and rifle) is about, so one fix serves both.
+- **Answer:** open.
+
 ## Answered
 
 Newest on top.
+
+**Q87. When may Candidate C go into the live project?** Asked 19 December 2026. Answered 19 December 2026, by Mustafa's prompts to Astra.
+- **Background:** Mustafa to Astra at 19:55: "Keep the verified candidate separate until the full budget passes." Candidate C makes the local player's parts run once instead of on every soldier; in her checks the picture and the shots are unchanged. The full budget, 60 FPS with 48 players, will not pass from this candidate, nor from the three approved items together: movement, animation and the GPU are what is left, and part of that needs decisions he has not made (Q85). Meanwhile the TYPE-69 and Run 14 change the same Blueprints in the live project, and each such change makes putting the candidate in harder.
+- **The options:** (a) as decided: it waits for the full budget; (b) it gets a gate of its own: no visible change, the same gameplay results, and no slower in a measurement that can tell (stages 1 and 2 of the prompt), and it goes in when that passes, after the TYPE-69 and Run 14.
+- **The advisor's lean:** (b). The candidate also fixes what a multiplayer game needs anyway (in her proxy test the original server tried to read a local camera), and waiting gains nothing while the Blueprints under it move.
+- **Answer:** sooner than either option: at once, merged with the TYPE-69's changes. At about 20:53 and 21:20 Mustafa told Astra's street-set chat to install "the improved version", keep the TYPE-69's changes and the approved visuals, test both weapons and remove the older version (his words in `DECISIONS.md`). Installed at 21:32: five Blueprints replaced, 166 checks passed on both weapons, enabled ticks 650 → 225 with 48 local soldiers, the picture and 217 poses unchanged. Two timed pairs in the editor: the game thread's median fell from 21.91 and 24.09 ms to 15.62 and 15.87 ms, still over the proposed budgets. The rollback archive is `D:\ChetGTP\outputs\Performance\GT48\Installation\_archive\Before_install.zip`; the candidate copy is removed.
 
 **Q83. Where is the standards file that the 48-player guardrail names?** Asked 19 December 2026. Answered 19 December 2026, from what the PC shows.
 - **Background:** at 17:36 Mustafa gave the guardrail that every building chat reads first (`PERFORMANCE_GUARDRAIL.md`). It sends the chat on to `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project, with the findings, the budgets for 48 players and the approved decisions. At 17:37 and again at 17:41 that file was not in the project's `docs` folder, not in `docs\Claude outputs` and not in Astra's `outputs\Docs`. Until it exists a chat has the four rules and no budget table, and cloud chats have no copy here.
