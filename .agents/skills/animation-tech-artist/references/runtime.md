@@ -1,0 +1,35 @@
+# Runtime transitions and rebuilds
+
+Use the relevant sections for state changes, handoffs or shipping a revision. The [Conscript observations](conscript-runtime.md) supply case data. Derive new timings and clearances for each character.
+
+## Find the layer that loses the pose
+
+Trace one failure through successive stages. Record incoming input, accepted movement state, active mesh and animation instance, source time, sample weights, downstream corrections and attached prop. Include the last good pose, the first failure and the settled hold. If two inputs changed together, isolate each against the same baseline before testing their interaction. Changes in mesh, clock, attachment or owner can defeat a perfectly smooth node blend.
+
+- A Blend Space may dilute garment and hand curves as speed drops. Inspect their evaluated values through the blend. If the body and its corrections were authored together, address them with the same phase. Preserve fallback behavior for actors outside the fitted branch.
+- An input edge may precede the physical change. For crouch, test movement already held, release into a clear lane, release under an obstruction and delayed movement after a successful rise. Start any burst window from the confirmed state. Check capsule height and mesh compensation independently.
+- Verify class defaults, inherited settings and runtime overrides separately. Read the selected service weapon on the possessed pawn and its visible component. Confirm return from aim, interruption and release for each affected weapon and any protected comparison hold. Continue sampling after aim settles. A late sleeve pop can outlast the grip blend. If the joints stay smooth, inspect garment weights, the cuff surface, LOD changes and screen-space ink separately. Where the source poses differ, give each prop its own grip frame and transfer. Keep the requested running hold unchanged.
+- Compare complete paths for a protected layer. The same stride label or matching last frame cannot establish identical footwork. Record actual velocity, heading, camera, garment weights, prop offsets and the evaluated joints relevant to the fault.
+
+## Separate travel, support and recovery
+
+1. Plot world travel against pose time for a straight run, turn into a stop, short tap and restart during braking. Mark floor contact, input release, zero velocity and the next push separately. Check the first accelerating step after the turn. Playing a full-speed support while the capsule accelerates can undo a good stop.
+2. Follow the same sole material points through the planted interval. Record contact eligibility, patch size, total horizontal excursion and largest adjacent step. Distinguish heel-to-toe roll from slide. State which points leave the floor. A small adjacent step can accumulate substantial drift. An empty set proves nothing.
+3. Match entry or restart to the current foot and velocity. Keep the support stable until lift-off and recover phase when the load is off it. Check the receiving foot, knee reach, pelvis offset and the transition back to ordinary foot placement. Avoid changing gameplay speed to disguise motion error.
+4. Align the initial pose clock as well as the input schedule. A variable editor warm-up can shift idle by a frame. Compare the first diverging tick and the next shared anchor. Correct the fixture and repeat, retaining any unmatched interval in the report.
+
+## Transfer the weapon without losing its weight
+
+- Inspect the elbow joint relative to the character or shoulder. Track travel, change of direction, overshoot past the hold and the last step into or out of it. Check the sleeve against the face on screen as a separate test. Matching height can hide a hook or a late snap.
+- Follow the same grip coordinates on the weapon as it turns. Identify the running grip, first supporting contact, release, sight acquisition and reverse transfer. Solve wrist position and socket contribution together. Check the actual fore-end, stock, magazine, sights and barrel at relevant detail levels.
+- Check **penetration** per digit, **support** as the gap to the nearest carrying hand, and **sight clearance** along the intended view. Also inspect the projected pose. A contact-free hand may be visibly detached. A palm can block a sight without crossing any triangle. Preserve shared bones when only the posed hand needs reshaping.
+- Bisect a suspect interval or slow the world in a copy. Log actual graph phase on approach and release, moving and stationary. Hold the input schedule constant across the pair. A world-clock sweep samples intermediate poses. It cannot certify frame-rate independence. Report misses inside a narrow window separately from counts over whole traces. Recheck both hands following a wrist or finger adjustment.
+- When solving empty space creates a floating hand, change when the fingers open and close or how the thumb opposes the palm. Measure the remaining separation. Inspect release independently because the load can change hands in a different order.
+
+## Prove an editable delivery
+
+1. Identify the authoritative base, fitted shape controls, source actions, curve channels, driver functions, tables, template packages and shared game dependencies. Distinguish editable inputs from downstream pose previews. Record where edits are made and which export actually reads them.
+2. Use a disposable project. Make previous folders unavailable to the test and regenerate from the current set. Prove a tiny reversible edit reaches its intended layer while unrelated data stays unchanged. Test a cold reopen. For a corrective mesh compare topology, vertex map, skin, named targets, material and reference skeleton. For a sequence check every local track, timing, curve values and padding. Compare quaternion orientations accounting for opposite signs and the storage precision of float keys.
+3. Compare effective Blueprint defaults, typed tables, bindings, event bodies and neighbouring comments after compilation. A partial write can change the adjacent event. Re-export the graph. Use byte hashes for unchanged packages and semantic checks plus playback for regenerated ones. Retain the reviewed packages when regeneration merely changes serialization.
+4. Before an authorized installation, follow project rules, recheck editor availability and reload disk state. Compare against the installed baseline, including shared pawn and input assets. Preserve unrelated edits. Verify rollback material and identify added packages separately. Reopen the actual project and repeat the same cases. Separate inherited startup errors from runtime failures. Check protected files again.
+5. Keep scratch proportional. Trace clocks, transforms and weights before capturing geometry. Stream or restrict large surface and film outputs to the decisive window. Reconcile what was generated and what has outside consumers. Retire only authorized disposable data after proving the independent rebuild, revision path and required live verification. Preserve the owner’s current source policy and any required recovery path.
