@@ -176,6 +176,7 @@ Newest at the bottom. Format: date, decision, and why where known.
 - 2026-12-20: All vegetation gets one folder in Astra's library, `Environment\Vegetation` (Mustafa's own paragraph on top of the zip prompt, that afternoon: the newest usable vegetation is in the game, double-checked; then all of it sits under one folder, "so its much easier to find stuff and future bots can be working in 1 place instead of all over the place"; then the old versions, archives and backups go; ready-to-use vegetation stays, also pieces that were never updated).
 - 2026-12-20: The Townhouse gets sorted and consolidated in the same way (Mustafa at 16:51: "The townhouse is about to get sorted too, consolidated and such").
 - 2026-12-20: Once a version is in the engine, its archive is not needed. The conscript's old runs and their recovery packs are deleted for good, the ground kit keeps only its latest version, and the Townhouse is gathered in one folder (Mustafa's prompts to Astra's chats of 15:07, 15:59 and 16:25, read on the PC at 16:57 from the prompts the project saved; summarised here, not word for word).
+- 2026-12-20: The fix pass on the Gründerzeit district is approved once the curved bricks have the right proportions; its backup and the leftover tests can go then (Mustafa's prompt of 17:46 to the chat that made the fix, read on the PC at 17:55 as the project saved it; summarised here, not word for word).
 
 ## Pending
 
