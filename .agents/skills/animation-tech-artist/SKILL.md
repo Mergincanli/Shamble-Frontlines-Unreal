@@ -1,47 +1,50 @@
 ---
 name: animation-tech-artist
-description: Use for Blender and Unreal character animation on an existing rig, motion reference analysis, locomotion, foot sliding, one- or two-handed weapon carries, grips, clothing in motion, transitions and matched Unreal replays. Use $senior-tech-artist instead for building or restyling the unit, base rig, skin, materials, UVs, LODs or vehicle art. Use both when an animation fault requires changing the source asset.
+description: Use for Blender and Unreal character motion on an existing rig, locomotion, foot slide, carried props, grip or aim changes, animated clothing, crouch, Blend Spaces, runtime transitions, matched replays and animation rebuilds. Use $senior-tech-artist instead for building or restyling a unit, base rig, skin, UVs, materials, LODs or vehicles. Use both for animation problems that require source asset changes.
 ---
 
 # Animation Tech Artist
 
-## 1. Find the motion that actually plays
+## 1. Find the motion that plays
 
-Read the applicable `AGENTS.md`, latest brief, art handover, relevant decisions, workflow and visual examples. In Shamble Frontlines, use `outputs/AGENTS.md` and the current `Docs/Blender Modeler V1` handover under outputs. Read the subject’s most recent proof and the current engine docs and changelog. Keep the requested stop point. A critique ends with the diagnosis, a study with a plan, a revision with the checked copy unless installation is requested.
+Read the applicable AGENTS.md, current brief, handover, decisions, workflow and visual examples. For Shamble Frontlines start at `outputs/AGENTS.md` and `outputs/Docs/README.md`. Check the subject guide and current engine documentation and changelog. Match the hold, weapon, stance and screenshot before trusting a revision label. For the Soviet Conscript see [the current source and early examples](references/conscript.md) and [the transition and delivery lessons](references/conscript-runtime.md).
 
-For the Soviet Conscript, start with [the working versions and measured changes](references/conscript.md). Match the screenshot and hold before trusting a letter or filename. For motion diagnosis check the latest disk sources, imported mesh and weights, skeleton, actual pawn, animation instance, active graph, weighted samples, downstream IK and attached prop. For engine playback questions verify facing, speed and playback rate in Play when available. If a link is missing, name it and continue with the evidence available.
+Respect the requested stop point. A critique ends with the diagnosis, a study with a plan and a revision with the checked copy unless installation is requested. Distinguish favorable feedback from approval of a specific change.
 
-## 2. Establish the comparison before changing a pose
+Trace the disk source through the imported mesh, skeleton, possessed pawn, selected weapon, active animation instance, weighted samples, downstream IK and actual prop component. Check the spawned state against class defaults for each weapon. Record facing, travel speed, playback rate, pose time and active branch in Play. If a link is missing, name it and continue with the available evidence.
 
-- Keep a recoverable baseline. Name the variant, phase and surfaces in scope. Protect the other take and shared data. Keep world travel and timing fixed except where the brief changes them. Adjusting support timing need not change gameplay speed. Record actual camera paths, exposure, grade, scale and frame times. Work on a copy.
-- Watch reference and current motion at speed, then step through by timestamp. Separate shots, repeats and speed changes. Match loaded contact to loaded contact. Compare the same foot for a stride. Mark occlusion and uncertainty. Use visible body rhythm as a proxy if feet are cropped. Keep personal footage local and out of shared proofs and notes.
-- Establish a native gameplay pair, a fixed ground view with marks for drift, and matched profile and front views for weight and reach. Use the project camera. Distinguish travel per step from foot separation, and physical angles from screen projections. Compare phase for pose and elapsed time for playback.
+## 2. Establish the comparison
+
+- Freeze the layers to preserve. Keep the unrequested variant, gameplay travel and camera path fixed. Record grade, scale, resolution, shot timing and exposure. Work on a copy.
+- Watch at speed, then step by timestamp. Separate edits and speed changes. Compare loaded contact to loaded contact and same-foot strides. Identify occlusion. Label body rhythm as a proxy when the feet disappear. Keep personal references local and out of shared proofs and notes.
+- Use the project camera at native size, a fixed ground view with marks, and matched front and profile details. Match phase for pose, elapsed time for playback. Synchronize the evaluated start phase and check the first input frame. Keep physical angles separate from projections.
 
 ## 3. Build from the ground up
 
-Change the smallest layer that explains the fault. Keep stable layers as controls. Follow [the measurement and construction methods](references/methods.md) for the part being changed.
+Change the smallest layer that explains the fault. Follow [construction and measurement](references/methods.md). For starts, stops, turns, stance or weapon changes and engine integration, also use [runtime transitions and rebuilds](references/runtime.md).
 
-1. Mark idle, release, weight acceptance, push-off, flight, alternating supports, braking, recovery and settled idle. Preserve the actual travel curve. Fit step timing and stride together. Solve leg reach and toe roll against the skinned sole.
-2. Set pelvis and chest weight shifts, shoulder counter-turn and gaze. Read the attitude from the full silhouette before adding hand detail. Drive secondary movement from the actual unequal steps.
-3. Pick the hold on the real prop. Animate one rigid path with a load response at both ends. Attach the supporting wrists in prop space, solve elbows, then shape each digit. For a release, make space before dropping the free hand. Check the reverse path into rest.
-4. Fit clothing to the finished poses. Keep the neutral cut fixed through time. Preserve panel lengths, allow independent folds and check what the opening reveals. Keep lining, rim, ink and cuffs attached. Recheck earlier layers after every dependent change.
+1. Fit support timing and stride to the travel curve. Check a fixed patch of the skinned sole from weight acceptance through release. Recheck a restart during braking and the first loaded step after a turn.
+2. Establish pelvis, chest, shoulder and gaze timing. Read the effort from the whole silhouette. Drive follow-through from the actual unequal steps.
+3. Animate one rigid prop with weight at both ends. Fit wrists in prop space, solve elbow paths, then shape each digit. During a handoff, check which hand takes the load, space for release and the return path.
+4. Keep garment cut and panel lengths stable. Allow folds and controlled lag. Check coverage, lining, rim, ink and cuffs. For rigid equipment over cloth see [armour in motion](references/armour-in-motion.md). Repeat earlier checks after each dependent change.
 
 ## 4. Try to disprove the fix
 
-For rigid guards over cloth, use [armour in motion](references/armour-in-motion.md). Separate the skin change from pose compensation and verify which correction reaches the game.
-
-Reopen the saved scene. Inspect the evaluated, visible surfaces through the whole take, including intermediate poses, seams and transitions. Repeat on the exported representation when in scope. Separate clearance, positive contact, timing and appearance. A clean collision count can coexist with a floating grip, a stiff rifle or a shrinking coat.
+Reopen the saved work and inspect evaluated surfaces through seams and transitions. Probe between frames near small clearances. Recheck the exported representation and active graph when in scope. Test contact, separation, timing and appearance independently. A clean collision count can coexist with a floating grip, a stiff stock or a shrinking coat.
 
 Use the relevant failure history before showing a revision.
 
 - [Playback, reference, feet and delivery](references/playback-failures.md)
 - [Weapon, arm and finger contacts](references/hold-failures.md)
 - [Coat, coverage and stopping sleeves](references/cloth-failures.md)
+- [Runtime failures, measured changes and rebuilds](references/conscript-runtime.md)
 
-Compare protected transforms, surfaces and files against the frozen take. Inspect what changed in motion at gameplay size and from the angle that exposed the defect. If a check disagrees with the eye, inspect the exact frame, coordinate system, masks and measurement window before adjusting the art again.
+Compare protected transforms, surfaces and files. If the eye disagrees with a check, inspect the exact phase, view, masks, coordinate system and excluded surfaces first.
 
-## 5. Show the decision
+## 5. Show and hand over
 
-Show a revision once the reported fault has been retested, the comparison plays and protected work matches. Put old and new takes side by side at real speed, then show the decisive close-up in slow motion. Keep both variants reachable when requested. Give the time or frame to watch, a like-for-like measurement and any visible cost. If blocked, show the available evidence with the remaining test named.
+Show the revision after retesting the reported fault, checking the comparison plays and verifying protected work. Show matched real speed, then the decisive close-up in slow motion. Give the time to watch, a comparable measurement and the visible cost. State which phases were sampled and what remains uncertain.
 
-Report **Blender** and **Unreal** separately, including versions and what each played. Distinguish measurements, visual judgments, owner approval and installation. State the scope of any clean check, including the phases it leaves out. A saved action, a staged replay, a reopened cache and live play answer different questions. Stop at the requested boundary.
+Report **Blender** and **Unreal** separately, including versions. Distinguish measured results, visual judgment, approval and installation. For delivery, verify on a clean copy before retiring dependencies. Keep a compact current source and guide according to the owner’s retention policy.
+
+After an intensive task, record the missed symptom, who caught it, the smallest check that would have revealed it, and the result and limits of the fix. Update project guidance at the required milestone. When asked to improve this skill, add only lessons that change a future decision, then test the revised instructions on a fresh case.
