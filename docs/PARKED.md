@@ -1,6 +1,6 @@
 # Parked
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-21 21:14 (Amsterdam)
 
 Ideas and questions that wait for something else, each with what it waits for. They stay out of [`QUESTIONS.md`](QUESTIONS.md), which holds only what Mustafa can answer now. Bring a row up again once what it waits for exists, and delete it when it moves on. Mustafa asked for this list on 21 December 2026.
 
@@ -11,6 +11,7 @@ Ideas and questions that wait for something else, each with what it waits for. T
 | **The Wasp Drone,** his take on the terror drone, "very squishy": whether it climbs walls. Climbing works if its job is hunting vehicles, so infantry stays its counter; the risk is easy high ground that sees over buildings | A test playground, and its job decided |
 | **A flinch when a soldier is shot at:** he leans forward a little, as in films. One layer on top of the other animations, big enough to read at the game camera, for looks only, so it never moves the aim | Mustafa's recording of the move |
 | **A visual cue for the Leaper's landing** | Playtests |
+| **The double barrel (Q102):** the stand-in, a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model with the `SP70` row untouched and slot 3 of the test loadout carrying it; then Astra's model, with holds for the three soldiers in four stances. Its numbers are in [`DECISIONS.md`](DECISIONS.md). Until then the SP-70 is the shotgun to test with | Mustafa's word: "other stuff have priority" (21 December) |
 | **The SP-70 pump:** its own numbers and shell-by-shell reload (the rest of Q102: one sweet spot, one per shell or none; hold to repeat or a press per shell) | Its return as a higher level or a higher-tier gun |
 | **Trenches,** run B's main moment | Trenches existing |
 | **Progression (Q82):** weapon levels are its start, with the path from the double barrel to the SP-70; how a dropped gun shows (a Quake-style pickup, or an insignia when you walk over it) | A brainstorm of its own |

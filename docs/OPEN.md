@@ -1,6 +1,6 @@
 # Open tasks
 
-Last updated: 2026-12-21 20:57 (Amsterdam)
+Last updated: 2026-12-21 21:14 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
 
@@ -8,14 +8,13 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it
 
 ## Claude, in the order of 21 December
 
-1. **Double-barrel stand-in.** Prompt written: a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model, the `SP70` row untouched; slot 3 of the test loadout then carries it. The weapon parent's other leftovers follow Mustafa's Q105 picks.
-2. **Shots, project-wide.** Prompt written. It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
-3. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
-4. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch, once: the rule stands in the crouch key and `DrawWeapon`.
-5. **Small tweaks.** Prompt written: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
-6. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
-7. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
-8. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
+1. **Shots, project-wide.** Prompt rewritten 21 December, not sent; the first text isn't in this repo. It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
+2. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
+3. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch, once: the rule stands in the crouch key and `DrawWeapon`.
+4. **Small tweaks.** Prompt written, its text not in this repo: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
+5. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
+6. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
+7. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
 
 Then, in no fixed order:
 
@@ -23,12 +22,11 @@ Then, in no fixed order:
 - **Smooth aim height** for the soldier.
 - **Leaper and Hornet pass:** re-import the Leaper with root scale 1 after a check-in; slower steps and rubble; leap icon; gunner pose Part B; exhausts about 10% lower, to check; the Hornet's camera limit; the holder interface, vehicle casts and the weapon swap in both and a seat.
 - **The two gyms:** dusk lights for the Klinker district; Play and cost, unmeasured.
-- **Also:** a home for the sound range (Q55); the camera's starting turn per base (Q42); teams (Q71); the buy terminal, then the silo (Q58) and the factory's place.
+- **Also:** the weapon parent's leftovers, after Mustafa's Q105 picks; a home for the sound range (Q55); the camera's starting turn per base (Q42); teams (Q71); the buy terminal, then the silo (Q58) and the factory's place.
 
 ## Astra
 
 - **Townhouse wall joins** (Q67), on Mustafa's own prompt; then colour per building (Q25) and the plinth (Q24), once he picks the route.
-- **Double-barrel model,** with holds for the three soldiers in four stances, when Mustafa says; then Claude adds it under the weapon parent.
 - **The Samovar,** after the damage table, when he says; the Babushka later.
 - **A punchier leap landing,** after the re-import; needs Mustafa's Red Alert 3 clip.
 - **TYPE-69 magazine fix,** then the Band of Brothers one-hand carry (Q73).
