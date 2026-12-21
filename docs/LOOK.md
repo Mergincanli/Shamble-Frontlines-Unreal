@@ -26,6 +26,14 @@ The target is the "living comic" look from the Shamble look brief: ink lines, fl
 - **The aim line** is translucent and unlit, so the post-process neither inks nor bands it.
 - **Characters (stencil 2):** no hatching. Their textures already carry painted shading and ink, so engine shading on them should stay simple. Whether engine inner lines are switched off on painted units is the Shamble brief's open PAINT-TEST question, and the conscript is the live test for it.
 
+## Tailored outlines (the current setup, not a rule)
+
+Mustafa keeps the look as it is and tweaks it case by case (21 December 2026), so a new chat leaves these as they are unless he asks.
+
+- Ink sits on a building's outer edges, wall tops, lanterns and corners.
+- Window frames and windows carry none: "it made it too cluttery".
+- The gun has a thinner outline, because it could barely be seen.
+
 ## What we learned (pitfalls)
 
 | Symptom | Cause | Fix |

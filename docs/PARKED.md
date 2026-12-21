@@ -1,0 +1,23 @@
+# Parked
+
+Last updated: 2026-12-21 16:47 (Amsterdam)
+
+Ideas and questions that wait for something else, each with what it waits for. They stay out of [`QUESTIONS.md`](QUESTIONS.md), which holds only what Mustafa can answer now. Bring a row up again once what it waits for exists, and delete it when it moves on. Mustafa asked for this list on 21 December 2026.
+
+| Parked | Waits for |
+| --- | --- |
+| **Faction traits (Q99):** which trait for which soldier. Examples that need no new art: the conscript cheap, the Peacekeeper tougher but dearer, the Imperial a faster reload but less health. A speed trait changes how every run looks | A test playground with NPCs |
+| **The Imperial soldier's leftover fixes (Q84, points 3 to 9):** the landing pushes his left hand into the chest; the thigh clips the apron in the jog; ink and face at game size; the rifle left visible when he is hidden; his own physics asset; vision on the placed copy; five more captures | Mustafa's own test in the engine, with the unit-swap menu |
+| **The Wasp Drone,** his take on the terror drone, "very squishy": whether it climbs walls. Climbing works if its job is hunting vehicles, so infantry stays its counter; the risk is easy high ground that sees over buildings | A test playground, and its job decided |
+| **A flinch when a soldier is shot at:** he leans forward a little, as in films. One layer on top of the other animations, big enough to read at the game camera, for looks only, so it never moves the aim | Mustafa's recording of the move |
+| **A visual cue for the Leaper's landing** | Playtests |
+| **The SP-70 pump:** its own numbers and shell-by-shell reload (the rest of Q102: one sweet spot, one per shell or none; hold to repeat or a press per shell) | Its return as a higher level or a higher-tier gun |
+| **Trenches,** run B's main moment | Trenches existing |
+| **Progression (Q82):** weapon levels are its start, with the path from the double barrel to the SP-70; how a dropped gun shows (a Quake-style pickup, or an insignia when you walk over it) | A brainstorm of its own |
+| **What higher tiers add (Q100):** new tricks or more strength | Nothing named yet |
+| **Beasts and heroes (Q101)** | The core game working |
+| **Fitted runs for every soldier, or the conscript only (Q70):** "Keep visual fidelity as high as possible, but find what has a severe performance impact." | The optimization pass |
+| **Optimization:** Stage 2 of Astra's performance pass (its prompt is written: `prompts/2026-12-20_astra_performance-stage-2.md` in the project's shared files), then movement and animation, and an asset-by-asset check of every chat's work. Her 48-player list, items 4 to 9 (Q85): (4) run-mesh detail levels, compressed clips, slower far animation, hidden-soldier behaviour; (5) a renderer trial (ray tracing, VSM, foliage wind); (6) a C++ module; (7) plugins (Animation Budget Allocator, Significance Manager, Iris); (8) project settings; (9) budgets and a 48-connection test | The optimization pass: "Just build the game first" |
+| **What has to hold 60 FPS, the rest of Q86:** how many soldiers on one screen (12 as placeholder), 1440p as its own target, the laptop's power mode for Astra's runs, and her unsigned budgets | The optimization pass |
+| **Two lighting modes:** Lumen, and baked light for speed. Baked light can't change when walls break or the time of day moves; the day and dusk maps suit it | The optimization pass |
+| **Architecture reference library:** research, a database site, then curate and build | Nothing named yet |
