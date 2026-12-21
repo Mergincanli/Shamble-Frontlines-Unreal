@@ -5,7 +5,7 @@ Copies of the three skills Astra (the Blender artist) works with, taken from Mus
 | Skill | For | Last changed on the PC | Copied here |
 |---|---|---|---|
 | `senior-tech-artist` | Units: characters, vehicles, weapons. Since 19 December with one guide (`references/`) and one read-only check (`scripts/`) | 19 December 2026, 00:45 | 19 December 2026, 00:47 |
-| `environment-tech-artist` | The world: building kits, foliage, props. With its guides (`references/`), its checks (`scripts/`) and an example inventory | 16 December 2026 | 18 December 2026, 20:12 |
+| `environment-tech-artist` | The world: building kits, foliage, props. With its guides (`references/`), its checks (`scripts/`) and an example inventory | 16 December 2026 | 18 December 2026, 20:12; tree guide added here on 21 December 2026, not on the PC yet |
 | `animation-tech-artist` | Character motion on an existing rig: locomotion, foot slide, carries and grips, aim and weapon changes, clothing in motion, crouch, Blend Spaces, transitions in the engine, matched replays and rebuilds. With eight guides in `references/` | 20 December 2026, 15:21 (the files' time in the zip Mustafa sent) | 20 December 2026, 15:38 |
 
 Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged on the PC since their copy. On 19 December at 00:45 the Imperial soldier's additions (below) went into both skill folders on the PC, `D:\ChetGTP\outputs\.agents\skills` and `C:\Users\MErgi\.codex\skills`, which match file for file, and then here. On 20 December the upgraded animation skill (below) came as a zip that Mustafa sent at 15:32. His PC was not linked then, so it was not compared with the two skill folders there.
@@ -14,6 +14,13 @@ Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged o
 - The skills tell Astra to read the project's `AGENTS.md` first. For Astra that file is `docs/ART_DIRECTION.md` in this repo. Where a skill names the handover notes (`Docs/`, until 18 December `Docs/Blender Modeler V1`), read `docs/astra/`.
 - The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. The animation skill has no scripts.
 - `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`). In Mustafa's cloud chats the name does not load (he tried it on 18 December). There the chat reads the `SKILL.md` as a file: `docs/HANDOVER.md` has one line per skill to paste before a task.
+
+## The stylized tree guide (21 December)
+
+Mustafa asked for it because new trees came out as flat paper cards or as dense balls. It was written here, so the two skill folders on the PC still hold the version of 16 December until it is copied there.
+
+- `environment-tech-artist/references/stylized-trees.md`: species and boughs, cluster cards around a dark core, the Geometry Nodes setup with normals from a smooth guide, the Unreal 5.9 settings and triangle ceilings, and the proof at both distances. Linked from the risk table in `SKILL.md`, from its foliage section and from `AUDIT.md`.
+- `environment-tech-artist/scripts/check_canopy_normals.py`: read-only check that leaf cards carry the guide's smooth normals and not their own.
 
 ## The animation skill
 

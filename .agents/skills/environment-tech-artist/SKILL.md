@@ -32,6 +32,7 @@ Read the relevant guides before planning the comparison. Run the applicable chec
 | Adjacent details look stamped | [Repetition checks](references/repetition.md) compare local angles, reflection, LOD identity and repeated layouts. Review a row with and without loose wear. A change per head can still repeat on the next copy. |
 | A camera comparison may mislead | [Unreal views](references/views.md) compare saved native gameplay and detail frames, ground reference, grade and slow turns. Follow world points through motion. Confirm visible shimmer in playback. |
 | Root or tip assumptions are wrong | [Foliage checks](references/foliage.md) use the actual attachment and flexible ends on each sprig or an explicit static policy. Check the placed component as well as the asset. |
+| A tree reads as folded paper or as a ball | [Stylized trees](references/stylized-trees.md) cover species shape, cluster cards around a dark core, normals from a smooth guide, Unreal settings and proof at both distances. Run the normals check on every LOD. |
 | An approved detail may regress | [Revision snapshots](references/revision.md) compare ordered UV data, geometry, material slots, LODs, UCX and protected files. Test the complete declared family. Read back engine settings and placements after delivery. |
 | Triangle savings hide another cost | [Cost comparison](references/cost.md) accounts for instances, sections, blend modes, shader work, memory and measured runtime counters. [Card overlap](references/card_layers.md) estimates potential layer pressure separately from measured overdraw. |
 
@@ -47,6 +48,7 @@ Read the relevant guides before planning the comparison. Run the applicable chec
 
 ### Foliage and scatter
 
+- For a tree, read [the stylized tree guide](references/stylized-trees.md) before modelling. Its triangle ceilings and engine settings apply to Shamble Frontlines.
 - Work from the canopy mass, trunk or stem rhythm and clump silhouette. Check top-down coverage, gaps, negative space and ground contact across several scales and rotations. Put the placement pivot at the planting datum. Define bury depth, slope limit, soil, wetness, shade and exclusion zones. Use reproducible scatter seeds. Keep paths, sightlines and interaction points open.
 - Choose solid geometry or cutout cards according to projected density and cost. Trim empty card area and avoid coplanar stacks. Test opacity coverage through mips, alpha thresholds, edge dilation, normal direction and the two-sided shading model in Unreal. Keep the shading coherent across the canopy. Deliberately open cards are allowed. Validate any closed trunk separately.
 - Document wind attributes, channel, domain, colour space and range. Anchor roots, phase branches consistently, let tips move and retain phase and coverage across LODs. Check maximum displacement against bounds, culling, shadows, light response and motion vectors. Protect the planted contact on sloped ground. Test a still option when the brief calls for it.
