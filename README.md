@@ -1,38 +1,45 @@
-# Shamble Frontlines Unreal Engine 5.9 version — docs
+# Shamble Frontlines (Unreal Engine 5.9): docs
 
-The game files themselves live in the Unreal project **ShambleFrontlinesUnreal** (called TestSlop until 12 December 2026) and are versioned with **Lore** (see `docs/LORE.md`). This repo holds text only: no binaries, so no images.
+Last updated: 2026-12-21 16:21 (Amsterdam)
 
-## Start here
+Cap: 400 words. Shamble Frontlines is a top-down team shooter with a "Living Comic" look: 48 players fight 16 against 16 against 16 as the Soviets, the Allies and the Empire. It is built in Unreal Engine 5.9 with Blueprints only, versioned with Lore on Mustafa's PC. This public repo holds text only: where the project stands, Mustafa's decisions and the rules for the AI tools that build it.
 
-| File | What's in it |
-| --- | --- |
-| `docs/lateststatus.md` | One-page snapshot for a new chat: what was done, where things stand, open questions. Rewritten at every repo update |
-| `docs/HANDOVER.md` | For a chat that takes over the advisor role: how the work runs, where everything is, what is open and which prompts come next |
-| `docs/STATE.md` | Where the project stands right now: assets, settings, tools |
-| `docs/OPEN.md` | Next steps and prompts not yet sent |
-| `docs/LOOK.md` | The comic look recipe, its parameters and the pitfalls we hit |
-| `docs/QUESTIONS.md` | Open questions for Mustafa, and their dated answers |
-| `docs/DECISIONS.md` | Dated decisions |
-| `docs/PIPELINE.md` | Concept art → Blender → FBX → Unreal, and how to prompt each tool |
-| `docs/KIT_SPEC.md` | Rules for modular building kits: grid, budgets, collision, naming |
-| `docs/ART_DIRECTION.md` | Copy of the art rules Astra works from: game camera, look order, palettes, budgets |
-| `docs/PERFORMANCE_GUARDRAIL.md` | Read before building: four rules for a game of 48 networked players, and the standards file to read next. Mustafa sends a fresh chat one line that points here |
-| `docs/PERFORMANCE_AND_UE59_STANDARDS.md` | Copy of the project's performance standards from the PC: what 48 soldiers cost as measured, Astra's proposed budgets (not signed by Mustafa yet), the engineering rules and the approved decisions |
-| `docs/astra/` | Copy of Astra's handover notes from the PC, for her cloud chats: where the work stands, why the art changed, how to work and verify, and her guides for the Imperial soldier, the Gründerzeit district and railway kits, the 48-player optimization, and her performance pass (`Optimization/`) |
-| `.agents/skills/` | Copy of Astra's three skills from the PC: `senior-tech-artist` for units, `environment-tech-artist` for the world, `animation-tech-artist` for character animation |
-| `docs/unreal-project/` | Text copy of the Unreal project's own `docs` folder: change log, both levels and the Gym, the camera build, the rifle, how it fires and the aim line, the vision rule, see-through, the Hornet, the Leaper, the menu, Map 01, the rifle's sound and reload, foliage edges, urban flora, Astra's placement guides, folder rules, how to measure, the scripts as text in `tools/`, the prompts the Unreal Assistant got in `prompts/`, and Map 01's layout in `Claude outputs/Map01/`. The copy is from 16 December, 12:40: since then the project's docs are sorted into topic folders (`Camera/`, `LevelDesign/`, `Vehicles/`, `weapons/`, `sound/`, `UI/` and more), which the next sync takes over. One newer file is here already: the TYPE-69's write-up, `WEAPON_TYPE69.md` (copied 20 December). Edit those in the project, not here. The images and HTML pages they link to stay in the project |
-| `docs/LORE.md` | The local Lore version-control setup and how to run it |
-| `prompts/` | Prompts that worked, each with two lines on what it produced (Q11) |
+## Tools
 
-## Tool split
+| Tool | Role |
+|---|---|
+| Astra (ChatGPT/Codex in Blender) | Models, textures, animation and audits; installs her work in Unreal |
+| Unreal Assistant (Claude Code in the editor; "Fable" on Fable 5.2) | Everything inside Unreal: Blueprints, levels, imports |
+| Advisor chat and this GitHub repo | Checks reports against files, writes prompts, keeps these docs |
 
-| Job | Tool |
-| --- | --- |
-| Anything inside Unreal (materials, post-process, Blueprints, levels, import) | Unreal Assistant (local Claude Code) |
-| Modelling, texturing, mesh audits in Blender, and installing its own work in Unreal | Astra (ChatGPT / Codex) |
-| Concept art and style sheets | Nano Banana (Gemini) |
-| Local setup on the PC (servers, installs, scripts) | Claude Code CLI |
-| Deep research | Claude Research mode |
+## Reading Map
+
+**Core Onboarding** (about 9,400 words), in this order:
+
+1. [`docs/lateststatus.md`](docs/lateststatus.md): where things stand.
+2. [`docs/DECISIONS.md`](docs/DECISIONS.md): Mustafa's rulings and his reasons.
+3. [`docs/STATE.md`](docs/STATE.md): assets, settings, tools.
+4. [`docs/OPEN.md`](docs/OPEN.md): tasks in his order.
+5. [`docs/QUESTIONS.md`](docs/QUESTIONS.md): open questions.
+6. [`docs/HANDOVER.md`](docs/HANDOVER.md): how the advisor role works.
+
+**On-Demand References**, only when a task touches them:
+
+- [`docs/ART_DIRECTION.md`](docs/ART_DIRECTION.md): Astra's art rules (camera, palettes, construction).
+- [`docs/LOOK.md`](docs/LOOK.md): the comic look's recipe and values.
+- [`docs/KIT_SPEC.md`](docs/KIT_SPEC.md): modular kit rules.
+- [`docs/PIPELINE.md`](docs/PIPELINE.md): concept art to Unreal, and prompting habits.
+- [`docs/PERFORMANCE_GUARDRAIL.md`](docs/PERFORMANCE_GUARDRAIL.md): read before building anything, with Astra's [`docs/PERFORMANCE_AND_UE59_STANDARDS.md`](docs/PERFORMANCE_AND_UE59_STANDARDS.md).
+- [`docs/LORE.md`](docs/LORE.md): the Lore setup.
+- [`docs/astra/`](docs/astra/): Astra's handover notes.
+- [`.agents/skills/`](.agents/skills/): Astra's three skills.
+- [`prompts/`](prompts/): prompts that worked.
+- [`docs/archive/`](docs/archive/): history, read only when Mustafa asks.
+
+The live per-system Unreal docs, changelogs and Blueprint guides are on Mustafa's PC in `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal\docs\`, tracked by Lore.
+They are not mirrored here.
+
+Rules for AI assistants: [`AGENTS.md`](AGENTS.md).
 
 ## Related
 
