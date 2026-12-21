@@ -1,6 +1,6 @@
 # Open tasks
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-21 18:36 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
 
@@ -8,14 +8,14 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it
 
 ## Claude, in the order of 21 December
 
-One prompt at a time, each written on the last one's report.
+Prompts are written ahead where a task needs no report first.
 
-1. **Double-barrel stand-in.** Prompt written (in the advisor thread's files): a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model, the `SP70` row untouched. The weapon parent's other leftovers follow Mustafa's Q105 picks.
-2. **Unit-swap debug menu.** Click a placed unit to take it over, or pick from a short list (soldiers, guns, vehicles). Test builds only; nothing runs while it is closed.
-3. **Shots, project-wide.** Prompt written (same place). It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
+1. **Debug weapon swap.** Prompt written (in the advisor thread's files): Mustafa's soldier carries all three guns, swapped with the wheel or 1, 2, 3. A unit-swap menu for soldiers and vehicles follows.
+2. **Double-barrel stand-in.** Prompt written: a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model, the `SP70` row untouched. The weapon parent's other leftovers follow Mustafa's Q105 picks.
+3. **Shots, project-wide.** Prompt written. It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
 4. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
 5. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch.
-6. **Small tweaks.** The Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); Hornet `GunDownLimitDeg` 17.5 to about 20; check the mount and the crosshair aiming down.
+6. **Small tweaks.** Prompt written: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
 7. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
 8. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
 9. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
