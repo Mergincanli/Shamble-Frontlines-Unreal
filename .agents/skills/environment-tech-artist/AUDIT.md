@@ -12,7 +12,7 @@ The audit reads the active saved scene. It leaves the Blender file unchanged. It
 
 ## Compare a change
 
-Take [protected snapshots](references/revision.md) before and after the edit. For repeated dressing check [neighbours and whole layouts](references/repetition.md). Compare [native Unreal views](references/views.md) and [cost records](references/cost.md) under matched conditions. Use [projected layers](references/card_layers.md) to locate dense cards before profiling. A clean marker or hash report cannot substitute for these observations. Record each companion check's coverage and any remaining manual reviews in the scorecard.
+Take [protected snapshots](references/revision.md) before and after the edit. For repeated dressing check [neighbours and whole layouts](references/repetition.md). Compare [native Unreal views](references/views.md) and [cost records](references/cost.md) under matched conditions. Use [projected layers](references/card_layers.md) to locate dense cards before profiling. On a tree compare the card normals with their guide using [the canopy check](references/stylized-trees.md#check-the-normals), in the source file and again in the delivered FBX. A clean marker or hash report cannot substitute for these observations. Record each companion check's coverage and any remaining manual reviews in the scorecard.
 
 ## Fill in the inventory
 
@@ -50,10 +50,11 @@ Unmodified meshes are read directly, including hidden levels. For modified or sh
 | Approved look | Matched gameplay frames at original display size, visible differences, material and palette separation, changed cost and recommendation |
 | Kit | Joint IDs, maximum gap, uninked seam proof, variant reading, light leaks, roof and floor continuity, opening and cutaway tests, route and stair results |
 | Foliage | Canopy read, planting, density, alpha mips, normals, root and tip values, displacement, bounds, overdraw, culling and shadow evidence |
+| Trees | Species and silhouette, open share of the crown, clearance under it, canopy normals report per LOD, trunk-only collision, LOD shown at the game camera, close-up and gameplay views with and without ink, normal buffer |
 | Props | Grounding, attachment, variants, reach, collision fit, clustered repetition, cover behaviour and transitions |
 | Textures | Unique atlas sizes, compression, full mip estimates, packing, alpha, padding and bleed checks, engine residency if measured |
 | Runtime | Platform, resolution, scene density, sections, passes, measured CPU/GPU costs, streaming and navigation results |
 | Placement | Actual Unreal XYZ in centimetres, rotation and scale per placement, conversion used and a checked placement. Label Blender-only coordinates explicitly. |
 | Delivery | Files and checksums, archive location, failed conditions, proposed repair, decisions needed and untested items |
 
-Tested on synthetic Blender 4.3.2 fixtures with a kit panel, a weighted foliage card, a two-level prop, camera, contact markers and a route. The test included known invalid inputs. Recheck compatibility on the installed Blender build. A sample inventory is never evidence about a project asset.
+Tested on synthetic Blender 4.3.2 fixtures with a kit panel, a weighted foliage card, a two-level prop, camera, contact markers and a route. The test included known invalid inputs. The canopy normals check was tested in Blender 4.3.0 and 5.2.3 on synthetic crowns with raw, inverted, partly transferred and single-sphere normals. Recheck compatibility on the installed Blender build. A sample inventory is never evidence about a project asset.
