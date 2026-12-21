@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-21 20:57 (Amsterdam)
+Last updated: 2026-12-21 21:14 (Amsterdam)
 
 Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: [`DECISIONS.md`](DECISIONS.md); tasks: [`OPEN.md`](OPEN.md). Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status is from the tools' reports; "unseen" means not yet seen in Play.
 
@@ -47,7 +47,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 |---|---|---|---|---|
 | AMK-9 rifle | `BP_Weapon_AMK9` (`SM_AMK9`), with its own bolt and reload graphs | 1 round, 1.2 s a shot, 50 damage, range 200 m; ready 2.49 s; active reload sweet spot 70–75%, `PerfectRate` 4, `MissPenaltyS` 1.0 | `MS_AMK9_Shot`, `MS_AMK9_Handling`; heard to 130 m | Ignores `FireMode` (Q105) |
 | TYPE-69 SMG | `BP_Weapon_TYPE69` (`SM_TYPE69`), row `TYPE69` | 0.1 s a shot and 13 rounds (Mustafa, 21 Dec): 104 damage a magazine; 8 damage, 1.90 s reload; spray-tool spread: at rest 0.060 rad aiming, 0.100 from the hip, +0.0050 a shot to 0.160, recovers 0.70 rad/s; damage 15→35 m down to 20%; range 55 m; LOD1 reads at the camera (Q89) | `MS_TYPE69_Shot`, 9 voices; no reload sound | Spread doesn't open, sounds overlap (Q72); left hand 7 cm off the grip; mesh slot still `M_SMG` |
-| SP-70 shotgun | `BP_Weapon_SP70` (`SM_SP70`) | 8 pellets × 13 damage, fan 0.0698 rad; falloff 8→20 m to 25%; range 25 m; 0.9 s a shot; 6 shells loaded singly; a shell does 104/88/52/28/13/7 at 3/5/8/12/16/20 m; empty reload 3.809 s | The TYPE-69's shot as a stand-in; no pump or shell sound | The Tier 1 double barrel is OPEN; static pump, no recoil |
+| SP-70 shotgun | `BP_Weapon_SP70` (`SM_SP70`) | 8 pellets × 13 damage, fan 0.0698 rad; falloff 8→20 m to 25%; range 25 m; 0.9 s a shot; 6 shells loaded singly; a shell does 104/88/52/28/13/7 at 3/5/8/12/16/20 m; empty reload 3.809 s | The TYPE-69's shot as a stand-in; no pump or shell sound | The Tier 1 double barrel is parked; static pump, no recoil |
 
 ## Vehicles
 

@@ -1,13 +1,13 @@
 # Latest status
 
-Last updated: 2026-12-21 20:57 (Amsterdam)
+Last updated: 2026-12-21 21:14 (Amsterdam)
 
 Cap: 1,000 words. A one-page snapshot, rewritten in place at every update. Details: [`STATE.md`](STATE.md) (assets and settings), [`OPEN.md`](OPEN.md) (tasks), [`QUESTIONS.md`](QUESTIONS.md), [`DECISIONS.md`](DECISIONS.md), [`PARKED.md`](PARKED.md) (what waits on purpose). A chat taking over the advisor role starts with [`HANDOVER.md`](HANDOVER.md). Nothing below was seen in Play by the advisor: it comes from the tools' reports and the project's change log.
 
 ## Where the project stands today
 
 - **Gameplay:** a Blueprint-only Unreal Engine 5.9 project, so far played by one player at a time. The follow camera, vision cone, see-through walls (House B only), aim line, menu and the AMK-9's active reload work. Not built yet: teams, the buy terminal, the damage table, shared vehicle seats and a `Shot` trace channel.
-- **Weapons:** the AMK-9 rifle, TYPE-69 SMG and SP-70 shotgun sit on one parent, `BP_WeaponBase`, with their numbers in one table, `DT_Weapons`. The TYPE-69 has Mustafa's spray-tool spread and, since 21 December, 13 rounds at 0.1 s a shot. Behind a test switch his soldier carries all three and swaps with 1, 2, 3 or the wheel. The Tier 1 shotgun becomes a double barrel, first as a stand-in on the SP-70's model.
+- **Weapons:** the AMK-9 rifle, TYPE-69 SMG and SP-70 shotgun sit on one parent, `BP_WeaponBase`, with their numbers in one table, `DT_Weapons`. The TYPE-69 has Mustafa's spray-tool spread and, since 21 December, 13 rounds at 0.1 s a shot. Behind a test switch his soldier carries all three and swaps with 1, 2, 3 or the wheel. The Tier 1 double barrel is parked; the SP-70 is the shotgun until then.
 - **Characters:** every faction's soldier is in. The Conscript (Soviets) runs on Run 20 and turns to the cursor in 0.1–0.2 s. The Imperial Soldier (Empire) and the Allied Peacekeeper have no runs of their own yet.
 - **Vehicles:** the Hornet (Empire, Tier 1) and the Leaper (Soviets, Tier 2) work. The Soviets' Tier 1 armoured car, the Samovar, and their sidecar motorcycle, the Babushka, have no models yet.
 - **Environment kits:** Astra's Townhouse Quarter, Urban Flora V2, Street Props, GroundEdge, Gründerzeit kit, GründerStreet, Viaduct & Works and Gründerzeit District are installed; STATE shows which Mustafa approved. Two showcase gyms, the district by day and at dusk, show the district, the railway examples and both brick finishes. All 312 imported kit assets match her library.
@@ -20,7 +20,7 @@ Cap: 1,000 words. A one-page snapshot, rewritten in place at every update. Detai
 
 A snapshot Mustafa plays with, not a rule: "Everything is subject to change."
 
-- **Tier 1, the same for every faction:** the AMK-9 bolt-action rifle; the TYPE-69 SMG, on 13 rounds for now, perhaps with the extended magazine as a level-up; a double-barrel shotgun.
+- **Tier 1, the same for every faction:** the AMK-9 bolt-action rifle; the TYPE-69 SMG, on 13 rounds for now, perhaps with the extended magazine as a level-up; a double-barrel shotgun (parked).
 - **Higher up, maybe:** the SP-70 pump, as a higher level or a higher-tier gun. From Tier 2 up guns are faction-only, so whose it would be is open.
 - **Levels during a match** make a gun better without turning it into another: a bigger magazine, a faster reload, slugs for the shotgun.
 - The three Tier 1 guns are a playstyle choice, not hard counters: each wins in its own range.
@@ -35,7 +35,7 @@ A snapshot Mustafa plays with, not a rule: "Everything is subject to change."
 - **Naming rules** (21 Dec): Mustafa's own, for anything new.
 - **Weapon parent, `DT_Weapons` and SP-70 shotgun logic** (Unreal Assistant, 21 Dec, 00:57): installed. Mustafa asked for clean, commented Blueprints; six casts were removed.
 - **Fast turn for the Conscript** (Unreal Assistant, 21 Dec, 00:14): installed, not reviewed; boots can slide (Q104).
-- **Prompts written, not sent:** the double barrel, shots, the small tweaks.
+- **Prompts written, not sent:** shots (rewritten 21 Dec) and the small tweaks.
 - **Allied Peacekeeper and SP-70 model** (Astra, 20 Dec, 19:26): installed, not seen in Play.
 - **Large viaduct arches** (Astra, 20 Dec, 18:53): installed, waiting for Mustafa's look.
 - **District fix and curved bricks** (Astra, 20 Dec, 17:19 and 18:03): installed and approved.
@@ -48,9 +48,9 @@ A snapshot Mustafa plays with, not a rule: "Everything is subject to change."
 From [`OPEN.md`](OPEN.md), in Mustafa's order:
 
 1. **Mustafa:** a Lore check-in, before the next prompt.
-2. **Unreal Assistant:** the double-barrel stand-in on the SP-70's model.
-3. **Unreal Assistant:** shots, project-wide: send the written prompt.
-4. **Unreal Assistant:** damage type against armour type, including a standing soldier's hit shape.
+2. **Unreal Assistant:** shots, project-wide: send the rewritten prompt.
+3. **Unreal Assistant:** damage type against armour type, including a standing soldier's hit shape.
+4. **Unreal Assistant:** crouch: the lower eyes and hit height.
 
 ## Active blockers/risks
 
