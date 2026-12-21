@@ -1,6 +1,6 @@
 # Latest status
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-21 18:36 (Amsterdam)
 
 Cap: 1,000 words. A one-page snapshot, rewritten in place at every update. Details: [`STATE.md`](STATE.md) (assets and settings), [`OPEN.md`](OPEN.md) (tasks), [`QUESTIONS.md`](QUESTIONS.md), [`DECISIONS.md`](DECISIONS.md), [`PARKED.md`](PARKED.md) (what waits on purpose). A chat taking over the advisor role starts with [`HANDOVER.md`](HANDOVER.md). Nothing below was seen in Play by the advisor: it comes from the tools' reports and the project's change log.
 
@@ -32,7 +32,7 @@ A snapshot Mustafa plays with, not a rule: "Everything is subject to change."
 - **Naming rules** (21 Dec): Mustafa's own, for anything new.
 - **Weapon parent, `DT_Weapons` and SP-70 shotgun logic** (Unreal Assistant, 21 Dec, 00:57): installed. Mustafa asked for clean, commented Blueprints; six casts were removed.
 - **Fast turn for the Conscript** (Unreal Assistant, 21 Dec, 00:14): installed, not reviewed; boots can slide (Q104).
-- **Double-barrel and shots prompts:** written, not sent.
+- **Prompts written, not sent:** the debug weapon swap, the double barrel, shots, the small tweaks.
 - **Allied Peacekeeper and SP-70 model** (Astra, 20 Dec, 19:26): installed, not seen in Play.
 - **Factory and chimney bricks** (Astra, 20 Dec, 19:40): installed and approved.
 - **Large viaduct arches** (Astra, 20 Dec, 18:53): installed, waiting for Mustafa's look.
@@ -48,8 +48,8 @@ A snapshot Mustafa plays with, not a rule: "Everything is subject to change."
 From [`OPEN.md`](OPEN.md), in Mustafa's order:
 
 1. **Mustafa:** a Lore check-in, before any further prompt.
-2. **Unreal Assistant:** the double-barrel stand-in on the SP-70's model.
-3. **Unreal Assistant:** a unit-swap debug menu, so Mustafa can test units himself.
+2. **Unreal Assistant:** a debug weapon swap, so Mustafa's soldier carries all three guns.
+3. **Unreal Assistant:** the double-barrel stand-in on the SP-70's model.
 4. **Unreal Assistant:** shots, project-wide: send the written prompt.
 5. **Unreal Assistant:** damage type against armour type, including a standing soldier's hit shape.
 
