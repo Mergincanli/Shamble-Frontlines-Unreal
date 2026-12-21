@@ -7,7 +7,7 @@
 - Many 1880–1910 townhouse styles had ceilings well above 3.5 m. Where a style needs it, add a taller storey variant rather than squashing it.
 
 ## Rules for building pieces
-- Walls are built one storey at a time and are solid, with painted inside faces. Inside a house the game cuts the near walls down (decided and built 14 December): his floor's outer walls that face the camera drop to 30 cm above the ground-floor sill, the floors above and the roof hide, and a 250 cm circle opens the rest. No transparency. For this, every piece of a house is attached to the house with its Storey tag, as the Quarter kit's layout already does. See `unreal-project/SEE_THROUGH.md`.
+- Walls are built one storey at a time and are solid, with painted inside faces. Inside a house the game cuts the near walls down (decided and built 14 December): his floor's outer walls that face the camera drop to 30 cm above the ground-floor sill, the floors above and the roof hide, and a 250 cm circle opens the rest. No transparency. For this, every piece of a house is attached to the house with its Storey tag, as the Quarter kit's layout already does. See [`unreal-project/SEE_THROUGH.md`](https://github.com/Mergincanli/Shamble-Frontlines-Unreal/blob/4fe7d38d98636903774a963ce9617b3b01c5d804/docs/unreal-project/SEE_THROUGH.md).
 - Doors and windows are real openings you can walk, see and shoot through. Closed doors and shutters are optional separate pieces.
 - Damage stages (intact, damaged, ruin) are swap-in variants of the same pieces on the same grid.
 - Frames, sills and ledges are modelled as geometry where the ink outlines need to pick them up.
