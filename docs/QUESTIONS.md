@@ -1,8 +1,8 @@
 # Open questions
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-21 20:57 (Amsterdam)
 
-Next question number: Q109
+Next question number: Q110
 
 Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An answer goes into [`DECISIONS.md`](DECISIONS.md) with its reason, and the question moves to [`archive/answered-questions.md`](archive/answered-questions.md). "Lean" is the advisor's suggestion, not a decision.
 
@@ -10,7 +10,7 @@ Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An an
 
 **Q55. How far do sounds carry, by ear, and where does the sound range live?** The reach is set; Mustafa still has to hear it, at the PC. The range stands at the first gym's east edge (Map 01 has a `BP_SoundRange` too). Open since the gym merge: it stays there, or gets a gym of its own.
 
-**Q72. The TYPE-69's feel.** Mustafa's own, with the spray tool: whether spread builds while held (recovery below 0.069 rad/s, or more per shot); hip fire (`AllowHipFire`, built, off); the active reload on a magazine gun; a reload sound; the slower rate (`ShotIntervalS`: 0.080 s is 750 a minute, 0.100 s is 600); a smaller magazine, with the extended one as a level-up.
+**Q72. The TYPE-69's feel.** Mustafa's own, with the spray tool. He set 13 rounds and 0.1 s a shot (600 a minute) on 21 December: a magazine is 104 damage and empties in 1.2 s, so against 100 health every round has to hit, inside the 15 m before the falloff. Still open: whether spread builds while held (at this rate only with a recovery below 0.050 rad/s, or more per shot); hip fire (`AllowHipFire`, built, off); the active reload on a magazine gun; a reload sound; the extended magazine as a level-up.
 
 **Q78. How does a kit show on the soldier?** Weapon and carry only, or small look variants such as armour pads on the Peacekeeper with the shotgun (with Q99).
 
@@ -23,6 +23,8 @@ Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An an
 **Q107. `Lvl_` or `L_` for new levels?** Mustafa's naming page has no level prefix ([`Namingconventions.md`](Namingconventions.md)). Six levels use `Lvl_` and three `L_`, both showcase gyms among them. Lean: `Lvl_`, as six of the nine have it; until he picks, a new level takes the prefix of the levels it belongs with.
 
 **Q108. The Leaper's leap circle: for the driver only, or gone?** One circle exists (`AimLeap`, 420 cm, while Space is held). Mustafa: "No warning. Nothing. Also not for the players." Assumed on his walk: the driver keeps it while he holds Space, since he aims the leap with it. Lean: driver only.
+
+**Q109. The AMK-9's aim: does the elbow come down, and how?** The knob (`AimElbowDropDeg`) can't do it. With the hand on the stock, 42 cm from the shoulder, the elbow hangs as low as the arm lets it (17.9 cm, 0.2 cm of slack); larger values swing it outward and bend the wrist from 78° to 118°. In Mustafa's clip `A_ConscriptRifleRaise_Test` it hangs 25 cm low because the hand is 16 cm closer to the shoulder. Options: (a) lower the shoulder joint, as Run 19 did for the TYPE-69; (b) a hold with the hand closer, after his clip; (c) leave it. Also his: whether the knob stays, since at 0 it does nothing, and an arm pose for the half-way point of the raise, where the hand still twists (15° one way, 46° back). Lean: judge it at the game camera first; then (a), in Astra's next run and not as a second knob, because her install replaces the component both knobs sit in.
 
 ## Parked
 
