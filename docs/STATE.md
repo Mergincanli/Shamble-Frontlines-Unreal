@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-21 16:21 (Amsterdam)
+Last updated: 2026-12-21 16:47 (Amsterdam)
 
 Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: [`DECISIONS.md`](DECISIONS.md); tasks: [`OPEN.md`](OPEN.md). Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status is from the tools' reports; "unseen" means not yet seen in Play.
 
@@ -9,7 +9,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Item | Now |
 |---|---|
 | Engine | Unreal Engine 5.9, Blueprint only, no plugins; `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
-| Lore | Local server on the PC, a revision per save ([`LORE.md`](LORE.md)). All since 16 Dec is on the personal branch (`HANDOFF.md`); check-ins: 19 Dec (Astra's log), none with a message after 20 Dec, 19:26 |
+| Lore | Local server on the PC, a revision per save ([`LORE.md`](LORE.md)). All since 16 Dec is on the personal branch; the last check-in with a message: 19 Dec, 21:47, only automatic backups since |
 | Unreal Assistant | Claude Code in the editor; Opus 5.5 or Fable 5.2 (Fable for 20–21 Dec); effort High or Medium, Xhigh when hard |
 | Astra | ChatGPT/Codex: models, textures, animation, audits, installs; [skills](../.agents/skills/) |
 | Blender | PC 5.2.3 LTS with the Blender Lab MCP add-on 1.0.3; cloud 4.3.2, which may not open 5.2.3 files |
@@ -21,11 +21,9 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 |---|---|---|
 | `Lvl_Design_01` (the Gym) | 160×160 m: museum, wall gallery, Houses A and B, ranges, `BP_TargetDummy` pawns, sound range, GroundEdge display | In use |
 | `Lvl_Map01_Blockout` | Map 01 from Mustafa's sketch, about 370 m; nine `BP_HarvesterSpot`; three team starts (`BP_StartTagGameMode`) | Blockout, no navmesh; ground is OPEN |
-| `Lvl_ThirdPerson` | Template; the first test street | Exists |
-| `Lvl_GroundEdge_Landscape`, `Lvl_GroundEdge_Tools`, `L_GroundIntegration_Test` | Nine-layer Landscape, the base for Map 01's ground; tools board; ground pass 2 (RVT, splines, PCG) | Exist; `L_Ground_Day`, `L_Ground_Dusk` archived |
-| `L_Viaduct_Bends`, `L_Viaduct_Bends_Klinker`, `L_Viaduct_Works`, `L_Viaduct_Works_Klinker`, `L_Viaduct_Curves` | Railway kit examples; Bends is a curved viaduct | Installed 19–20 Dec |
-| `L_Gruender_District` (+`_Klinker`, `_Dusk`) | The district after the concept art, 646 actors; Dusk adds 21 shadow-casting lights | Approved 20 Dec |
-| `L_Gruender_District_Klinker_Dusk` | Dusk in Klinker brick | Awaits Mustafa |
+| `Lvl_ThirdPerson`, `Lvl_ShambleCameraTest` | Template with the first test street; a camera test, going by its name | Exist |
+| `Lvl_GroundEdge_Landscape`, `Lvl_GroundEdge_Tools`, `L_GroundIntegration_Test` | Nine-layer Landscape, the base for Map 01's ground; tools board; ground pass 2 (RVT, splines, PCG) | Exist |
+| `L_Gruender_District`, `L_Gruender_District_Dusk` | The two showcase gyms (2,922 and 2,943 actors): the district after the concept art, the curved viaduct and the track curves, with Klinker copies beside the Quarter ones; Dusk adds 21 shadow-casting lights | Merged 21 Dec, seven example levels deleted; unseen in Play, cost unmeasured; no dusk lights on the Klinker district |
 
 ## Characters & Animation
 
@@ -33,9 +31,9 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 |---|---|---|---|
 | Conscript (Soviets) | `SKM_Conscript_CDX` on `SK_Mannequin` in `BP_ThirdPersonCharacter`; runs in `Characters/Soviets/Conscript/Run` (`BPC_ConscriptRun`, `SKM_Conscript_Run`, `AS_Conscript_Run_A`, `AS_Conscript_Run_B`, `BS_Conscript_Carry`, `ABP_Soldier_Rifle`); lib `Character\The Soviets\Conscript\Current` | 41,688 triangles, one LOD; run mesh about 187 MB (Q70); 630 cm/s; 443 coat shapes | Run 20 installed 20 Dec, 17 routes passed; untested on the network, in crowds, on slopes, firing. 13 Dec Blender fix not reimported |
 | Conscript: fast turn | `BPC_ConscriptRun` (Tuning/Turn) | `AimTurnSpeedDegPerSec` 1440, `StandTurnSpeedDegPerSec` 900, `MoveTurnSpeedDegPerSec` 720, `bUseLegacyTurnClamp` off: 90°/180° standing in 0.10/0.20 s (was 0.85/1.49) | Built 21 Dec, unseen; boots can slide (Q104) |
-| Crouch | Left Ctrl; `bAllowsCrouch` | Capsule 90→70 cm, speed 0, eyes stay at 165 cm | SP-70 only; the decided hold-crouch is OPEN (Q98) |
+| Crouch | Left Ctrl; `bAllowsCrouch` | Capsule 90→70 cm, speed 0, eyes stay at 165 cm | SP-70 only; lower eyes and hit height are OPEN |
 | Imperial Soldier (Empire) | `Characters/Empire/ImperialSoldier`: `SK_ImperialSoldier`, `M_ImperialSoldier`, `BP_ImperialSoldier`, `MI_ImperialSoldier_Empire`; `ImperialSoldier_Test` in the Gym | LODs 17,994/8,988/3,952/1,496, LOD2 at the camera; 196 cm; 4096 at 2048 | In since 19 Dec. LOD1 at the camera decided (LOD2 switch 0.2779→0.20), not applied; hand 8 cm into the armour; no run of his own; Q84 |
-| Allied Peacekeeper V3.1 (Allies) | `Characters/Allies/Peacekeeper`: `SK_AlliedPeacekeeper`, `M_AlliedPeacekeeper`, `BP_AlliedPeacekeeper` (SP-70 by default), `MI_AlliedPeacekeeper_Allies` | LODs 17,994/8,928/3,992/1,600, LOD2 at the camera; 186.13 cm; four 4096 maps | Installed 20 Dec, unseen; hands cross the gun at LOD3; no run of his own; trait Q99 |
+| Allied Peacekeeper V3.1 (Allies) | `Characters/Allies/Peacekeeper`: `SK_AlliedPeacekeeper`, `M_AlliedPeacekeeper`, `BP_AlliedPeacekeeper` (SP-70 by default), `MI_AlliedPeacekeeper_Allies` | LODs 17,994/8,928/3,992/1,600, LOD2 at the camera; 186.13 cm; four 4096 maps at 2048 | Installed 20 Dec, unseen; hands cross the gun at LOD3; no run of his own; trait Q99 |
 
 ## Weapons
 
@@ -49,15 +47,15 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 |---|---|---|---|---|
 | AMK-9 rifle | `BP_Weapon_AMK9` (`SM_AMK9`), with its own bolt and reload graphs | 1 round, 1.2 s a shot, 50 damage, range 200 m; ready 2.49 s; active reload sweet spot 70–75%, `PerfectRate` 4, `MissPenaltyS` 1.0 | `MS_AMK9_Shot`, `MS_AMK9_Handling`; heard to 130 m | Ignores `FireMode` (Q105) |
 | TYPE-69 SMG | `BP_Weapon_TYPE69` (`SM_TYPE69`), row `TYPE69` | Spray tool: 0.072 s a shot, 8 damage, 36 rounds, 1.90 s reload; spread at rest 0.060 rad aiming, 0.100 from the hip, +0.0050 a shot to 0.160, recovers 0.70 rad/s; damage 15→35 m down to 20%; range 55 m; LOD1 reads at the camera (Q89) | `MS_TYPE69_Shot`, 9 voices; no reload sound | Slower fire, Mustafa picks; spread doesn't open, sounds overlap (Q72); left hand 7 cm off the grip; mesh slot still `M_SMG` |
-| SP-70 shotgun | `BP_Weapon_SP70` (`SM_SP70`) | 8 pellets × 13 damage, fan 0.0698 rad; falloff 8→20 m to 25%; range 25 m; 0.9 s a shot; 6 shells loaded singly; a shell does 104/88/52/28/13/7 at 3/5/8/12/16/20 m; empty reload 3.809 s | The TYPE-69's shot as a stand-in; no pump or shell sound | Advisor's numbers until Mustafa picks (Q102); static pump, no recoil |
+| SP-70 shotgun | `BP_Weapon_SP70` (`SM_SP70`) | 8 pellets × 13 damage, fan 0.0698 rad; falloff 8→20 m to 25%; range 25 m; 0.9 s a shot; 6 shells loaded singly; a shell does 104/88/52/28/13/7 at 3/5/8/12/16/20 m; empty reload 3.809 s | The TYPE-69's shot as a stand-in; no pump or shell sound | The Tier 1 double barrel is OPEN; static pump, no recoil |
 
 ## Vehicles
 
 | Vehicle | Assets | Numbers | Status and open items |
 |---|---|---|---|
-| Hornet (Empire, Tier 1) | `Vehicles/Empire/Hornet`: `SK_Hornet`, `M_Hornet`, `BP_Hornet`, `ABP_Hornet`, `MI_Hornet_Empire` | 3.05×1.01×3.06 m; LODs 17,728/8,900/3,996/1,452; 4096 at 2048; 12 m/s; gun ±60°, 40° up, 17.5° down; about 0.5 ms a frame | Works. Dip stays 17.5° until Mustafa picks (Q34); stencil 2 for now; driver camera limit OPEN |
-| Leaper (Soviets, Tier 2) | `Vehicles/Soviets/Leaper`: `SK_Leaper`, `CR_Leaper`, `ABP_Leaper`, `BP_Leaper`, `MI_Leaper_Soviets` | 5.01×7.50×4.46 m; LODs 31,876/15,984/7,124/2,800; knockdown 2.5 s | Seats, gun, leap, knockdown built. Knockdown 1.5 s, the pass and the landing are OPEN; root scale 100 (Q49) |
-| Babushka (Soviets, Tier 1) | None | — | No model or note (Q103) |
+| Hornet (Empire, Tier 1) | `Vehicles/Empire/Hornet`: `SK_Hornet`, `M_Hornet`, `BP_Hornet`, `ABP_Hornet`, `MI_Hornet_Empire` | 3.05×1.01×3.06 m; LODs 17,728/8,900/3,996/1,452; 4096 at 2048; 12 m/s; gun ±60°, 40° up, 17.5° down; about 0.5 ms a frame | Works. Dip to about 20° decided, not applied; stencil 2 for now; driver camera limit OPEN |
+| Leaper (Soviets, Tier 2) | `Vehicles/Soviets/Leaper`: `SK_Leaper`, `CR_Leaper`, `ABP_Leaper`, `BP_Leaper`, `MI_Leaper_Soviets` | 5.01×7.50×4.46 m; LODs 31,876/15,984/7,124/2,800; knockdown 2.5 s | Seats, gun, leap, knockdown built. Knockdown 1.5 s, the pass and the landing are OPEN; who sees the circle: Q108; root scale 100 (Q49) |
+| Samovar (Soviets, Tier 1), Babushka | None | — | No models; the Samovar first |
 | Getting in | `IA_EnterVehicle`, `BPI_Vehicle` (`Vehicles/Shared`), `ABP_Soldier_Seated` | E, nearer vehicle first | Shared seats not built |
 
 ## Environment & Foliage Kits (Astra)
@@ -71,7 +69,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Gründerzeit kit (Phase 1, V1.1) | `Level-Kit/Structures/Gruenderzeit`; lib `Environment\Gruenderzeit\Building` | Yes, 19–20 Dec | Yes | 26 meshes; Quarter (default) and darker Klinker brick |
 | GründerStreet (Phase 2) | `Level-Kit/Props/GruenderStreet`; lib `…\Street` | Yes | Yes, original lantern spike | 13 meshes |
 | Viaduct & Works (Phase 3) | `Level-Kit/Structures/Viaduct`; lib `…\Viaduct` | Yes | Yes, with the curved viaduct | 29 meshes: arches with a 563 cm crown, 15° track curves on a 16 m radius, turnout, buffers, sawtooth factory, chimney |
-| Gründerzeit District | Four levels; lib `…\District` | Yes, 20 Dec | Yes, both finishes; Klinker Dusk pending | Curved-brick fix approved; own materials (Q96); 48 players unmeasured |
+| Gründerzeit District | The two gyms; lib `…\District` | Yes, 20–21 Dec | Yes, both finishes | Curved-brick fix approved; own materials (Q96); Klinker recipe in the project's `LevelDesign\SHOWCASE_GYMS.md` |
 | Factory and chimney bricks | 5 fixed, 1 added | Yes, 20 Dec | Yes | Kits now 71 meshes |
 | Large viaduct arches | 6 curved meshes | Yes, 20 Dec | Pending | `ArchReview\index.html` |
 | Half-timbered kit | lib `Half_Timbered` (48) and `Half_Timbered_Corner` (40), both needed | No | — | 68 meshes, 4K atlas (Q93) |
@@ -80,7 +78,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Allies flag and insignia V01 | lib `Insignia\Allies\V01` | No | Pending | Art proof |
 | Vegetation catalogue | lib `Environment\Vegetation` | Shortcuts only | Q95 | 81 pieces, 57 in production |
 | Brick and roof proofs | `Proofs` | Yes | Roof A applied | Brick rollout to pick |
-| Library check (20 Dec) | `Level-Kit`, `Proofs` | — | — | 312/312 match by MD5; Peacekeeper and SP-70 outside it |
+| Library check (21 Dec) | `Level-Kit`, `Proofs` | — | — | 312/312 match by MD5; Peacekeeper and SP-70 outside it |
 
 ## Core Gameplay Systems
 
@@ -123,6 +121,6 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 - See-through swap frame about 37 ms.
 - `r.ForceLOD` is missing in Shipping (Q56, Q57). Room reverb on every sound (Q55).
 - Soldier and rifle look soft at 1440p; cause unknown.
-- Library: ten hidden links at old names, holding folder in use (Q90–Q96).
+- Library: ten hidden links at old names, holding folder in use.
 - A Map 01 rebuild deletes its `Map01` folders.
 - Never change a column default in `S_WeaponNumbers`: it rewrites every row still holding it.
