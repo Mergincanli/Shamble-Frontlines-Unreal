@@ -1,29 +1,27 @@
 # Open tasks
 
-Last updated: 2026-12-21 18:36 (Amsterdam)
+Last updated: 2026-12-21 20:57 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
 
-**Blocking first: Mustafa's Lore check-in.** The last one with a message is from 19 December, 21:47, and the shots prompt stops without one. Then the 14 December folder-move backup can go.
+**First: Mustafa's Lore check-in.** Three jobs came after his last one ([`STATE.md`](STATE.md), Lore row), and the next prompts stop without one. Then the 14 December folder-move backup can go.
 
 ## Claude, in the order of 21 December
 
-Prompts are written ahead where a task needs no report first.
-
-1. **Debug weapon swap.** Prompt written (in the advisor thread's files): Mustafa's soldier carries all three guns, swapped with the wheel or 1, 2, 3. A unit-swap menu for soldiers and vehicles follows.
-2. **Double-barrel stand-in.** Prompt written: a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model, the `SP70` row untouched. The weapon parent's other leftovers follow Mustafa's Q105 picks.
-3. **Shots, project-wide.** Prompt written. It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
-4. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
-5. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch.
-6. **Small tweaks.** Prompt written: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
-7. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
-8. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
-9. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
+1. **Double-barrel stand-in.** Prompt written: a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model, the `SP70` row untouched; slot 3 of the test loadout then carries it. The weapon parent's other leftovers follow Mustafa's Q105 picks.
+2. **Shots, project-wide.** Prompt written. It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
+3. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
+4. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch, once: the rule stands in the crouch key and `DrawWeapon`.
+5. **Small tweaks.** Prompt written: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
+6. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
+7. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
+8. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
 
 Then, in no fixed order:
 
+- **Debug unit swap** for soldiers and vehicles.
 - **Smooth aim height** for the soldier.
-- **Leaper and Hornet pass:** re-import the Leaper with root scale 1 after a check-in; slower steps and rubble; leap icon; gunner pose Part B; exhausts about 10% lower, to check; the Hornet's camera limit; the holder interface, vehicle casts and a weapon-in-Leaper test.
+- **Leaper and Hornet pass:** re-import the Leaper with root scale 1 after a check-in; slower steps and rubble; leap icon; gunner pose Part B; exhausts about 10% lower, to check; the Hornet's camera limit; the holder interface, vehicle casts and the weapon swap in both and a seat.
 - **The two gyms:** dusk lights for the Klinker district; Play and cost, unmeasured.
 - **Also:** a home for the sound range (Q55); the camera's starting turn per base (Q42); teams (Q71); the buy terminal, then the silo (Q58) and the factory's place.
 
@@ -44,7 +42,7 @@ Then, in no fixed order:
 
 ## Mustafa's own
 
-Picks on Q104, Q105, Q107 and Q108; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; the go for Astra's double barrel and Samovar; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; looks at the large viaduct arches and the Allies flag V01.
+Picks on Q104, Q105, Q107, Q108 and Q109; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; looks at the large viaduct arches and the Allies flag V01.
 
 ## Small fixes
 
@@ -53,3 +51,4 @@ Picks on Q104, Q105, Q107 and Q108; the TYPE-69's feel (Q72); the crouched walk 
 - Remove `/Game/Shamble/Proofs/Roof`, `WBP_AmmoReadout` (when the real HUD comes), `Conscript_ColourCheck` and the test street's crate stack.
 - Recheck the ground kit's colours against the plum `#993486`, not `#7B2FD6`.
 - Astra's guides and the project's `HANDOFF.md` still name the deleted example levels.
+- Test loadout: `bTestLoadout` off before a release; untried by Map 01's sound range. The TYPE-69's fire check still expects 36 shots at 72 ms.

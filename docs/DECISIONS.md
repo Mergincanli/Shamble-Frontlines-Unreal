@@ -1,6 +1,6 @@
 # Decisions
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-21 20:57 (Amsterdam)
 
 Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21` (commit 4fe7d38); answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
@@ -60,7 +60,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Starting point] **Fire only while aiming, for now** (2026-12-19).
 - [Starting point] **AMK-9** (the web game's AMK-9 v4, rebuilt by Astra): a heavy long-range bolt-action with one round, 50 damage, instant hit, aim point raised 120 cm on floors. Long shot outside, short inside; the bolt sounds stay: round in, clack-clack, ready. With a round in, R does nothing (2026-12-16, Q20, Q50, Q51, Q53, Q54).
 - [Starting point] **Active reload, Gears of War style**: a bar at the bottom left, switchable off; pressing in the sweet spot (about 70 to 75%) finishes it almost at once; a miss flashes red, shakes and adds about 1 s. No jam; rejected: the browser's "a miss is a normal reload". Unchanged until playtests; parked: a half circle under the crosshair (2026-12-19, Q52, Q61).
-- [Starting point] **TYPE-69** (SMG): side-fed, grip under the barrel, sights up, the magazine curving "forward where the gun is facing". Numbers from Mustafa's spray tool ([`STATE.md`](STATE.md)), spread sideways only: "I want the shots (the bullet spread and such) be based on these values." Like the browser SMG, after Foxhole's: very strong up close, bursts all over past about 10 m. It fires slower than every 0.072 s; he picks the value in `DT_Weapons` (2026-12-21, Q72).
+- [Starting point] **TYPE-69** (SMG): side-fed, grip under the barrel, sights up, the magazine curving "forward where the gun is facing". Numbers from Mustafa's spray tool ([`STATE.md`](STATE.md)), spread sideways only: "I want the shots (the bullet spread and such) be based on these values." Like the browser SMG, after Foxhole's: very strong up close, bursts all over past about 10 m. He set 0.1 s a shot and a 13-round magazine in `DT_Weapons` himself (2026-12-21, Q72).
 - [Starting point] **The Tier 1 shotgun is a double barrel for now**, with the Testlines Bagpipe's numbers: 2 shells of 8 pellets at 11 damage, 0.85 s apart, one 2.6 s reload with one sweet spot, spread 0.05 rad aimed and 0.10 from the hip, 34 m, no falloff. Why: "we start shitty", then "we just scale up": basic, not bad. It stands in on the SP-70's model; the pump may return higher up. Not set in stone; tier snapshot: [`lateststatus.md`](lateststatus.md) (2026-12-21, Q102).
 - [Starting point] **Sound reach**: shots full volume to 15 m, heard to 130 m; reloads to 30 m (by ear: Q55). Room echo later: a dry shot, and a tail Unreal picks by place (2026-12-19).
 - [Settled] **Punch is a priority in VFX and sound.** Reference: the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump, an echo tail that changes with the space (2026-12-15). Mustafa brings the sound files; no SFX tool (Q36).
