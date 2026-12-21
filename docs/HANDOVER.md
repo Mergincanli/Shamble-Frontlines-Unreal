@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Last updated: 2026-12-21 16:15 (Amsterdam)
+Last updated: 2026-12-21 16:21 (Amsterdam)
 
 Cap: 700 words. How the advisor works; no dated log. State: [`lateststatus.md`](lateststatus.md). [`../AGENTS.md`](../AGENTS.md) applies to you.
 

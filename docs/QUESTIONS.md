@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 2026-12-21 16:15 (Amsterdam)
+Last updated: 2026-12-21 16:21 (Amsterdam)
 
 Next question number: Q107
 

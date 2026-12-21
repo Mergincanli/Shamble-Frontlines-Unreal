@@ -1,6 +1,6 @@
 # Answered questions (archive)
 
-Moved here word for word from `docs/QUESTIONS.md` on 21 December 2026, when that file was cut down to open questions only. Every decision below is in [`../DECISIONS.md`](../DECISIONS.md) with its reason; this page keeps the full answers and their context. Paths and section names cited below (`unreal-project/…`, "Prompts given" and so on) refer to the files as they were at git tag `pre-docs-cleanup-2026-12-21`.
+Moved here word for word from `docs/QUESTIONS.md` on 21 December 2026, when that file was cut down to open questions only. Every decision below that still holds is in [`../DECISIONS.md`](../DECISIONS.md) with its reason; this page keeps the full answers and their context. Paths and section names cited below (`unreal-project/…`, "Prompts given" and so on) refer to the files as they were at git tag `pre-docs-cleanup-2026-12-21` (commit 4fe7d38).
 
 Read this only when Mustafa asks for it.
 

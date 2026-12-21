@@ -1,6 +1,6 @@
 # Latest status
 
-Last updated: 2026-12-21 16:15 (Amsterdam)
+Last updated: 2026-12-21 16:21 (Amsterdam)
 
 Cap: 1,000 words. A one-page snapshot, rewritten in place at every update. Details: [`STATE.md`](STATE.md) (assets and settings), [`OPEN.md`](OPEN.md) (tasks), [`QUESTIONS.md`](QUESTIONS.md), [`DECISIONS.md`](DECISIONS.md). A chat taking over the advisor role starts with [`HANDOVER.md`](HANDOVER.md). Nothing below was seen in Play by the advisor: it comes from the tools' reports and the project's change log.
 
@@ -10,7 +10,7 @@ Cap: 1,000 words. A one-page snapshot, rewritten in place at every update. Detai
 - **Weapons:** the AMK-9 rifle, TYPE-69 SMG and SP-70 shotgun sit on one parent, `BP_WeaponBase`, with their numbers in one table, `DT_Weapons`. The TYPE-69 uses Mustafa's spray-tool numbers; the SP-70's are the advisor's until he picks (Q102).
 - **Characters:** every faction's soldier is in. The Conscript (Soviets) runs on Run 20 and turns to the cursor in 0.1–0.2 s. The Imperial Soldier (Empire) and the Allied Peacekeeper have no runs of their own yet.
 - **Vehicles:** the Hornet (Empire, Tier 1) and the Leaper (Soviets, now Tier 2) work. The Babushka (Soviets, Tier 1) has no model yet (Q103).
-- **Environment kits:** Astra's approved kits are installed: Townhouse Quarter, Urban Flora V2, Street Props, GroundEdge, the Gründerzeit kit, GründerStreet, Viaduct & Works and the Gründerzeit District, across twelve kit levels. All 312 imported kit assets match her library.
+- **Environment kits:** Astra's Townhouse Quarter, Urban Flora V2, Street Props, GroundEdge, Gründerzeit kit, GründerStreet, Viaduct & Works and Gründerzeit District are installed, across twelve kit levels; STATE shows which Mustafa approved. All 312 imported kit assets match her library.
 - **Waiting in Astra's library:** the half-timbered kit (68 meshes), five corrected corner walls, the damage set (4 of 16 painted) and the Allies' flag V01.
 - **Performance:** with 48 soldiers the game thread is over the proposed 9 ms budget (13.94 ms at the 95th percentile, packaged, before the ownership fix). The floor machine is decided; Astra's budgets aren't signed yet (Q86).
 - **Version control:** Lore on Mustafa's PC. Everything since 16 December sits on the personal branch, and nothing after 20 December, 19:26 has a named restore point, so a check-in comes first.

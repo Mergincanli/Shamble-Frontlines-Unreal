@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-21 16:15 (Amsterdam)
+Last updated: 2026-12-21 16:21 (Amsterdam)
 
 Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: [`DECISIONS.md`](DECISIONS.md); tasks: [`OPEN.md`](OPEN.md). Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status is from the tools' reports; "unseen" means not yet seen in Play.
 
@@ -65,7 +65,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Kit | Unreal path; lib | Installed? | Approved? | Status |
 |---|---|---|---|---|
 | Townhouse Quarter | `Level-Kit/Structures/Townhouse`; lib `Environment\Townhouse Quarter` | Yes, 12–14 Dec | Roof A applied (Q30); no sign-off recorded | Measures in [`KIT_SPEC.md`](KIT_SPEC.md); colour per building (Q25) |
-| Urban Flora V2 | `Level-Kit/Foliage/UrbanFlora`; lib `Flower_Rollout` | Yes, 15 Dec | Yes: the foliage look is settled | Old `UrbanFlora_V2` zips hold replaced plants |
+| Urban Flora V2 | `Level-Kit/Foliage/UrbanFlora`; lib `Flower_Rollout` | Yes, 15 Dec | Not recorded; the foliage look is settled | Old `UrbanFlora_V2` zips hold replaced plants |
 | Street Props | `Level-Kit/Props/StreetProps` | Yes, 15 Dec | Not recorded | 14 meshes |
 | GroundEdge | `Level-Kit/Props/GroundEdge`; lib `Environment\GroundEdge` | Yes, 19 Dec | Yes, revision 02 | 114 assets; kerb 15 cm (Q80) |
 | Gründerzeit kit (Phase 1, V1.1) | `Level-Kit/Structures/Gruenderzeit`; lib `Environment\Gruenderzeit\Building` | Yes, 19–20 Dec | Yes | 26 meshes; Quarter (default) and darker Klinker brick |

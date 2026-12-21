@@ -1,6 +1,6 @@
 # Notes for AI assistants working from this repo
 
-Last updated: 2026-12-21 16:15 (Amsterdam)
+Last updated: 2026-12-21 16:21 (Amsterdam)
 
 Cap: 450 words. This public repo is the text memory of Shamble Frontlines; the game itself is on Mustafa's PC.
 
