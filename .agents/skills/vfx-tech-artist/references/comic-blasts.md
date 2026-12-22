@@ -111,7 +111,7 @@ White and yellow come out at 4.0 times, vermilion at 3.18 and espresso at 1.03. 
 
 ### Ink and colour test
 
-1. In Play, where the soldier can see the spot, spawn two overlapping puffs and one flat card per fire band from Niagara, with stencil 0 and again with stencil 3.
+1. In Play, spawn two overlapping puffs and one flat card per fire band from Niagara, with stencil 0 and again with stencil 3.
 2. Read the saved PNG. Each flat card should land within 3 of 255 per channel of its hex*. If all are off by one factor, the exposure is not 1: divide by it.
 3. At stencil 3 there is no line besides the drawn rim, in front of brick, ground, a soldier and foliage.
 4. View Custom Stencil and confirm that the Niagara meshes write it. Forum reports from 2019 to 2023 say that they do not, and no 5.9 source we found settles it.

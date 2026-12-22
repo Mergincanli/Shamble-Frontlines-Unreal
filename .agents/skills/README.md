@@ -7,7 +7,7 @@ Copies of the three skills Astra (the Blender artist) works with, taken from Mus
 | `senior-tech-artist` | Units: characters, vehicles, weapons. Since 19 December with one guide (`references/`) and one read-only check (`scripts/`) | 19 December 2026, 00:45 | 19 December 2026, 00:47 |
 | `environment-tech-artist` | The world: building kits, foliage, props. With its guides (`references/`), its checks (`scripts/`) and an example inventory | 16 December 2026 | 18 December 2026, 20:12; tree guide added here on 21 December 2026, not on the PC yet |
 | `animation-tech-artist` | Character motion on an existing rig: locomotion, foot slide, carries and grips, aim and weapon changes, clothing in motion, crouch, Blend Spaces, transitions in the engine, matched replays and rebuilds. With eight guides in `references/` | 20 December 2026, 15:21 (the files' time in the zip Mustafa sent) | 20 December 2026, 15:38 |
-| `vfx-tech-artist` | Combat effects in Blender and Niagara: explosions, muzzle flashes, hits and comic sound words. With three guides in `references/` | Not on the PC yet | Written here on 22 December 2026 |
+| `vfx-tech-artist` | Combat effects in Blender and Niagara: explosions, muzzle flashes, hits and comic sound words. With four guides in `references/` | Not in Astra's two folders yet. For the Unreal Assistant: put in the Unreal project's `docs/Claude outputs` on 22 December 2026 | Written here on 22 December 2026 |
 
 Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged on the PC since their copy. On 19 December at 00:45 the Imperial soldier's additions (below) went into both skill folders on the PC, `D:\ChetGTP\outputs\.agents\skills` and `C:\Users\MErgi\.codex\skills`, which match file for file, and then here. On 20 December the upgraded animation skill (below) came as a zip that Mustafa sent at 15:32. His PC was not linked then, so it was not compared with the two skill folders there.
 
@@ -24,6 +24,7 @@ Mustafa asked for it so that Astra's meshes and masks and the Unreal Assistant's
 - `references/comic-blasts.md`: the five layers, stepped erosion, the ink rim, one master for four themes, and what the comic post-process does to an effect.
 - `references/comic-words.md`: the word atlas, its place in the world, the pop and the anti-spam rules.
 - `references/niagara-perf.md`: Niagara settings, caps and the proof gate.
+- `references/unreal-build.md`: for Claude in the editor, where effects hook into the Blueprints, how to capture something that lasts 0.05 s, and how to finish.
 
 The five layers, the fire colours, the word rules and the proof gate are Mustafa's. The other three palettes are proposals for him to pick from. How the post-process treats an effect was read from the shader's text on the PC and has not been tried in the editor, so the skill starts with that test.
 
