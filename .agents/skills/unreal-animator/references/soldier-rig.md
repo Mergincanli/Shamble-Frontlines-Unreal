@@ -1,6 +1,6 @@
 # The soldier's pose today
 
-Read on 22 December 2026 from the text of the graph (`docs/weapons/tools/breakrifle_1222/after/` in the Unreal project) and the project's docs. Read the live graph again before you build on it.
+Read on 22 December 2026 from the text of the graph (`docs/weapons/tools/breakrifle_1222/after/` in the Unreal project) and the project's docs, and compared with the live graphs the same evening. Read the live graph again before you build on it.
 
 ## 1. The order of one frame
 
@@ -50,7 +50,7 @@ In `/Game/Shamble/Characters/Shared/Mannequins/Anims`:
 
 | Set | Clips |
 |---|---|
-| `Rifle/Jog`, `Rifle/Walk` | 8 directions each, with sync markers. Used by nothing |
+| `Rifle/Jog`, `Rifle/Walk` | 8 directions each, [measured](locomotion.md#2-speeds-and-the-blend-space). Used by nothing. The four diagonal jogs lack sync markers |
 | `Rifle/AIM` | `AO_Rifle`: centre, up and down only. It tilts, it cannot turn him sideways |
 | `Rifle/HitReact` | Front: 4 light, 2 medium, 1 heavy. Back: 1 medium. All additive already |
 | `Rifle` | Idle, fire (additive), dry fire, equip, reload, jump set with an additive landing |

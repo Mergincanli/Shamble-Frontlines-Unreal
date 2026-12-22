@@ -8,7 +8,7 @@ Copies of the three skills Astra (the Blender artist) works with, taken from Mus
 | `environment-tech-artist` | The world: building kits, foliage, props. With its guides (`references/`), its checks (`scripts/`) and an example inventory | 16 December 2026 | 18 December 2026, 20:12; tree guide added here on 21 December 2026, not on the PC yet |
 | `animation-tech-artist` | Character motion on an existing rig: locomotion, foot slide, carries and grips, aim and weapon changes, clothing in motion, crouch, Blend Spaces, transitions in the engine, matched replays and rebuilds. With eight guides in `references/` | 20 December 2026, 15:21 (the files' time in the zip Mustafa sent) | 20 December 2026, 15:38 |
 | `vfx-tech-artist` | Combat effects in Blender and Niagara: explosions, muzzle flashes, hits and comic sound words. With four guides in `references/` | Not in Astra's two folders yet. For the Unreal Assistant: put in the Unreal project's `docs/Claude outputs` on 22 December 2026 | Written here on 22 December 2026 |
-| `unreal-animator` | Animation inside Unreal 5.9: locomotion, the Animation Blueprint, hands and layers, making clips, plugins, proof. With seven guides in `references/` and one read-only check in `scripts/` | Not on the PC yet | Written here on 22 December 2026 |
+| `unreal-animator` | Animation inside Unreal 5.9: locomotion, the Animation Blueprint, hands and layers, making clips, plugins, proof. With seven guides in `references/` and one read-only check in `scripts/` | For the Unreal Assistant: in the Unreal project's `.claude/skills` since 22 December 2026, 19:40, the first version | Written here on 22 December 2026 |
 
 Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged on the PC since their copy. On 19 December at 00:45 the Imperial soldier's additions (below) went into both skill folders on the PC, `D:\ChetGTP\outputs\.agents\skills` and `C:\Users\MErgi\.codex\skills`, which match file for file, and then here. On 20 December the upgraded animation skill (below) came as a zip that Mustafa sent at 15:32. His PC was not linked then, so it was not compared with the two skill folders there.
 
@@ -29,7 +29,7 @@ Mustafa asked for the best Unreal animation skill, with a check first of which p
 - `references/plugins.md`: use, test first or leave out, each with its reason and source.
 - `references/prove-it.md` with `scripts/foot_check.py`: how far a planted foot slides and what speed a clip was made for.
 
-It was written from the project's texts and the engine's files on the PC. The calculation of the foot check was tested outside Unreal. Nothing in it has run in the editor yet, and the skill says so where it matters.
+It was written from the project's texts and the engine's files on the PC. The same evening its first check ran in the editor: 24 clips measured, the aimed walk measured in Play (the Conscript's legs run forward whichever way he goes), its notes compared with the live graphs, and four lines corrected. What has not run yet stands at the end of `SKILL.md`.
 
 ## The effects skill (22 December)
 

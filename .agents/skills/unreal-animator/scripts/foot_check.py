@@ -14,6 +14,9 @@ What it measures: the ball bone of each foot (ball_l, ball_r). A foot is down wh
 its lowest height, and planted while it also keeps still. "Still" in a clip means moving backward under the character at
 the clip's own ground speed, so that speed is the one the clip was made for. In Play it means standing still in the world.
 
+A foot that slides fast is not "still", so it never counts as planted. low_steps catches that one: how far each foot
+travels over the ground while it is low, still or not. A clean step gives a few centimetres there, a wrong direction a metre.
+
 It reads bones, not the sole, and it knows nothing about slopes. It finds the bad step; the eye judges the good one.
 """
 import math
@@ -49,7 +52,7 @@ def analyse(samples, in_place, game_speed=None, contact_cm=3.0, still_cm_s=150.0
         rows = sorted(rows)
         low = min(r[3] for r in rows)
         feet[foot] = [(r, v, r[3] <= low + contact_cm) for r, v in zip(rows, _velocities(rows))]
-    out = {'contacts': [], 'notes': []}
+    out = {'contacts': [], 'low_steps': [], 'notes': []}
     gx = gy = made_for = 0.0            # velocity of the ground under the character
     if in_place:
         down = [v for rows in feet.values() for _, v, d in rows if d]
@@ -65,6 +68,20 @@ def analyse(samples, in_place, game_speed=None, contact_cm=3.0, still_cm_s=150.0
     k = game_speed / made_for if game_speed and made_for > 5.0 else None
     for foot, rows in feet.items():
         runs, run, n_down, n_moving = [], [], 0, 0
+        lows, low_run = [], []
+        for r, _, d in rows:
+            if d:
+                low_run.append(r)
+            elif low_run:
+                lows.append(low_run)
+                low_run = []
+        if low_run:
+            lows.append(low_run)
+        for low_run in lows:
+            if len(low_run) >= 3 and low_run[-1][0] - low_run[0][0] >= min_time:
+                pts = [(r[1] - gx * r[0], r[2] - gy * r[0]) for r in low_run]
+                out['low_steps'].append({'foot': foot, 'from_s': round(low_run[0][0], 3), 'to_s': round(low_run[-1][0], 3),
+                                         'travel_cm': round(max(math.dist(a, b) for a in pts for b in pts), 1)})
         for r, v, d in rows:
             still = d and math.hypot(v[0] - gx, v[1] - gy) <= still_cm_s
             n_down += d
@@ -79,7 +96,7 @@ def analyse(samples, in_place, game_speed=None, contact_cm=3.0, still_cm_s=150.0
         runs = [r for r in runs if len(r) >= 3 and r[-1][0] - r[0][0] >= min_time]
         out['low_but_moving_' + foot] = round(n_moving / n_down, 2) if n_down else None
         if not runs:
-            out['notes'].append(foot + ' never plants')
+            out['notes'].append(foot + ' never stands still: read low_steps')
         for run in runs:
             pts = [(r[1] - gx * r[0], r[2] - gy * r[0]) for r in run]       # the ground's travel taken out
             slide = max(math.dist(a, b) for a in pts for b in pts)
@@ -90,6 +107,9 @@ def analyse(samples, in_place, game_speed=None, contact_cm=3.0, still_cm_s=150.0
                 row['slide_at_rate_1_cm'] = round(max(math.dist(a, b) for a in q for b in q), 2)
             out['contacts'].append(row)
     out['contacts'].sort(key=lambda c: c['from_s'])
+    out['low_steps'].sort(key=lambda c: c['from_s'])
+    if out['low_steps']:
+        out['worst_low_travel_cm'] = max(c['travel_cm'] for c in out['low_steps'])
     if out['contacts']:
         out['worst_slide_cm'] = max(c['slide_cm'] for c in out['contacts'])
     return out

@@ -12,12 +12,13 @@ You can measure motion and look at stills. Mustafa judges how it moves and feels
 | `play_rate_for_game_speed` | Between 0.9 and 1.1* fine; outside 0.75 to 1.25 another clip |
 | `slide_cm` per contact | Up to 1.5 cm* fine, from 3 cm* a fault he can see |
 | `slide_at_rate_1_cm` | What you would see without matching the play rate |
+| `low_steps`, `worst_low_travel_cm` | How far a foot travels while it is low, still or not. A few centimetres are clean; tens mean the wrong direction or speed. Read this one first in Play |
 | `low_but_moving` | High: the foot skims without planting, or `contact_cm` is too wide for this clip |
 | `root_speed_cm_s` | Zero with a made-for speed above it: the clip was baked in place |
 
 A known good value to compare with: the Conscript's run A, measured in Blender, was made for 630.0 cm/s with 0.0 cm of slide, and B for 627.9 with 1.25 cm.
 
-**In Play:** sample the balls of both feet in the world each frame and give them to `analyse(samples, in_place=False)`. That tests the whole chain, with IK, blends and turns. Note the frame time: at 23 ms a frame a step of 0.1 s has four samples.
+**In Play:** sample the balls of both feet in the world each frame and give them to `analyse(samples, in_place=False)`. That tests the whole chain, with IK, blends and turns. Read `low_steps` there: a foot that slides fast never counts as planted. Compare with [the Conscript's numbers](locomotion.md#3-the-aimed-strafe-the-largest-gap). Note the frame time: at 23 ms a frame a step of 0.1 s has four samples.
 
 **Also:** both hands to their grips (cm), muzzle place and direction with and without the new layer, hip height through a loop (a line that jumps is a hitch), and the frames between key and first visible change.
 

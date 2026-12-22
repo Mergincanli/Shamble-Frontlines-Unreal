@@ -17,7 +17,7 @@ Write the brief before you make anything: speed, direction, length, the pose it 
 
 Load `AnimGenOfflineSkill` and `KimodoSkill` first and follow them where they differ from this. Calls go through the editor's Python tool: `import animgenoffline_agent` at the top, a value on the last line, no `time.sleep`.
 
-**Before the first run.** `preflight()` says what is missing. The first use downloads about 17.5 GB of text model and 1 GB of motion model, and needs a Hugging Face token. Mustafa types that token in himself, in the Editor Preferences of the plugin. Don't ask for it, read it or write it down. His laptop's card has 16 GB, so leave the text model on the CPU, which is the default.
+**Before you start.** `preflight()` says what is missing. On Mustafa's PC it reported ready on 22 December 2026, with both models downloaded. A new PC needs about 18.5 GB for them and a Hugging Face token, which Mustafa types in himself in the Editor Preferences of the plugin. Don't ask for it, read it or write it down. The text model is set to the graphics card there; it wants about 17 GB and the card has 16. If a take fails or the editor crawls, ask him to set it to the CPU.
 
 **The call.** For the crouched walk:
 
