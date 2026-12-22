@@ -1,20 +1,22 @@
 # Open tasks
 
-Last updated: 2026-12-21 21:14 (Amsterdam)
+Last updated: 2026-12-22 01:08 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
 
-**First: Mustafa's Lore check-in.** Three jobs came after his last one ([`STATE.md`](STATE.md), Lore row), and the next prompts stop without one. Then the 14 December folder-move backup can go.
+**First: Mustafa's Lore check-in** for the parked vehicles; the next prompts stop without one. Then the 14 December folder-move backup can go.
 
-## Claude, in the order of 21 December
+## Claude, in order
 
-1. **Shots, project-wide.** Prompt rewritten 21 December, not sent; the first text isn't in this repo. It changes `Config/DefaultEngine.ini`: check that in and give Astra's test copies the same lines. Run B's near-miss check hangs off the shot event, locally.
-2. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
-3. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch, once: the rule stands in the crouch key and `DrawWeapon`.
-4. **Small tweaks.** Prompt written, its text not in this repo: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
-5. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
-6. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
-7. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
+1. **The AMK-9's handling sound** only around a reload. Prompt written: measure first, Mustafa judges by ear.
+2. **Cleanup.** Prompt written: the knock-down's thrown body, the pellet loop, three smaller spots, then a list of what else could be cleaner. Before the damage table, which builds on the pellet loop.
+3. **Shots, Part B,** on his go: an unseen enemy's shots show and sound. Run B's near-miss check hangs off the shot event, locally.
+4. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
+5. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch, once: the rule stands in the crouch key and `DrawWeapon`.
+6. **Small tweaks.** Prompt written, its text not in this repo: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
+7. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
+8. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
+9. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
 
 Then, in no fixed order:
 
@@ -26,6 +28,8 @@ Then, in no fixed order:
 
 ## Astra
 
+- **The see-through swap, then the run component,** in an isolated copy. Prompt written.
+- **The tree guide:** install it on the PC, then a first linden. Her report isn't in.
 - **Townhouse wall joins** (Q67), on Mustafa's own prompt; then colour per building (Q25) and the plinth (Q24), once he picks the route.
 - **The Samovar,** after the damage table, when he says; the Babushka later.
 - **A punchier leap landing,** after the re-import; needs Mustafa's Red Alert 3 clip.
@@ -40,13 +44,12 @@ Then, in no fixed order:
 
 ## Mustafa's own
 
-Picks on Q104, Q105, Q107, Q108 and Q109; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; looks at the large viaduct arches and the Allies flag V01.
+Picks on Q104, Q105 and Q107 to Q110; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; looks at the large viaduct arches and the Allies flag V01.
 
 ## Small fixes
 
-- Older prompts that worked are not saved: the vision rule, the Hornet, the see-through fixes, the aim line.
 - Map 01: a copy of `PPV_Vision` (tag `VisionShade`), a `BP_SeeThrough` once it has houses, a navigation mesh, and the centre spots retagged as open to all (`Spot_A_Third` etc., Q39).
 - Remove `/Game/Shamble/Proofs/Roof`, `WBP_AmmoReadout` (when the real HUD comes), `Conscript_ColourCheck` and the test street's crate stack.
 - Recheck the ground kit's colours against the plum `#993486`, not `#7B2FD6`.
 - Astra's guides and the project's `HANDOFF.md` still name the deleted example levels.
-- Test loadout: `bTestLoadout` off before a release; untried by Map 01's sound range. The TYPE-69's fire check still expects 36 shots at 72 ms.
+- Test loadout: `bTestLoadout` off before a release; untried by Map 01's sound range.

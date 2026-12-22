@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-21 21:14 (Amsterdam)
+Last updated: 2026-12-22 01:08 (Amsterdam)
 
 Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: [`DECISIONS.md`](DECISIONS.md); tasks: [`OPEN.md`](OPEN.md). Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status is from the tools' reports; "unseen" means not yet seen in Play.
 
@@ -9,8 +9,8 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Item | Now |
 |---|---|
 | Engine | Unreal Engine 5.9, Blueprint only; plugins `Kimodo` and `AnimGenOffline` (21 Dec); `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
-| Lore | Local server on the PC, a revision per save ([`LORE.md`](LORE.md)). Last check-ins with a message: 21 Dec, 16:42 and 19:18. Not in them, automatic backups only: the test loadout, the TYPE-69's numbers, the aim-elbow knob |
-| Unreal Assistant | Claude Code in the editor; Opus 5.5 or Fable 5.2; effort High or Medium, Xhigh when hard |
+| Lore | Local server on the PC, a revision per save ([`LORE.md`](LORE.md)). Last check-ins with a message: 21 Dec 23:19, 22 Dec 00:04. Not in them, automatic backups only: the parked vehicles |
+| Unreal Assistant | Claude Code in the editor; Opus 5.6 at Xhigh since 21 Dec |
 | Astra | ChatGPT/Codex: models, textures, animation, audits, installs; [skills](../.agents/skills/) |
 | Blender | PC 5.2.3 LTS with the Blender Lab MCP add-on 1.0.3; cloud 4.3.2, which may not open 5.2.3 files |
 
@@ -28,7 +28,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 
 | Character | Assets | Numbers | Status and open items |
 |---|---|---|---|
-| Conscript (Soviets) | `SKM_Conscript_CDX` on `SK_Mannequin` in `BP_ThirdPersonCharacter`; runs in `Characters/Soviets/Conscript/Run` (`BPC_ConscriptRun`, `SKM_Conscript_Run`, `AS_Conscript_Run_A`, `AS_Conscript_Run_B`, `BS_Conscript_Carry`, `ABP_Soldier_Rifle`); lib `Character\The Soviets\Conscript\Current` | 41,688 triangles, one LOD; run mesh about 187 MB (Q70); 630 cm/s; 443 coat shapes | Run 20 installed 20 Dec, 17 routes passed; untested on the network, in crowds, on slopes, firing. 13 Dec Blender fix not reimported. The aim-elbow knob (`AimElbowDropDeg`, 0; `DropAimElbow`) isn't Astra's: her next install removes it (Q109) |
+| Conscript (Soviets) | `SKM_Conscript_CDX` on `SK_Mannequin` in `BP_ThirdPersonCharacter`; runs in `Characters/Soviets/Conscript/Run` (`BPC_ConscriptRun`, `SKM_Conscript_Run`, `AS_Conscript_Run_A`, `AS_Conscript_Run_B`, `BS_Conscript_Carry`, `ABP_Soldier_Rifle`); lib `Character\The Soviets\Conscript\Current` | 41,688 triangles, one LOD; run mesh about 187 MB (Q70); 630 cm/s; 443 coat shapes | Run 20 installed 20 Dec, 17 routes passed; untested on the network, in crowds, on slopes, firing. 13 Dec Blender fix not reimported. The aim-elbow knob (`AimElbowDropDeg`, 0) isn't Astra's: her next install removes it (Q109) |
 | Conscript: fast turn | `BPC_ConscriptRun` (Tuning/Turn) | `AimTurnSpeedDegPerSec` 1440, `StandTurnSpeedDegPerSec` 900, `MoveTurnSpeedDegPerSec` 720, `bUseLegacyTurnClamp` off: 90°/180° standing in 0.10/0.20 s | Built 21 Dec, unseen; boots can slide (Q104) |
 | Crouch | Left Ctrl; `bAllowsCrouch` | Capsule 90→70 cm, speed 0, eyes stay at 165 cm | SP-70, or any gun on the Conscript; lower eyes and hit height are OPEN |
 | Imperial Soldier (Empire) | `Characters/Empire/ImperialSoldier`: `SK_ImperialSoldier`, `M_ImperialSoldier`, `BP_ImperialSoldier`, `MI_ImperialSoldier_Empire`; `ImperialSoldier_Test` in the Gym | LODs 17,994/8,988/3,952/1,496, LOD2 at the camera; 196 cm; 4096 at 2048 | In since 19 Dec. LOD1 at the camera decided (LOD2 switch 0.2779→0.20), not applied; hand 8 cm into the armour; no run of his own; Q84 |
@@ -41,7 +41,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Parent | `BP_WeaponBase` in `Weapons`: DecideShot and ShowShot, not replicated yet; slots `Mesh`, `ShotSound`, `FireAnim`, `TracerMaterial`, `MuzzleFlash`; `PutAway` and `TakeOut` for a swap |
 | Table | `DT_Weapons`, struct `S_WeaponNumbers` (44 columns); each weapon names its row in `NumbersRow`, read once at Begin Play. Enums `E_WeaponFireMode` (Single, Automatic), `E_WeaponDamageType` (Bullet, unread) |
 | Old data assets | `DA_AMK9_Handling`, `DA_TYPE69_Handling`, `DA_SP70_Handling`: unread, except `BP_SoundPost` reads the AMK-9's (Q105) |
-| Test loadout | `bTestLoadout` on `BP_ThirdPersonCharacter`, on by default: the player's soldier carries `LoadoutSlots` (all three guns), and 1, 2, 3 (`IA_WeaponSlot`) or the wheel (`IA_WeaponCycle`) call `SwapWeapon`. Instant (`DrawWeapon` holds a later draw time); a swap cancels a reload; 30 of 30 swaps passed; untested in vehicles |
+| Test loadout | `bTestLoadout` on `BP_ThirdPersonCharacter`, on by default: the player's soldier carries `LoadoutSlots` (all three guns), and 1, 2, 3 (`IA_WeaponSlot`) or the wheel (`IA_WeaponCycle`) call `SwapWeapon`. Instant (`DrawWeapon` holds a later draw time); a swap cancels a reload; untested in vehicles |
 
 | Weapon | Blueprint | Numbers | Sound | Open |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Hornet (Empire, Tier 1) | `Vehicles/Empire/Hornet`: `SK_Hornet`, `M_Hornet`, `BP_Hornet`, `ABP_Hornet`, `MI_Hornet_Empire` | 3.05×1.01×3.06 m; LODs 17,728/8,900/3,996/1,452; 4096 at 2048; 12 m/s; gun ±60°, 40° up, 17.5° down; about 0.5 ms a frame | Works. Dip to about 20° decided, not applied; stencil 2 for now; driver camera limit OPEN |
 | Leaper (Soviets, Tier 2) | `Vehicles/Soviets/Leaper`: `SK_Leaper`, `CR_Leaper`, `ABP_Leaper`, `BP_Leaper`, `MI_Leaper_Soviets` | 5.01×7.50×4.46 m; LODs 31,876/15,984/7,124/2,800; knockdown 2.5 s (`KnockTimeS`, `KnockWeapon`) | Seats, gun, leap, knockdown built. Knockdown 1.5 s, the pass and the landing are OPEN; who sees the circle: Q108; root scale 100 (Q49) |
 | Samovar (Soviets, Tier 1), Babushka | None | — | No models; the Samovar first |
+| Parked | `CheckParked`, `bParkWhenIdle` in both | Empty and at rest for 1 s: the tick's steps stop | Built 22 Dec |
 | Getting in | `IA_EnterVehicle`, `BPI_Vehicle` (`Vehicles/Shared`), `ABP_Soldier_Seated` | E, nearer vehicle first | Shared seats not built |
 
 ## Environment & Foliage Kits (Astra)
@@ -77,7 +78,6 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Allies flag and insignia V01 | lib `Insignia\Allies\V01` | No | Pending | Art proof |
 | Vegetation catalogue | lib `Environment\Vegetation` | Shortcuts only | Q95 | 81 pieces, 57 in production |
 | Brick and roof proofs | `Proofs` | Yes | Roof A applied | Brick rollout to pick |
-| Library check (21 Dec) | `Level-Kit`, `Proofs` | — | — | 312/312 match by MD5; Peacekeeper and SP-70 outside it |
 
 ## Core Gameplay Systems
 
@@ -87,10 +87,10 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Comic look | `PPV_ComicLook`, `MI_PP_ComicLook`, `M_PP_ComicLook` | Exposure Compensation 0; [`LOOK.md`](LOOK.md) | Works |
 | Vision | `BPC_Vision`; shade `PPV_Vision` | Eyes 165 cm, 190°, 0.1 s fade | Works; shade is a debug view |
 | See-through | `BP_SeeThrough`, `MPC_SeeThrough` | Walls down to 125 cm in 0.2 s; 250 cm circle | House B only; 1.3 ms GT while inside |
-| Aim line | `BP_AimLine`, `BPI_ShotLine`, `BPC_GunArc` | Magenta, owner only | Works |
+| Aim line | `BP_AimLine`, `BPI_ShotLine`, `BPC_GunArc` | Magenta, owner only; debug reach view: G | Works |
 | Menu and UI | `WBP_GameMenu`, `IA_Menu`, `WBP_ReloadBar`, `SG_GameOptions` | Low to Ultra via `r.ForceLOD`; reload bar toggle | Built |
 | Local player services (the ownership fix) | `BP_ThirdPersonCharacter`, `BPC_Vision`, `BP_Weapon_AMK9`, `BPC_HandlingClock`, `BP_SeeThrough` | Local player only: ticks 650→225 with 48 local; a client with 47 soldiers 554→176 | Installed 19 Dec (Astra); no network sign-off |
-| Shots | `ShotChannel` on `BP_WeaponBase`; tracer `M_ShotTracer` | Traces on Visibility | Own `Shot` channel OPEN; prompt written, not sent |
+| Shots | `ShotChannel` on `BP_WeaponBase`; tracer `M_ShotTracer` | Channel `Shot` (`Config/DefaultEngine.ini`); sight and aim on Visibility | Part A built 21 Dec; Part B OPEN |
 | Sound | `BPC_AudioListener`; the Gym's sound range | Shots to 130 m, at most 12 at once; range keys work within 5 m (`KeyRangeCm`) | Own sound gym not built |
 | Custom stencils | — | 1 crates, 2 characters and weapons, 3 foliage, 4 kit | — |
 
@@ -101,7 +101,6 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Stage 1, packaged, 48 running (20 Dec) | 9.63/13.94 | Before the fix (Run 12, AMK-9) |
 | Same, 12 on screen, 36 off | 7.66/11.12 | 0.15 ms a soldier on screen, 0.11 off |
 | Packaged, 48 moving (19 Dec) | 12.21/16.57 | Movement 4.31, animation and mesh 3.10, run 0.62, vision 0.45 |
-| Ownership fix, editor, two pairs | 21.91→15.62; 24.09→15.87 | Medians, before→after |
 | Run-to-run spread | Up to 2.15 | Compare five interleaved pairs |
 | Budgets (Astra's proposal) | GT and RT 9, RHI 8, GPU 11 at the 95th; frame 16.67 at the 99th, none over 20; server 12 | Unsigned (Q86) |
 | Floor machine | Ryzen 5 5600, RTX 3060, 16 GB, Medium | The laptop at Epic is the reference |
@@ -109,12 +108,12 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 ## Known Problems / Technical Debt
 
 - Backups were deleted: per-save Lore revisions are the way back.
-- A standing soldier can't be hit: capsule and mesh ignore Visibility. Leaper legs block sight (Q47).
+- A standing soldier can't be hit: capsule and mesh ignore `Shot`. The cursor passes the Leaper's legs (Q110).
+- Knock-down below 60 fps: `KnockStep` drags the body, at 30 fps up to 80 m.
 - An unseen enemy's tracer and hits are hidden (Q59).
 - `BPC_ConscriptRun` and `BPC_Vision` cast to weapon classes: a fourth weapon needs both changed.
 - Weapon parent: no crossing test, no 47-soldier tick count.
 - See-through swap frame about 37 ms.
 - `r.ForceLOD` is missing in Shipping (Q56, Q57). Room reverb on every sound (Q55).
 - Soldier and rifle look soft at 1440p; cause unknown.
-- Library: ten hidden links at old names, holding folder in use.
 - Never change a column default in `S_WeaponNumbers`: it rewrites every row still holding it.
