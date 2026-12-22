@@ -1,6 +1,6 @@
 # Notes for AI assistants working from this repo
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-22 16:17 (Amsterdam)
 
 Cap: 450 words. This public repo is the text memory of Shamble Frontlines; the game itself is on Mustafa's PC.
 
@@ -8,14 +8,15 @@ Cap: 450 words. This public repo is the text memory of Shamble Frontlines; the g
 
 1. Read [`docs/lateststatus.md`](docs/lateststatus.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/STATE.md`](docs/STATE.md) and [`docs/OPEN.md`](docs/OPEN.md), in that order. Together they say where things stand and what Mustafa has decided.
 2. Open an on-demand reference only when the task touches it, to keep a start short: `docs/ART_DIRECTION.md`, `docs/LOOK.md`, `docs/KIT_SPEC.md`, `docs/PIPELINE.md`, `docs/LORE.md`, `docs/Namingconventions.md`, `docs/PARKED.md`, `docs/PERFORMANCE_AND_UE59_STANDARDS.md`, `docs/astra/` and `.agents/skills/`.
-3. Leave `docs/archive/` closed unless Mustafa asks for it. It is history, and the live files already carry what still holds.
+3. Leave `docs/archive/` closed unless Mustafa asks for it. It is history; the live files carry what still holds.
 
 ## Working rules
 
-- Decisions are Mustafa's. Ask him before you go against a line in `docs/DECISIONS.md`, and say so when something you build contradicts one, because a quiet change to a decision is hard for him to spot later.
-- Mustafa prefers short, back-and-forth answers over long walls of text.
+- Decisions are Mustafa's. Ask him before you go against a line in `docs/DECISIONS.md`, and say so when something you build contradicts one, because a quiet change is hard for him to spot later.
+- Mustafa prefers short, back-and-forth answers over walls of text.
 - Before you design, build or import anything for the Unreal project, read `docs/PERFORMANCE_GUARDRAIL.md` and the standards file it names. The game has to run for 48 networked players, and a cost that looks small on one soldier is paid 48 times.
-- For art work in Blender (Astra), read `docs/ART_DIRECTION.md` first: it copies Astra's rules from the PC so cloud chats can read them. Her notes are in `docs/astra/` (start with its `README.md`) and her three skills in `.agents/skills/`; a cloud chat loads a skill with the line in `docs/HANDOVER.md`.
+- For art work in Blender (Astra), read `docs/ART_DIRECTION.md` first: it copies Astra's rules from the PC. Her notes are in `docs/astra/` (start with its `README.md`) and her skills in `.agents/skills/`; a cloud chat loads a skill with the line in `docs/HANDOVER.md`.
+- For combat effects, read `.agents/skills/vfx-tech-artist/SKILL.md` first, in Blender and in Unreal.
 - New names follow `docs/Namingconventions.md`; old names stay.
 - This repo is public and holds text only. Keep secrets and API keys out, because anyone can read them here. Keep binaries out too: pictures go into presentation material instead (Q10).
 - When a prompt works well, save it under `prompts/` with a note on what it produced.

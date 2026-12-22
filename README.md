@@ -1,6 +1,6 @@
 # Shamble Frontlines (Unreal Engine 5.9): docs
 
-Last updated: 2026-12-21 16:47 (Amsterdam)
+Last updated: 2026-12-22 16:17 (Amsterdam)
 
 Cap: 400 words. Shamble Frontlines is a top-down team shooter with a "Living Comic" look: 48 players fight 16 against 16 against 16 as the Soviets, the Allies and the Empire. It is built in Unreal Engine 5.9 with Blueprints only, versioned with Lore on Mustafa's PC. This public repo holds text only: where the project stands, Mustafa's decisions and the rules for the AI tools that build it.
 
@@ -34,7 +34,7 @@ Cap: 400 words. Shamble Frontlines is a top-down team shooter with a "Living Com
 - [`docs/Namingconventions.md`](docs/Namingconventions.md): Mustafa's naming rules for anything new.
 - [`docs/PARKED.md`](docs/PARKED.md): ideas that wait, each with what it waits for.
 - [`docs/astra/`](docs/astra/): Astra's handover notes.
-- [`.agents/skills/`](.agents/skills/): Astra's three skills.
+- [`.agents/skills/`](.agents/skills/): Astra's three skills, and [`vfx-tech-artist`](.agents/skills/vfx-tech-artist/SKILL.md) for combat effects, shared with the Unreal Assistant.
 - [`prompts/`](prompts/): prompts that worked.
 - [`docs/archive/`](docs/archive/): history, read only when Mustafa asks.
 
