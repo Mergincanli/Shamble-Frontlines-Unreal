@@ -1,10 +1,8 @@
 # Open tasks
 
-Last updated: 2026-12-22 01:08 (Amsterdam)
+Last updated: 2026-12-22 17:56 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
-
-**First: Mustafa's Lore check-in** for the parked vehicles; the next prompts stop without one. Then the 14 December folder-move backup can go.
 
 ## Claude, in order
 
@@ -20,6 +18,7 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it
 
 Then, in no fixed order:
 
+- **BreakRifle leftovers:** own sounds and kick; the empty rifle after a vehicle; one hidden flag for stowed and unseen.
 - **Debug unit swap** for soldiers and vehicles.
 - **Smooth aim height** for the soldier.
 - **Leaper and Hornet pass:** re-import the Leaper with root scale 1 after a check-in; slower steps and rubble; leap icon; gunner pose Part B; exhausts about 10% lower, to check; the Hornet's camera limit; the holder interface, vehicle casts and the weapon swap in both and a seat.
@@ -29,7 +28,7 @@ Then, in no fixed order:
 ## Astra
 
 - **The see-through swap, then the run component,** in an isolated copy. Prompt written.
-- **The tree guide:** install it on the PC, then a first linden. Her report isn't in.
+- **BreakRifle:** a left-hand pose on her `LeftHand_Grip`; the Imperial's wrist while it is open; an `M_AMK9` that can dissolve.
 - **Townhouse wall joins** (Q67), on Mustafa's own prompt; then colour per building (Q25) and the plinth (Q24), once he picks the route.
 - **The Samovar,** after the damage table, when he says; the Babushka later.
 - **A punchier leap landing,** after the re-import; needs Mustafa's Red Alert 3 clip.
@@ -44,7 +43,7 @@ Then, in no fixed order:
 
 ## Mustafa's own
 
-Picks on Q104, Q105 and Q107 to Q110; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; looks at the large viaduct arches and the Allies flag V01.
+Picks on Q104, Q105 and Q107 to Q111; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; deleting the 14 December folder-move backup; looks at the large viaduct arches and the Allies flag V01.
 
 ## Small fixes
 
