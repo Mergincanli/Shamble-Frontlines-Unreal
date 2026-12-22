@@ -13,7 +13,7 @@ The gun leads. The right hand holds it, the left hand reaches it, the shot leave
 | Hands on the gun | After everything that moves the chest or the gun | Otherwise the hand is right for the pose before |
 | Feet on the ground | After hips, before hands | A lowered hip moves the gun |
 
-**The slot covers his whole body.** A reload that is not additive stops his legs too. For actions while he runs he needs a second slot, blended from `spine_01` up. That is a change in Astra's graph: propose it once, with the reload that needs it.
+**The slot covers his whole body.** A reload that is not additive stops his legs too. For actions while he runs he needs a second slot, blended from `spine_01` up. That slot goes into `ABP_Soldier_Rifle`: add it once, with the reload that needs it.
 
 **With the SP-70** the last branch solves neck, arms and fingers again after the slot. A flinch or reload shows in his chest and hips there, not in his arms.
 
@@ -74,4 +74,4 @@ The weapon already keeps the time. Its `ReloadClock` runs through named moments 
 
 - `AO_Rifle` has a centre, an up and a down. The gun's `AimPitchDeg` drives it. Sideways he turns with his whole body.
 - Judge aim by the barrel, not by the arms: angle between the muzzle's forward and the line to the target point, before and after the change. The barrel sits about 10 cm right of his middle, so a few degrees off at 2 m is geometry, not a fault.
-- The elbow (Q109): Mustafa's own clip shows the arm he likes. The raised hold is Astra's; bring her the picture and the angle, not a node of yours.
+- The elbow (Q109): Mustafa's own clip shows the arm he likes. Judge it at the game camera.

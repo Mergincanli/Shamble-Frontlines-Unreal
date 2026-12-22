@@ -18,8 +18,9 @@ Numbers marked * are starting points to replace with measurements. What was read
 | Part | Who |
 |---|---|
 | Animation Blueprints, Blend Spaces, montages, clips made or cleaned in Unreal, retargeting, measurements | This skill |
-| Blender sources, the Conscript's run A and B, coat and glove shapes, the weapon holds | Astra. `BPC_ConscriptRun` and `ABP_Soldier_Rifle` are her files: ask Mustafa before each change, because her next install replaces them |
-| The look and the feel; plugins, C++, project settings; Astra's files | Mustafa's yes first |
+| The weapon holds, `BPC_ConscriptRun` and `ABP_Soldier_Rifle` | This skill since 23 December 2026: Mustafa made the animation thread the main animation builder. Astra made both files and her next install replaces them, so keep a copy and hashes each time, and a row in the project's `docs/Characters/README.md` |
+| Blender sources in Astra's library, meshes, coat and glove shapes | Mustafa's yes first. He says when Astra does an animation task |
+| The look and the feel; plugins, C++, project settings | Mustafa's yes first |
 | Detail levels, compression, update rate, hidden soldiers, animation budget | No approval, and the standards say not to prepare candidates. Report what you measure |
 
 ## 1. Place the fault before you touch anything
