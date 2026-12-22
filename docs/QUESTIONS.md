@@ -1,8 +1,8 @@
 # Open questions
 
-Last updated: 2026-12-21 20:57 (Amsterdam)
+Last updated: 2026-12-22 01:08 (Amsterdam)
 
-Next question number: Q110
+Next question number: Q111
 
 Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An answer goes into [`DECISIONS.md`](DECISIONS.md) with its reason, and the question moves to [`archive/answered-questions.md`](archive/answered-questions.md). "Lean" is the advisor's suggestion, not a decision.
 
@@ -25,6 +25,8 @@ Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An an
 **Q108. The Leaper's leap circle: for the driver only, or gone?** One circle exists (`AimLeap`, 420 cm, while Space is held). Mustafa: "No warning. Nothing. Also not for the players." Assumed on his walk: the driver keeps it while he holds Space, since he aims the leap with it. Lean: driver only.
 
 **Q109. The AMK-9's aim: does the elbow come down, and how?** The knob (`AimElbowDropDeg`) can't do it. With the hand on the stock, 42 cm from the shoulder, the elbow hangs as low as the arm lets it (17.9 cm, 0.2 cm of slack); larger values swing it outward and bend the wrist from 78° to 118°. In Mustafa's clip `A_ConscriptRifleRaise_Test` it hangs 25 cm low because the hand is 16 cm closer to the shoulder. Options: (a) lower the shoulder joint, as Run 19 did for the TYPE-69; (b) a hold with the hand closer, after his clip; (c) leave it. Also his: whether the knob stays, since at 0 it does nothing, and an arm pose for the half-way point of the raise, where the hand still twists (15° one way, 46° back). Lean: judge it at the game camera first; then (a), in Astra's next run and not as a second knob, because her install replaces the component both knobs sit in.
+
+**Q110. Should the cursor stop on the Leaper's legs?** Since shots have their own channel, the cursor's ray passes a leg and lands on the ground behind it, so a shot aimed at a leg mostly hits the hull: 11 of 25 tries, the leg itself 1 (before: 5). Lean: yes, once damage per part exists; until then the hull takes the hit and nothing is lost.
 
 ## Parked
 

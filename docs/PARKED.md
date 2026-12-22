@@ -1,6 +1,6 @@
 # Parked
 
-Last updated: 2026-12-21 21:14 (Amsterdam)
+Last updated: 2026-12-22 01:08 (Amsterdam)
 
 Ideas and questions that wait for something else, each with what it waits for. They stay out of [`QUESTIONS.md`](QUESTIONS.md), which holds only what Mustafa can answer now. Bring a row up again once what it waits for exists, and delete it when it moves on. Mustafa asked for this list on 21 December 2026.
 
@@ -18,7 +18,7 @@ Ideas and questions that wait for something else, each with what it waits for. T
 | **What higher tiers add (Q100):** new tricks or more strength | Nothing named yet |
 | **Beasts and heroes (Q101)** | The core game working |
 | **Fitted runs for every soldier, or the conscript only (Q70):** "Keep visual fidelity as high as possible, but find what has a severe performance impact." | The optimization pass |
-| **Optimization:** Stage 2 of Astra's performance pass (its prompt is written: `prompts/2026-12-20_astra_performance-stage-2.md` in the project's shared files), then movement and animation, and an asset-by-asset check of every chat's work. Her 48-player list, items 4 to 9 (Q85): (4) run-mesh detail levels, compressed clips, slower far animation, hidden-soldier behaviour; (5) a renderer trial (ray tracing, VSM, foliage wind); (6) a C++ module; (7) plugins (Animation Budget Allocator, Significance Manager, Iris); (8) project settings; (9) budgets and a 48-connection test | The optimization pass: "Just build the game first" |
+| **Optimization:** the rest of Astra's performance pass after the see-through swap and the run component ([`OPEN.md`](OPEN.md)), and an asset-by-asset check of every chat's work. Her 48-player list, items 4 to 9 (Q85): (4) run-mesh detail levels, compressed clips, slower far animation, hidden-soldier behaviour; (5) a renderer trial (ray tracing, VSM, foliage wind); (6) a C++ module; (7) plugins (Animation Budget Allocator, Significance Manager, Iris); (8) project settings; (9) budgets and a 48-connection test | The optimization pass: "Just build the game first" |
 | **What has to hold 60 FPS, the rest of Q86:** how many soldiers on one screen (12 as placeholder), 1440p as its own target, the laptop's power mode for Astra's runs, and her unsigned budgets | The optimization pass |
 | **Two lighting modes:** Lumen, and baked light for speed. Baked light can't change when walls break or the time of day moves; the day and dusk maps suit it | The optimization pass |
 | **Architecture reference library:** research, a database site, then curate and build | Nothing named yet |

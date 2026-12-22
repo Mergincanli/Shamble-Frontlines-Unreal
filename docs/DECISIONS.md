@@ -1,6 +1,6 @@
 # Decisions
 
-Last updated: 2026-12-21 21:14 (Amsterdam)
+Last updated: 2026-12-22 01:08 (Amsterdam)
 
 Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21` (commit 4fe7d38); answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
@@ -116,13 +116,13 @@ Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC
 
 ## Performance, Architecture & Tooling
 
-- [Settled] **The 48-player guardrail** is mandatory, by Mustafa: [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md) first, for every chat that designs, builds or imports. Kept "on the pc and on github" (2026-12-19).
+- [Settled] **The 48-player guardrail** is mandatory, by Mustafa: [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md) first, for every chat that designs, builds or imports (2026-12-19).
 - [Settled] **No quiet trade of an approved look**: both versions side by side from the game camera; Mustafa picks: "I don't want the quality nor the fidelity of the assets to suffer (very important)." (2026-12-19)
 - [Settled] **Approved performance work**, each in an isolated copy, Blueprint only, nothing visible changed: the packaged build's shutdown failure; local-player ownership, ticks and the see-through lookup with its material swap; the movement and animation-data investigation. The rest waits for his word, item by item (Q85, parked). Budgets stay Astra's proposals; nothing goes live before he reads the report (2026-12-20).
 - [Settled] **The floor machine** is a mid-range PC at Medium, roughly the middle of what Steam players have (specs: [`STATE.md`](STATE.md)); his laptop at Epic is the reference (2026-12-20, Q86).
 - [Starting point] **Frame rate**: 60 FPS with 48 players is the bare minimum on the floor machine, 144 the goal on strong PCs. "Just build the game first, and we can optimize it over time." (2026-12-21, Q86)
 - [Settled] **Blueprint only; C++ waits** until networking or performance needs it (2026-12-19).
-- [Settled] **Clean Blueprints**, industry-standard and commented: "clean and optimized code that won't bite us in the ass later. Also code that I can manage easier myself too" (2026-12-20). The Unreal Assistant documents how its Blueprints fit together, so Mustafa can tune them (2026-12-13).
+- [Settled] **Clean Blueprints**, not only frame rate: commented, no "spaghetti bloat"; "clean and optimized code that won't bite us in the ass later. Also code that I can manage easier myself too" (2026-12-20, 2026-12-21). The Unreal Assistant documents its Blueprints, so Mustafa can tune them (2026-12-13).
 - [Settled] **UE 5.9 with Lore** on a local server, not Perforce (2026-12-12). Content under `/Game/Shamble/` (the project's `docs/FOLDERS.md`); Mustafa moves assets himself, then Fix Up Redirectors, save, check in (2026-12-13).
 - [Settled] **Naming**: anything new follows [`Namingconventions.md`](Namingconventions.md), for consistency across everyone who works on the project; old names stay and kit pieces keep their pattern, because Astra's scripts and installs find assets by name (2026-12-21).
 - [Settled] **Tool split**: the Unreal Assistant does everything in Unreal, gun logic included; Astra does Blender models, textures, animation and the look of what she installs: "Claude Fable will implement the logic for the guns, damage, spread etc. Your tasks is more focused on the look of it" (2026-12-20).
