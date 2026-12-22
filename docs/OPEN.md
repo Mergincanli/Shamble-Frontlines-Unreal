@@ -1,6 +1,6 @@
 # Open tasks
 
-Last updated: 2026-12-22 18:25 (Amsterdam)
+Last updated: 2026-12-22 19:35 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
 
@@ -43,7 +43,7 @@ Then, in no fixed order:
 
 ## Mustafa's own
 
-Picks on Q104, Q105 and Q107 to Q111; the TYPE-69's feel (Q72); the crouched walk (Kimodo: retarget to `SK_Mannequin`, check its licence) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; deleting the 14 December folder-move backup; looks at the large viaduct arches and the Allies flag V01.
+Picks on Q104, Q105 and Q107 to Q111; the TYPE-69's feel (Q72); the crouched walk (Kimodo, licence fine: [recipe](../.agents/skills/unreal-animator/references/make-clips.md)) and a recording for the flinch; the shotgun's sounds; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; deleting the 14 December folder-move backup; looks at the large viaduct arches and the Allies flag V01.
 
 ## Small fixes
 
