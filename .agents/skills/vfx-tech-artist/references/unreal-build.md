@@ -29,7 +29,7 @@ For Claude in the Unreal editor. The method for driving the editor is in the pro
 - **The clip.** That hitch also rules out recording live Play this way. Join held frames 1/30 s apart and label the clip as held frames. Mustafa judges the motion himself, so leave him a spot in the Gym where one key fires the effect.
 - **Stencil.** Use the buffer dump from `HOW_TO_MEASURE.md`. Stencil 3 reads as (0.001, 1.24, 0.447) in the `.exr`.
 - **Test spot.** Python cannot spawn into the Play world. Place a `TMP_` actor before Play that fires the effect from an instance-editable switch, and delete it afterwards without saving.
-- **Count.** His tasks usually allow 4 to 12 captures. The proof gate takes nine plus the clip, so name that number before you start.
+- **Count.** His tasks usually allow 4 to 12 captures. The proof gate takes ten plus the clip, so name that number before you start.
 
 ## 4. Measure
 

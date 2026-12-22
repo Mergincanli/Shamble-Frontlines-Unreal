@@ -4,7 +4,7 @@ Use this before a system enters the game. `docs/PERFORMANCE_GUARDRAIL.md` and th
 
 ## 1. Spend pixels carefully
 
-At the game camera a blast is small in triangles and large in pixels. Overdraw decides the cost.
+At the game camera a blast is small in triangles and large in pixels. Overdraw decides the cost. A big blast lives about 1.1 s, so more of them overlap in a fight than with a short one.
 
 - **Opaque or masked meshes** for every core layer. A see-through layer needs a reason in the report and Mustafa's yes.
 - **Few, big shapes.** Peak at about 25 particles for a large blast and 8 for a muzzle flash or hit*. If it looks thin, enlarge or reshape a puff before adding one.
@@ -51,12 +51,13 @@ Every master effect passes this in UE 5.9 Play before anything is copied from it
 |---|---|
 | 0.03 s | The star, whole and the brightest thing on screen |
 | 0.10 s | Puffs in the hot bands, spikes at full stretch, the word at or just past its overshoot |
-| 0.28 s | Vermilion puffs opening in crisp holes, the ring gone, the word and the soldier beside it fully readable |
-| 0.55 s | Broken espresso pieces, the word leaving, soldier and wall clear |
+| 0.28 s | Thick, closed smoke with fire on the inner sides, the ring gone, the word and the soldier beside it fully readable |
+| 0.47 s | Holes burning through with a glowing edge, the middle open |
+| 0.80 s | Loose scraps drifting apart, the word gone, soldier and wall clear |
 
-Let each picture do several jobs, because a task usually allows 4 to 12 captures. Nine cover the gate:
+Let each picture do several jobs, because a task usually allows 4 to 12 captures. Ten cover the gate:
 
-1. The four times above, each with one blast in the sun and a second in shadow in front of foliage: four captures.
+1. The five times above, each with one blast in the sun and a second in shadow in front of foliage: five captures.
 2. The star once more in running Play, since a held frame hides what anti-aliasing swallows: one.
 3. All four themes side by side at 0.10 s: one.
 4. Five blasts at 0.10 s, as the player sees them, in Shader Complexity and in Quad Overdraw: three.
@@ -84,7 +85,7 @@ Run each case with the effect on and off, at least five pairs in alternating ord
 | Look | Every row of the picture table is true, and Mustafa has picked it by eye |
 | Ink and colour | The [ink and colour test](comic-blasts.md#ink-and-colour-test) passes in the same build |
 | Peak | Five blasts stay inside the counts above and the proposed frame budget |
-| Clean end | One second after the last blast, no system is active and the pool has stopped growing |
+| Clean end | Two seconds after the last blast starts, no system is active and the pool has stopped growing |
 | Log | No warnings or errors in Play |
 
 A check that did not run is listed as open. After sign-off, add the measured cost to the standards file.

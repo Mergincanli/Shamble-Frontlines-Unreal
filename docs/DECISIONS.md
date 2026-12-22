@@ -1,8 +1,8 @@
 # Decisions
 
-Last updated: 2026-12-22 17:56 (Amsterdam)
+Last updated: 2026-12-22 18:25 (Amsterdam)
 
-Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21` (commit 4fe7d38); answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
+Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21`; answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
 ## Core Game Loop, Factions & Roster
 
@@ -29,7 +29,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Settled] **Vehicles have roles**: anti-infantry (the Leaper), anti-tank or anti-structure. Why: it must never read as "they have a tank, we lose". The Allies are weakest in vehicles early, scale with tech and are more versatile; their IFV adapts to the infantry inside it (a design) (2026-12-20).
 - [Settled] **Leaper Tier 2, Samovar Tier 1.** Why: the Leaper's look and size make it medium; the Samovar, the Soviets' chunky round armoured car, gives them armour early, with its price as the downside. Numbers wait for the damage table (2026-12-20, Q81).
 - [Starting point] **Soviet vehicles**: the Samovar (concept Б-74), on four big wheels with a turret gun, goes in first; the Babushka (Б-82) is a motorcycle whose sidecar gunner fires a light machine gun. Rejected name: "Lada 3000", a real car brand (2026-12-21, Q103).
-- [Starting point] **Weapons level up in a match**, and a dropped gun keeps its level. Why: whoever kills a hot player takes it upgraded, "even more rewarding": a bounty and a comeback. No marking while carried; sound and effects show the level. Progression brainstorm: Q82, parked (2026-12-20).
+- [Starting point] **Weapons level up in a match**, and a dropped gun keeps its level. Why: whoever kills a hot player takes it upgraded, "even more rewarding": a bounty and a comeback. No marking while carried; sound and effects show the level (2026-12-20, Q82).
 - [Starting point] **A free pistol recruit when a player is broke**, so nobody is locked out (2026-12-20).
 - [Starting point] **Melee is a hit with your own weapon** (a rifle butt), plus XIII-style props to bash or throw; a sneak attack can kill. Why: houses become even more the infantry's turf (2026-12-20).
 
@@ -61,10 +61,11 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Starting point] **AMK-9** (the web game's AMK-9 v4, rebuilt by Astra): a heavy long-range bolt-action with one round, 50 damage, instant hit, aim point raised 120 cm on floors. Long shot outside, short inside; the bolt sounds stay: round in, clack-clack, ready. With a round in, R does nothing (2026-12-16, Q20, Q50, Q51, Q53, Q54).
 - [Starting point] **Active reload, Gears of War style**: a bar at the bottom left, switchable off; pressing in the sweet spot (about 70 to 75%) finishes it almost at once; a miss flashes red, shakes and adds about 1 s. No jam; rejected: the browser's "a miss is a normal reload". Unchanged until playtests; parked: a half circle under the crosshair (2026-12-19, Q52, Q61).
 - [Starting point] **TYPE-69** (SMG): side-fed, grip under the barrel, sights up, the magazine curving "forward where the gun is facing". Numbers from Mustafa's spray tool ([`STATE.md`](STATE.md)), spread sideways only: "I want the shots (the bullet spread and such) be based on these values." Like the browser SMG, after Foxhole's: very strong up close, bursts all over past about 10 m. He set 0.1 s a shot and a 13-round magazine in `DT_Weapons` himself (2026-12-21, Q72).
-- [Starting point] **The Tier 1 shotgun as a double barrel**, with the Testlines Bagpipe's numbers ([`PARKED.md`](PARKED.md)). Why: "we start shitty", then "we just scale up": basic, not bad. The pump may return higher up. Parked: "other stuff have priority" (2026-12-21, Q102), then "shelved" (2026-12-22). Tier snapshot: [`lateststatus.md`](lateststatus.md).
+- [Starting point] **The Tier 1 shotgun as a double barrel**, with the Testlines Bagpipe's numbers ([`PARKED.md`](PARKED.md)). Why: "we start shitty", then "we just scale up": basic, not bad. Parked: "other stuff have priority" (2026-12-21, Q102), then "shelved" (2026-12-22).
 - [Starting point] **BreakRifle**: a break-action rifle with one heavy round, modelled by Astra and added on 2026-12-22 "instead" of the double barrel's stand-in. It runs on the AMK-9's numbers as placeholders; damage, role and tier are open (Q111).
 - [Starting point] **Sound reach**: shots full volume to 15 m, heard to 130 m; reloads to 30 m (by ear: Q55). Room echo later: a dry shot, and a tail Unreal picks by place (2026-12-19).
 - [Settled] **Punch is a priority in VFX and sound.** Reference: the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump, an echo tail that changes with the space (2026-12-15). Mustafa brings the sound files; no SFX tool (Q36).
+- [Starting point] **A big explosion**: violent boom, thick smoke, holes "like its paper burning", scraps, gone ([skill](../.agents/skills/vfx-tech-artist/references/comic-blasts.md), 2026-12-22).
 - [Starting point] **Headshot replay panels**, after XIII: two comic panels (impact, then aftermath from another angle), the victim's name in his faction colour; top right, at most two on screen. The second angle never shows an enemy the shooter can't see (2026-12-16, Q35).
 
 ### Movement and the soldier's feel

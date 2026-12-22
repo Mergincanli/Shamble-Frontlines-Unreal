@@ -42,7 +42,7 @@ Hand over with file paths, mesh sizes in centimetres, triangle counts, the chann
 ## 3. Build in this order
 
 1. **Test the ground.** Run the [ink and colour test](references/comic-blasts.md#ink-and-colour-test) once per engine version. Every later choice rests on its result.
-2. **Pose one blast.** Set the five layers as still meshes at 0.03, 0.10, 0.28 and 0.55 s and compare them at the game camera. Shape problems are cheapest here.
+2. **Pose one blast.** Set the five layers as still meshes at the flash, the peak and [every stage after it](references/comic-blasts.md#2-how-a-big-blast-ages) and compare them at the game camera. Shape problems are cheapest here.
 3. **Make it move.** Build the one master material and the one Niagara system with Conventional Fire. Mustafa picks the look by eye from the real camera.
 4. **Prove it.** Run the [proof gate](references/niagara-perf.md#proof-gate) on the single blast and on five at once.
 5. **Spread it.** Add the other three themes through parameters, then the smaller effects. Copy nothing before step 4 passes, because a fault in the master shows up in every copy.
@@ -57,4 +57,4 @@ Hand over with file paths, mesh sizes in centimetres, triangle counts, the chann
 
 ## 5. Report
 
-Lead with the picture: the four frames and the clip, beside the previous version when there is one. List the files added or changed, Blender and Unreal separately with versions. Give the measured costs against the proposed budget, the checks that failed or did not run, and one choice for Mustafa at most. Missing evidence is reported as missing and never as a pass. A system that enters the game also updates `docs/PERFORMANCE_AND_UE59_STANDARDS.md` and the Unreal project's `docs/CHANGELOG.md`.
+Lead with the picture: the stage frames and the clip, beside the previous version when there is one. List the files added or changed, Blender and Unreal separately with versions. Give the measured costs against the proposed budget, the checks that failed or did not run, and one choice for Mustafa at most. Missing evidence is reported as missing and never as a pass. A system that enters the game also updates `docs/PERFORMANCE_AND_UE59_STANDARDS.md` and the Unreal project's `docs/CHANGELOG.md`.
