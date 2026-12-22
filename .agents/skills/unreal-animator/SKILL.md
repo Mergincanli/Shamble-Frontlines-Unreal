@@ -24,7 +24,7 @@ Numbers marked * are starting points to replace with measurements. What was read
 
 ## 1. Place the fault before you touch anything
 
-Play the clip alone, then the soldier in Play, and find the first place where it goes wrong.
+Play the clip alone, then the soldier in Play, and find the first place where it goes wrong. Whatever the task is about, also give him [the animator's look](references/prove-it.md#0-the-animators-look-before-any-number): trigger finger, wrist, elbow, stock, cheek, left hand, stance. Mustafa expects you to see and name such faults yourself.
 
 | What you see | Look here first |
 |---|---|

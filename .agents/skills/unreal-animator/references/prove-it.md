@@ -2,6 +2,26 @@
 
 You can measure motion and look at stills. Mustafa judges how it moves and feels. So bring him less to look at, not less checked.
 
+## 0. The animator's look, before any number
+
+Do this for every task, also when it is only about feet. On 22 December 2026 a walk test came back with good foot numbers while neither soldier had a finger on the trigger, and Mustafa had to point it out: "For me, it's important that you see these things."
+
+Take the soldier while he aims, standing and walking: the right hand so close that it fills a third of the picture, the left hand, and the whole upper body from the side. Open each picture and go through this list, then name every fault you see, also the ones nobody asked about.
+
+| Look at | Right when |
+|---|---|
+| Index finger | On the trigger, inside the guard, not beside the bolt or ahead of the guard |
+| Rest of the right hand | Palm on the grip behind the trigger, three fingers closed round it, thumb over or beside it, nothing through the wood |
+| Wrist and forearm | Straight enough to be strong (his own raise clip bends 24°), coming from his own side of the gun. He called the Conscript's "cranked, as if the arm is being twisted to reach the stock" |
+| Elbow | Low, about 25 cm below the shoulder in his raise clip, and not out to the side |
+| Stock | Butt in the shoulder, not hanging in front of the chest |
+| Head | Cheek near the stock, eye behind the sights |
+| Left hand | Palm under the fore-end, elbow under the gun |
+| Body | Leaning into the shot, shoulders level, feet apart |
+| In motion | The same list in the middle of the raise, while walking, firing, reloading and turning |
+
+Check it per gun and per soldier: a pose made for a pistol grip lies flat against a straight stock.
+
 ## 1. Numbers
 
 **A clip:** `scripts/foot_check.py`, `check_clip(path, game_speed)`. Its head says how to load it in the editor. It reads and changes nothing.
@@ -65,5 +85,6 @@ At 30 frames a second again. Many faults show only there.
 1. Delete the `TMP_` soldiers and the drafts you made. Leave Mustafa's in the Sandbox alone.
 2. Compile, read the log (`play_guard.py` has to say 0), save by name. No Save All, and ask before you switch his level.
 3. Write down what changed where it belongs: the character's or weapon's page, `docs/Characters/README.md` for anything in Astra's files, `CHANGELOG.md` in six lines at most, the standards file if a measured cost moved.
-4. If the work was risky, a Lore check-in before it, with his yes.
-5. If this skill was wrong about something, say which line and what holds instead.
+4. Let Play end before you compile a Blueprint. A compile right after a Play run froze his editor on 22 December 2026.
+5. If the work was risky, a Lore check-in before it, with his yes.
+6. If this skill was wrong about something, say which line and what holds instead.

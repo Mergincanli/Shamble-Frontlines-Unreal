@@ -29,7 +29,23 @@ The gun leads. The right hand holds it, the left hand reaches it, the shot leave
 - Direction from the shot: four sides are enough from above.
 - It shows a hit that happened. It gives away no soldier the player can't see.
 
-## 3. The left hand
+## 3. The right hand
+
+Measured on 22 December 2026 while aiming the AMK-9. Neither soldier holds the trigger today:
+
+| | Imperial soldier | Conscript |
+|---|---|---|
+| Index fingertip to trigger | 8 cm: above it, beside the bolt | 12 cm, mostly behind it |
+| What the hand does | Lies flat on the right of the stock, fingers pointing forward | Comes over the stock from the wrong side; the forearm crosses under the rifle |
+| Wrist bend, elbow below the shoulder | 37°, 25 cm | 78 to 83°, 18 cm |
+| Butt ahead of the shoulder joint | 7 cm | 17 cm |
+| Cause | The pose in `MF_Rifle_Idle_ADS` was made for a pistol grip, the AMK-9 has a straight stock | The rifle keeps the grip of the carry across his body, and that grip is swung up to the shoulder |
+
+The TYPE-69 and the BreakRifle have the same fault on all three soldiers; the SP-70 looks right on the Imperial soldier and the Peacekeeper. Test versions with the finger on the trigger are in `Content/Sandbox/AimHandTest`, for the AMK-9 only. How they are built is in `Saved/UnrealAnimatorCheck/AimHand/RECIPE.md` in the Unreal project.
+
+Decide first which of the two is wrong: a good hand with the gun misplaced in it, or a well-placed gun with the wrong hand. Moving the gun moves the muzzle, the stock and the left hand with it.
+
+## 4. The left hand
 
 Most "bad hands" are a reach problem, so measure before you turn a wrist.
 
@@ -42,7 +58,7 @@ Most "bad hands" are a reach problem, so measure before you turn a wrist.
 - When a part of the gun moves in a reload, the hand turns with it: `GetSupportTurn` in `BP_WeaponBase`. Put the next gun's motion there, not in a new graph.
 - The graph holds seven Two Bone IK nodes. Look whether one of them can take your target before you add an eighth.
 
-## 4. A reload and other two-hand actions
+## 5. A reload and other two-hand actions
 
 The weapon already keeps the time. Its `ReloadClock` runs through named moments (on the TYPE-69 `MagOut`, `MagIn`, `BoltRelease`, `Ready`) and sends each out as `OnReloadEvent`. The rule never waits for a clip; the clip follows the clock.
 
@@ -52,7 +68,7 @@ The weapon already keeps the time. Its `ReloadClock` runs through named moments 
 4. What he holds, a magazine or a shell, sits in his hand meanwhile, and swaps in a frame where it can't be seen.
 5. `Cancel` arrives when a vehicle stops it. Break it off there and at every moment: weapon change, hit, crouch, knock-down. Hand back on the gun, nothing left in the air.
 
-## 5. Aim
+## 6. Aim
 
 - `AO_Rifle` has a centre, an up and a down. The gun's `AimPitchDeg` drives it. Sideways he turns with his whole body.
 - Judge aim by the barrel, not by the arms: angle between the muzzle's forward and the line to the target point, before and after the change. The barrel sits about 10 cm right of his middle, so a few degrees off at 2 m is geometry, not a fault.
