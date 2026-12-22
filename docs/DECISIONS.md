@@ -1,6 +1,6 @@
 # Decisions
 
-Last updated: 2026-12-22 18:25 (Amsterdam)
+Last updated: 2026-12-22 23:10 (Amsterdam)
 
 Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21`; answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
@@ -81,7 +81,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 
 - [Settled] **At a manned gun the camera turns only as far as the gun can**; on foot the middle-mouse turn stays free (2026-12-18). Camera numbers: [`ART_DIRECTION.md`](ART_DIRECTION.md).
 - [Starting point] **Hornet driver**: the limit is always on while driving, within the gun's 120° cone, as a switch; Mustafa accepted that the camera swings with every turn (2026-12-19, Q63).
-- [Settled] **Leaper gunner**: his camera holds direction while the hull turns, with a switch. Why: he depends on his driver on purpose ("you have the player yell at the driver"), and Mustafa wants more such social moments (2026-12-19, Q64).
+- [Settled] **Leaper gunner**: his camera holds direction while the hull turns, with a switch. Why: he depends on his driver on purpose ("you have the player yell at the driver"); Mustafa wants more such social moments (2026-12-19, Q64).
 - [Starting point] **Vision follows the browser game**: a 190° cone from the eyes, no distance limit (numbers: [`STATE.md`](STATE.md)); only enemies hide; your own eyes only. What either soldier stands on never hides; a building in between does, a lower one included (2026-12-16, Q32). The stricter browser rule stays behind `HeightCounts`.
 - [Settled] **Teammates behind walls show as a light-green outline**; enemies only while seen; your own soldier through a mask (2026-12-14).
 - [Settled] **The vision shade is a debug view** (key B), off in the game (2026-12-17).
@@ -118,17 +118,18 @@ Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC
 
 ## Performance, Architecture & Tooling
 
-- [Settled] **The 48-player guardrail** is mandatory, by Mustafa: [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md) first, for every chat that designs, builds or imports (2026-12-19).
+- [Settled] **The 48-player guardrail** is mandatory: [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md) first, for every chat that designs, builds or imports (2026-12-19).
 - [Settled] **No quiet trade of an approved look**: both versions side by side from the game camera; Mustafa picks: "I don't want the quality nor the fidelity of the assets to suffer (very important)." (2026-12-19)
 - [Settled] **Approved performance work**, each in an isolated copy, Blueprint only, nothing visible changed: the packaged build's shutdown failure; local-player ownership, ticks and the see-through lookup with its material swap; the movement and animation-data investigation. The rest waits for his word, item by item (Q85, parked). Budgets stay Astra's proposals; nothing goes live before he reads the report (2026-12-20).
-- [Settled] **The floor machine** is a mid-range PC at Medium, roughly the middle of what Steam players have (specs: [`STATE.md`](STATE.md)); his laptop at Epic is the reference (2026-12-20, Q86).
+- [Settled] **The floor machine** is a mid-range PC at Medium, about the middle of Steam's players (specs: [`STATE.md`](STATE.md)); his laptop at Epic is the reference (2026-12-20, Q86).
 - [Starting point] **Frame rate**: 60 FPS with 48 players is the bare minimum on the floor machine, 144 the goal on strong PCs. "Just build the game first, and we can optimize it over time." (2026-12-21, Q86)
 - [Settled] **Blueprint only; C++ waits** until networking or performance needs it (2026-12-19).
-- [Settled] **Clean Blueprints**, not only frame rate: commented, no "spaghetti bloat"; "clean and optimized code that won't bite us in the ass later. Also code that I can manage easier myself too" (2026-12-20, 2026-12-21). The Unreal Assistant documents its Blueprints, so Mustafa can tune them (2026-12-13).
+- [Settled] **Clean Blueprints**, not only frame rate: commented, no "spaghetti bloat"; "clean and optimized code that won't bite us in the ass later. Also code that I can manage easier myself too" (2026-12-20, 2026-12-21). The Unreal Assistant documents them, so Mustafa can tune them (2026-12-13).
 - [Settled] **UE 5.9 with Lore** on a local server, not Perforce (2026-12-12). Content under `/Game/Shamble/` (the project's `docs/FOLDERS.md`); Mustafa moves assets himself, then Fix Up Redirectors, save, check in (2026-12-13).
-- [Settled] **Naming**: anything new follows [`Namingconventions.md`](Namingconventions.md), for consistency across everyone who works on the project; old names stay and kit pieces keep their pattern, because Astra's scripts and installs find assets by name (2026-12-21).
+- [Settled] **Naming**: anything new follows [`Namingconventions.md`](Namingconventions.md), for consistency; old names stay and kit pieces keep their pattern, because Astra's scripts and installs find assets by name (2026-12-21).
 - [Settled] **Tool split**: the Unreal Assistant does everything in Unreal, gun logic included; Astra does Blender models, textures, animation and the look of what she installs: "Claude Fable will implement the logic for the guns, damage, spread etc. Your tasks is more focused on the look of it" (2026-12-20).
-- [Starting point] **Animation**: the conscript sits on Manny's skeleton, so Manny's animations need no retargeting; the Imperial soldier shares the rig (2026-12-11). Epic's Game Animation Sample is judged by trying it (Q21); how it comes in: Q106.
+- [Starting point] **Animation**: both soldiers share Manny's skeleton, so his clips need no retargeting (2026-12-11). Epic's Game Animation Sample: judge by trying (Q21, Q106).
+- [Settled] **Animation is judged from the game camera**: "All that matters is that it looks like these actions are happening". Finger work is "unecessary cost" that far away (2026-12-22).
 - [Settled] **Working with Astra**: big jobs in stages with a stop after each, proven on a grey blockout first; test on a copy: "show me the comparison before replacing anything live"; models come through her (Q23); props merge only after detailing, sources kept (2026-12-18).
 - [Settled] **Astra's library**: `D:\ChetGTP\outputs` holds assets before Unreal, docs in `outputs\Docs`; she keeps her own folder, as she works there (Q62). One main folder per subject; kits stay put, dead folders go to `_holding`. Once a version is in the engine its archive goes, keeping the live rollback. The chat that built an asset deletes its leftovers; Mustafa empties the Recycle Bin and decides on `_holding`. All vegetation in one place, "so its much easier to find stuff and future bots can be working in 1 place" (2026-12-20). Beyond that: don't move what works, one folder plan, tidy once later (2026-12-21, Q90 to Q95).
 - [Settled] **Astra's rules, notes and skills are on GitHub** ([`astra/`](astra/README.md), [`.agents/skills/`](../.agents/skills/README.md)); GitHub's `main` is the master, the PC at most a step ahead until pushed (2026-12-19, Q66).

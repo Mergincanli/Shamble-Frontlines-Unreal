@@ -4,23 +4,19 @@ You can measure motion and look at stills. Mustafa judges how it moves and feels
 
 ## 0. The animator's look, before any number
 
-Do this for every task, also when it is only about feet. On 22 December 2026 a walk test came back with good foot numbers while neither soldier had a finger on the trigger, and Mustafa had to point it out: "For me, it's important that you see these things."
+Do this for every task, also when it is only about feet. Start at the game camera, at its real distance and angle: does it look as if the soldier does what he does? That is Mustafa's yardstick (22 December 2026): "All that matters is that it looks like these actions are happening (so general animations)."
 
-Take the soldier while he aims, standing and walking: the right hand so close that it fills a third of the picture, the left hand, and the whole upper body from the side. Open each picture and go through this list, then name every fault you see, also the ones nobody asked about.
-
-| Look at | Right when |
+| Look at | Right when, at the game camera |
 |---|---|
-| Index finger | On the trigger, inside the guard, not beside the bolt or ahead of the guard |
-| Rest of the right hand | Palm on the grip behind the trigger, three fingers closed round it, thumb over or beside it, nothing through the wood |
-| Wrist and forearm | Straight enough to be strong (his own raise clip bends 24°), coming from his own side of the gun. He called the Conscript's "cranked, as if the arm is being twisted to reach the stock" |
-| Elbow | Low, about 25 cm below the shoulder in his raise clip, and not out to the side |
-| Stock | Butt in the shoulder, not hanging in front of the chest |
-| Head | Cheek near the stock, eye behind the sights |
-| Left hand | Palm under the fore-end, elbow under the gun |
+| Arms | Both go to the gun; the right elbow hangs low, about 25 cm below the shoulder in his raise clip, and not out to the side |
+| Stock and head | Butt at the shoulder, not hanging in front of the chest; head down behind the sights |
 | Body | Leaning into the shot, shoulders level, feet apart |
-| In motion | The same list in the middle of the raise, while walking, firing, reloading and turning |
+| Hands | On the gun, not beside it or through it |
+| In motion | The same in the middle of the raise, while walking, firing, reloading and turning; no pop, no foot that visibly slides |
 
-Check it per gun and per soldier: a pose made for a pistol grip lies flat against a straight stock.
+A close-up helps you find the cause of a fault you see there. Name a fault that only a close-up shows in one line and leave it: a finger on the trigger "does not matter and is unecessary cost". On that day three rounds and a component of about 0.05 ms per soldier went into a hand nobody sees at that distance.
+
+So put the test picture at the game camera next to today's before you build a second version. If you can't tell them apart, stop there.
 
 ## 1. Numbers
 

@@ -31,7 +31,9 @@ The gun leads. The right hand holds it, the left hand reaches it, the shot leave
 
 ## 3. The right hand
 
-Measured on 22 December 2026 while aiming the AMK-9. Neither soldier holds the trigger today:
+Mustafa does not want finger work: the camera is too far away. Fix a hand only when the arm or the gun looks wrong at the game camera, and then in the aiming clip, not with a component or a graph that runs on every soldier.
+
+Measured on 22 December 2026 while aiming the AMK-9, for when that happens:
 
 | | Imperial soldier | Conscript |
 |---|---|---|
