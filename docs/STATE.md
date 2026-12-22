@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-22 17:56 (Amsterdam)
+Last updated: 2026-12-23 00:10 (Amsterdam)
 
 Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: [`DECISIONS.md`](DECISIONS.md); tasks: [`OPEN.md`](OPEN.md). Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status is from the tools' reports; "unseen" means not yet seen in Play.
 
@@ -11,7 +11,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Rules: 
 | Engine | Unreal Engine 5.9, Blueprint only; plugins `Kimodo` and `AnimGenOffline` (21 Dec); `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Lore | Local server on the PC, a revision per save ([`LORE.md`](LORE.md)). Last check-in with a message: 22 Dec, 17:46, after the BreakRifle |
 | Unreal Assistant | Claude Code in the editor; Opus 5.6 at Xhigh since 21 Dec |
-| Astra | ChatGPT/Codex: models, textures, animation, audits, installs; [skills](../.agents/skills/) |
+| Astra | ChatGPT/Codex: models, textures, audits, installs; [skills](../.agents/skills/) |
 | Blender | PC 5.2.3 LTS, Blender Lab MCP add-on 1.0.3; cloud 4.3.2 |
 
 ## Levels & Maps

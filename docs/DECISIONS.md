@@ -1,6 +1,6 @@
 # Decisions
 
-Last updated: 2026-12-22 23:10 (Amsterdam)
+Last updated: 2026-12-23 00:10 (Amsterdam)
 
 Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21`; answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
@@ -127,7 +127,7 @@ Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC
 - [Settled] **Clean Blueprints**, not only frame rate: commented, no "spaghetti bloat"; "clean and optimized code that won't bite us in the ass later. Also code that I can manage easier myself too" (2026-12-20, 2026-12-21). The Unreal Assistant documents them, so Mustafa can tune them (2026-12-13).
 - [Settled] **UE 5.9 with Lore** on a local server, not Perforce (2026-12-12). Content under `/Game/Shamble/` (the project's `docs/FOLDERS.md`); Mustafa moves assets himself, then Fix Up Redirectors, save, check in (2026-12-13).
 - [Settled] **Naming**: anything new follows [`Namingconventions.md`](Namingconventions.md), for consistency; old names stay and kit pieces keep their pattern, because Astra's scripts and installs find assets by name (2026-12-21).
-- [Settled] **Tool split**: the Unreal Assistant does everything in Unreal, gun logic included; Astra does Blender models, textures, animation and the look of what she installs: "Claude Fable will implement the logic for the guns, damage, spread etc. Your tasks is more focused on the look of it" (2026-12-20).
+- [Settled] **Tool split**: the Unreal Assistant does everything in Unreal, gun logic included; Astra does Blender models, textures and the look of what she installs: "Your tasks is more focused on the look of it" (2026-12-20). Animation is with the Claude animation thread "for now" (2026-12-23).
 - [Starting point] **Animation**: both soldiers share Manny's skeleton, so his clips need no retargeting (2026-12-11). Epic's Game Animation Sample: judge by trying (Q21, Q106).
 - [Settled] **Animation is judged from the game camera**: "All that matters is that it looks like these actions are happening". Finger work is "unecessary cost" that far away (2026-12-22).
 - [Settled] **Working with Astra**: big jobs in stages with a stop after each, proven on a grey blockout first; test on a copy: "show me the comparison before replacing anything live"; models come through her (Q23); props merge only after detailing, sources kept (2026-12-18).
