@@ -1,6 +1,6 @@
 # Notes for AI assistants working from this repo
 
-Last updated: 2026-12-22 16:17 (Amsterdam)
+Last updated: 2026-12-22 19:35 (Amsterdam)
 
 Cap: 450 words. This public repo is the text memory of Shamble Frontlines; the game itself is on Mustafa's PC.
 
@@ -16,7 +16,7 @@ Cap: 450 words. This public repo is the text memory of Shamble Frontlines; the g
 - Mustafa prefers short, back-and-forth answers over walls of text.
 - Before you design, build or import anything for the Unreal project, read `docs/PERFORMANCE_GUARDRAIL.md` and the standards file it names. The game has to run for 48 networked players, and a cost that looks small on one soldier is paid 48 times.
 - For art work in Blender (Astra), read `docs/ART_DIRECTION.md` first: it copies Astra's rules from the PC. Her notes are in `docs/astra/` (start with its `README.md`) and her skills in `.agents/skills/`; a cloud chat loads a skill with the line in `docs/HANDOVER.md`.
-- For combat effects, read `.agents/skills/vfx-tech-artist/SKILL.md` first, in Blender and in Unreal.
+- For combat effects read `.agents/skills/vfx-tech-artist/SKILL.md` first, for animation in Unreal `.agents/skills/unreal-animator/SKILL.md`.
 - New names follow `docs/Namingconventions.md`; old names stay.
 - This repo is public and holds text only. Keep secrets and API keys out, because anyone can read them here. Keep binaries out too: pictures go into presentation material instead (Q10).
 - When a prompt works well, save it under `prompts/` with a note on what it produced.

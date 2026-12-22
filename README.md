@@ -34,7 +34,7 @@ Cap: 400 words. Shamble Frontlines is a top-down team shooter with a "Living Com
 - [`docs/Namingconventions.md`](docs/Namingconventions.md): Mustafa's naming rules for anything new.
 - [`docs/PARKED.md`](docs/PARKED.md): ideas that wait, each with what it waits for.
 - [`docs/astra/`](docs/astra/): Astra's handover notes.
-- [`.agents/skills/`](.agents/skills/): Astra's three skills, and [`vfx-tech-artist`](.agents/skills/vfx-tech-artist/SKILL.md) for combat effects, shared with the Unreal Assistant.
+- [`.agents/skills/`](.agents/skills/): Astra's three skills, and [`vfx-tech-artist`](.agents/skills/vfx-tech-artist/SKILL.md) for combat effects, shared with the Unreal Assistant, and [`unreal-animator`](.agents/skills/unreal-animator/SKILL.md) for animation in Unreal.
 - [`prompts/`](prompts/): prompts that worked.
 - [`docs/archive/`](docs/archive/): history, read only when Mustafa asks.
 
