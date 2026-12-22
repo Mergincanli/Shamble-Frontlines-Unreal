@@ -54,9 +54,14 @@ Every master effect passes this in UE 5.9 Play before anything is copied from it
 | 0.28 s | Vermilion puffs opening in crisp holes, the ring gone, the word and the soldier beside it fully readable |
 | 0.55 s | Broken espresso pieces, the word leaving, soldier and wall clear |
 
-- Take the frames from one run with a fixed time step, and note the real time of each. Add a clip of 2–3 seconds at normal speed, because stills hide flicker and a star that anti-aliasing swallowed.
-- Repeat 0.10 and 0.28 s in shadow, in front of foliage and with the vision shade on.
-- Capture all four themes at 0.10 s on one sheet.
+Let each picture do several jobs, because a task usually allows 4 to 12 captures. Nine cover the gate:
+
+1. The four times above, each with one blast in the sun and a second in shadow in front of foliage: four captures.
+2. The star once more in running Play, since a held frame hides what anti-aliasing swallows: one.
+3. All four themes side by side at 0.10 s: one.
+4. Five blasts at 0.10 s, as the player sees them, in Shader Complexity and in Quad Overdraw: three.
+
+Add a short clip and note the real time of every still. [Unreal build](unreal-build.md) has the capture method.
 
 ### Cost
 
@@ -68,7 +73,7 @@ Run each case with the effect on and off, at least five pairs in alternating ord
 | Five blasts at once, overlapping, close to the soldier | The same, plus the worst frame and the count of words |
 | 48 soldiers firing, with the five blasts | The same, plus culled hits. Say so if they are local copies and not networked players |
 
-- Save Shader Complexity and Quad Overdraw views of the five blasts at 0.10 s. Shader Complexity shows the cost of the material and not milliseconds, so it never replaces the GPU timing.
+- Shader Complexity shows the cost of the material and not milliseconds, so it never replaces the GPU timing.
 - Report the median and the worst difference, the machine, the quality level and the resolution.
 - No budget for effects is signed. The proposed frame budget keeps at least 2 ms of the game thread for combat, effects, vehicles and building changes together, so state which part of that the five blasts take.
 

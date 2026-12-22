@@ -1,13 +1,13 @@
 ---
 name: vfx-tech-artist
-description: Use for Shamble Frontlines combat effects in the Living Comic look, in Blender and Unreal 5.9 Niagara. Plan, build or audit explosions, muzzle flashes, hits, shockwave rings, scorch marks and world-space comic sound words, with their meshes, erosion masks, word atlas, master material, stencil, anti-spam rules and 48-player cost. For units use senior-tech-artist, for the world use environment-tech-artist.
+description: Build, change or review combat effects for Shamble Frontlines in its Living Comic look, in Blender and Unreal 5.9 Niagara. Use for explosions, muzzle flashes, hit effects, shockwave rings, scorch marks, comic sound words such as BOOM or KRAK, and their meshes, masks, materials, pooling and 48-player cost, also when an effect only looks blurry, muddy, washed out or weak. For units use senior-tech-artist, for the world use environment-tech-artist.
 ---
 
 # VFX Tech Artist
 
 ## Start with the project
 
-Read the applicable project-root `AGENTS.md` before making art decisions, then `docs/PERFORMANCE_GUARDRAIL.md` and the standards file it names. Use the gameplay camera, look order and faction palettes recorded there. The latest explicit brief wins. If a fact is missing, inspect the files, separate measurements from proposals and leave unknowns explicit.
+Read the applicable project-root `AGENTS.md` before making art decisions, then `docs/PERFORMANCE_GUARDRAIL.md` and the standards file it names. Use the gameplay camera, look order and faction palettes recorded there. In the GitHub repo those art rules are `docs/ART_DIRECTION.md`. In the Unreal project they are not in the folder: [Unreal build](references/unreal-build.md) says where to read them. The latest explicit brief wins. If a fact is missing, inspect the files, separate measurements from proposals and leave unknowns explicit.
 
 The target is XIII × Red Alert 3 × Hi-Fi Rush: every effect is a few hard-edged drawn shapes that hit, hold for a beat and break up. The five layers, the fire colours, the word rules and the proof gate come from Mustafa's brief of 22 December 2026. The other numbers are starting points, and those marked * are estimates to replace with measurements.
 
@@ -36,6 +36,7 @@ Hand over with file paths, mesh sizes in centimetres, triangle counts, the chann
 |---|---|
 | An explosion, muzzle flash or hit; grey fog, washed-out colour, puffs that merge into one dark blob | [Comic blasts](references/comic-blasts.md): the five layers, erosion, ink rim, four themes and the post-process |
 | A sound word; text in the ground, over a soldier or all over the screen | [Comic words](references/comic-words.md): the atlas, placement, the pop and the anti-spam rules |
+| Any work inside the Unreal editor: where effects hook in, how to capture 0.05 s, how to finish | [Unreal build](references/unreal-build.md), before the first change |
 | Any system going into the game; cost, culling, pooling, sign-off | [Niagara performance](references/niagara-perf.md): settings, budgets and the proof gate |
 
 ## 3. Build in this order
