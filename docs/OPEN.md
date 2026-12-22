@@ -1,6 +1,6 @@
 # Open tasks
 
-Last updated: 2026-12-22 17:56 (Amsterdam)
+Last updated: 2026-12-22 18:25 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it is done. "Claude" is the Unreal Assistant. Questions: [`QUESTIONS.md`](QUESTIONS.md); what waits on purpose: [`PARKED.md`](PARKED.md).
 
@@ -11,7 +11,7 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order; delete a task when it
 3. **Shots, Part B,** on his go: an unseen enemy's shots show and sound. Run B's near-miss check hangs off the shot event, locally.
 4. **Damage type against armour type,** with a standing soldier's hit shape: no weapon can hit him today.
 5. **Crouch.** Lower the eyes and hit height; half speed waits for Mustafa's crouched walk; run B's triggers; say which weapons and soldiers crouch, once: the rule stands in the crouch key and `DrawWeapon`.
-6. **Small tweaks.** Prompt written, its text not in this repo: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
+6. **Small tweaks.** Prompt written, not in this repo: the Imperial soldier to LOD1; Leaper `KnockTimeS` 2.5 to 1.5; the leap circle for the driver only (Q108); the Hornet's dip to about 20°, with a check of its mount and crosshair.
 7. **Textures by quality setting,** with the minimum detail levels: the 2048 caps come off the Imperial soldier, the Hornet and the Peacekeeper, whose texture group (World) must not drop below 2K.
 8. **Map 01's ground.** Start from Astra's nine-layer Landscape material and `Lvl_GroundEdge_Landscape`; measure its cost against the guardrail first.
 9. **Tier swap in the buy terminal's price list:** Leaper Tier 2, Samovar Tier 1.
@@ -39,7 +39,7 @@ Then, in no fixed order:
 
 **Waiting prompts:** the crisper soldier and rifle (needs Mustafa's two screenshots); rewording the project docs' rules.
 
-**Later:** the rest of the browser game's loop (harvester, tech boxes, buildings with cores and repair bots, knock-out, match end); the rest of seeing inside; headshot panels; punch effects and sound words; vaulting; vehicle health.
+**Later:** the rest of the browser game's loop (harvester, tech boxes, buildings with cores and repair bots, knock-out, match end); the rest of seeing inside; headshot panels; punch effects and sound words (kit: Astra's second pass); vaulting; vehicle health.
 
 ## Mustafa's own
 
