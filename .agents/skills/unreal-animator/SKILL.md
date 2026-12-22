@@ -73,4 +73,4 @@ Lead with what he can look at: the clip at the game camera and the key or spot t
 
 ## What this skill rests on
 
-Read on 22 December 2026 in Mustafa's 5.9.0 install and project: plugin status, node settings, the graph's text, the toolsets' own instructions. Tested outside Unreal: the calculation in `scripts/foot_check.py`, on made-up steps and on the Conscript's Blender run. Not run yet in his editor: that script's editor half, Kimodo, the warping nodes, distance matching and everything about cost in [the verdicts](references/plugins.md). The first task that uses one of them tests it on a copy and corrects this skill.
+Read on 22 December 2026 in Mustafa's 5.9.0 install and project: plugin status, node settings, the graph's text, the toolsets' own instructions. Run in his editor the same evening: `scripts/foot_check.py` on 24 clips, the aimed walk in Play, a comparison with the live graphs, Kimodo's readiness check. Not run yet: a Kimodo take, the warping nodes, distance matching and everything about cost in [the verdicts](references/plugins.md). The first task that uses one of them tests it on a copy and corrects this skill.
