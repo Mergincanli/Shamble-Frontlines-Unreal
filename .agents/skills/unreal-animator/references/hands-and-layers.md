@@ -43,7 +43,7 @@ Measured on 22 December 2026 while aiming the AMK-9, for when that happens:
 | Butt ahead of the shoulder joint | 7 cm | 17 cm |
 | Cause | The pose in `MF_Rifle_Idle_ADS` was made for a pistol grip, the AMK-9 has a straight stock | The rifle keeps the grip of the carry across his body, and that grip is swung up to the shoulder |
 
-The TYPE-69 and the BreakRifle have the same fault on all three soldiers; the SP-70 looks right on the Imperial soldier and the Peacekeeper. Test versions with the finger on the trigger are in `Content/Sandbox/AimHandTest`, for the AMK-9 only. How they are built is in `Saved/UnrealAnimatorCheck/AimHand/RECIPE.md` in the Unreal project.
+The TYPE-69 and the BreakRifle have the same fault on all three soldiers; the SP-70 looks right on the Imperial soldier and the Peacekeeper. A version with the finger on the trigger was built and dropped; how it worked is in `Saved/UnrealAnimatorCheck/AimHand/RECIPE.md` in the Unreal project.
 
 Decide first which of the two is wrong: a good hand with the gun misplaced in it, or a well-placed gun with the wrong hand. Moving the gun moves the muzzle, the stock and the left hand with it.
 
@@ -74,4 +74,7 @@ The weapon already keeps the time. Its `ReloadClock` runs through named moments 
 
 - `AO_Rifle` has a centre, an up and a down. The gun's `AimPitchDeg` drives it. Sideways he turns with his whole body.
 - Judge aim by the barrel, not by the arms: angle between the muzzle's forward and the line to the target point, before and after the change. The barrel sits about 10 cm right of his middle, so a few degrees off at 2 m is geometry, not a fault.
-- The elbow (Q109): Mustafa's own clip shows the arm he likes. Judge it at the game camera.
+- **The elbow (Q109):** the Conscript has `AimElbowDropDeg` on 60 since 23 December 2026. It swings the elbow out rather than down, but at the game camera that is what makes the arm show, from behind and in front. Up close the stock sinks into his sleeve a little.
+- **The raise** takes 0.25 s with a rifle on all three soldiers (Mustafa: "smooth in a slightly realistic way"): `AimRaiseSpeedPerS` 4 on `BPC_ConscriptRun` for the Conscript, Blend Time 0 of `AimOrCarry` in `ABP_Soldier_Rifle` for the other two. The SP-70 and the Conscript's TYPE-69 keep 0.3 s. Shooting never waits for it.
+- **The butt belongs in the shoulder pocket,** under the collarbone and right above the armpit. Hang it on the right collarbone, not on a fixed place in the body: the SP-70 hung 8 to 14 cm in front of the shoulder as soon as he walked. `SPPocket` in `SP70Pose` does it, with a step per soldier for his armour. It reads the collarbone of the frame before, so on stairs it lags a few centimetres.
+- **A raise can fail where the hold is fine.** Photograph it at 10, 35, 50, 65 and 90 percent, and once at full speed: a lag of one frame snapped a wrist to 95° for a single frame.

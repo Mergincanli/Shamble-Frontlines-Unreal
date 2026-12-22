@@ -1,8 +1,8 @@
 # Decisions
 
-Last updated: 2026-12-23 00:10 (Amsterdam)
+Last updated: 2026-12-23 01:15 (Amsterdam)
 
-Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Old dated log: git tag `pre-docs-cleanup-2026-12-21`; answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
+Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
 ## Core Game Loop, Factions & Roster
 
@@ -26,7 +26,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 
 - [Settled] **The gun decides the role; the faction decides how you play it.** Tier 1 guns are identical across factions. Why: the safety net against one dominant gun. Each faction's soldier gets one trait (Q99). From Tier 2 up, weapons are faction-only. Why: a looted special gun becomes a prize: you had to kill someone for it and lose it when you die (2026-12-20).
 - [Settled] **Armour tiers**: Tier 1 vehicles take normal bullets (the Hornet does); Tier 2 vehicles don't, so anti-tank is a must from Tier 2. Why: it fixes the roster gap where the three kits fight infantry while vehicles arrive with the first tech level (2026-12-20).
-- [Settled] **Vehicles have roles**: anti-infantry (the Leaper), anti-tank or anti-structure. Why: it must never read as "they have a tank, we lose". The Allies are weakest in vehicles early, scale with tech and are more versatile; their IFV adapts to the infantry inside it (a design) (2026-12-20).
+- [Settled] **Vehicles have roles**: anti-infantry (the Leaper), anti-tank or anti-structure. Why: it must never read as "they have a tank, we lose". The Allies are weakest in vehicles early, scale with tech and are more versatile; their IFV adapts to the infantry inside it (2026-12-20).
 - [Settled] **Leaper Tier 2, Samovar Tier 1.** Why: the Leaper's look and size make it medium; the Samovar, the Soviets' chunky round armoured car, gives them armour early, with its price as the downside. Numbers wait for the damage table (2026-12-20, Q81).
 - [Starting point] **Soviet vehicles**: the Samovar (concept Б-74), on four big wheels with a turret gun, goes in first; the Babushka (Б-82) is a motorcycle whose sidecar gunner fires a light machine gun. Rejected name: "Lada 3000", a real car brand (2026-12-21, Q103).
 - [Starting point] **Weapons level up in a match**, and a dropped gun keeps its level. Why: whoever kills a hot player takes it upgraded, "even more rewarding": a bounty and a comeback. No marking while carried; sound and effects show the level (2026-12-20, Q82).
@@ -37,14 +37,14 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 
 - [Starting point] **Harvesters**: the three centre spots are open to all; first harvester free, second 1,000, each after that 500 more (Q39). They earn at their spot, shuttling from dig site to deposit, paying about every 30 s; Mustafa's preference, pending a playtest (Q40). A destroyed deposit costs half price; rebuilding the first harvester stays free. Why: the comeback floor for a team being crushed (2026-12-16).
 - [Settled] **Chip-in by purpose.** Repair bots stay local with the browser rules (300 each, at most 4 per building, E alone or T for a team hologram). Harvesters take chip-in from anywhere through a pop-up, never on E (F5 finished, Y while building). Why: "You don't want to walk all the way back just to press E to chip in." (2026-12-16, Q39)
-- [Settled] **Map 01 keeps its scale** ("Feels all right", about 370 m across) **and its 3.5 m centre and hills for now.** Why: hard to judge without 48 players; mechanics first. Symmetrical. A silo per base (passive income until destroyed) replaces the refinery; the factory's place follows the buy terminal. The camera starts facing the centre. The crowd test runs on Map 01 (2026-12-19, Q37, Q38, Q41, Q42, Q58).
+- [Settled] **Map 01 keeps its scale** (about 370 m across) **and its 3.5 m centre and hills for now.** Why: hard to judge without 48 players; mechanics first. Symmetrical. A silo per base (passive income until destroyed) replaces the refinery; the factory's place follows the buy terminal. The camera starts facing the centre. The crowd test runs on Map 01 (2026-12-19, Q37, Q38, Q41, Q42, Q58).
 - [Settled] **Map 01's ground uses both routes**: a Landscape painted with Astra's textures, because Mustafa wants to paint with a brush, and her meshes for edges a brush can't make (2026-12-20, Q80). Dress it in folders other than `Map01`, which a rebuild deletes (2026-12-19, Q76).
 
 ### Vehicles
 
 - [Settled] **One shared seat system** (`BPI_Vehicle`); the Leaper's turret is its second seat (2026-12-17).
 - [Settled] **Turret arc lines**: in a gun seat, holding right mouse shows two subtle lines for the turret's reach; a player feature, not debug (2026-12-14).
-- [Starting point] **Hornet** (Empire, Tier 1 one-wheeler): 1.5 times Astra's first build (about 3.05 m), so a pilot reads as fitting; the soldier vanishes inside, as in Renegade and Battlefield, so the hull needs no room for a body (Q04). It leans like the web game's one-wheeler, goofy but light: a spring, not physics. The turret turns 45 to 60° each side, so it can't flee shooting backwards; tilt 40° up and about 20° down at most; ten barrels; tap for a shell, hold for a beam. Its look passes as built, stencil 2 kept (2026-12-16, Q03, Q07, Q19, Q33; dip 2026-12-21, Q34).
+- [Starting point] **Hornet** (Empire, Tier 1 one-wheeler): 1.5 times Astra's first build, so a pilot reads as fitting; the soldier vanishes inside, as in Renegade and Battlefield, so the hull needs no room for a body (Q04). It leans like the web game's one-wheeler, goofy but light: a spring, not physics. The turret turns 45 to 60° each side, so it can't flee shooting backwards; tilt 40° up and about 20° down at most; ten barrels; tap for a shell, hold for a beam. Its look passes as built, stencil 2 kept (2026-12-16, Q03, Q07, Q19, Q33; dip 2026-12-21, Q34).
 - [Starting point] **Leaper** (Soviets, Tier 2 walker; "Leaper", no spaces): 6.50 m between planted feet (blades and landing reach about 7.5 m, the leap 8.25 m), medium, not to grow further; its streets about 10 m wide, narrower lanes infantry-only. Legs 46° up, 38° down, blades 10° in to 50° out. Health between Hornet and Hammer. Triangle ceilings 32,000/16,000/7,200/2,800: Mustafa wants to test the limits. Textures 4096 or 2048: 1K looked too ugly (2026-12-16, Q26, Q27, Q45).
   - [Settled] **Crew**: the gunner can be seen and shot; his shield stops frontal shots. The driver can't be hit, dies with it and has no gun. Why: no second player means no gunner, its main weakness, which makes it a team vehicle (2026-12-19, Q43, Q29).
   - [Starting point] **Gun**: a 120° forward arc, clear of the exhausts (lowered about 10% for the look); the mount dips 45° with the game limit at 35°, to reach soldiers knocked down close in front. He sits upright at the backrest; only the gun tips (2026-12-19, Q65).
@@ -58,11 +58,12 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Settled] **Shots always show**: an unseen enemy's tracers and hit marks show and his shots are heard. Rejected: hiding them with his rifle (17 December). Shots get their own trace channel (2026-12-19, Q59, Q47).
 - [Settled] **The aim line** runs from the muzzle to where the shot would stop, seen only by its owner, with a switch. Every weapon needs a `Muzzle` socket and the shot-line interface (2026-12-15).
 - [Starting point] **Fire only while aiming, for now** (2026-12-19).
-- [Starting point] **AMK-9** (the web game's AMK-9 v4, rebuilt by Astra): a heavy long-range bolt-action with one round, 50 damage, instant hit, aim point raised 120 cm on floors. Long shot outside, short inside; the bolt sounds stay: round in, clack-clack, ready. With a round in, R does nothing (2026-12-16, Q20, Q50, Q51, Q53, Q54).
+- [Starting point] **AMK-9** (the web game's AMK-9 v4): a heavy long-range bolt-action with one round, 50 damage, instant hit, aim point raised 120 cm on floors. Long shot outside, short inside; the bolt sounds stay: round in, clack-clack, ready. With a round in, R does nothing (2026-12-16, Q20, Q50, Q51, Q53, Q54).
 - [Starting point] **Active reload, Gears of War style**: a bar at the bottom left, switchable off; pressing in the sweet spot (about 70 to 75%) finishes it almost at once; a miss flashes red, shakes and adds about 1 s. No jam; rejected: the browser's "a miss is a normal reload". Unchanged until playtests; parked: a half circle under the crosshair (2026-12-19, Q52, Q61).
-- [Starting point] **TYPE-69** (SMG): side-fed, grip under the barrel, sights up, the magazine curving "forward where the gun is facing". Numbers from Mustafa's spray tool ([`STATE.md`](STATE.md)), spread sideways only: "I want the shots (the bullet spread and such) be based on these values." Like the browser SMG, after Foxhole's: very strong up close, bursts all over past about 10 m. He set 0.1 s a shot and a 13-round magazine in `DT_Weapons` himself (2026-12-21, Q72).
-- [Starting point] **The Tier 1 shotgun as a double barrel**, with the Testlines Bagpipe's numbers ([`PARKED.md`](PARKED.md)). Why: "we start shitty", then "we just scale up": basic, not bad. Parked: "other stuff have priority" (2026-12-21, Q102), then "shelved" (2026-12-22).
-- [Starting point] **BreakRifle**: a break-action rifle with one heavy round, modelled by Astra and added on 2026-12-22 "instead" of the double barrel's stand-in. It runs on the AMK-9's numbers as placeholders; damage, role and tier are open (Q111).
+- [Starting point] **TYPE-69** (SMG): side-fed, grip under the barrel, sights up, the magazine curving "forward where the gun is facing". Numbers from Mustafa's spray tool ([`STATE.md`](STATE.md)), spread sideways only. Like the browser SMG, after Foxhole's: very strong up close, bursts all over past about 10 m. Its 0.1 s a shot and 13 rounds are his (2026-12-21, Q72).
+- [Starting point] **The Tier 1 shotgun as a double barrel**, with the Testlines Bagpipe's numbers ([`PARKED.md`](PARKED.md)). Why: "we start shitty", then "we just scale up": basic, not bad. Shelved: "other stuff have priority" (2026-12-22, Q102).
+- [Starting point] **BreakRifle**: a break-action rifle with one heavy round, "instead" of the double barrel's stand-in; damage, role and tier are open (2026-12-22, Q111).
+- [Starting point] **Four pistols**, one per faction and a revolver for all, held in one hand; 8 rounds each, the revolver 6 (2026-12-23).
 - [Starting point] **Sound reach**: shots full volume to 15 m, heard to 130 m; reloads to 30 m (by ear: Q55). Room echo later: a dry shot, and a tail Unreal picks by place (2026-12-19).
 - [Settled] **Punch is a priority in VFX and sound.** Reference: the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump, an echo tail that changes with the space (2026-12-15). Mustafa brings the sound files; no SFX tool (Q36).
 - [Starting point] **A big explosion**: violent boom, thick smoke, holes "like its paper burning", scraps, gone ([skill](../.agents/skills/vfx-tech-artist/references/comic-blasts.md), 2026-12-22).
@@ -71,9 +72,10 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 ### Movement and the soldier's feel
 
 - [Starting point] **Turning**: "snappy, responsive top-down shooter turning with clean tunable knobs" (2026-12-20), not the instant snap that looked "unprofessionally snappy". The planted feet it gave up: Q104.
+- [Starting point] **Raising the gun** takes a rifle 0.25 s, "smooth in a slightly realistic way"; the shotgun's stock presses into the shoulder; the Conscript's elbow shows beside the rifle (2026-12-23, Q109).
 - [Starting point] **The aim height glides** to a new target in about 0.1 s (2026-12-19).
 - [Starting point] **Crouch**: hold; eyes and hit height drop now, and half speed goes on once the crouched walk is in, which Mustafa makes himself (2026-12-21, Q98).
-- [Settled] **Two rifle runs**: A, two hands, is the normal run. B, a low one-hand carry, bowed "like its trying to avoid shots", plays a second or two after rising from a crouch, its main moment ("like you're getting off a trench"), after a vault and under fire: a hit, or a shot passing within 3 m, if he starts running within 1 to 2 s (2026-12-21, Q79). The TYPE-69 runs in B only, "because A does not fit it at all", with its own aiming grip, until its magazine is fixed and a Band of Brothers one-hand carry exists (Q73). Run 20 is the baseline; earlier runs are experiments, not approved looks (2026-12-20, Q68).
+- [Settled] **Two rifle runs**: A, two hands, is the normal run. B, a low one-hand carry, bowed "like its trying to avoid shots", plays a second or two after rising from a crouch, its main moment ("like you're getting off a trench"), after a vault and under fire: a hit, or a shot passing within 3 m, if he starts running within 1 to 2 s (2026-12-21, Q79). The TYPE-69 runs in B only, "because A does not fit it at all", with its own aiming grip, until its magazine is fixed and a Band of Brothers one-hand carry exists (Q73). Run 20 is the baseline, earlier runs experiments (2026-12-20, Q68).
 - [Starting point] **Climbing**: every ground-floor window is a way in, and broken walls can be climbed; vaulting later (heights: [`KIT_SPEC.md`](KIT_SPEC.md)) (2026-12-14, Q12, Q18).
 - [Settled] **The rifle rests across his body** standing and walking, as on the conscript drawing (2026-12-14).
 
@@ -93,7 +95,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 
 ## Art Direction, Comic Look & Modular Kits
 
-Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC.md`](KIT_SPEC.md). Here: rulings and reasons.
+Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC.md`](KIT_SPEC.md).
 
 - [Settled] **The Living Comic look is a post-process**: depth and normal ink in dark brown, 2–3 cel bands (2026-12-11).
 - [Starting point] **The look stays as it is**, tweaked case by case, so the district keeps its own material. Why: an answer could harden into a rule that changes a look he likes, the district at dusk above all. Outlines: [`LOOK.md`](LOOK.md) (2026-12-21, Q96).
@@ -102,7 +104,7 @@ Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC
 - [Settled] **Unreal's tonemapper stays**, because replacing it crashed on Play stop; Exposure Compensation 0 (2026-12-12).
 - [Settled] **Units keep the 3 px line**: a heavier one looked uglier (Q17). Soldier and rifle must read crisp ("I need it to look more crisp"), with a thinner line under the weapon; versions side by side, he picks (2026-12-18).
 - [Settled] **Foliage look**, final: no engine ink on vegetation; a painted leaf edge in deep green-brown, never near-black; greens unchanged (values: [`LOOK.md`](LOOK.md)). Why: a richer, lusher comic look that stays apart from units and buildings. Picked by eye from the game camera, so it changes only when he asks (2026-12-14, Q01, Q02, Q22).
-- [Starting point] **Flower heads** as in [`LOOK.md`](LOOK.md): "much better from this distance" (2026-12-15).
+- [Starting point] **Flower heads** as in [`LOOK.md`](LOOK.md) (2026-12-15).
 - [Settled] **Brick**: today's Townhouse brick is the reference for every brick kit; its lighter bricks help the soldier read (Q14). Rejected: "keep environmental reds, blues and violets muted and light", never Mustafa's. One red, varied per building, not per piece. Why: a per-piece tint put a red wall next to an orange one (Q25). Plinth, mortar looks and raised bricks: [`KIT_SPEC.md`](KIT_SPEC.md) (2026-12-14, Q24).
 - [Settled] **Roofs**: mansards weathered green `#75988A` (proof A); tiled roofs `#A98470` (2026-12-14, Q30).
 - [Settled] **Leaper paint follows its artwork**: gritty metal, deep red plates, dark-ringed bolts, scratches only where debris hits, dark knee stripes; no painted light or hatching, since the game draws those (2026-12-14).
@@ -114,7 +116,7 @@ Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC
 - [Starting point] **Kerb standard**: kerb top +15 cm, pavement +12 cm, so 3 cm of stone shows (2026-12-18).
 - [Settled] **Two showcase gyms**, identical but for the light: `L_Gruender_District` and `L_Gruender_District_Dusk`, each with the district, the railway examples and both brick finishes. "That's it, and that's good enough for me." No ground museum; the first gym stays until Mustafa cleans it (2026-12-21, Q97, Q80).
 - [Settled] **Visual questions are judged by eye** on a comparison page ([`HANDOVER.md`](HANDOVER.md)); a paper-white floor is the neutral test surface (2026-12-13).
-- [Settled] **Approved looks** change only when Mustafa asks; [`STATE.md`](STATE.md) marks them per kit. The district reads "like the original concept art", both brick finishes kept (2026-12-20).
+- [Settled] **Approved looks** change only when Mustafa asks; [`STATE.md`](STATE.md) marks them per kit (2026-12-20)
 
 ## Performance, Architecture & Tooling
 
@@ -128,7 +130,8 @@ Values: [`LOOK.md`](LOOK.md), [`ART_DIRECTION.md`](ART_DIRECTION.md), [`KIT_SPEC
 - [Settled] **UE 5.9 with Lore** on a local server, not Perforce (2026-12-12). Content under `/Game/Shamble/` (the project's `docs/FOLDERS.md`); Mustafa moves assets himself, then Fix Up Redirectors, save, check in (2026-12-13).
 - [Settled] **Naming**: anything new follows [`Namingconventions.md`](Namingconventions.md), for consistency; old names stay and kit pieces keep their pattern, because Astra's scripts and installs find assets by name (2026-12-21).
 - [Settled] **Tool split**: the Unreal Assistant does everything in Unreal, gun logic included; Astra does Blender models, textures and the look of what she installs: "Your tasks is more focused on the look of it" (2026-12-20). Animation, Blender included, is the Claude animation thread's; Mustafa says when Astra does some (2026-12-23).
-- [Starting point] **Animation**: both soldiers share Manny's skeleton, so his clips need no retargeting (2026-12-11). Epic's Game Animation Sample: try it (Q21, Q106).
+- [Settled] **One backup copy per file**, the last good one; test files go after a job (2026-12-23).
+- [Starting point] **Animation**: all soldiers share Manny's skeleton, so his clips need no retargeting (2026-12-11). Epic's Game Animation Sample: try it (Q21, Q106).
 - [Settled] **Animation is judged from the game camera**: "All that matters is that it looks like these actions are happening"; finger work is "unecessary cost" (2026-12-22).
 - [Settled] **Working with Astra**: big jobs in stages with a stop after each, proven on a grey blockout first; test on a copy: "show me the comparison before replacing anything live"; models come through her (Q23); props merge only after detailing, sources kept (2026-12-18).
 - [Settled] **Astra's library**: `D:\ChetGTP\outputs` holds assets before Unreal, docs in `outputs\Docs`; she keeps her own folder, as she works there (Q62). One main folder per subject; kits stay put, dead folders go to `_holding`. Once a version is in the engine its archive goes, keeping the live rollback. The chat that built an asset deletes its leftovers; Mustafa empties the Recycle Bin and decides on `_holding`. All vegetation in one place, "so its much easier to find stuff and future bots can be working in 1 place" (2026-12-20). Beyond that: don't move what works, one folder plan, tidy once later (2026-12-21, Q90 to Q95).
