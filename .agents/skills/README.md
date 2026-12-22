@@ -1,19 +1,31 @@
 # Astra's skills
 
-Copies of the three skills Astra (the Blender artist) works with, taken from Mustafa's PC so her cloud chats can read them. The folder on the PC is `D:\ChetGTP\outputs\.agents\skills`, where her chats write them; a change there is pushed here when it is ready, and for her rules GitHub's `main` is the master (Mustafa, 19 December 2026; the routine is in `docs/HANDOVER.md`).
+Copies of the three skills Astra (the Blender artist) works with, taken from Mustafa's PC so her cloud chats can read them. The folder on the PC is `D:\ChetGTP\outputs\.agents\skills`, where her chats write them; a change there is pushed here when it is ready, and for her rules GitHub's `main` is the master (Mustafa, 19 December 2026; the routine is in `docs/HANDOVER.md`). The fourth, `vfx-tech-artist`, was written here for Astra and the Unreal Assistant together.
 
 | Skill | For | Last changed on the PC | Copied here |
 |---|---|---|---|
 | `senior-tech-artist` | Units: characters, vehicles, weapons. Since 19 December with one guide (`references/`) and one read-only check (`scripts/`) | 19 December 2026, 00:45 | 19 December 2026, 00:47 |
 | `environment-tech-artist` | The world: building kits, foliage, props. With its guides (`references/`), its checks (`scripts/`) and an example inventory | 16 December 2026 | 18 December 2026, 20:12; tree guide added here on 21 December 2026, not on the PC yet |
 | `animation-tech-artist` | Character motion on an existing rig: locomotion, foot slide, carries and grips, aim and weapon changes, clothing in motion, crouch, Blend Spaces, transitions in the engine, matched replays and rebuilds. With eight guides in `references/` | 20 December 2026, 15:21 (the files' time in the zip Mustafa sent) | 20 December 2026, 15:38 |
+| `vfx-tech-artist` | Combat effects in Blender and Niagara: explosions, muzzle flashes, hits and comic sound words. With three guides in `references/` | Not on the PC yet | Written here on 22 December 2026 |
 
 Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged on the PC since their copy. On 19 December at 00:45 the Imperial soldier's additions (below) went into both skill folders on the PC, `D:\ChetGTP\outputs\.agents\skills` and `C:\Users\MErgi\.codex\skills`, which match file for file, and then here. On 20 December the upgraded animation skill (below) came as a zip that Mustafa sent at 15:32. His PC was not linked then, so it was not compared with the two skill folders there.
 
-- The files are word for word, with one exception: one sentence of `senior-tech-artist/SKILL.md` that describes Mustafa instead of the work is left out here (this repo holds nothing personal, see `docs/HANDOVER.md`).
+- The files of Astra's three skills are word for word, with one exception: one sentence of `senior-tech-artist/SKILL.md` that describes Mustafa instead of the work is left out here (this repo holds nothing personal, see `docs/HANDOVER.md`).
 - The skills tell Astra to read the project's `AGENTS.md` first. For Astra that file is `docs/ART_DIRECTION.md` in this repo. Where a skill names the handover notes (`Docs/`, until 18 December `Docs/Blender Modeler V1`), read `docs/astra/`.
 - The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. The animation skill has no scripts.
-- `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`). In Mustafa's cloud chats the name does not load (he tried it on 18 December). There the chat reads the `SKILL.md` as a file: `docs/HANDOVER.md` has one line per skill to paste before a task.
+- `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`, `$vfx-tech-artist`). In Mustafa's cloud chats the name does not load (he tried it on 18 December). There the chat reads the `SKILL.md` as a file: `docs/HANDOVER.md` has one line per skill to paste before a task.
+
+## The effects skill (22 December)
+
+Mustafa asked for it so that Astra's meshes and masks and the Unreal Assistant's Niagara systems follow one standard: crisp comic shapes instead of soft smoke, within the cost of 48 players.
+
+- `SKILL.md`: who builds what, the build order and the rules for every effect.
+- `references/comic-blasts.md`: the five layers, stepped erosion, the ink rim, one master for four themes, and what the comic post-process does to an effect.
+- `references/comic-words.md`: the word atlas, its place in the world, the pop and the anti-spam rules.
+- `references/niagara-perf.md`: Niagara settings, caps and the proof gate.
+
+The five layers, the fire colours, the word rules and the proof gate are Mustafa's. The other three palettes are proposals for him to pick from. How the post-process treats an effect was read from the shader's text on the PC and has not been tried in the editor, so the skill starts with that test.
 
 ## The stylized tree guide (21 December)
 
