@@ -39,7 +39,7 @@ Play the clip alone, then the soldier in Play, and find the first place where it
 ## 2. Take the smallest tool that does it
 
 1. A setting on a clip, a Blend Space or a transition.
-2. A clip that is already in the project. It has 8-way rifle walks and jogs that nothing uses yet; the plain soldier walks on the unarmed ones.
+2. A clip that is already in the project. It has 8-way rifle walks and jogs that only the test in `Content/Sandbox/RifleWalkTest` uses; the plain soldier walks on the unarmed ones.
 3. A new clip: Kimodo for the first draft of a whole-body move, Control Rig in Sequencer to shape it, Astra when cloth or a weapon hold is part of it.
 4. A new node or layer in the graph.
 5. A plugin. [The verdicts](references/plugins.md) say which hold up in 5.9, which need a test first and which to leave out.
@@ -49,7 +49,7 @@ Epic ships its own instructions inside the editor. Load them for the exact calls
 ## 3. Build in this order
 
 1. **Record the start.** Save the graph as text and name the way back. Run [the foot check](references/prove-it.md#1-numbers) on the clips you will use.
-2. **Rough it out on a safe soldier.** Use a copy of the Animation Blueprint on an Imperial soldier who holds a rifle, in a test spot. He runs the plain path of the graph: no run component, no coat shapes. With the SP-70 in his hands the run component takes him over too. A copy is a class of its own, so the run component's casts to `ABP_Soldier_Rifle` find nothing there: use it for the plain path only.
+2. **Rough it out on a safe soldier.** Use an Imperial soldier who holds a rifle, in a test spot. He runs the plain path of the graph: no run component, no coat shapes. With the SP-70 in his hands the run component takes him over too. To swap only clips, give him a child of `ABP_Soldier_Rifle` with an asset override: one asset differs and the casts to the parent still work. For a change in the graph itself use a copy, and remember that it is a class of its own: the weapon hold and the run component cast to `ABP_Soldier_Rifle` and fail there without a message.
 3. **Timing and feet first,** without polish. Show Mustafa this at the game camera, before the work that makes it hard to change.
 4. **Hips, spine, head,** then the gun and the right hand, then the left hand, then fingers.
 5. **Layers** such as aim, recoil and flinch go on top of a base that already works.
@@ -73,4 +73,4 @@ Lead with what he can look at: the clip at the game camera and the key or spot t
 
 ## What this skill rests on
 
-Read on 22 December 2026 in Mustafa's 5.9.0 install and project: plugin status, node settings, the graph's text, the toolsets' own instructions. Run in his editor the same evening: `scripts/foot_check.py` on 24 clips, the aimed walk in Play, a comparison with the live graphs, Kimodo's readiness check. Not run yet: a Kimodo take, the warping nodes, distance matching and everything about cost in [the verdicts](references/plugins.md). The first task that uses one of them tests it on a copy and corrects this skill.
+Read on 22 December 2026 in Mustafa's 5.9.0 install and project: plugin status, node settings, the graph's text, the toolsets' own instructions. Run in his editor the same evening: `scripts/foot_check.py` on 24 clips, the aimed walk in Play, a comparison with the live graphs, Kimodo's readiness check, and the rifle walks on a test version of the Imperial soldier. Not run yet: a Kimodo take, the warping nodes, distance matching and everything about cost in [the verdicts](references/plugins.md). The first task that uses one of them tests it on a copy and corrects this skill.

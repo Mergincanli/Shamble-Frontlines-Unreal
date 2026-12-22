@@ -50,10 +50,10 @@ In `/Game/Shamble/Characters/Shared/Mannequins/Anims`:
 
 | Set | Clips |
 |---|---|
-| `Rifle/Jog`, `Rifle/Walk` | 8 directions each, [measured](locomotion.md#2-speeds-and-the-blend-space). Used by nothing. The four diagonal jogs lack sync markers |
+| `Rifle/Jog`, `Rifle/Walk` | 8 directions each, [measured, with their faults](locomotion.md#2-speeds-and-the-blend-space). Used only by the test in `Content/Sandbox/RifleWalkTest` |
 | `Rifle/AIM` | `AO_Rifle`: centre, up and down only. It tilts, it cannot turn him sideways |
 | `Rifle/HitReact` | Front: 4 light, 2 medium, 1 heavy. Back: 1 medium. All additive already |
-| `Rifle` | Idle, fire (additive), dry fire, equip, reload, jump set with an additive landing |
+| `Rifle` | Aiming idle (there is no carrying idle; the plain path uses `MM_Idle`), fire (additive), dry fire, equip, reload, jump set with an additive landing |
 | `Unarmed` | The same walks, jogs and jumps without a weapon, and `BS_Idle_Walk_Run`: the legs of the plain path |
 | `Pistol`, `Death` | The pistol's walks, jogs and jumps; 6 deaths |
 

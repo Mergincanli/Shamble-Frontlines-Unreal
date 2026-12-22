@@ -32,9 +32,9 @@ He runs at 630, aims at 347 and will crouch at 315 cm/s. Clips near those three 
 | Back | 292 | 563 | 559 |
 | Slide in the clip itself | 1 to 3 cm | 2 to 5 cm | 8 to 14 cm, but 3 to the left |
 
-Two faults to repair on a copy first: the root of `MF_Rifle_Jog_Fwd_Right` travels twice as far as its legs walk (1,245 against 608 cm/s), and the four diagonal rifle jogs have no sync markers.
+Three faults to repair on a copy first: the root of `MF_Rifle_Jog_Fwd_Right` travels twice as far as its legs walk (1,245 against 608 cm/s), the four diagonal rifle jogs have no sync markers, and the two back-diagonal rifle walks miss two frames at the loop. Repaired copies of all of them are in `Content/Sandbox/RifleWalkTest`.
 
-At 347 the walks need a play rate of 1.17 to 1.20. That is a little brisk; the other way is a blend of about four fifths walk and one fifth jog, once the diagonals have their markers. Try both.
+At 347 the walks need a play rate of 1.17 to 1.20. That gives quicker steps than he has now: 3.1 a second forward instead of 2.7, and 3.9 backward instead of 2.8. The other way, a blend of about four fifths walk and one fifth jog, was tried and slides more (10 to 39 cm in the main directions), so leave it.
 
 To build a rifle set:
 
@@ -42,7 +42,7 @@ To build a rifle set:
 2. Duplicate the Blend Space and swap the clips. The plugin Blend Space Motion Analysis is on by default and can read speed and direction from the clips; use it to check the table, not to replace it.
 3. Place each clip at the speed it was *made for*, not at a round number. Where the game runs at another speed, add the same clip there and set that sample's Rate Scale to game speed ÷ made-for speed.
 4. Put the backward clip at −180 and at +180, and let the axis wrap. Otherwise he spins through forward when he backs up and the angle flips sign.
-5. Look at the points *between* samples: 22.5°, 67.5°, 112.5° and halfway in speed. Sideways and diagonal-back is where knees cross, because the hips turn the other way there. If it breaks, keep the hips turned forward from −90° to 90° and backward beyond, and swap between the two halves in 0.1 to 0.15 s* instead of blending across.
+5. Look at the points *between* samples: 22.5°, 67.5°, 112.5°, 157.5° and halfway in speed. With the rifle walks 22.5° and 157.5° are clean (2 to 3 cm), but 67.5° and 112.5° slide 24 to 47 cm, as much as the unarmed set does: the clips on either side turn the hips opposite ways, most clearly at 67.5° left and 112.5° right. His cursor reaches those angles all the time. The next thing to try there is hips turned forward from −90° to 90° and backward beyond, with a swap between the two halves in 0.1 to 0.15 s* instead of a blend across.
 6. Smoothing on an axis is delay he feels. Start at none on speed and at most 0.1 s* on direction.
 
 **Sync markers.** The rifle walks, the unarmed jogs and the four straight rifle jogs carry them, the four diagonal rifle jogs don't. A new clip needs the same names before it can blend with these; the Footstep Animation Events modifier writes them. Check one planted frame per foot by eye, since the modifier guesses from the bones.
@@ -53,19 +53,19 @@ The Conscript, and any soldier with the SP-70, has one leg motion, the run forwa
 
 Measured in Play on 22 December 2026, with the AMK-9: how far a foot travels over the ground in one step while it is low.
 
-| Walking, seen from his aim | Conscript | Imperial soldier |
-|---|---|---|
-| Straight ahead | 1.5 to 2.5 cm | 10 to 13 cm |
-| 45° | 65 to 71 cm | |
-| 90° | 121 to 134 cm | 12 cm |
-| 135° | 143 to 177 cm | |
-| Straight back | 157 to 193 cm | 7 to 25 cm |
+| Walking, seen from his aim | Conscript | Imperial soldier today | Imperial soldier, rifle walks |
+|---|---|---|---|
+| Straight ahead | 1.5 to 2.5 cm | 10 cm | 2 cm |
+| 45° | 65 to 71 cm | 10 to 11 cm | 2 cm |
+| 90° | 121 to 134 cm | 9 right, 21 left | 2 to 3 cm |
+| 135° | 143 to 177 cm | 17 cm | 3 cm |
+| Straight back | 157 to 193 cm | 18 cm | 3 cm |
 
-The Conscript is perfect in the one direction his run was made for. The Imperial soldier's legs follow him everywhere, and his smaller slide probably comes from the unarmed clips, which slide by themselves. The SP-70 was not measured.
+The Conscript's column is a range, the other two are medians. He is perfect in the one direction his run was made for. The Imperial soldier's legs follow him everywhere, and his slide came from the unarmed clips. The SP-70 was not measured.
 
 The way out, smallest step first:
 
-1. **The plain path.** The rifle Blend Space from section 2, on a copy, for the Imperial soldier. No cloth, none of Astra's files. It proves the clips, the speeds and the blend.
+1. **The plain path.** The rifle Blend Space from section 2, on a test version of the Imperial soldier. No cloth, none of Astra's files. Built on 22 December 2026 in `Content/Sandbox/RifleWalkTest`; the last column is its result, and at 630 the slide went from 4 to 8 cm down to 1 to 3. Open: the angles between the samples, Mustafa's judgement of the quicker steps, and his gun. While he walks, the muzzle sits 6 to 9 cm lower and shifts up to 17 cm walking left, though it points the same way. Shots start there.
 2. **The Conscript while he aims.** Legs and hips from that set, blended in by the component's own aim value, his arms and gun left alone. His coat follows the run clock, so it needs a still or slow coat for this state: Astra's part, and Mustafa's yes for her graph.
 3. **Orientation Warping**, which twists the legs of one clip toward the travel and the spine back. Worth a test for the last 45°* between clips. It does not turn a forward run into a backward one.
 
