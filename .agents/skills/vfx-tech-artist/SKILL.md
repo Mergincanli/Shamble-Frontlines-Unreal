@@ -51,7 +51,7 @@ Hand over with file paths, mesh sizes in centimetres, triangle counts, the chann
 
 - **Hard edges.** Core shapes are opaque or masked and unlit. They leave by eroding, shrinking or cutting out. A soft alpha fade over the comic look turns to grey fog, and each see-through layer is paid for again on every pixel.
 - **Local looks.** The server sends the gameplay event it already needs. Each client picks its own shapes, tilt and word, so nothing cosmetic is replicated.
-- **Honest information.** An unseen enemy's shots and hit marks still show (Q59). Nothing in an effect adds more than that: no word, tint or lingering glow gives away a soldier the player cannot see. No ring appears ahead of a leap or an impact (Q108).
+- **Honest information.** An unseen enemy's shots and hit marks still show (Q59). Nothing in an effect adds more than that: no word, tint or lingering glow gives away a soldier the player cannot see. No ring appears ahead of a leap or an impact, except the landing circle that only the Leaper's driver sees (Q108).
 - **Event-driven.** Effects start from an event and end by themselves. No Tick, no hidden looping system and no actor spawned per shot, spark or word.
 - **Names.** New assets follow `docs/Namingconventions.md`: `MM_`, `MI_`, `T_`, `SM_`, `NS_`, `NE_`, `BPC_`. It has no prefix for a Niagara Effect Type, so ask Mustafa and add his answer there.
 

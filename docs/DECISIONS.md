@@ -1,14 +1,14 @@
 # Decisions
 
-Last updated: 2026-12-23 01:15 (Amsterdam)
+Last updated: 2026-12-23 13:55 (Amsterdam)
 
-Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
+Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons; the match, its money and what you buy: [`GAME_LOOP.md`](GAME_LOOP.md). **[Settled]**: decided; only he changes it. **[Starting point]**: tuned by playing or trying. What waits on purpose: [`PARKED.md`](PARKED.md). Rejected options stay only to prevent a repeat. Answered questions: [`archive/answered-questions.md`](archive/answered-questions.md).
 
 ## Core Game Loop, Factions & Roster
 
 - [Settled] **Two separate games, built in parallel**: the browser game is being rewritten in Rust; Mustafa builds the Unreal one hands-on, with its own art rules (2026-12-13, Q09).
 - [Settled] **16v16v16** (2026-12-17).
-- [Settled] **The browser game's full loop comes over in slices**, with its rules and numbers; the list is in [`OPEN.md`](OPEN.md) (2026-12-15).
+- [Settled] **The browser game's full loop comes over in slices**, with its rules and numbers: [`GAME_LOOP.md`](GAME_LOOP.md) (2026-12-15, again 2026-12-23).
 - [Settled] **Counters are soft.** Why: a player is stuck with his pick until he dies, so a counter should mean losing, not being helpless. Infantry's answer to vehicles is buildings; no hard doorway rule yet: watch what players like, then tweak. "The game needs to be fun. It needs to have memories." (2026-12-20)
 - [Starting point] **Every unit gets an ability**, infantry included, after Red Alert 3, so playing a unit feels like micro-managing it. Lens: the strength it adds, the weakness it exposes. An intention, not a rule (2026-12-14).
 - [Settled] **Red Alert 3 names are working names**, renamed before launch. Why: the game takes inspiration; its balance and look are its own (2026-12-20).
@@ -30,14 +30,12 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Settled] **Leaper Tier 2, Samovar Tier 1.** Why: the Leaper's look and size make it medium; the Samovar, the Soviets' chunky round armoured car, gives them armour early, with its price as the downside. Numbers wait for the damage table (2026-12-20, Q81).
 - [Starting point] **Soviet vehicles**: the Samovar (concept Б-74), on four big wheels with a turret gun, goes in first; the Babushka (Б-82) is a motorcycle whose sidecar gunner fires a light machine gun. Rejected name: "Lada 3000", a real car brand (2026-12-21, Q103).
 - [Starting point] **Weapons level up in a match**, and a dropped gun keeps its level. Why: whoever kills a hot player takes it upgraded, "even more rewarding": a bounty and a comeback. No marking while carried; sound and effects show the level (2026-12-20, Q82).
-- [Starting point] **A free pistol recruit when a player is broke**, so nobody is locked out (2026-12-20).
 - [Starting point] **Melee is a hit with your own weapon** (a rifle butt), plus XIII-style props to bash or throw; a sneak attack can kill. Why: houses become even more the infantry's turf (2026-12-20).
 
-### Economy and Map 01
+### Maps
 
-- [Starting point] **Harvesters**: the three centre spots are open to all; first harvester free, second 1,000, each after that 500 more (Q39). They earn at their spot, shuttling from dig site to deposit, paying about every 30 s; Mustafa's preference, pending a playtest (Q40). A destroyed deposit costs half price; rebuilding the first harvester stays free. Why: the comeback floor for a team being crushed (2026-12-16).
-- [Settled] **Chip-in by purpose.** Repair bots stay local with the browser rules (300 each, at most 4 per building, E alone or T for a team hologram). Harvesters take chip-in from anywhere through a pop-up, never on E (F5 finished, Y while building). Why: "You don't want to walk all the way back just to press E to chip in." (2026-12-16, Q39)
-- [Settled] **Map 01 keeps its scale** (about 370 m across) **and its 3.5 m centre and hills for now.** Why: hard to judge without 48 players; mechanics first. Symmetrical. A silo per base (passive income until destroyed) replaces the refinery; the factory's place follows the buy terminal. The camera starts facing the centre. The crowd test runs on Map 01 (2026-12-19, Q37, Q38, Q41, Q42, Q58).
+- [Settled] **A small two-team map comes first.** Three teams stay the goal: "just wanna make a small map". Mustafa designs it himself, because level design and flow are "one thing that we humans have a advantage at right now"; chats check distances, run times and lane widths (2026-12-23).
+- [Settled] **Map 01 keeps its scale** (about 370 m across) **and its 3.5 m centre and hills for now.** Why: hard to judge without 48 players; mechanics first. Symmetrical. A silo per base (passive income until destroyed) replaces the refinery; the factory's place follows the buy terminal. The camera starts facing the centre, per base. The crowd test runs on Map 01 (2026-12-19, Q37, Q38, Q41, Q42, Q58).
 - [Settled] **Map 01's ground uses both routes**: a Landscape painted with Astra's textures, because Mustafa wants to paint with a brush, and her meshes for edges a brush can't make (2026-12-20, Q80). Dress it in folders other than `Map01`, which a rebuild deletes (2026-12-19, Q76).
 
 ### Vehicles
@@ -48,7 +46,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Starting point] **Leaper** (Soviets, Tier 2 walker; "Leaper", no spaces): 6.50 m between planted feet (blades and landing reach about 7.5 m, the leap 8.25 m), medium, not to grow further; its streets about 10 m wide, narrower lanes infantry-only. Legs 46° up, 38° down, blades 10° in to 50° out. Health between Hornet and Hammer. Triangle ceilings 32,000/16,000/7,200/2,800: Mustafa wants to test the limits. Textures 4096 or 2048: 1K looked too ugly (2026-12-16, Q26, Q27, Q45).
   - [Settled] **Crew**: the gunner can be seen and shot; his shield stops frontal shots. The driver can't be hit, dies with it and has no gun. Why: no second player means no gunner, its main weakness, which makes it a team vehicle (2026-12-19, Q43, Q29).
   - [Starting point] **Gun**: a 120° forward arc, clear of the exhausts (lowered about 10% for the look); the mount dips 45° with the game limit at 35°, to reach soldiers knocked down close in front. He sits upright at the backrest; only the gun tips (2026-12-19, Q65).
-  - [Starting point] **Leap**: a ragdoll shove, then 1.5 s down ("2.5 is pretty long"), the same online. No warning and no landing circle, for anyone: "You just see him leap in." (2026-12-21, Q108) On landing the hull sinks and recovers in about 0.5 s, its weak spot, so the leap is a commitment; no landing damage. Impact, sound and effects matter most: the driver is the playmaker, the gunner cashes in (2026-12-20, Q44, Q45).
+  - [Starting point] **Leap**: a ragdoll shove, then 1.5 s down ("2.5 is pretty long"), the same online. The driver alone sees a circle where he will land, while he holds Space: "a visual feedback system", "It's important" (2026-12-23, Q108). Everyone else gets no warning: "You just see him leap in." (2026-12-21) On landing the hull sinks and recovers in about 0.5 s, its weak spot, so the leap is a commitment; no landing damage. Impact, sound and effects matter most: the driver is the playmaker, the gunner cashes in (2026-12-20, Q44, Q45).
   - [Starting point] **Tuning**: slower steps, slower on rubble, so roads are fast and ruins slow; steps 110 cm (2026-12-19, Q46, Q48, Q49).
 
 ## Combat, Weapons, Damage & Armour
@@ -62,7 +60,7 @@ Cap: 4,000 words. Mustafa's active rulings by topic, with his reasons. **[Settle
 - [Starting point] **Active reload, Gears of War style**: a bar at the bottom left, switchable off; pressing in the sweet spot (about 70 to 75%) finishes it almost at once; a miss flashes red, shakes and adds about 1 s. No jam; rejected: the browser's "a miss is a normal reload". Unchanged until playtests; parked: a half circle under the crosshair (2026-12-19, Q52, Q61).
 - [Starting point] **TYPE-69** (SMG): side-fed, grip under the barrel, sights up, the magazine curving "forward where the gun is facing". Numbers from Mustafa's spray tool ([`STATE.md`](STATE.md)), spread sideways only. Like the browser SMG, after Foxhole's: very strong up close, bursts all over past about 10 m. Its 0.1 s a shot and 13 rounds are his (2026-12-21, Q72).
 - [Starting point] **The Tier 1 shotgun as a double barrel**, with the Testlines Bagpipe's numbers ([`PARKED.md`](PARKED.md)). Why: "we start shitty", then "we just scale up": basic, not bad. Shelved: "other stuff have priority" (2026-12-22, Q102).
-- [Starting point] **BreakRifle**: a break-action rifle with one heavy round, "instead" of the double barrel's stand-in; damage, role and tier are open (2026-12-22, Q111).
+- [Starting point] **BreakRifle**: a break-action rifle with one heavy round, "like anti-tank rifle. Kind of": good against light and medium vehicles, the Hornet included. It costs 400 (2026-12-23, Q111).
 - [Starting point] **Four pistols**, one per faction and a revolver for all, held in one hand; 8 rounds each, the revolver 6 (2026-12-23).
 - [Starting point] **Sound reach**: shots full volume to 15 m, heard to 130 m; reloads to 30 m (by ear: Q55). Room echo later: a dry shot, and a tail Unreal picks by place (2026-12-19).
 - [Settled] **Punch is a priority in VFX and sound.** Reference: the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump, an echo tail that changes with the space (2026-12-15). Mustafa brings the sound files; no SFX tool (Q36).

@@ -1,6 +1,6 @@
 # Shamble Frontlines (Unreal Engine 5.9): docs
 
-Last updated: 2026-12-22 16:17 (Amsterdam)
+Last updated: 2026-12-23 13:55 (Amsterdam)
 
 Cap: 400 words. Shamble Frontlines is a top-down team shooter with a "Living Comic" look: 48 players fight 16 against 16 against 16 as the Soviets, the Allies and the Empire. It is built in Unreal Engine 5.9 with Blueprints only, versioned with Lore on Mustafa's PC. This public repo holds text only: where the project stands, Mustafa's decisions and the rules for the AI tools that build it.
 
@@ -14,14 +14,15 @@ Cap: 400 words. Shamble Frontlines is a top-down team shooter with a "Living Com
 
 ## Reading Map
 
-**Core Onboarding** (about 8,900 words), in this order:
+**Core Onboarding** (about 10,100 words), in this order:
 
 1. [`docs/lateststatus.md`](docs/lateststatus.md): where things stand.
 2. [`docs/DECISIONS.md`](docs/DECISIONS.md): Mustafa's rulings and his reasons.
-3. [`docs/STATE.md`](docs/STATE.md): assets, settings, tools.
-4. [`docs/OPEN.md`](docs/OPEN.md): tasks in his order.
-5. [`docs/QUESTIONS.md`](docs/QUESTIONS.md): open questions.
-6. [`docs/HANDOVER.md`](docs/HANDOVER.md): how the advisor role works.
+3. [`docs/GAME_LOOP.md`](docs/GAME_LOOP.md): the match, money and what you buy.
+4. [`docs/STATE.md`](docs/STATE.md): assets, settings, tools.
+5. [`docs/OPEN.md`](docs/OPEN.md): tasks in his order.
+6. [`docs/QUESTIONS.md`](docs/QUESTIONS.md): open questions.
+7. [`docs/HANDOVER.md`](docs/HANDOVER.md): how the advisor role works.
 
 **On-Demand References**, only when a task touches them:
 
@@ -46,4 +47,5 @@ Rules for AI assistants: [`AGENTS.md`](AGENTS.md).
 ## Related
 
 - Shamble Frontlines repo (look brief, rendering plan, unit docs): https://github.com/Mergincanli/Shamble-Frontlines
+- The loop's rules: https://github.com/Mergincanli/Shamble-Frontlines/blob/main/docs/LOOP_V2.md
 - Look brief: https://github.com/Mergincanli/Shamble-Frontlines/blob/main/docs/LOOK_V2.md
