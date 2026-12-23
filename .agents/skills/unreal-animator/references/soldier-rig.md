@@ -1,6 +1,6 @@
 # The soldier's pose today
 
-Read on 22 December 2026 from the text of the graph (`docs/weapons/tools/breakrifle_1222/after/` in the Unreal project) and the project's docs, and compared with the live graphs the same evening. Read the live graph again before you build on it.
+Updated on 23 December 2026 for the Imperial soldier's own walk. Read on 22 December 2026 from the text of the graph (`docs/weapons/tools/breakrifle_1222/after/` in the Unreal project) and the project's docs, and compared with the live graphs the same evening. Read the live graph again before you build on it.
 
 ## 1. The order of one frame
 
@@ -24,7 +24,7 @@ Movement, then `BPC_ConscriptRun`, then the Animation Blueprint. Keep that order
 - the Conscript with any of the four guns, while he is on the ground;
 - the Peacekeeper and the Imperial soldier only while they hold the SP-70.
 
-Everyone else takes the plain path, and so does each of them in the air: legs from `BS_Idle_Walk_Run`, 8 directions of the *unarmed* walk and jog, and the body on the cursor at once. An Imperial soldier with a rifle is the place to try new legs. `OriginalOnly` on `BPC_ConscriptRun` puts a Conscript on the plain path too, for a comparison.
+Everyone else takes the plain path, and so does each of them in the air: 8 directions of walk and jog, and the body on the cursor at once. The Imperial soldier's legs come from `BS_ImperialWalk` with the rifle clips, through `ABP_ImperialSoldier`, a child of the shared graph that swaps only that asset. The Peacekeeper's come from `BS_Idle_Walk_Run` with the *unarmed* clips. An Imperial soldier with a rifle is the place to try new legs. `OriginalOnly` on `BPC_ConscriptRun` puts a Conscript on the plain path too, for a comparison.
 
 **Turning.** The actor faces the cursor every frame. The run component turns only the mesh (`VisualYaw` in **ApplyPivot**): 1440°/s aiming, 900 standing, 720 moving, in the category Tuning|Turn. Running without aiming, his body faces the run on purpose. What the fast turn gave up is that a boot can slide; `bUseLegacyTurnClamp` brings the planted feet back (Q104).
 
@@ -50,14 +50,14 @@ In `/Game/Shamble/Characters/Shared/Mannequins/Anims`:
 
 | Set | Clips |
 |---|---|
-| `Rifle/Jog`, `Rifle/Walk` | 8 directions each, [measured](locomotion.md#2-speeds-and-the-blend-space). Used by nothing. The four diagonal jogs lack sync markers |
+| `Rifle/Jog`, `Rifle/Walk` | 8 directions each, [measured, with their faults](locomotion.md#2-speeds-and-the-blend-space). The Imperial soldier plays repaired copies from `Empire/ImperialSoldier/Walk` |
 | `Rifle/AIM` | `AO_Rifle`: centre, up and down only. It tilts, it cannot turn him sideways |
 | `Rifle/HitReact` | Front: 4 light, 2 medium, 1 heavy. Back: 1 medium. All additive already |
-| `Rifle` | Idle, fire (additive), dry fire, equip, reload, jump set with an additive landing |
+| `Rifle` | Aiming idle (there is no carrying idle; the plain path uses `MM_Idle`), fire (additive), dry fire, equip, reload, jump set with an additive landing |
 | `Unarmed` | The same walks, jogs and jumps without a weapon, and `BS_Idle_Walk_Run`: the legs of the plain path |
 | `Pistol`, `Death` | The pistol's walks, jogs and jumps; 6 deaths |
 
-**Missing:** strafing legs for the Conscript, crouched walk, starts, stops and pivots for the plain path (the run component builds the Conscript's own), turns in place, a prone get-up, Mustafa's own flinch, a run of their own for the Imperial soldier and the Peacekeeper.
+**Missing:** strafing legs for the Conscript, crouched walk, starts, stops and pivots for the plain path (the run component builds the Conscript's own), turns in place, a prone get-up, Mustafa's own flinch, a one-handed pistol hold, the rifle walk on the Peacekeeper.
 
 `A_ConscriptRifleRaise_Test` in `Content/Sandbox` is Mustafa's own clip. It shows the arm he likes; don't copy its numbers or use the asset.
 

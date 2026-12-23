@@ -2,6 +2,22 @@
 
 You can measure motion and look at stills. Mustafa judges how it moves and feels. So bring him less to look at, not less checked.
 
+## 0. The animator's look, before any number
+
+Do this for every task, also when it is only about feet. Start at the game camera, at its real distance and angle: does it look as if the soldier does what he does? That is Mustafa's yardstick (22 December 2026): "All that matters is that it looks like these actions are happening (so general animations)."
+
+| Look at | Right when, at the game camera |
+|---|---|
+| Arms | Both go to the gun; the right elbow hangs low, about 25 cm below the shoulder in his raise clip, and not out to the side |
+| Stock and head | Butt at the shoulder, not hanging in front of the chest; head down behind the sights |
+| Body | Leaning into the shot, shoulders level, feet apart |
+| Hands | On the gun, not beside it or through it |
+| In motion | The same in the middle of the raise, while walking, firing, reloading and turning; no pop, no foot that visibly slides |
+
+A close-up helps you find the cause of a fault you see there. Name a fault that only a close-up shows in one line and leave it: a finger on the trigger "does not matter and is unecessary cost". On that day three rounds and a component of about 0.05 ms per soldier went into a hand nobody sees at that distance.
+
+So put the test picture at the game camera next to today's before you build a second version. If you can't tell them apart, stop there.
+
 ## 1. Numbers
 
 **A clip:** `scripts/foot_check.py`, `check_clip(path, game_speed)`. Its head says how to load it in the editor. It reads and changes nothing.
@@ -65,5 +81,6 @@ At 30 frames a second again. Many faults show only there.
 1. Delete the `TMP_` soldiers and the drafts you made. Leave Mustafa's in the Sandbox alone.
 2. Compile, read the log (`play_guard.py` has to say 0), save by name. No Save All, and ask before you switch his level.
 3. Write down what changed where it belongs: the character's or weapon's page, `docs/Characters/README.md` for anything in Astra's files, `CHANGELOG.md` in six lines at most, the standards file if a measured cost moved.
-4. If the work was risky, a Lore check-in before it, with his yes.
-5. If this skill was wrong about something, say which line and what holds instead.
+4. Let Play end before you compile a Blueprint. A compile right after a Play run froze his editor on 22 December 2026.
+5. If the work was risky, a Lore check-in before it, with his yes.
+6. If this skill was wrong about something, say which line and what holds instead.

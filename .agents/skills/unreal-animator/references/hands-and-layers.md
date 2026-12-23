@@ -13,7 +13,7 @@ The gun leads. The right hand holds it, the left hand reaches it, the shot leave
 | Hands on the gun | After everything that moves the chest or the gun | Otherwise the hand is right for the pose before |
 | Feet on the ground | After hips, before hands | A lowered hip moves the gun |
 
-**The slot covers his whole body.** A reload that is not additive stops his legs too. For actions while he runs he needs a second slot, blended from `spine_01` up. That is a change in Astra's graph: propose it once, with the reload that needs it.
+**The slot covers his whole body.** A reload that is not additive stops his legs too. For actions while he runs he needs a second slot, blended from `spine_01` up. That slot goes into `ABP_Soldier_Rifle`: add it once, with the reload that needs it.
 
 **With the SP-70** the last branch solves neck, arms and fingers again after the slot. A flinch or reload shows in his chest and hips there, not in his arms.
 
@@ -29,7 +29,25 @@ The gun leads. The right hand holds it, the left hand reaches it, the shot leave
 - Direction from the shot: four sides are enough from above.
 - It shows a hit that happened. It gives away no soldier the player can't see.
 
-## 3. The left hand
+## 3. The right hand
+
+Mustafa does not want finger work: the camera is too far away. Fix a hand only when the arm or the gun looks wrong at the game camera, and then in the aiming clip, not with a component or a graph that runs on every soldier.
+
+Measured on 22 December 2026 while aiming the AMK-9, for when that happens:
+
+| | Imperial soldier | Conscript |
+|---|---|---|
+| Index fingertip to trigger | 8 cm: above it, beside the bolt | 12 cm, mostly behind it |
+| What the hand does | Lies flat on the right of the stock, fingers pointing forward | Comes over the stock from the wrong side; the forearm crosses under the rifle |
+| Wrist bend, elbow below the shoulder | 37°, 25 cm | 78 to 83°, 18 cm |
+| Butt ahead of the shoulder joint | 7 cm | 17 cm |
+| Cause | The pose in `MF_Rifle_Idle_ADS` was made for a pistol grip, the AMK-9 has a straight stock | The rifle keeps the grip of the carry across his body, and that grip is swung up to the shoulder |
+
+The TYPE-69 and the BreakRifle have the same fault on all three soldiers; the SP-70 looks right on the Imperial soldier and the Peacekeeper. A version with the finger on the trigger was built and dropped; how it worked is in `Saved/UnrealAnimatorCheck/AimHand/RECIPE.md` in the Unreal project.
+
+Decide first which of the two is wrong: a good hand with the gun misplaced in it, or a well-placed gun with the wrong hand. Moving the gun moves the muzzle, the stock and the left hand with it.
+
+## 4. The left hand
 
 Most "bad hands" are a reach problem, so measure before you turn a wrist.
 
@@ -42,7 +60,7 @@ Most "bad hands" are a reach problem, so measure before you turn a wrist.
 - When a part of the gun moves in a reload, the hand turns with it: `GetSupportTurn` in `BP_WeaponBase`. Put the next gun's motion there, not in a new graph.
 - The graph holds seven Two Bone IK nodes. Look whether one of them can take your target before you add an eighth.
 
-## 4. A reload and other two-hand actions
+## 5. A reload and other two-hand actions
 
 The weapon already keeps the time. Its `ReloadClock` runs through named moments (on the TYPE-69 `MagOut`, `MagIn`, `BoltRelease`, `Ready`) and sends each out as `OnReloadEvent`. The rule never waits for a clip; the clip follows the clock.
 
@@ -52,8 +70,11 @@ The weapon already keeps the time. Its `ReloadClock` runs through named moments 
 4. What he holds, a magazine or a shell, sits in his hand meanwhile, and swaps in a frame where it can't be seen.
 5. `Cancel` arrives when a vehicle stops it. Break it off there and at every moment: weapon change, hit, crouch, knock-down. Hand back on the gun, nothing left in the air.
 
-## 5. Aim
+## 6. Aim
 
 - `AO_Rifle` has a centre, an up and a down. The gun's `AimPitchDeg` drives it. Sideways he turns with his whole body.
 - Judge aim by the barrel, not by the arms: angle between the muzzle's forward and the line to the target point, before and after the change. The barrel sits about 10 cm right of his middle, so a few degrees off at 2 m is geometry, not a fault.
-- The elbow (Q109): Mustafa's own clip shows the arm he likes. The raised hold is Astra's; bring her the picture and the angle, not a node of yours.
+- **The elbow (Q109):** the Conscript has `AimElbowDropDeg` on 60 since 23 December 2026. It swings the elbow out rather than down, but at the game camera that is what makes the arm show, from behind and in front. Up close the stock sinks into his sleeve a little.
+- **The raise** takes 0.25 s with a rifle on all three soldiers (Mustafa: "smooth in a slightly realistic way"): `AimRaiseSpeedPerS` 4 on `BPC_ConscriptRun` for the Conscript, Blend Time 0 of `AimOrCarry` in `ABP_Soldier_Rifle` for the other two. The SP-70 and the Conscript's TYPE-69 keep 0.3 s. Shooting never waits for it.
+- **The butt belongs in the shoulder pocket,** under the collarbone and right above the armpit. Hang it on the right collarbone, not on a fixed place in the body: the SP-70 hung 8 to 14 cm in front of the shoulder as soon as he walked. `SPPocket` in `SP70Pose` does it, with a step per soldier for his armour. It reads the collarbone of the frame before, so on stairs it lags a few centimetres.
+- **A raise can fail where the hold is fine.** Photograph it at 10, 35, 50, 65 and 90 percent, and once at full speed: a lag of one frame snapped a wrist to 95° for a single frame.
