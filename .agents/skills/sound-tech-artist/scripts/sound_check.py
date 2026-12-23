@@ -173,6 +173,10 @@ def measure(path):
     first = rms(0, .010)
     r['first_10ms_vs_20_60ms_db'] = round(first - rms(.020, .060), 1)
     r['first_10ms_vs_100_200ms_db'] = round(first - rms(.100, .200), 1)
+    # the steepest fall in 0.1 s on the way down to -40 dB: a cut-off shot falls off a cliff, a room lets it go evenly
+    s30 = np.array([rms(t, t + .03) for t in np.arange(0, min(len(x) / rate - o - .03, 2), .01)] or [first])
+    top = s30.max(); fall = [min(a - b, a - top + 40) for a, b in zip(s30[5:-10], s30[15:]) if a > top - 40]
+    r['steepest_fall_db_in_0.1s'] = round(float(max(fall, default=0)), 1)
     s = np.abs(np.fft.rfft(x.mean(1) if x.shape[1] > 1 else x[:, 0], max(len(x), 8192))) ** 2
     f = np.fft.rfftfreq(max(len(x), 8192), 1 / rate)
     tot = s[(f > 20) & (f < 20000)].sum() + 1e-20
@@ -212,6 +216,7 @@ def verdict(r, kind):
     if kind == 'shot':
         if r['peak_at_ms'] - r['starts_at_ms'] > 15: look.append('loudest %.0f ms after the start: the crack is not the peak' % (r['peak_at_ms'] - r['starts_at_ms']))
         if r['first_10ms_vs_20_60ms_db'] < 6: look.append('the first hit is only %.1f dB over what follows: little punch' % r['first_10ms_vs_20_60ms_db'])
+    if kind in ('shot', 'far') and r['steepest_fall_db_in_0.1s'] > 18: look.append('falls %.0f dB in 0.1 s: right for a dry layer, but a finished shot sounds cut off' % r['steepest_fall_db_in_0.1s'])
     if kind == 'ui' and r['length_s'] > 1.2: look.append('%.1f s is long for a cue that repeats' % r['length_s'])
     if kind in ('loop', 'music'):
         if kind == 'loop' and abs(r.get('seam_level_db', 0)) > 3: look.append('level jumps %.1f dB at the seam' % r['seam_level_db'])

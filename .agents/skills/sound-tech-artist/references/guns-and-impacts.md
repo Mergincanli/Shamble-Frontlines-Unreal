@@ -36,11 +36,12 @@ def shot(seed, body=.35, weight=0, dip=.018):
         thump=(sweep(120, 46, n, 5) * curve(n, *late) * decay(n, body * .9, .001), 0, weight - 9),
         metal=(ring([(1840, .07, .5), (2710, .06, .4), (4350, .04, .3)], .12, r, .03), .03, -26))
 
-rifle = save('SW_Test_Shot_Near_Indoor_01.wav', shot(1), squash=3)                             # medium rifle
-smg = save('SW_TestSmg_Shot_Near_Indoor_01.wav', shot(3, body=.16, weight=3, dip=.010), squash=3)
+rifle = save('SW_Test_Shot_Dry_01.wav', shot(1), squash=3)                                    # medium rifle, no place yet
+smg = save('SW_TestSmg_Shot_Dry_01.wav', shot(3, body=.16, weight=3, dip=.010), squash=3)
 street = echo(rifle, 'street', rng(11))                                                        # the place, its own file
 save('SW_Test_Echo_Street_01.wav', street, peak=-8, out=.3)
 near = save('SW_Test_Shot_Near_Outdoor_01.wav', dict(shot=(rifle, 0, 0), echo=(street, 0, 0)), out=.3)
+save('SW_Test_Shot_Near_Indoor_01.wav', dict(shot=(rifle, 0, 0), room=(echo(rifle, 'room', rng(21)), 0, 0)), out=.1)
 far = distance(rifle, 50, rng(12))
 save('SW_Test_Shot_Far_Outdoor_01.wav', dict(shot=(far, 0, 0), echo=(echo(far, 'street', rng(13)), 0, 5)), out=.3, loud=loudest(near))
 ```
@@ -52,6 +53,25 @@ save('SW_Test_Shot_Far_Outdoor_01.wav', dict(shot=(far, 0, 0), echo=(echo(far, '
 | A rougher, wider shotgun | `drive` 14 on the boom, boom band up to 4,000 Hz, `weight` -5 |
 | A dry pistol snap | `body` .12, `weight` -3, thump out |
 | Another take | Another seed, and `pitch(x, ±1.5)` on the boom |
+
+### Indoors
+
+A dry shot is a building block and not something to deliver: alone it sounds as if somebody cut the tape. That is what Mustafa heard in the first indoor files, which were outdoor shots with a fast fade over them. A shot indoors keeps its hit and then lets a short, gentle room die out evenly.
+
+From a recording that has the outdoor echo in it, keep the hit, fade that echo out softly and put the room under the fade:
+
+```python
+import sys; sys.path.insert(0, r'<skill folder>\scripts')
+from soundkit import *
+
+x = load('SW_Test_Shot_Near_Outdoor_01.wav')
+hit = fade(pad(x, .16 + .22), .22)                   # keep .16 s, fade over .22 s; revolver .08, shotgun .22
+save('SW_Test_Shot_Near_Indoor_02.wav', dict(shot=(hit, 0, 0), room=(echo(hit, 'room', rng(21)), 0, 0)), out=.1)
+save('SW_Test_Shot_Far_Indoor_02.wav', dict(shot=(hit, 0, 0), room=(low(echo(hit, 'room', rng(21)), 2500), 0, 0)), out=.1)   # use the 50 m file as x here
+```
+
+- `echo()` has three sizes: `small`, `room` and `hall`. Use one for all guns, so they are fired in the same place. Which one is Mustafa's pick by ear.
+- `sound_check.py` reports a shot that falls more than 18 dB in 0.1 s. His cut files fall 21 to 26, the good ones 6 to 11.
 
 ## 3. What the present shots measure
 

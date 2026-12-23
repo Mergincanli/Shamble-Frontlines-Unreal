@@ -6,7 +6,7 @@
 
 | Kind | Channels | Peak | Notes |
 |---|---|---|---|
-| Shot, close | As the slot has now (stereo today); mono when you may choose | -1.7 dB | Dry for indoors, with its echo for outdoors |
+| Shot, close | As the slot has now (stereo today); mono when you may choose | -1.7 dB | With its echo outdoors, with a gentle room indoors |
 | Shot, 50 m | Same | -1.7 dB | As loud as the close one: Unreal turns it down over distance |
 | Echo | Stereo | Lower than the shot | Always also its own file |
 | Steps, reloads, casings, hits | Mono | -9 to -6 dB | Several takes |
@@ -20,8 +20,8 @@ WAV, 48 kHz, 16-bit, starting at the first sample, ending in silence. Keep a bet
 ## 2. How a shot plays in the game
 
 - Every new gun is a preset of `MS_Gunshot` with four slots: **NearOutdoor, NearIndoor, FarOutdoor, FarIndoor**. Several takes in a slot play in turn. Near to 20 m, blending until 50 m, then far. An empty slot falls back: far to near, indoor to outdoor.
-- So render from your layers what the slots need: NearIndoor is the dry shot, NearOutdoor the dry shot with its echo mixed in. Playing the echo as a separate sound by place is Mustafa's plan for later; the separate echo file is ready for that day.
-- Indoors the game adds a small-room reverb by itself, only inside an Audio Volume tagged `Indoor`. An "indoor" file that still carries an outdoor echo is heard twice.
+- So render from your layers what the slots need: NearOutdoor is the dry shot with its echo mixed in, NearIndoor the dry shot with a short room, never the bare dry shot. Playing the echo as a separate sound by place is Mustafa's plan for later; the separate echo file is ready for that day.
+- Indoors the game adds a small-room reverb by itself, only inside an Audio Volume tagged `Indoor`. So a file with a room in it gets a second one on top there. Name that in the report: if it is too much, the game's reverb goes down, and that is a change to the mix that needs Mustafa's yes.
 - The game varies each shot by ±2% pitch and ±1 dB, and has one knob per gun for its loudness: `GainDb`. A second knob, `FarMakeupDb`, lifts far files that are quieter than the close one: 3.9 to 6.7 dB on the four guns that have them. If you deliver a far file as loud as the close one, say in the report that this knob goes back to 0.
 - **Reach:** a shot is full to 15 m and silent at 130 m, its highs falling from 40 m. Reloads 3 to 30 m. Casings 2 to 12 m.
 - **Limits:** 16 shots at once and 2 casings at once, the nearest win. Handling sits 8 dB under the shots. A limiter holds the sum at -1 dB.

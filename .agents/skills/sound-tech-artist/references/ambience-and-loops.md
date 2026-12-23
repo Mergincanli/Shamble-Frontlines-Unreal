@@ -51,4 +51,4 @@ save('SW_Test_Hum_Loop.wav', sum(a * np.sin(2 * np.pi * f * t) for f, a in ((50,
 
 ## 4. Echo of a place
 
-`echo()` has `room`, `hall`, `street` and `field`. They are drawn from delay times (street: walls 6 to 35 m away; field: a treeline at 40 to 160 m) and are not measured places. A street in this game is mostly brick and 10 m wide or less, so its first echoes come early and hard. Pass your own dict to match a place, and keep the echoes of one place the same for every gun.
+`echo()` has `small`, `room`, `hall`, `street` and `field`. They are drawn from delay times (street: walls 6 to 35 m away; field: a treeline at 40 to 160 m) and are not measured places. A street in this game is mostly brick and 10 m wide or less, so its first echoes come early and hard. Pass your own dict to match a place, and keep the echoes of one place the same for every gun.

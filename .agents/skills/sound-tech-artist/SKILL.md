@@ -9,7 +9,7 @@ description: Make, change or check sound for Shamble Frontlines. Use for gunshot
 
 Read `AGENTS.md` first, then `docs/sound/SOUND.md` in the Unreal project for anything that goes into a slot. The latest explicit brief wins, then those two, then this skill. In a cloud chat you have neither: read `docs/DECISIONS.md` in the GitHub repo and say what you could not check.
 
-**Punch is a priority in sound**, by Mustafa's own decision. His reference is the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump, an echo that changes with the space. He loves the long echo outdoors and wants a clean shot indoors and up close.
+**Punch is a priority in sound**, by Mustafa's own decision. His reference is the Springfield in Medal of Honor: Allied Assault: a sharp crack, a heavy thump, an echo that changes with the space. He loves the long echo outdoors. Indoors he wants no outdoor echo but a gentle bit of room, and never a shot that is simply cut off.
 
 The numbers in this skill are starting points. The recipes were run and measured, and nobody has judged them by ear.
 

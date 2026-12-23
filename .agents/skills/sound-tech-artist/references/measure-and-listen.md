@@ -15,6 +15,7 @@ python scripts\sound_check.py A.wav B.wav C.wav --as shot --sheet check.png --fi
 | Peak | Room before clipping | -1.7 dB for a shot, lower for quiet kinds |
 | Loudest 400 ms (LUFS) | How loud it feels. Compare only the same kind | Beside its neighbours in the table of its guide |
 | First 10 ms over 20 to 60 ms | Punch | 6 dB or more for a shot |
+| Steepest fall in 0.1 s | A shot that is cut off | Under 18 dB for a finished shot |
 | Above -20, -40, -60 dB | How long it rings | -20 dB before the next shot starts |
 | Energy per band | Thin, muddy, a drum | See the guns guide |
 | Starts at | Delay the player feels | Under 10 ms |
