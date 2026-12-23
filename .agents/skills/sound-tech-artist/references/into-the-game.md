@@ -43,6 +43,8 @@ A sound without a known source cannot ship. Next to each delivered folder goes `
 | Out of another game or film | Never, also not as a layer or "for now" |
 | An AI sound generator or a paid tool | Only if Mustafa asks: he brings the files himself (Q36) |
 
+**A reference is for your ears.** Mustafa hands over sounds to be inspired by. Listen to them, measure them, take over their timing and character, and make your own version. Don't copy or layer the file itself, unless its source allows it.
+
 **Look at what you are given.** `sound_check.py` prints a description that sits inside some files. If it names a studio, a game or a library, or the file name reads like one, write it in the report as a question and don't build on that file until Mustafa answers.
 
 ## 4. Where to put it
