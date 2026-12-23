@@ -11,7 +11,7 @@ Movement, then `BPC_ConscriptRun`, then the Animation Blueprint. Keep that order
 | Step | What it does | What that means for you |
 |---|---|---|
 | 1. State machines | `Main States` is saved as the cached pose `Body`, `Locomotion` as `Locomotion` | The plain path starts here: walk, run, jump |
-| 2. Plain path | Aiming: `AO_Rifle` over `MF_Rifle_Idle_ADS`, from `spine_01` up, blended in mesh space. Carrying: two-bone IK on both arms. `bAiming` switches in 0.2 s | The legs keep the body's own motion |
+| 2. Plain path | Aiming: `AO_Rifle` over `MF_Rifle_Idle_ADS`, from `spine_01` up, blended in mesh space. Carrying: two-bone IK on both arms. `bAiming` raises in 0.25 s and lowers in 0.2 s | The legs keep the body's own motion |
 | 3. Conscript path | `BS_Conscript_Carry` read at the run clock (`RunTime`, `RunTimeB`), then feet, crouch, chest and shoulders. Cached as `Move18`. Then the raised rifle and the hands | Every step is driven by the component. A value you set elsewhere is overwritten in the same frame |
 | 4. `UseConscriptRun` | Picks path 2 or 3 | The component sets it each frame. To hold it off, use `OriginalOnly` |
 | 5. `Slot_0` | The only montage slot (`DefaultSlot`), whole body | A montage lands after aim and hands, before the feet |
