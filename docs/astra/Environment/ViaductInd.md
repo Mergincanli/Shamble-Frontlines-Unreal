@@ -1,6 +1,34 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Environment\ViaductInd.md`, read from the PC on 20 December 2026 at 14:06 (Amsterdam time) and copied here at 14:23; last changed on the PC on 20 December at 13:58. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](../README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Environment\ViaductInd.md`, last changed on the PC on 20 December 2026 at 19:49 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](../README.md).
 
 # Viaduct and industrial works · Phase 3
+
+## 20 December 2026 · 19:43 CET · Astra · Industrial brickwork installed
+
+[Compare the factory and chimney](../../Environment/Gruenderzeit/Viaduct/WorksReview/index.html) · [Installed checks](../../Environment/Gruenderzeit/Viaduct/Checks/Industrial.json) · [Placement list](../../Environment/Gruenderzeit/Viaduct/Placements.json)
+
+Use the **400 cm** BrickTrim window on the two long walls. Use **SM_Kit_Gruend_Upper_WindowPediment_BrickTrim_360** at unit scale on the short upper walls E147, E150, E153 and E156. Each pair spans the 720 cm between the corner returns. Leave their separate window inserts E148, E151, E154 and E157 and the corresponding limestone lower walls at X scale 0.9. Keep the existing rotations and signed corner scales. The shorter window insert starts 118.8 cm along each local bay at Z 80.
+
+The intact and broken roof modules V044–V047 start at Z 700. Place the 8 m tapered chimney V048 directly on the yard. Keep the upper walls, roof bays and chimney at unit scale. Apply the matching Quarter or Klinker masonry material on slot 0 from each kit. The skylight glass retains its separate slot and dusk override. Existing levels load the revised pieces automatically. For a manually assembled hall, swap a compressed upper bay for the 360 cm one and reset only that wall’s X scale to 1.
+
+The standalone ViaductProof maps retain their older trim choices. Two plain short bays there use a [preview-only FBX](../../Environment/Gruenderzeit/Viaduct/Proof/SourceArt/SM_Kit_Gruend_Upper_WindowPediment_360.fbx). Use the BrickTrim version in the game.
+
+## 20 December 2026 · 18:53 CET · Brick scale on the large arches
+
+[Compare left, right and straight spans](../../Environment/Gruenderzeit/Viaduct/ArchReview/index.html) · [Measurements and Play results](../../Environment/Gruenderzeit/Viaduct/Checks/LargeArch.json)
+
+The six revised 15° modules are installed at their existing paths in Unreal and in the standalone preview. Existing levels pick up the corrected brickwork on reload. Keep scale at (1, 1, 1). Choose an ArchEntry followed by an ArchExit of the same hand for a 30° opening. Use the same signed track transforms as before. The deck stays at 700 cm and the opening reaches 563 cm.
+
+For the supplied route, use Abutment_CurveRight_15 at B001 with its start face exposed and Abutment_CurveLeft_15 at B064 with its finish face exposed. The opposite faces are mating surfaces. The centre connector at B032 remains straight. Follow [Bends.json](../../Environment/Gruenderzeit/Viaduct/Bends.json) for exact placements.
+
+Slot 0 uses M_Kit_Viaduct for Quarter. Override it with MI_Kit_Viaduct_Klinker on all masonry in a dark run. Neither finish needs a texture scale adjustment. The approved straight, broken and pedestrian pieces remain as delivered. For reviewing the change, select Wall, move the divider and then inspect the Spring line and Crown on both turns.
+
+## 20 December 2026 · 18:04 CET · Approved brick revision
+
+Use the same three passage modules and keep their original scale. The built-in mapping handles either approved brick finish. [Compare the two arches](../../Environment/Gruenderzeit/District/Polish/Review.html#stills).
+
+## Installed 20 December 2026 · Street signs and factory joints
+
+[Open the comparison and video](../../Environment/Gruenderzeit/District/Polish/Review.html) · [Settings, actor IDs and directions](../../Environment/Gruenderzeit/District/Polish/AUDIT.md). Copy **District** recursively plus **Street names** for 652 entries. Search **N001** or **N002** and edit StreetName in Details. Choose PlateMaterial for stone or enamel. Keep P127 clear. Use E121–E161 and V044–V048 together for the factory. Never alternate stone and BrickTrim bays within one facade. Separate different families with a full-width party-wall pilaster. Preserve the signed corner scales and Z 700 eaves. Older rollout totals are historical.
 
 **19 December 2026 · Phase 3 approved, including the curved viaduct, curved tracks and Klinker**  
 **All 29 Phase 3 meshes installed in ShambleFrontlinesUnreal · 20 December 2026 at 00:17 CET**
@@ -18,13 +46,13 @@ In **Content → Shamble → Maps**, open one level and press Play. For modular 
 | Level | Outliner | Use |
 |---|---|---|
 | `L_Viaduct_Works` | Works | [Three arches](#build-the-three-arches), [elevated line](#lay-the-elevated-line), [turnout](#join-the-ground-siding) and [factory](#cap-the-factory) in Quarter brick |
-| `L_Viaduct_Works_Klinker` | Works | Same layout with [Klinker](#switch-the-masonry-to-klinker) on the 14 Phase 3 masonry placements and 37 wall or insert actors |
+| `L_Viaduct_Works_Klinker` | Works | Same layout with [Klinker](#switch-the-masonry-to-klinker) on the 14 Phase 3 masonry placements and 41 wall, corner or insert actors |
 | `L_Viaduct_Curves` | Curves | [Single and dual track bends](#snap-the-modular-curves), 43 pieces on five separate runs |
 | `L_Viaduct_Bends` and `L_Viaduct_Bends_Klinker` | Bends | [Elevated curved bridge](#build-a-curved-viaduct) installed 19 December, unchanged |
 
-**Find the kit** in `/Game/Shamble/Level-Kit/Structures/Viaduct`. Use the 29 meshes in **Meshes**, both brick finishes in **Materials** and the two sets of atlas maps in **Textures**. For the hall, take the four roof actors and chimney V044–V048 together with **Works → Factory walls** E121–E157. The seven supporting mesh types and their finishes live in the adjacent `Gruenderzeit` folder. Preserve the 0.9 X scale on the short wall ends and the glass slots on the window inserts and roofs.
+**Find the kit** in `/Game/Shamble/Level-Kit/Structures/Viaduct`. Use the 29 meshes in **Meshes**, both brick finishes in **Materials** and the two sets of atlas maps in **Textures**. For the hall, take the four roof actors and chimney V044–V048 together with **Works → Factory walls** E121–E161. The eight supporting mesh types and their finishes live in the adjacent `Gruenderzeit` folder. Use the 360 cm upper ends at unit scale and keep the window inserts and roof glass in their existing slots.
 
-The two Works levels use V001–V048 and E121–E157 from [the approved district](../../Environment/Gruenderzeit/Viaduct/Placements.json). V005 is the passable pier, V007 the broken end, V040 the turnout and V046 the damaged roof. Search C002 or C020 in Curves for the single bends. C012 and C030 start the dual bends. The four district levels also include the entire street approach, courtyard and corner shop.
+The two Works levels use V001–V048 and E121–E161 from [the approved district](../../Environment/Gruenderzeit/Viaduct/Placements.json). V005 is the passable pier, V007 the broken end, V040 the turnout and V046 the damaged roof. Search C002 or C020 in Curves for the single bends. C012 and C030 start the dual bends. The four district levels also include the entire street approach, courtyard and corner shop.
 
 [Quarter in Play](../../Environment/Gruenderzeit/Viaduct/Installation/Works/Quarter_Arch.png) · [Darker factory](../../Environment/Gruenderzeit/Viaduct/Installation/Works/Klinker_Works.png) · [Turnout](../../Environment/Gruenderzeit/Viaduct/Installation/Works/Quarter_Switch.png) · [Ground curves](../../Environment/Gruenderzeit/Viaduct/Installation/Works/Curves_Rail.png)
 
@@ -99,7 +127,7 @@ For a custom spline, use the straight track's local X as the spline forward axis
 
 ## Snap the modular curves
 
-In the live game open `/Game/Shamble/Maps/L_Viaduct_Curves`. For the earlier isolated proof open `/Game/Viaduct/Proof/L_Viaduct_Curves` or select **Yard | Modular curves** in the Blender SOURCE scene selector. The [track planner](../../Environment/Gruenderzeit/Viaduct/Review.html#planner) and [Curves.json](../../Environment/Gruenderzeit/Viaduct/Curves.json) cover five ground-level runs with 43 actors, C001–C043. Keep these coordinates separate from the district's 646 placements.
+In the live game open `/Game/Shamble/Maps/L_Viaduct_Curves`. For the earlier isolated proof open `/Game/Viaduct/Proof/L_Viaduct_Curves` or select **Yard | Modular curves** in the Blender SOURCE scene selector. The [track planner](../../Environment/Gruenderzeit/Viaduct/Review.html#planner) and [Curves.json](../../Environment/Gruenderzeit/Viaduct/Curves.json) cover five ground-level runs with 43 actors, C001–C043. Keep these coordinates separate from the district's 652 placements.
 
 1. Match the width to `RailSingle_4m` or `RailDual_4m`. Begin at the **centre of the entering ballast edge**, on the bed at local Z 0. For a dual piece the pivot is between the track centres. Forward is local +X. Keep scale 1, pitch and roll 0. Each rigid piece turns 15° on a 1600 cm centreline radius.
 2. Choose the hand while facing along +X. The table gives the next pivot relative to the current entry frame, in **Unreal cm**. The next actor starts at the same Z.
@@ -173,7 +201,7 @@ Start B001 at (−414.110472, 54.518678, 0) with yaw −15°. Use **one right ab
 
 ## Cap the factory
 
-Use the approved Phase 1 walls for a 1600 × 800 cm hall, starting at (4440, −1240, 0). Stack the second storey at Z 350. The short closing walls fit between the 40 cm returns using two 360 cm bays each. Preserve their recorded 0.9 X scale and matching insert widths. The older corner building elsewhere in the scene already has its 12 cm pavement lift. The works stand directly on the yard.
+Use the approved Phase 1 walls for a 1600 × 800 cm hall, starting at (4440, −1240, 0). Stack the second storey at Z 350. The short closing walls fit between the 40 cm returns using two 360 cm bays each. Use unit scale for the 360 cm upper bays and keep their lower walls and window inserts at 0.9 X scale. The older corner building elsewhere in the scene already has its 12 cm pavement lift. The works stand directly on the yard.
 
 Place four `SawtoothRoof_4x8m` bays at X 4440, 4840, 5240 and 5640, Y −1240, Z 700. The pivot is the near left corner of the wall head. Each bay extends 800 cm toward −Y and rises 320 cm. Keep the steep glazing toward −X and the ribbed metal back toward +X. **Replace the third tooth** at X 5240 with `SawtoothRoof_Damaged` for the chipped gable and bent mullions. Centre `BrickChimney_8m` on (4070, −1550, 0). Its base is 145 cm across and its crown reaches Z 800.
 
@@ -199,7 +227,7 @@ The [Unreal checks for both additions](../../Environment/Gruenderzeit/Viaduct/Ch
 
 ## Edit or reimport a module
 
-1. Open a copy of the [Blender assembly](../../Environment/Gruenderzeit/Viaduct/Kit_Viaduct_SOURCE.blend). Its original scene has 646 placements including 441 retained building and street actors, 157 additional uses of their meshes and 48 Phase 3 actors. The instances share mesh data. Make a single-user copy before changing one placement's geometry. [GAME](../../Environment/Gruenderzeit/Viaduct/Kit_Viaduct_GAME.blend) contains 29 triangulated masters. Enable collections 01 and 02 for the original masters and collision, **04 and 05** for the four track curves and their collision, **06 and 07** for the ten curved bridge pieces and their collision. Convert Blender positions to Unreal by negating Y and yaw once. All three placement files already use Unreal coordinates.
+1. Open a copy of the [Blender assembly](../../Environment/Gruenderzeit/Viaduct/Kit_Viaduct_SOURCE.blend). Its assembled scene has 650 static placements including 441 retained building and street actors, 161 additional uses of their meshes and 48 Phase 3 actors. The instances share mesh data. Make a single-user copy before changing one placement's geometry. [GAME](../../Environment/Gruenderzeit/Viaduct/Kit_Viaduct_GAME.blend) contains 29 triangulated masters. Enable collections 01 and 02 for the original masters and collision, **04 and 05** for the four track curves and their collision, **06 and 07** for the ten curved bridge pieces and their collision. Convert Blender positions to Unreal by negating Y and yaw once. All three placement files already use Unreal coordinates.
 2. In an isolated UE 5.9 project, import one [FBX](../../Environment/Gruenderzeit/Viaduct/FBX/) per static mesh at scale 1. Enable scene conversion, leave Force Front XAxis off, import normals and tangents, and disable mesh combining, material import and texture import. Use full-precision UVs. Keep UV0 for paint and UV1 for lightmaps with automatic lightmap generation off.
 3. For the proof's FBX importer enable Auto Generate Collision and One Convex Hull per UCX. Verify the 388 authored hulls across the 29 masters. The [original 136 hulls](../../Environment/Gruenderzeit/Viaduct/Hulls.json) include 50 for one arch master. The [track curves](../../Environment/Gruenderzeit/Viaduct/CurveHulls.json) add 36. The [bridge bends](../../Environment/Gruenderzeit/Viaduct/BendHulls.json) add 216, with 36 per arch half, 18 per curved abutment and nine per curved guard. A single solid hull across an arch will block the road.
 4. Bind the [shared 4096² maps](../../Environment/Gruenderzeit/Viaduct/Textures/) to `M_Kit_Viaduct` on slot 0. Base colour uses sRGB BC7. ORM uses linear masks with occlusion in red, roughness in green and metallic in blue. Use normal-map compression with Flip Green off for the DirectX normal.

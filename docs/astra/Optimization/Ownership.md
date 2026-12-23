@@ -1,6 +1,8 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Optimization\Ownership.md`, read from the PC on 20 December 2026 at 14:06 (Amsterdam time) and copied here at 14:23; last changed on the PC on 20 December at 11:57. Word for word below this note. The PC's file is the master. The other three guides of this folder and `../Performance/GT48_Optimization.md` are copied too; where a guide links to the project's performance standards, read [`../../PERFORMANCE_AND_UE59_STANDARDS.md`](../../PERFORMANCE_AND_UE59_STANDARDS.md). The evidence it links to (`../../Performance/...`, `../../Character/...`, `file:///D:/...`) is only on the PC. More on links: the note on top of Astra's [README.md](../README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Optimization\Ownership.md`, last changed on the PC on 20 December 2026 at 15:15 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. The other three guides of this folder and `../Performance/GT48_Optimization.md` are copied too; where a guide links to the project's performance standards, read [`../../PERFORMANCE_AND_UE59_STANDARDS.md`](../../PERFORMANCE_AND_UE59_STANDARDS.md). The evidence it links to (`../../Performance/...`, `../../Character/...`, `file:///D:/...`) is only on the PC. More on links: the note on top of Astra's [README.md](../README.md).
 
 # Soldier ownership and tick lifetime
+
+**20 December 2026 · Carry update.** The version comparisons below identify earlier benchmark fixtures. The [Run 20 installation](../../Character/The%20Soviets/Conscript/Current/README.md) supersedes Run 16. Use the [current hashes](../../Character/The%20Soviets/Conscript/Current/Packages/Manifest.json) and [driver](../../Character/The%20Soviets/Conscript/Current/Logic/README.md) for a new comparison. Earlier run folders were retired after the independent rebuild.
 
 **20 December 2026 · Static review of existing work.** Read this before merging character, vehicle or weapon changes. No Blueprint was edited or launched for this review. Paths below start at `/Game/Shamble/`.
 
@@ -10,7 +12,7 @@
 |---|---|---|
 | A and Candidate C, 19 Dec at 20:06 | The original and the isolated AMK-9 trial. The trial did not have TYPE-69 support. Keep the two sides together for historical tests. | [Original hashes](../../Performance/GT48/before.json) · [Trial hashes](../../Performance/GT48/Protection.json) · [Changed functions](../../Performance/GT48/GraphChanges.json) · [Replay instructions](../../Performance/GT48/Scripts/README.md) |
 | Ownership installation, 19 Dec at 21:32 | A separate merge into the TYPE-69 revision. All five ownership packages still matched the installation hashes on 20 Dec. None matched A or C. The following recipe describes this merged version. | [Five files and functions](../../Performance/GT48/Installation/install.json) · [Pre-merge hashes](../../Performance/GT48/Installation/original_files.json) · [Installed hashes](../../Performance/GT48/Installation/installed_files.json) |
-| Carry installation, 19 Dec at 21:55 | The driver and rifle animation Blueprint subsequently changed. Both matched the Run 16 SideStop manifest on 20 Dec. Keep them paired. | [Installation record](../../Character/The%20Soviets/Conscript/Run_16/SideStop/Installed.json) · [Package hashes](../../Character/The%20Soviets/Conscript/Run_16/SideStop/Packages/SideAfter/Manifest.json) |
+| Carry installation, 19 Dec at 21:55 | The driver and rifle animation Blueprint subsequently changed. Both matched the Run 16 SideStop manifest on 20 Dec. Keep them paired. | [Current manifest](../../Character/The%20Soviets/Conscript/Current/Packages/Manifest.json) |
 
 **Do not install the archived trial.** On a later authorised integration, hash the current package against the **input** manifest of the proposed change. A different hash calls for a graph comparison and a manual merge. Compare the cold exports under `graphs/before/` and `graphs/verify/` in [Verification.zip](../../Performance/GT48/Installation/Verification.zip). The original merge recipe is `scripts/merge.py` inside that archive. Use the exported graphs as references. Their scripts point at historical private workspaces.
 
@@ -47,7 +49,7 @@ Keep **BeginPlay** classification, `CollectSwap` and stair opening setup. Regist
 
 ## Carry compatibility
 
-| Finding | [Run 14 Catch](../../Character/The%20Soviets/Conscript/Run_14/Tools/Catch/BPC_Turn.dsl) | [Installed Run 16](../../Character/The%20Soviets/Conscript/Run_16/SideStop/Applied_driver.dsl) |
+| Finding | Run 14 Catch | Installed Run 16 |
 |---|---|---|
 | Tick order and camera | Movement → driver → mesh. Reads a valid `ShambleCamera` and its aim hold even when presentation Tick is disabled. | Same dependencies. Keep the camera object available. |
 | Forward entry and hold | The 0.82 / 0.70 gate includes low-speed and active brake exceptions. | The later fitted travel path already changed the direction test. Preserve the saved version on each side. Never import one gate into the other comparison. |

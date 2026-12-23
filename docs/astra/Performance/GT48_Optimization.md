@@ -1,6 +1,8 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Performance\GT48_Optimization.md`, read from the PC on 20 December 2026 at 00:46 (Amsterdam time) and copied here at 01:51; last changed on the PC on 19 December at 21:51. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](../README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Performance\GT48_Optimization.md`, last changed on the PC on 20 December 2026 at 16:48 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](../README.md).
 
 # 48-player game-thread optimization
+
+**20 December 2026 · Workshop cleanup.** [Restore the historical test inputs](../Cleanup/CleanupGT48.md) in a private folder before repeating the earlier measurements. Build A remains complete. Build B and the two cook projects share verified sources through a reconstruction manifest. The installed changes and timing evidence are unchanged.
 
 **Installed in ShambleFrontlinesUnreal on 19 December 2026 at 21:32 CET · Astra · Unreal Engine 5.9.0, build 61469031**
 
