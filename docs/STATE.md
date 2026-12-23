@@ -1,8 +1,8 @@
 # Project state
 
-Last updated: 2026-12-23 01:30 (Amsterdam)
+Last updated: 2026-12-23 13:55 (Amsterdam)
 
-Cap: 2,000 words. What is in the Unreal project and Astra's library now. Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status is from the tools' reports; "unseen" means not yet seen in Play.
+Cap: 2,000 words. What the Unreal project and Astra's library hold now. Paths sit under `/Game/Shamble/`, levels in `Maps`; "lib" is `D:\ChetGTP\outputs\`. Status: tool reports; "unseen": not yet in Play.
 
 ## Project & Tools
 
@@ -48,7 +48,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Paths s
 | AMK-9 rifle | `BP_Weapon_AMK9` (`SM_AMK9`) | 1 round, 1.2 s a shot, 50 damage, range 200 m; ready 2.49 s; active reload sweet spot 70–75%, `PerfectRate` 4, `MissPenaltyS` 1.0 | `MS_AMK9_Shot`, `MS_AMK9_Handling`; heard to 130 m | Ignores `FireMode` (Q105) |
 | TYPE-69 SMG | `BP_Weapon_TYPE69` (`SM_TYPE69`), row `TYPE69` | 0.1 s a shot, 13 rounds, 8 damage, 1.90 s reload; spray-tool spread: at rest 0.060 rad aiming, 0.100 from the hip, +0.0050 a shot to 0.160, recovers 0.70 rad/s; damage 15→35 m down to 20%; range 55 m; LOD1 reads at the camera (Q89) | `MS_TYPE69_Shot`, 9 voices; no reload sound | Spread doesn't open, sounds overlap (Q72); left hand 7 cm off the grip |
 | SP-70 shotgun | `BP_Weapon_SP70` (`SM_SP70`) | 8 pellets × 13 damage, fan 0.0698 rad; falloff 8→20 m to 25%; range 25 m; 0.9 s a shot; 6 shells loaded singly; empty reload 3.809 s | The TYPE-69's shot; no pump or shell sound | Static pump, no recoil |
-| BreakRifle | `BP_Weapon_BreakRifle`, row `BreakRifle`: `SM_BreakRifle`, while reloading `SK_BreakRifle` (`A_BreakRifleReload_01`); brass from `BPC_EjectedShell` | The AMK-9's as placeholders; reload 2.58 s (perfect 2.04, missed 3.59); LODs 4,200/2,000/836/528, two 2048 maps; 0.05–0.07 ms per reloading rifle, editor | The AMK-9's | Role and damage (Q111); leftovers in [`OPEN.md`](OPEN.md) |
+| BreakRifle | `BP_Weapon_BreakRifle`, row `BreakRifle`: `SM_BreakRifle`, while reloading `SK_BreakRifle` (`A_BreakRifleReload_01`); brass from `BPC_EjectedShell` | The AMK-9's as placeholders; reload 2.58 s (perfect 2.04, missed 3.59); LODs 4,200/2,000/836/528, two 2048 maps; 0.05–0.07 ms per reloading rifle, editor | The AMK-9's | Damage (Q111); leftovers in [`OPEN.md`](OPEN.md) |
 | Four pistols | `BP_Weapon_Nambu14` (Empire), `_Beretta92F` (Allies), `_MakarovPM` (Soviets), `_SWM29` (all) in `Weapons/Sidearms`; rows by the same names | 8 rounds, the SWM29 6 (Mustafa); damage 16/12/13/38, range 40–50 m, reload 1.5–2.4 s are provisional | Borrowed: TYPE-69's, SWM29 the AMK-9's | Still held like a rifle; [`OPEN.md`](OPEN.md) |
 
 ## Vehicles
@@ -56,7 +56,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Paths s
 | Vehicle | Assets | Numbers | Status and open items |
 |---|---|---|---|
 | Hornet (Empire, Tier 1) | `Vehicles/Empire/Hornet`: `SK_Hornet`, `M_Hornet`, `BP_Hornet`, `ABP_Hornet`, `MI_Hornet_Empire` | 3.05×1.01×3.06 m; LODs 17,728/8,900/3,996/1,452; 4096 at 2048; 12 m/s; gun ±60°, 40° up, 17.5° down; about 0.5 ms a frame | Works; stencil 2 for now; dip and camera limit in [`OPEN.md`](OPEN.md) |
-| Leaper (Soviets, Tier 2) | `Vehicles/Soviets/Leaper`: `SK_Leaper`, `CR_Leaper`, `ABP_Leaper`, `BP_Leaper`, `MI_Leaper_Soviets` | 5.01×7.50×4.46 m; LODs 31,876/15,984/7,124/2,800; knockdown 2.5 s (`KnockTimeS`, `KnockWeapon`) | Seats, gun, leap, knockdown built. The rest in [`OPEN.md`](OPEN.md); circle: Q108; root scale 100 (Q49) |
+| Leaper (Soviets, Tier 2) | `Vehicles/Soviets/Leaper`: `SK_Leaper`, `CR_Leaper`, `ABP_Leaper`, `BP_Leaper`, `MI_Leaper_Soviets` | 5.01×7.50×4.46 m; LODs 31,876/15,984/7,124/2,800; knockdown 2.5 s (`KnockTimeS`, `KnockWeapon`) | Seats, gun, leap, knockdown built. The rest in [`OPEN.md`](OPEN.md); root scale 100 (Q49) |
 | Samovar (Soviets, Tier 1), Babushka | None | — | No models; the Samovar first |
 | Parked | `CheckParked`, `bParkWhenIdle` in both | Empty and at rest for 1 s: the tick's steps stop | Built 22 Dec |
 | Getting in | `IA_EnterVehicle`, `BPI_Vehicle` (`Vehicles/Shared`), `ABP_Soldier_Seated` | E, nearer vehicle first | Shared seats not built |
@@ -89,7 +89,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Paths s
 
 | System | Assets | Settings | Status |
 |---|---|---|---|
-| Camera | `BPC_ShambleFollowCamera`, `DA_ShambleCamera` | 24.5 m up, 34.7 m back, 30.7° down, 13° lens ([`ART_DIRECTION.md`](ART_DIRECTION.md)) | Works; turn limit on the Leaper gun only |
+| Camera | `BPC_ShambleFollowCamera`, `DA_ShambleCamera` | Set in [`ART_DIRECTION.md`](ART_DIRECTION.md); at 16:9 you see 17 m across, 20 ahead, 2.5 behind (calculated) | Works; turn limit on the Leaper gun only |
 | Comic look | `PPV_ComicLook`, `MI_PP_ComicLook`, `M_PP_ComicLook` | Exposure Compensation 0; [`LOOK.md`](LOOK.md) | Works |
 | Vision | `BPC_Vision`; shade `PPV_Vision` | Eyes 165 cm, 190°, 0.1 s fade | Works; every gun fades with its holder (`FadeActor`) |
 | See-through | `BP_SeeThrough`, `MPC_SeeThrough` | Walls down to 125 cm in 0.2 s; 250 cm circle | House B only; 1.3 ms GT while inside |
@@ -111,7 +111,7 @@ Cap: 2,000 words. What is in the Unreal project and Astra's library now. Paths s
 ## Known Problems / Technical Debt
 
 - A standing soldier can't be hit: capsule and mesh ignore `Shot`. The cursor passes the Leaper's legs (Q110).
-- Knock-down below 60 fps: `KnockStep` drags the body, at 30 fps up to 80 m.
+- Below 60 fps `KnockStep` drags the body, at 30 fps up to 80 m.
 - `BPC_ConscriptRun` and `BPC_Vision` cast to weapon classes (20 Dec); not rechecked since the BreakRifle changed both.
 - See-through swap frame about 37 ms.
 - `r.ForceLOD` is missing in Shipping (Q56, Q57). Room reverb on every sound (Q55).
