@@ -1,6 +1,6 @@
 # Handover for the advisor chat
 
-Last updated: 2026-12-22 19:35 (Amsterdam)
+Last updated: 2026-12-23 22:45 (Amsterdam)
 
 Cap: 700 words. How the advisor works; no dated log. State: [`lateststatus.md`](lateststatus.md). [`../AGENTS.md`](../AGENTS.md) applies to you.
 
@@ -27,7 +27,7 @@ Cloud chats can't load `$skill`; they read it from GitHub:
 
 `Before doing anything, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/.agents/skills/<skill>/SKILL.md in full and work by it as your skill for <job>. Its references/ and scripts/ folders sit next to it at the same address: open them when the skill points there. Where it says AGENTS.md, read https://raw.githubusercontent.com/Mergincanli/Shamble-Frontlines-Unreal/main/docs/ART_DIRECTION.md. If you can't open a file, tell me and stop.`
 
-`<skill>`, `<job>`: `environment-tech-artist`, the world (kits, foliage, props); `senior-tech-artist`, units (characters, vehicles, weapons); `vfx-tech-artist`, effects; `animation-tech-artist`, character animation; `unreal-animator`, animation in Unreal.
+`<skill>`, `<job>`: `environment-tech-artist`, the world (kits, foliage, props); `senior-tech-artist`, units (characters, vehicles, weapons); `vfx-tech-artist`, effects; `sound-tech-artist`, sound; `animation-tech-artist`, animation; `unreal-animator`, animation in Unreal.
 
 Fresh building chats start with the guardrail line:
 
