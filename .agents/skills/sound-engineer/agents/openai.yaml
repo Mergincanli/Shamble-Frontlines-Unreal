@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra Sound Engineer"
+  short_description: "Create, edit and test effects, ambience, UI and music"
+  default_prompt: "Use $sound-engineer to design an original sound for my brief, render it, and let me compare it in context."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Sound Tech Artist"
-  short_description: "Make and check sound for Shamble Frontlines"
-  default_prompt: "Use $sound-tech-artist to make a sound for Shamble Frontlines, check it, and give me a page to pick from."
