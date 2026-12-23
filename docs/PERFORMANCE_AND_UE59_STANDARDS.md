@@ -1,10 +1,20 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, read from the PC on 20 December 2026 at 14:06 (Amsterdam time) and copied here at 14:23. On the PC it was last changed on 20 December at 13:11. Astra wrote it on 19 December at 19:37, at the end of her profiling of 48 soldiers; her chats and the Unreal Assistant add rows to it as they build (the ownership fix as installed at 21:32, the TYPE-69, Run 16, the railway kit and the district, and on 20 December the district at dusk in Klinker and Stage 1 of her performance pass, with Mustafa's approvals by name and a method for measuring changes near 1 ms). The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, last changed there on 22 December 2026 at 18:34 (Amsterdam time) and copied here on 23 December at 01:30. Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
-> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and 47 copies on the same machine: the runs of 19 December lasted a few seconds each, and Stage 1 of 20 December measured three runs of 180 seconds per scene. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven. What Mustafa still has to decide is in [`QUESTIONS.md`](QUESTIONS.md) (Q85 and Q86), and the advisor's check of the findings is in [`STATE.md`](STATE.md) under "Tools".
+> **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and copies on the same machine. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven (Q86, in [`PARKED.md`](PARKED.md)).
 >
-> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out; they are in the PC's file. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Some of those project docs have a copy under [`unreal-project/`](https://github.com/Mergincanli/Shamble-Frontlines-Unreal/tree/4fe7d38d98636903774a963ce9617b3b01c5d804/docs/unreal-project/), most of them older; the TYPE-69's write-up is [`unreal-project/WEAPON_TYPE69.md`](https://github.com/Mergincanli/Shamble-Frontlines-Unreal/blob/4fe7d38d98636903774a963ce9617b3b01c5d804/docs/unreal-project/WEAPON_TYPE69.md). The brief that its permission list names (`prompts/2026-12-20_astra_48p_measurement.md`) is the advisor's prompt of 19 December, 20:20, as Mustafa sent it on 20 December at about 11:53; [`HANDOVER.md`](HANDOVER.md) describes it under "Prompts given". Her guides for that pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
+> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
 
 # Shamble Frontlines · UE 5.9 performance and engineering standards
+
+## 20 December 2026 · Astra · Peacekeeper and SP-70
+
+| Finding | Measured scope | Decision |
+| --- | --- | --- |
+| Peacekeeper and SP-70 | Four levels each, one section each. At 1920 × 1080 the body reported LOD2 (3,992 tris). Automatic weapon capture matched forced LOD1 (2,068 tris). | 6,060 source triangles per pair per applicable view pass. 290,880 for 48 at those same levels, before multipass costs. Keep thresholds 1/.51/.30/.13 and 1/.51/.035/.0175. |
+| Ownership | 1 player + 47 extras. No unpossessed HUD, aim line, weapon tick, camera, listener or vision tick. Existing pose and movement components still work. | No new service or cadence policy. SP-70 work runs through the existing driver. Profile real proxies separately. |
+| Local editor sample | Median game thread ms / GPU ms / summed parallel animation task ms / RHI draws. AMK-9 21.56 / 6.85 / 17.64 / 529.00. SP-70 26.16 / 6.37 / 26.36 / 531.00. [P95 and sample sizes](file:///D:/ChetGTP/outputs/Character/The%20Allies/Peacekeeper/SP70_Integration/Checks/Cost.json) | Same 16 per faction and Gym camera. Fixed step, local Play, one capture per weapon. Includes animation mesh selection on Empire and Allies. Game thread p95 26.21 → 31.92 ms. Over the 9 ms client target in this editor diagnostic. No frame-rate or network sign-off. |
+
+[Peacekeeper and SP-70](Characters/Allies/PEACEKEEPER_SP70.md) · [Unreal Play comparison](file:///D:/ChetGTP/outputs/Character/The%20Allies/Peacekeeper/SP70_Integration/Review.html)
 
 **19 December 2026 · Astra · Installed local player services.** Mustafa [authorized the merge](prompts/2026-12-19_astra_48player_install_resume.md) with the latest TYPE-69 changes. This supersedes the earlier instruction to hold the trial. The approved visual settings remain in force. Stable 60 FPS with 48 clients is still unverified. [Installation report](file:///D:/ChetGTP/outputs/Performance/GT48/Installation/Report.md)
 
@@ -54,6 +64,147 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 
 ## Root-Cause Findings Log
 
+### 22 December 2026 · Unreal Assistant · Map 01's ground textures
+
+`Lvl_Map01_Blockout` now draws one Landscape (1009 × 1009 points, 40 cm apart, 256 parts of 63 quads, `MI_Landscape_LivingComic`, nine paint layers, at most a few per part) in place of one flat mesh. Old look and new took turns in one Play session: editor, 1920 × 1082, one soldier, three places, four turns of 3 s each, medians of the CSV profiler.
+
+- **GPU:** 5.75 → 6.68 ms (road), 6.00 → 6.92 (plaza), 5.86 → 6.69 (ramp): about **+0.9 ms** of the 11 ms budget.
+- **Draw calls:** 378 → 427, 376 → 426, 381 → 439. **Triangles:** about 160,000 → 200,000. Game thread: no difference beyond its spread.
+- The two ground runtime virtual textures are placed over the map; nothing on it reads them yet. Their memory was not measured here. Collision ignores every channel, so no gameplay trace pays for the terrain.
+- Not measured: packaged, a crowd on this ground. Method and script: [MAP01.md, section 9](LevelDesign/MAP01.md#9-the-ground-textures-22-december-2026).
+
+### 22 December 2026 · Unreal Assistant · The BreakRifle (fourth weapon)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · at rest | A carried BreakRifle has 0 ticks, as an AMK-9: a static mesh is drawn, the skeletal one is hidden with its tick off. The left hand's turn is asked only while the weapon reloads (one Boolean read otherwise; the call costs 3.4 µs at rest, about 10 µs while reloading). | PIE, 48 soldiers, `Lvl_Design_01`. |
+| Measured · reloading | About 0.05 to 0.07 ms of world tick per rifle while it reloads: 18 at once +0.9 ms (median of six turns, −0.8 to +3.2), 35 at once +2.3 ms (medians). Of it the flying brass about 0.04 ms for some 0.9 s a shot (one line trace a frame, only where the rifle was drawn). 17 AMK-9s reloading +0.2 ms. | Editor timing, the same rest frame between 12 and 21 ms in one session: read the size, not the number. Not packaged, no network. |
+| Structure | One reused component per weapon for the brass: no spawn, no physics body, no replication. One extra AnimGraph bone node per soldier, not timed by itself. `BPC_Vision.ApplyFade` writes the fade to every part of a carried gun, only while a fade changes. | [WEAPON_BREAKRIFLE.md, section 9](weapons/WEAPON_BREAKRIFLE.md#9-what-it-costs) |
+| Lesson · ticks | A component with Auto Activate on starts its tick at Begin Play although `bStartWithTickEnabled` is off: the hidden skeletal rifle ticked on guns nobody held. Auto Activate off fixed it. | Look at `is_component_tick_enabled` in Play, not at the default. |
+| Lesson · hidden skeletal mesh | With `AlwaysTickPose` the bones are not refreshed until the mesh was rendered; the first visible frame showed a pose up to 40° old. `AlwaysTickPoseAndRefreshBones`, on a mesh that ticks only while shown. | |
+
+### 22 December 2026 · Astra · Wooden chair row
+
+| Check | Observation | Decision |
+|---|---|---|
+| Player projection | Raw sizes predict six LOD0 chairs. Dividing by 22.9009377/90 matched six LOD2 chairs and LOD3 splinters in live Ultra Play. 1,804 triangles, seven sections. | Retain four authored levels and per-asset [calibration](Astra/Placement_Guides/WoodenChairs/README.md). No camera or renderer changes. |
+| Gym load | Whole scene before / automatic / forced LOD0, 86 central frames each, median draws 273 / 301 / 301 and GPU 5.412 / 5.134 / 5.429 ms. 192 registered and 83 enabled ticks throughout. | Static, nonreplicated, no new Tick. Single local diagnostic. Cooked, interactive and 48-player costs remain open. |
+
+### 22 December 2026 · Astra · Linden display density
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Verified | 5 automatic LOD2 trees at 34.7 m, 4,360 tree triangles and 10 sections. Five grates, five soil inserts and five editor-only labels. Enabled ticks 83 before and after. | Matched native 1080p Ultra PIE. Static trees, no replication. [Settings and comparison](Astra/Placement_Guides/Linden/README.md) |
+| Observed | Median GPU ms before → live reached 4.63 → 5.25 for Normal and 4.65 → 4.82 for BlossomLush. Both sessions passed Play Guard. | One 86-frame sample per view and phase. Includes the surrounding scene and supports. Concurrent workstation use limits attribution. No network or budget sign-off. |
+
+### 22 December 2026 · Unreal Assistant · Parked vehicles (D2, D3)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · D2 | An empty Leaper at rest for 1 s parks: its Blueprint tick 0.161 → 0.032 ms (L and the question still run). Mesh with `ABP_Leaper` 0.116 → 0.125 (unchanged; left on). Editor timing per object, 120 frames, one session each: read the share, not the size. | PIE, `Lvl_Design_01`, one Leaper. |
+| Measured · D3 | An empty Hornet at rest for 1 s parks: its Blueprint tick 0.056 → 0.024 ms. Mesh with `ABP_Hornet` 0.094 → 0.094, movement component 0.084 → 0.084 (both left on; the movement component is Mustafa's call). | PIE, `Lvl_Design_01`, one Hornet. |
+| Cost while not parked | The question (**CheckParked**) costs about 0.013 ms a frame per vehicle in the same timing (old 0.161 against parking off 0.176; Hornet 0.056 against 0.069). | |
+| Ticks | No tick added or removed. Actor, mesh and movement ticks and every mesh setting unchanged. A `bParkWhenIdle` yes/no (default on) switches the parking off. When the game is networked, parked has to follow the server. | [PERFORMANCE_REVIEW.md](tools/review_1221/PERFORMANCE_REVIEW.md#parked-vehicles-d2-and-d3-22-december-2026) |
+
+### 21 December 2026 · Unreal Assistant · Three small fixes from the review (D1, C3, C8); B7 refused
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · D1 | The Hornet's reach view starts off. While aiming, `BP_Hornet.UpdateGunArc` 0.84 to 1.07 ms with it on, 0.06 to 0.07 ms off; in one session on 0.97 against off 0.06. Print String calls a frame 1 → 0. Editor timing per function, which inflates Blueprint calls: read the share, not the size. | PIE, `Lvl_Design_01`, the local rider only. |
+| Measured · C8 | `BPC_HandlingClock.FireDue` leaves early while the next event is ahead. Events, order and times unchanged on 8 reloads; the saving per running clock is too small to measure here. | PIE, one soldier, three weapons. |
+| Correctness · C3 | A put-away AMK-9 no longer starts a queued reload when its bolt runs out (it ticked and played its sound while hidden). | |
+| Found · B7, not changed | The knock-down's looping 0.016 s timer runs **KnockStep** 2 times a frame at 30 fps; each call drags the ragdoll: the body ended up to 80 m away. Max Once Per Frame: 1 call, 1.6 to 1.8 m. A visible change, so it waits for Mustafa. | PIE, `t.MaxFPS 30`, put back to 0 after. |
+| Ticks | No tick added or removed by these changes. | |
+
+### 21 December 2026 · Unreal Assistant · Review of the Blueprints that run in play
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · what ticks | 11 soldiers: per soldier mesh, movement and `BPC_ConscriptRun` (3 ticks); camera, vision, listener, aim line once. 6 `BP_SoundPost`, `BP_SoundRange`, `BP_SeeThrough`, the parked Leaper and Hornet tick as actors. Soldier mesh `AlwaysTickPose`, URO off; vehicle meshes `AlwaysTickPoseAndRefreshBones`, URO off; the Hornet's movement runs with no controller. | PIE, `Lvl_Design_01`, [tickcost.json](tools/review_1221/tickcost.json). |
+| Measured · structure | `ABP_Soldier_Rifle` AnimGraph: 123 Transform Bone (107 with no LOD threshold), 12 Copy Bone, 7 Two Bone IK, 1 Control Rig. `BPC_ConscriptRun`: 11 pure cast chains read by about 250 writes a frame. `BPC_GunArc.bReachViewOn` on by default. | Read from the assets. |
+| Caution · method | `stat dumpave` per object in the editor gave `BPC_ConscriptRun` about 0.2 ms per armed soldier; this file's trace gives 0.016. Per-object editor timing ranks, it does not size. | |
+| Open | 63 possible improvements and a list of avoidable casts, each with owner and approval: [PERFORMANCE_REVIEW.md](tools/review_1221/PERFORMANCE_REVIEW.md). Nothing changed. | |
+
+### 21 December 2026 · Unreal Assistant · Shots on their own trace channel (Shot)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Project setting · approved | One trace channel, Shot (`ECC_GameTraceChannel1`, default Block), and its answer in 11 engine presets, in `Config/DefaultEngine.ini`. Mustafa approved this one setting on 19 December 2026; no other project setting changed. Lines: [WEAPON_BASE.md, section 16](weapons/WEAPON_BASE.md#16-the-shot-channel-21-december-2026). | The editor reads it at start: one restart. |
+| Measured · cost | One shot, ms on the game thread (median of 5 × 300 calls, the call taken off), Visibility and Shot by turns in one Play session: AMK-9 0.175 to 0.202 / 0.173 to 0.207; TYPE-69 0.087 to 0.111 / 0.110 to 0.122; SP-70 (8 pellets) 0.150 to 0.212 / 0.166 to 0.186; Leaper 0.013 to 0.016 / 0.015 to 0.017; Hornet pellets 0.180 to 0.219 / 0.145 to 0.203; slug 0.065 to 0.078 / 0.052 to 0.087. No cost of the channel can be read from it. | PIE, editor, `Lvl_Design_01`, one player. |
+| Measured · no new work | No new tick, no new trace: the 8 shot and preview traces changed channel only; 4 nodes added (knock-down 2, the Leaper's gunner 1, and none per frame: they run once at a knock-down, a rise and Begin Play). 7,583 shapes answer Shot as they answer Visibility, except the Leaper's 8 legs and shield. | Read from the saved assets and five levels. |
+| Rule kept | Sight and aim (`BPC_Vision`, `BP_SeeThrough`, the cursor ray, the vehicles' aim) stay on Visibility. A new part with its own collision answers ("Custom") must set its Shot answer itself. | |
+
+### 21 December 2026 · Unreal Assistant · The aim elbow knob (BPC_ConscriptRun)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Not measured · cost | No new tick and no new AnimGraph node. With `AimElbowDropDeg` at 0 (the default): one function call and one comparison a frame for a soldier who aims a weapon that is not a TYPE-69. Away from 0: two more values written a frame; the trigonometry runs only when the value changes. Not timed, not run with 48. | [AIM_ELBOW.md](Characters/Soviets/AIM_ELBOW.md) |
+| Measured · behaviour | At 0 the right arm's bones match the pose from before the change to 0.001 cm. The rifle moves 0.006 cm at most at any value. | PIE, one played conscript, AMK-9, aiming level. |
+
+### 21 December 2026 · Unreal Assistant · The test loadout (three guns on the played soldier)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · who pays | Only the soldier a local human player controls gets the extra guns. 48 soldiers in the Gym: 51 weapon actors, one each, two more on the played one, one display gun with no soldier. Exactly one soldier owns more than one gun, also after four take-overs. | PIE, `Lvl_Design_01`, 33 temporary soldiers added. [WEAPON_BASE.md, section 15](weapons/WEAPON_BASE.md#15-the-test-loadout-and-the-weapon-swap) |
+| Measured · ticks | 9 ticks on the played conscript with the AMK-9, before, with the loadout off and with it on. A put-away gun: actor tick off, no part ticking, no timer of its four running, no sound playing, hidden, no collision, attached to nothing. | After each of 30 swaps and at rest. |
+| Not resolved · time | The frame's tick time with the loadout off and on by turns in one session lay between 4.4 and 5.9 ms and fell by 1 ms during the minute by itself; no difference between on and off can be read from it. | Two separate sessions differed by 30 % in everything, the editor's own interface included: do not compare across sessions. |
+| Rule kept | The loadout is a testing tool behind `bTestLoadout`. It is not the game's loadout and nothing of it replicates. | |
+
+### 21 December 2026 · Unreal Assistant · Two showcase gyms (Bends and Curves on a plaza)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Counted · not measured | Each gym +2,231 static actors. 1,371 floor tiles: one mesh, one material, CustomDepth off. 110 viaduct and track pieces: CustomDepth on, stencil 4, as in their source levels. 750 Klinker copies (the district and the Bends again, 120 m and 64 m east): the same settings as the pieces they copy. No tick, no lights, no new mesh or material. Day gym 691 → 2,922 actors, dusk 712 → 2,943. No draw-call or frame-time numbers taken. | `L_Gruender_District`, `L_Gruender_District_Dusk` only: showcase levels, not the Map 01 baseline. [SHOWCASE_GYMS.md](LevelDesign/SHOWCASE_GYMS.md) |
+
+### 21 December 2026 · Unreal Assistant · The SP-70 shotgun (stage 3 of the weapon parent)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · one shot | SP-70, 8 pellets: 0.176 ms into the open (0.163 to 0.201), 0.240 ms at a target 5 m away (0.203 to 0.264). TYPE-69, 1 pellet, the same code: 0.060 ms (its own code on 19 December: 0.066 ms). One wall check a shot, one trace a pellet, one damage call for each thing hit. | PIE in the editor, one weapon, median of 5 × 300 timed calls with the call's own time taken off. Not a packaged game. [WEAPON_SP70.md](weapons/WEAPON_SP70.md) |
+| Measured · idle | Nothing ticks: the weapon's tick off, no part's tick on, no tracer or hit mark shown. The reload clock ticks only from a reload's start to Ready, as before. | One SP-70, one TYPE-69, one AMK-9 in Play. |
+| Measured · parts | An SP-70 holds 17 static mesh parts (a rifle 3): one tracer and one hit mark for each pellet, made once at Begin Play, hidden until a shot shows them. A shot makes no object. | 14 more parts for each SP-70 in the match. |
+| Estimate · eight shotguns | Each fires once in 0.9 s: 2.1 ms in a second, 0.04 ms a frame at 60. The worst frame, all eight in the same frame: 1.4 to 1.9 ms, against the proposed 2 ms reserve for combat, effects, vehicles and building changes together. | Arithmetic from one weapon's time. Eight were not fired together. |
+| Not measured | Drawing eight tracers for 0.08 s on the graphics card; what a hit soldier's own Blueprint costs; 48 soldiers; a networked match. | |
+
+### 21 December 2026 · Unreal Assistant · The body's turn speed (BPC_ConscriptRun)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · behaviour | Body within 5° of the actor after a 90° / 180° cursor flick, conscript with the AMK-9: standing 0.85 / 1.49 s → 0.10 / 0.20 s; aiming 0.89 / 1.52 s → 0.09 / 0.13 s; running and aiming never → 0.07 / 0.15 s. The mesh stays on the capsule (0.0 cm). `bUseLegacyTurnClamp` restores the old numbers. | `Lvl_Design_01`, PIE, one played soldier, 23 ms frames. [TURN_SPEED.md](Characters/Soviets/TURN_SPEED.md) |
+| Not measured · cost | No new tick, timer or service; the order movement → run component → animation is unchanged. Four more small Blueprint calls per frame for each soldier the component drives (six while a sideways start runs). Not timed, and not run with 48 soldiers. | The component's own cost before: the table further down (0.79 ms for 48). |
+| Look · open | With the new turning a soldier does not step when turning on the spot and the planted boot is not held during a turn. Mustafa's to judge; the legacy switch shows the old look. | No captures. |
+
+### 20 December 2026 · Unreal Assistant · The weapon parent (stage 1)
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · ticks | Unchanged. With 17 weapons on 16 soldiers, all idle and one played: 1 weapon tick enabled (the played AMK-9's, as before), 0 of 25 clocks; `dumpticks` 103 of 259 tick functions enabled, before and after. One ammo readout, one reload bar and one aim line after switching the played soldier five times. | `Lvl_Design_01`, PIE, local authority. [WEAPON_BASE.md, section 6](weapons/WEAPON_BASE.md#6-nothing-changed-before-and-after) |
+| Measured · behaviour | No new tick, service or pass. The weapons stopped binding input: the soldier sends the keys, so the TYPE-69 and SP-70 lose their own `EnhancedInputComponent` on the local player's weapon. The parent's **DecideShot**/**ShowShot** split is the boundary for server-side fire later; nothing is replicated. | The shot's cost was not timed again: the same nodes run in the same order (TYPE-69: 0.066 ms a shot, 19 December) |
+| Measured · the clean-up, 22:25 | Ticks and services unchanged: 1 weapon tick enabled with all idle, 0 of 25 clocks, one readout, one bar and one aim line after each of five possessions. No new tick, timer or pass. The parent's graphs name 5 other game assets instead of 8 (`ABP_Soldier_Rifle`, `BPC_ConscriptRun` and the camera component are no longer referenced by it); the weapons hold no cast. Seven questions are pure functions; each is read once where it is used, none inside a loop. | `Lvl_Design_01`, PIE, local authority. Load time and memory were not measured. [WEAPON_BASE.md, section 12](weapons/WEAPON_BASE.md#12-the-clean-up-after-stage-1) |
+| Measured · stage 2, 23:35 | Ticks and services unchanged: 1 weapon tick enabled with all idle, 0 of 25 clocks, one readout, one bar, one aim line. A weapon reads its row of `DT_Weapons` once, at Begin Play (one table look-up per weapon made); no look-up per shot or per frame. A number is then a member of a struct on the weapon, where it was a field of a data asset. The muzzle flash slot, when a weapon has one, plays from the engine's pool of effect parts (`SpawnSystemAttached`, pooling AutoRelease): no part made per shot once the pool is warm. No weapon has one, so today this costs one validity check per shot. | `Lvl_Design_01`, PIE, local authority. The shot's cost was not timed again; load time and memory were not measured. [WEAPON_BASE.md, section 13](weapons/WEAPON_BASE.md#13-stage-2-one-table-enums-and-slots) |
+| Open | The shotgun's cost (stage 3) and the 48-client check. | |
+
+### 20 December 2026 · Astra · Industrial brickwork
+
+[Matched placement counts and Play checks](file:///D:/ChetGTP/outputs/Environment/Gruenderzeit/Viaduct/Checks/Industrial.json). Scaling the upper bay to 0.9 also compressed the bricks. A dedicated 360 cm bay at scale 1 replaces four placements per map. One extra distinct mesh per affected live level, 123,215 bytes on disk for the new package. No change in placed LOD0 triangles, material slots or convex hulls. Works stays at 92,684 / 106 / 393 and District at 210,164 / 733 / 1,443, counting static SM_Kit actors. No new ticks or shader passes. Each of six local Play runs passed 19,984 rail sweeps. The separate ViaductProof preview gained 480 triangles by adopting the four current roof placements. No new frame-time or network measurements.
+
+### 20 December 2026 · Astra · Installed Gründerzeit contact ink and placement delta
+
+| Check | Result | Scope |
+|---|---|---|
+| [Contact isolation](file:///D:/ChetGTP/outputs/Environment/Gruenderzeit/District/Polish/AUDIT.md) | Dynamic shadows off left the marks. Isolating the hatch dropped dark coverage at the same camera from 38,364 to 356 pixels. Installed value 402. | Use the map-local comic branch at weight 1. Environment hatch ramps from 0 to 1 across 1,200–1,900 cm of view depth. Same scene samples and pass count. Recheck the branch if Core changes. |
+| [Readback and ticks](file:///D:/ChetGTP/outputs/Environment/Gruenderzeit/District/Polish/Checks/live_audit.json) | District +7,920 placed LOD0 tris, six mesh slot instances, six stencil writers, two text components. Works +7,016 and four slots. Bends +352. No tick additions. | All nine maps reopened. Four District, two Works, two Bends and one Curves. No new replication, RT, WPO, VSM or project settings. |
+| [CSV median and p95](file:///D:/ChetGTP/outputs/Environment/Gruenderzeit/District/Polish/Cost.json) | Spawn GT 7.767 → 7.906 ms, GPU 6.873 → 6.867 ms. Arch GT 7.906 → 8.107 ms, GPU 6.521 → 6.492 ms. Median RHI calls 758 → 767 and 494 → 498. | Klinker dusk PIE, D3D12 1080p 100%, local pawn, matched cameras, one before and one after run, central 200 of 220 samples per view. Frame p95 30.018 → 29.507 and 29.778 → 29.723 ms. Editor workload only. No 48-client certification or budget change. |
+
+### 20 December 2026 · Astra · Run 20 animation installation
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| [Installed character](Characters/Soviets/CONSCRIPT.md) | 479 morphs, up from 444. Mesh 189,659,198 editor bytes. Peak 14 active weights above 1e−8 over these routes. | Component still follows movement and precedes animation. No new tick service. |
+| [Rebuild](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Current/Checks/Rebuilt.json) and [live](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Current/Checks/Live.json) | 17 routes and 4,681 poses each. Eight enabled ConscriptRun instances in each scripted map census, including placed actors. | Lvl_Design_01, single controlled pawn, 60 Hz, matched comparison camera at 1080p. [Launch, census and startup issues](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Current/Checks/Process.json) |
+
+The former hover at the handoff and early foot release required transition-specific timing. This installation preserves the tested pose and supports native cover. The replay is a correctness test. No new trace, CSV, frame-time claim, crowd approval, threading or network claim. Reprofile before reusing prior cost estimates.
+
 ### 20 December 2026 · Astra · Stage 1 original against original
 
 **3 dense and 3 spread repeats.** Historical Run 12 AMK-9, packaged Development Win64, fixed input, `-mimalloc`, 60 real seconds warm-up and 180 measured. Local authorities. The TYPE-69 merge and Run 16 were already on disk and were kept separate. The laptop was on mains with Balanced power and varying clocks. NVIDIA reported software thermal slowdown during the single 1440p control. A roughly 1 ms win remains unresolved. [Results with clock and temperature samples](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Report.md) · [Inspect the runs](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Review.html) · [Version and ownership guide](file:///D:/ChetGTP/outputs/Docs/Optimization/README.md)
@@ -94,11 +245,11 @@ Only the two new [assembly maps](Astra/Placement_Guides/Viaduct/index.html) use 
 
 | Check | Before → installed pair | Scope |
 |---|---|---|
-| B lateral stop, sole displacement at 205→206 | 1.37534 cm → under 0.001 cm | Median of 40 material points in isolated Play. [Matched film](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/Film/Review.html) and [audit](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/QA/README.md) |
+| B lateral stop, sole displacement at 205→206 | 1.37534 cm → under 0.001 cm | Median of 40 material points in isolated Play. Historical Run 16 result. |
 | Tick census, matched course | 45 → 45 enabled of 58 | Original Run 16 proof and corrected pair. No new ticking service. The existing component follows movement and drives the fitted branch before mesh evaluation. |
-| Current Gym, actual player camera | 13 Play routes on a current copy and live | [Copy measurements](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/CopyCheck.json) · [Live checks](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/LiveCheck.json) · [Process settings](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/Live.arguments.txt) |
+| Current Gym, actual player camera | 13 Play routes on a current copy and live | Historical Run 16 test. Retired after Run 20 installation. |
 
-The visual correction ended before weight transfer. Extend the support, hold it through the loaded restart and release in flight. Compare the longer standing stop separately. The shared Blueprint adds fitted pose work. No cadence, budget, significance, LOD, renderer or gameplay setting changed. The 60 Hz replay measures motion. No new variable-rate performance trace, worker-thread analysis, CSV timing, network or 48-player sign-off. Earlier timing tables remain historical. [Scope, log counts, limitations and rollback](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_16/SideStop/README.md).
+The visual correction ended before weight transfer. Extend the support, hold it through the loaded restart and release in flight. Compare the longer standing stop separately. The shared Blueprint adds fitted pose work. No cadence, budget, significance, LOD, renderer or gameplay setting changed. The 60 Hz replay measures motion. No new variable-rate performance trace, worker-thread analysis, CSV timing, network or 48-player sign-off. Earlier timing tables remain historical. [Current scope and rollback](Characters/Soviets/CONSCRIPT.md).
 
 ### 19 December 2026 · Astra · Installed local player services
 
@@ -273,6 +424,9 @@ A/B success requires repeatable savings outside run-to-run variation, unchanged 
 
 | Date | Authority and scope | State |
 |---|---|---|
+| 22 Dec 2026 | Mustafa approved [the wooden chair prop install](prompts/2026-12-22_astra_chairs_live.md) | [Eleven assets and the Gym row](Astra/Placement_Guides/WoodenChairs/Installed.json). Simple Shot and Visibility blocked both intact backs. Wrecks ignore queries. Fable owns pickup and one-hit state. No budget or project setting changed. |
+| 22 Dec 2026 | Mustafa approved [Stage 3](prompts/2026-12-22_astra_linden_stage3.md) for the five Gym finishes | Installed the [16 approved foliage packages](Astra/Placement_Guides/Linden/Installed.json) and one display row. Option B retained, trunk-only collision verified. No change to budgets, lighting or project defaults. |
+| 20 Dec 2026 | Mustafa requested Run 20 installation | Installed six Conscript packages. Verified local transitions on both weapons. No change to evaluation frequency or crowd budgets. [Settings and recovery](Characters/Soviets/CONSCRIPT.md) |
 | 20 Dec 2026 | Mustafa approved A · packaged shutdown failure | Private diagnosis and clean capture launches. CSV worker failure reproduced and process-only workarounds verified. |
 | 20 Dec 2026 | Mustafa approved B · local-player ownership, tick lifetime and SeeThrough, including material swap | Isolated Blueprint-only, unchanged gameplay and picture. Historical candidate and installed merge remain distinct. Stage 2 pending. |
 | 20 Dec 2026 | Mustafa approved C · movement investigation and animation data | Isolated Tier 2A and first Tier 2B proposal only. No visible change. Stage 3 pending. |
@@ -341,9 +495,9 @@ Keep `ShambleCamera` available as a data source until carry and aiming read an e
 
 ### Tier 2B · Keep the rifle, hand and coat in sync
 
-**Evidence from earlier single-soldier tests.** The [installed Conscript](Characters/Soviets/CONSCRIPT.md) still matches all eight hashes in [Run 12](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/Delivery/Installed.json). The fitted mesh has 444 available morph targets. Across [1,884 recorded Play poses](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/UEChecks/Release/), counting absolute weights above 1e−8 gave at most two active targets on A and three on B including LowGrip. Curve decompression can still process more tracks. The 186,870,551-byte editor asset is shared. Measure cooked size, resident buffers and per-instance skin cache separately.
+**Evidence from earlier single-soldier tests.** The earlier Run 12 sample used 444 available morph targets. Across 1,884 recorded Play poses, counting absolute weights above 1e−8 gave at most two active targets on A and three on B including LowGrip. Curve decompression can still process more tracks. The 186,870,551-byte editor asset is shared. Measure cooked size, resident buffers and per-instance skin cache separately.
 
-The [driver](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/UEChecks/BPC_Release.dsl) stores four 286 × 36 tables. During starts and stops it indexes adjacent samples in one row for up to 35 source ticks. It never scans the grid. Preserve fractional time, movement → driver → mesh order, and the 0.82 entry / 0.70 hold thresholds.
+The [driver](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Current/Logic/README.md) stores four 286 × 36 tables. During starts and stops it indexes adjacent samples in one row for up to 35 source ticks. It never scans the grid. Preserve fractional time, movement → driver → mesh order, and retest current carry switches. The earlier 0.82 entry / 0.70 hold gates were specific to that version.
 
 **First proposal · Blueprint only · zero visual change required.** Keep mesh swaps, weapon transforms and world queries on the game thread. Replace direct camera dependence with a stable snapshot of aim, pitch, velocity, acceleration, grounding and carry state. Let `ABP_Soldier_Rifle` pull data via [Property Access](https://dev.epicgames.com/documentation/en-us/unreal-engine/property-access-in-unreal-engine). Move pure calculations into `BlueprintThreadSafeUpdateAnimation`. Bind graph pins directly, enable Warn About Blueprint Usage and verify Fast Path indicators. Check `a.ParallelAnimUpdate` and `a.ParallelAnimEvaluation` against actual worker events and completion waits. The fitted selector feeds the slot, then `CR_Mannequin_FootIK`. Count nested sphere traces and PBIK once.
 
@@ -360,7 +514,7 @@ For [seated gunners](Vehicles/LEAPER.md), cache five socket targets in soldier m
 
 One LOD0 plus 47 LOD1 bodies would submit 887,688 triangles per body pass, down 55.6%. Validate required bones after socket, IK and physics dependencies. The [Imperial comparison](Characters/Empire/IMPERIAL_SOLDIER.md) found over 8 cm of hand penetration at LOD2. Test the fallback mesh too.
 
-Both clips already reference [ACL](https://dev.epicgames.com/documentation/unreal-engine/animation-compression-library-in-unreal-engine). Compare duplicate bone and curve settings using the fitted Morph Target Source. Retain A’s 240 Hz wrist keys and B’s 60 Hz baseline. Require matched fractional stops, interruptions, grip, muzzle and [coat clearance](file:///D:/ChetGTP/outputs/Character/The%20Soviets/Conscript/Run_12/Readback/QA/Final.md) before accepting resampling.
+Both clips already reference [ACL](https://dev.epicgames.com/documentation/unreal-engine/animation-compression-library-in-unreal-engine). Compare duplicate bone and curve settings using the fitted Morph Target Source. Retain A’s 240 Hz wrist keys and B’s 60 Hz baseline. Require matched fractional stops, interruptions, grip, muzzle and coat clearance before accepting resampling.
 
 **Cadence requires approval.** Compare remote-only URO at 30 evaluations/s against full rate. A separate [Animation Budget Allocator](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator-in-unreal-engine) plugin trial uses SkeletalMeshComponentBudgeted, auto-registration, automatic significance and Enable Animation Budget. Registration disables URO. Reserve native Significance Manager callbacks for a separately approved C++ trial. After a confirmed vision hide, suppress client body, weapon, shadow, stencil and RT participation together. Test `OnlyTickPoseWhenRendered` and refresh before reveal. Preserve authoritative muzzle, movement, montage and hit validation on dedicated servers.
 

@@ -1,6 +1,6 @@
 # Open tasks
 
-Last updated: 2026-12-23 01:15 (Amsterdam)
+Last updated: 2026-12-23 01:30 (Amsterdam)
 
 Cap: 800 words. Unfinished tasks only, in Mustafa's order. "Claude" is the Unreal Assistant. What waits on purpose: [`PARKED.md`](PARKED.md).
 
@@ -19,7 +19,7 @@ In no fixed order:
 
 - **BreakRifle leftovers:** own sounds and kick; the empty rifle after a vehicle; one hidden flag for stowed and unseen.
 - **Debug unit swap** for soldiers and vehicles.
-- **Smooth aim height** for the soldier.
+- **Smooth aim height.**
 - **Leaper and Hornet pass:** re-import the Leaper with root scale 1 after a check-in; slower steps and rubble; leap icon; gunner pose Part B; exhausts about 10% lower, to check; the Hornet's camera limit; the holder interface, vehicle casts and the weapon swap in both and a seat.
 - **The two gyms:** dusk lights for the Klinker district; Play and cost, unmeasured.
 - **Also:** the weapon parent's leftovers, after Mustafa's Q105 picks; a home for the sound range (Q55); the camera's starting turn per base (Q42); teams (Q71); the buy terminal, then the silo (Q58) and the factory's place.
@@ -31,7 +31,8 @@ In no fixed order:
 
 ## Astra
 
-- **The see-through swap, then the run component,** in a copy. Prompt written.
+- **Conventional Fire in the Gym:** the ink and colour test, timing, cost, Mustafa's look.
+- **The see-through swap, then the run component,** in a copy; prompt written.
 - **BreakRifle:** a left-hand pose on her `LeftHand_Grip`; the Imperial's wrist while it is open; an `M_AMK9` that can dissolve.
 - **Townhouse wall joins** (Q67), on Mustafa's own prompt; then colour per building (Q25) and the plinth (Q24), once he picks.
 - **The Samovar,** after the damage table, when he says; the Babushka later.
@@ -43,16 +44,16 @@ In no fixed order:
 
 **Waiting prompts:** the crisper soldier and rifle (needs Mustafa's two screenshots); rewording the project docs' rules.
 
-**Later:** the rest of the browser game's loop (harvester, tech boxes, buildings with cores and repair bots, knock-out, match end); the rest of seeing inside; headshot panels; punch effects and sound words (kit: Astra's second pass); vaulting; vehicle health.
+**Later:** the rest of the browser game's loop (harvester, tech boxes, buildings with cores and repair bots, knock-out, match end); the rest of seeing inside; headshot panels; punch effects and sound words; vaulting; vehicle health.
 
 ## Mustafa's own
 
-Picks on Q104, Q105, Q107, Q108, Q110 and Q111; the TYPE-69's feel (Q72); the crouched walk (Kimodo: [recipe](../.agents/skills/unreal-animator/references/make-clips.md)) and a recording for the flinch; the shotgun's sounds; the pistols' sounds, damage and owners; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; deleting the 14 December folder-move backup; looks at the large viaduct arches and the Allies flag V01.
+Picks in [`QUESTIONS.md`](QUESTIONS.md); the TYPE-69's feel (Q72); the crouched walk (Kimodo: [recipe](../.agents/skills/unreal-animator/references/make-clips.md)) and a recording for the flinch; the shotgun's sounds; the pistols' sounds, damage and owners; Q55 at the PC; Epic's animation set (Q106); the first gym's clean-up; a floor-class test PC; deleting the 14 December folder-move backup; looks at the Soviet HQ, the large viaduct arches and the Allies flag V01.
 
 ## Small fixes
 
 - Map 01: a copy of `PPV_Vision` (tag `VisionShade`), a `BP_SeeThrough` once it has houses, a navigation mesh, and the centre spots retagged as open to all (`Spot_A_Third` etc., Q39).
-- Remove `/Game/Shamble/Proofs/Roof`, `WBP_AmmoReadout` (at the real HUD), `Conscript_ColourCheck` and the test street's crate stack.
+- Remove `/Game/Shamble/Proofs/Roof`, `WBP_AmmoReadout` (HUD), `Conscript_ColourCheck` and the test street's crate stack.
 - Recheck the ground kit's colours against the plum `#993486`, not `#7B2FD6`.
 - Astra's guides and the project's `HANDOFF.md` still name the deleted example levels.
 - Test loadout: `bTestLoadout` off before a release; untried by Map 01's sound range.

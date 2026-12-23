@@ -1,28 +1,30 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Optimization\Carry.md`, read from the PC on 20 December 2026 at 14:06 (Amsterdam time) and copied here at 14:23; last changed on the PC on 20 December at 11:57. Word for word below this note. The PC's file is the master. The other three guides of this folder and `../Performance/GT48_Optimization.md` are copied too; where a guide links to the project's performance standards, read [`../../PERFORMANCE_AND_UE59_STANDARDS.md`](../../PERFORMANCE_AND_UE59_STANDARDS.md). The evidence it links to (`../../Performance/...`, `../../Character/...`, `file:///D:/...`) is only on the PC. More on links: the note on top of Astra's [README.md](../README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Optimization\Carry.md`, last changed on the PC on 20 December 2026 at 15:15 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. The other three guides of this folder and `../Performance/GT48_Optimization.md` are copied too; where a guide links to the project's performance standards, read [`../../PERFORMANCE_AND_UE59_STANDARDS.md`](../../PERFORMANCE_AND_UE59_STANDARDS.md). The evidence it links to (`../../Performance/...`, `../../Character/...`, `file:///D:/...`) is only on the PC. More on links: the note on top of Astra's [README.md](../README.md).
 
 # Carry evidence by version
+
+**20 December 2026 · Carry update.** The version comparisons below identify earlier benchmark fixtures. The [Run 20 installation](../../Character/The%20Soviets/Conscript/Current/README.md) supersedes Run 16. Use the [current hashes](../../Character/The%20Soviets/Conscript/Current/Packages/Manifest.json) and [driver](../../Character/The%20Soviets/Conscript/Current/Logic/README.md) for a new comparison. Earlier run folders were retired after the independent rebuild.
 
 **20 December 2026 · Static review of saved files and earlier measurements.** This note identifies the path exercised by the old benchmark. It supplies no new timing or pose result. No driver, animation or setting was changed.
 
 ## Identify the code before comparing performance
 
-SHA-256 prefixes below identify the driver and animation Blueprint respectively. Open the linked manifests for full hashes. Read both packages from disk again before any future merge.
+SHA-256 prefixes below identify the driver and animation Blueprint respectively. Read both packages from disk again before any future merge.
 
 | Version | Identity checked | Effect on a carry test |
 |---|---|---|
-| [Run 12](../../Character/The%20Soviets/Conscript/Run_12/Delivery/Installed.json) | `013ac8759c7d` and `aff80d4481df`. Both match the [GT48 baseline](../../Performance/GT48/before.json) and the frozen perf59 game copy. | The original comparison exercises this driver. [Candidate C](../../Performance/GT48/GraphChanges.json) changed five other Blueprints. |
-| [Run 14](../../Character/The%20Soviets/Conscript/Run_14/QA/CatchGame.json) | `9da6b97c7ad3` for the tested driver. The Catch and UEChecks graph exports match. | Isolated B straight-stop proof built on the Run 13 turns. [View the contact study](../../Character/The%20Soviets/Conscript/Run_14/Film/Catch/Review.html). |
-| [Run 16](../../Character/The%20Soviets/Conscript/Run_16/SideStop/Packages/SideAfter/Manifest.json) | `a79279dc3799` and `2c41123931fe`. Both matched the saved project when read on 20 December. | [The installation record](../../Character/The%20Soviets/Conscript/Run_16/SideStop/README.md) includes the sideways B stop and the TYPE-69 fallback check. Later review copies must be identified separately. |
+| Run 12 | `013ac8759c7d` and `aff80d4481df`. Both match the [GT48 baseline](../../Performance/GT48/before.json) and the frozen perf59 game copy. | The original comparison exercises this driver. [Candidate C](../../Performance/GT48/GraphChanges.json) changed five other Blueprints. |
+| Run 14 | `9da6b97c7ad3` for the tested driver. The Catch and UEChecks graph exports match. | Isolated B straight-stop proof built on the Run 13 turns. |
+| Run 16 | `a79279dc3799` and `2c41123931fe`. Both matched the saved project when read on 20 December. | The installation record includes the sideways B stop and the TYPE-69 fallback check. Run 20 superseded this version. |
 
 ## Which findings carry forward
 
-| Finding in [Run 12](../../Character/The%20Soviets/Conscript/Run_12/UEChecks/BPC_Release.dsl) | [Run 14 graph](../../Character/The%20Soviets/Conscript/Run_14/UEChecks/BPC_Turn.dsl) | [Installed Run 16 graph](../../Character/The%20Soviets/Conscript/Run_16/SideStop/Applied_driver.dsl) |
+| Finding in Run 12 | Run 14 graph | Installed Run 16 graph |
 |---|---|---|
 | BeginPlay sets the order Character Movement → carry driver → mesh. The driver reads the camera component and aim state. | Same order and dependency. | Same order and dependency. Keep the camera data source available when gating local services. |
 | On a qualifying grounded AMK-9 soldier, the forward velocity test requires 0.82 to enter and 0.70 to hold. Stationary entry and an active brake have exceptions. | Both thresholds remain. An active carry can also continue through a turn when the acceleration aligns with the actor's forward axis by at least 0.70. | The saved outer `ReceiveTick` no longer gates `DriveRun` by those velocity thresholds. Direction is handled inside the carry path. The 0.70 acceleration check in `ChooseHeading` concerns a pivot. Do not copy the old outer gate into this version. |
 | The idle path still runs `DriveRun`. The fitted mesh alone does not establish that the soldier is running. | Still true. `AdvanceGait` updates breathing at rest, and `ChooseHeading` and `ApplyPivot` also run. | Still true. `Replant` and `CarryDirection` also process pose state. The historical idle timing requires remeasurement on this pair. |
 | `FollowStep` indexes neighbouring samples in a selected row during the transition. A whole table scan is absent. | Still true. `ChooseBrakeB` and `FollowBrakeB` additionally interpolate from a fractional release phase for a qualifying B brake. | Still true. The installed correction also has a lateral support path. |
-| `RunTime = (SourceTick + 1) / 333` feeds the synchronised pose. | Same fractional mapping. Preserve grip, wrist and cloth timing at release and restart. | Same mapping. Check the [installed support and restart](../../Character/The%20Soviets/Conscript/Run_16/SideStop/QA/README.md) in addition to the straight stop. |
+| `RunTime = (SourceTick + 1) / 333` feeds the synchronised pose. | Same fractional mapping. Preserve grip, wrist and cloth timing at release and restart. | Same mapping. Check the installed support and restart in addition to the straight stop. |
 
 ## What the workload must prove
 

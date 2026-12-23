@@ -1,6 +1,16 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Environment\Gruenderzeit_and_GruenderStreet.md`, read from the PC on 20 December 2026 at 14:06 (Amsterdam time) and copied here at 14:23; last changed on the PC on 20 December at 13:58. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](../README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\Environment\Gruenderzeit_and_GruenderStreet.md`, last changed on the PC on 20 December 2026 at 19:49 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](../README.md).
 
 # Gründerzeit building and GründerStreet pavement
+
+## 20 December 2026 · 19:43 CET · Astra · Industrial brickwork installed
+
+[Short bay comparison](../../Environment/Gruenderzeit/Viaduct/WorksReview/index.html#wall) · [Assembly guide](ViaductInd.md) · [360 cm export](../../Environment/Gruenderzeit/Building/FBX/SM_Kit_Gruend_Upper_WindowPediment_BrickTrim_360.fbx)
+
+The 29th building mesh is the 360 cm window bay. Place it at X scale 1. Its existing insert keeps X scale 0.9 and local offset (118.8, 0, 80). Use the 400 cm bay and the regular insert on the longer runs. The 400 cm BrickTrim window and matching corner have updated UVs for both brick finishes.
+
+## Installed 20 December 2026 · Street signs and factory joints
+
+[Open the comparison and video](../../Environment/Gruenderzeit/District/Polish/Review.html) · [Settings, actor IDs and directions](../../Environment/Gruenderzeit/District/Polish/AUDIT.md). Copy **District** recursively plus **Street names** for 652 entries. Search **N001** or **N002** and edit StreetName in Details. Choose PlateMaterial for stone or enamel. Keep P127 clear. Use E121–E161 and V044–V048 together for the factory. Never alternate stone and BrickTrim bays within one facade. Separate different families with a full-width party-wall pilaster. Preserve the signed corner scales and Z 700 eaves. Older rollout totals are historical.
 
 **Approved 19 December 2026 · Installed 20 December 2026 · Blender 5.2.3 LTS and Unreal Engine 5.9.0**
 
@@ -12,7 +22,7 @@
 
 | Folder | Contents |
 |---|---|
-| [Building](../../Environment/Gruenderzeit/Building/) | The approved V1.1 corner and courtyard, 26 meshes, both brick finishes, damage and trim options. |
+| [Building](../../Environment/Gruenderzeit/Building/) | The approved V1.1 corner and courtyard, 29 meshes, both brick finishes, damage and trim options. |
 | [Street](../../Environment/Gruenderzeit/Street/) | All 13 paving and furniture pieces including both covers and the original lamp tip. |
 | [Viaduct](../../Environment/Gruenderzeit/Viaduct/) | All 29 railway and factory pieces. Straight and curved components, single and dual tracks, portals and both finishes. |
 | [District](../../Environment/Gruenderzeit/District/index.html) | The four installed examples, comparison controls and searchable placements. |
@@ -27,9 +37,9 @@ In **ShambleFrontlinesUnreal → Content → Shamble → Maps**, open `L_Gruende
 
 ![Quarter district in Unreal](../../Environment/Gruenderzeit/District/Quarter_Wide.png)
 
-1. **Copy the assembly.** Stop Play and select the contents of the **District** folder including all subfolders. Copy and paste the selection as one group to preserve relative positions. The [646 source transforms](../../Environment/Gruenderzeit/District/Placements.json) already include the single 12 cm lift under the corner building. The 213 building pieces include the courtyard and cupola P191. The 348 street pieces include the 228 original placements and E001–E120 extending the cobbled yard.
-2. **Keep the factory together.** Select the 37 wall and insert actors E121–E157 from **District → Factory** along with V044–V048 from **District → Viaduct**. The other V actors form the arcade and rail equipment. The [railway guide](ViaductInd.md#use-the-installed-railway-and-works) covers the turnout and the curved alternatives.
-3. **Choose the finish.** For Klinker change Element 0 on all 213 building and 37 factory actors to `MI_Kit_Gruend_Klinker`. On V001–V007, V032–V033 and V044–V048 use `MI_Kit_Viaduct_Klinker`. Restore `MI_Kit_Gruend_QuarterBrick` and `M_Kit_Viaduct` respectively for Quarter. Leave the street and all Element 1 glass alone. Both dusk levels keep all 83 warm glass assignments. [Compare both dusk finishes](../../Environment/Gruenderzeit/District/index.html#compare-dusk) or see [the fourth level checks](../../Environment/Gruenderzeit/District/Report.md#klinker-at-dusk).
+1. **Copy the assembly.** Stop Play and select the contents of the **District** folder including all subfolders and the **Street names** folder. Copy and paste the selection as one group to preserve relative positions. The [652 source transforms](../../Environment/Gruenderzeit/District/Placements.json) already include the single 12 cm lift under the corner building. The 213 building pieces include the courtyard and cupola P191. The 348 street pieces include the 228 original placements and E001–E120 extending the cobbled yard.
+2. **Keep the factory together.** Select the 41 wall, insert and return actors E121–E161 from **District → Factory** along with V044–V048 from **District → Viaduct**. The other V actors form the arcade and rail equipment. The [railway guide](ViaductInd.md#use-the-installed-railway-and-works) covers the turnout and the curved alternatives.
+3. **Choose the finish.** For Klinker change Element 0 on all 213 building and 41 factory actors to `MI_Kit_Gruend_Klinker`. On V001–V007, V032–V033 and V044–V048 use `MI_Kit_Viaduct_Klinker`. Restore `MI_Kit_Gruend_QuarterBrick` and `M_Kit_Viaduct` respectively for Quarter. Leave the street and all Element 1 glass alone. Both dusk levels keep all 83 warm glass assignments. [Compare both dusk finishes](../../Environment/Gruenderzeit/District/index.html#compare-dusk) or see [the fourth level checks](../../Environment/Gruenderzeit/District/Report.md#klinker-at-dusk).
 4. **Copy the optional details separately.** The top-level **Dressing** folder holds planting, courtyard grates and four contact wires. Keep the lights, surround, camera and player start in the example if the destination has its own setup. For dusk, warm glass and light pools are separate. See [settings](../../Environment/Gruenderzeit/District/Report.md#setting-and-lighting).
 5. **Find the masters.** Look under `/Game/Shamble/Level-Kit/Structures/Gruenderzeit` for 26 building meshes, `Props/GruenderStreet` for 13 street meshes and `Structures/Viaduct` for 29 rail and industrial meshes. The intact district uses 52 types. The damaged upper wall and alternate plain brick trim are available beside the installed building parts. The 14 curved parts have their own examples.
 
@@ -43,7 +53,7 @@ Open [GStreetProof.uproject](../../Environment/Gruenderzeit/Street/Proof/GStreet
 
 | Kit | Contents | Files |
 |---|---|---|
-| Phase 1 · Gründerzeit V1.1 | 26 meshes for the corner building, shopfronts, upper bays, balcony, stair, floors, courtyard, mansard, chimney and copper cupola. Includes the approved breach and both brick finishes. | [Editable assembly](../../Environment/Gruenderzeit/Building/Kit_Gruend_SOURCE.blend) · [Game masters](../../Environment/Gruenderzeit/Building/Kit_Gruend_GAME.blend) · [FBXs](../../Environment/Gruenderzeit/Building/FBX/) · [Textures](../../Environment/Gruenderzeit/Building/Textures/) |
+| Phase 1 · Gründerzeit V1.1 | 29 meshes for the corner building, shopfronts, upper bays, balcony, stair, floors, courtyard, mansard, chimney and copper cupola. Includes the approved breach and both brick finishes. | [Editable assembly](../../Environment/Gruenderzeit/Building/Kit_Gruend_SOURCE.blend) · [Game masters](../../Environment/Gruenderzeit/Building/Kit_Gruend_GAME.blend) · [FBXs](../../Environment/Gruenderzeit/Building/FBX/) · [Textures](../../Environment/Gruenderzeit/Building/Textures/) |
 | Phase 2 · GründerStreet | 13 meshes comprising six road and pavement pieces, three lanterns, café board, bin, manhole and cellar grate. The last two ship separately. | [Editable assembly](../../Environment/Gruenderzeit/Street/Kit_GStreet_SOURCE.blend) · [Game masters](../../Environment/Gruenderzeit/Street/Kit_GStreet_GAME.blend) · [FBXs](../../Environment/Gruenderzeit/Street/FBX/) · [Textures](../../Environment/Gruenderzeit/Street/Textures/) |
 
 The revised tower has a taller copper dome, ribbing, lantern arcade and spire above a stone drum aligned to the mansard. The stair has a lighter rail and brass details. The shared casement now puts the grip indoors across all 47 placements. The installed district pairs the tower with the approved 563 cm vault and original portals.
