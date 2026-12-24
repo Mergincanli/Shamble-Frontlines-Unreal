@@ -1,16 +1,118 @@
-> **Copy for Astra's cloud chats.** These are Astra's handover notes from Mustafa's PC. This file is `D:\ChetGTP\outputs\Docs\README.md`, last changed there on 23 December 2026 at 01:17 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Below this note it is word for word.
+> **Copy for Astra's cloud chats.** These are Astra's handover notes from Mustafa's PC. This file is `D:\ChetGTP\outputs\Docs\README.md`, last changed there on 24 December 2026 at 01:50 (Amsterdam time) and copied here on 24 December 2026 at 12:30. Below this note it is word for word.
 >
-> Astra's chats on the PC add to these notes almost daily, in her own folder, and a change is pushed here when it is ready (Mustafa, 19 December 2026). So this copy can be a step behind the PC: go by its date, and ask Mustafa for a push when the work depends on the newest entries. **Newer than her notes:** her pistols are in the game since 23 December 2026 at 01:00, and Conventional Fire is approved and being built in Unreal; see [`../STATE.md`](../STATE.md).
+> Astra's chats on the PC add to these notes almost daily, in her own folder, and a change is pushed here when it is ready (Mustafa, 19 December 2026). So this copy can be a step behind the PC: go by its date, and ask Mustafa for a push when the work depends on the newest entries. **Newer than her notes:** the split Headquarters with its new back wall, the dark-walnut M64 (in the game: the M1 Garand), her five casings, the approved room shots and the cleaned casing sounds are all in Unreal; see [`../STATE.md`](../STATE.md).
 >
-> **What works from GitHub.** `ART_NOTES.md` and `WORKFLOW.md` are next to this file. Copied too: [`Characters/Imperial_Soldier.md`](Characters/Imperial_Soldier.md), [`Environment/Gruenderzeit_and_GruenderStreet.md`](Environment/Gruenderzeit_and_GruenderStreet.md), [`Environment/ViaductInd.md`](Environment/ViaductInd.md), [`Performance/GT48_Optimization.md`](Performance/GT48_Optimization.md) and the four guides in `Optimization/` ([`README.md`](Optimization/README.md), [`Ownership.md`](Optimization/Ownership.md), [`Carry.md`](Optimization/Carry.md) and [`HowTo.md`](Optimization/HowTo.md)). Where these notes link to `../AGENTS.md` (Astra's rules), read [`../ART_DIRECTION.md`](../ART_DIRECTION.md). Where they link to `../.agents/skills/...`, the three skills are in [`.agents/skills/`](../../.agents/skills/) at the top of the repo. Where they link to the UE 5.9 performance standards, read [`../PERFORMANCE_AND_UE59_STANDARDS.md`](../PERFORMANCE_AND_UE59_STANDARDS.md). Every other link (`file:///D:/...`, `../Environment/...`, `../Character/...`, `../Insignia/...`, `../Performance/...`, `../Vehicles/...`, `../Weapons/...`, `../Sounds/`, `../_archive/...`, `../../workshop/...`, `checks/`, `Links/`, `prompts/`) leads to a file that is only on the PC. Nothing on `D:\` can be reached from the cloud, so say in your report which of those files you would have needed.
+> **What works from GitHub.** `ART_NOTES.md` and `WORKFLOW.md` are next to this file. Copied too: [`Characters/Imperial_Soldier.md`](Characters/Imperial_Soldier.md), [`Environment/Gruenderzeit_and_GruenderStreet.md`](Environment/Gruenderzeit_and_GruenderStreet.md), [`Environment/ViaductInd.md`](Environment/ViaductInd.md), [`Performance/GT48_Optimization.md`](Performance/GT48_Optimization.md) and the four guides in `Optimization/` ([`README.md`](Optimization/README.md), [`Ownership.md`](Optimization/Ownership.md), [`Carry.md`](Optimization/Carry.md) and [`HowTo.md`](Optimization/HowTo.md)). Where these notes link to `../AGENTS.md` (Astra's rules), read [`../ART_DIRECTION.md`](../ART_DIRECTION.md). Where they link to `../.agents/skills/...`, her skills are in [`.agents/skills/`](../../.agents/skills/) at the top of the repo. Where they link to the UE 5.9 performance standards, read [`../PERFORMANCE_AND_UE59_STANDARDS.md`](../PERFORMANCE_AND_UE59_STANDARDS.md). Every other link (`file:///D:/...`, `../Environment/...`, `../Character/...`, `../Insignia/...`, `../Performance/...`, `../Vehicles/...`, `../Weapons/...`, `../Sounds/`, `../_archive/...`, `../../workshop/...`, `checks/`, `Links/`, `prompts/`) leads to a file that is only on the PC. Nothing on `D:\` can be reached from the cloud, so say in your report which of those files you would have needed.
 
 # Shamble Frontlines · Start here
 
-## 23 December 2026 · Soviet HQ awaiting visual approval
+## 24 December 2026 · Headquarters · Rear equipment
 
-[Compare the artwork and orbit the HQ](../Environment/Soviet_Base/HQ_Bunker/Review.html) · [Three factions](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Sun.png) · [Camera turn](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Turn.mp4) · [Assembly and evidence](../Environment/Soviet_Base/HQ_Bunker/HANDOFF.md)
+The owner chose rear study 04 with the muster horns from 03. The split library now has both exhausts, one mains isolator and a pair of horns above the yard. [Compare the 18 Play views](../Environment/Soviet_Base/Signal_Station/Rear.html) and use the [current handoff](../Environment/Soviet_Base/Signal_Station/HANDOFF.md) for the exact four-package delta. The 23 December notes below document the earlier wall split.
 
-Astra built the four-part Soviet Tech Bunker in Blender 5.2.3 LTS and verified it in isolated UE 5.9 Play. Automatic LOD1 uses 6,164 triangles. The full turn, gate swing, capsule routes and cover checks passed. Review the dish and dome against the drawing and compare the current Conscript coat with the separate #D41414 test in sun and shade. Two soldier Blueprints changed elsewhere after the lab snapshot. No live install or multiplayer certification. The prompt stays with the asset pending approval.
+**Awaiting visual approval.** Only the local library changed. Isolated Unreal Play measured 59 building draw calls before and after. The front, collision and original paint areas passed comparison. LOD1 and LOD2 use their full triangle budgets. The live game and multiplayer performance remain outside this proof.
+
+## 24 December 2026 · M1 Garand outdoor echo · Second pass awaiting review
+
+[Listen offline](../Sounds/Garand_Echo_Revision/Listen.html) · [Brief](prompts/2026-12-24_astra_garand_echo.md) · [Listening feedback](prompts/2026-12-24_astra_garand_echo_refinement.md) · [First pass](../Sounds/_archive/Garand_Echo_Revision_2026-12-24_First.zip)
+
+The first extension sounded stretched. The revised 0 m and 50 m takes use reflections from each original at native speed, with less lingering sound between shots. All four keep the original first 24,000 stereo frames, peak and loudest 400 ms. Compare Original, Previous and Revised for singles and alternating eight-shot strings. The AMK-9 is a separate reference. No approval or installation yet. The vault and Unreal remain untouched.
+
+## 24 December 2026 · Approved weapon audio · Vault replacement pending
+
+[Claude handoff](../Sounds/Approved/Weapon_Audio_2026-12-24/Claude.md) · [Exact path and hash list](../Sounds/Approved/Weapon_Audio_2026-12-24/Approved.json) · [Owner approval](prompts/2026-12-24_astra_approved_weapon_audio.md) · [Originals](../Sounds/_archive/Weapon_Audio_2026-12-24_Originals.zip)
+
+The owner approved all 11 Medium and 11 Hall shots and only the five distant Small takes. Small is restricted to 50 m and beyond. All 11 enhanced casings replace their originals on installation. The approved folder contains 38 WAVs checked against the exact listening copies. Keep Medium at the original indoor filenames and separate Hall and distant Small in the installation map. This file layout leaves room selection to the game. There is no approved 50 m AMK-9 recording.
+
+The workspace denied the live Obsidian update. All 21 original files still match the verified backup. The installer passed a replica install, repeat install, interruption recovery and conflict test. Claude must verify the source update and handle Unreal. The earlier audition pages are archived and the source scripts were retained.
+
+## 23 December 2026 · Indoor shots and falling casings · Review history, superseded 24 December
+
+[Archived listening pages](../Sounds/_archive/Weapon_Audio_2026-12-24_Reviews.zip) · [Shot checks](../Sounds/Indoor_Revision/Checks/Review.md) · [Casing checks](../Sounds/AmmoFalling_Revision/Checks/Review.md)
+
+The old indoor fade cut off the room. All 33 new previews start from their own outdoor recording and passed the decay, headroom and silence checks. The 11 casing previews preserve the recorded bounces and address ringing and clipped peaks. Both offline players passed their button tests.
+
+## 23 December 2026 · Astra Sound Engineer · Portable release
+
+[Manual installation ZIP](../Tools/AstraSoundEngineer/sound-engineer.zip) · [Scope](prompts/2026-12-23_astra_sound_engineer.md)
+
+The owner chose manual installation of a separate general-purpose skill. It contains eight guides and five tools. All 16 rendering modes ran. A clean extraction passed scene, music stem, measurement and page tests. This package has no game-specific defaults. The original project skill and game assets are unchanged. **Verified 23 December 2026.** The owner installed the user-wide Codex copy at `C:\Users\MErgi\.codex\skills\sound-engineer`. All 15 files matched the release ZIP byte for byte, the local skill validator passed and all five Python tools imported from that folder. Cross-device sync remains unverified. [Verification request](prompts/2026-12-23_astra_verify_sound_engineer.md)
+
+## 23 December 2026 · Sound Tech Artist · Project copy tested
+
+[Listen to the three tests](../Sounds/_work/skill-test/Listen.html) · [Results and listening status](../Sounds/_work/skill-test/Report.md) · [Waveforms](../Sounds/_work/skill-test/Check.png) · [Project skill](../.agents/skills/sound-tech-artist/SKILL.md) · [Saved brief](prompts/2026-12-23_astra_sound_tech_artist.md)
+
+All 11 project files match the ZIP. Four examples made 11 test WAVs with no required fixes. Astra heard ready, motor, rifle in one blind clip and matched all three before opening the key. These are tool tests only. No sound is approved or installed in Unreal. Windows blocked the personal copy and the Unreal prompt archive in this session. Check both destinations before treating the installation as complete. If the skill is absent in a new chat, read the project copy linked above.
+
+## 23 December 2026 · Headquarters · 86 cm wall split
+
+[All 15 captures](../Environment/Soviet_Base/Signal_Station/Headquarters.html) · [Conscript before](../Environment/Soviet_Base/Signal_Station/Review/Split/Occluded.png) · [After](../Environment/Soviet_Base/Signal_Station/Review/Split/Both_Near.png) · [Claude handoff](../Environment/Soviet_Base/Signal_Station/HANDOFF.md) · [UE checks](../Environment/Soviet_Base/Signal_Station/Checks/SplitUE/Audit.json) · [Blender checks](../Environment/Soviet_Base/Signal_Station/Checks/SplitBlender/Scorecard.md)
+
+**The original Signal Station V2 is approved and in Lvl_Design_01. The split awaits review in isolation.** The library Bunker now contains the floor and 86 cm base. Claude needs the four matching upper walls at zero offset, with synchronized LOD settings. The roof, radar, leaves and paint are unchanged. The Conscript is visible behind the cut, with 11 of 15 sampled points visible in the front-left case, up from zero. All 48 routes and 13,068 Shot traces passed. The building added 26 RHI draws before and 58 after in the isolated exterior view. GPU timing was inconclusive. The live wall controller and multiplayer behavior remain open.
+
+## 23 December 2026 · Spent casings · Isolated proof
+
+[Five shapes beside the BreakRifle shell](../Weapons/Casings/Review.html) · [Ink at game size](../Weapons/Casings/Review/Ink.png) · [240 on the street](../Weapons/Casings/Review.html#crowd) · [Claude handoff](../Weapons/Casings/HANDOFF.md)
+
+**Awaiting visual approval.** All five sealed meshes passed Blender and UE 5.9 readback at 60 triangles each with one shared atlas. Stencil 3 keeps the short yellow pistol case distinct from olive steel. With 48 stationary Conscript models, adding 240 cases took median RHI draws from 245 to 260 and GPU time from 5.844 to 5.868 ms. The GPU difference is within run variation. No live edits. Claude owns flight, bounce and removal. Multiplayer cost remains open.
+
+## 23 December 2026 · Signal Station V2 · Approved before the split
+
+[Compare the revisions](../Environment/Soviet_Base/Signal_Station/Review.html#refinement) · [Gate 02](../Environment/Soviet_Base/Signal_Station/Review/UE/Corner02Front.png) · [Hall](../Environment/Soviet_Base/Signal_Station/Review/UE/Hall.png) · [Previous V2 archive](../Environment/_archive/2026-12-23_SignalStation_V2_before_corners.zip)
+
+[Compare V1 and V2](../Environment/Soviet_Base/Signal_Station/Review.html#compare) · [Orbit the model](../Environment/Soviet_Base/Signal_Station/Review.html#studio) · [Unreal view](../Environment/Soviet_Base/Signal_Station/Review/UE/Hero.png) · [16 inside](../Environment/Soviet_Base/Signal_Station/Review/UE/Formation16.png) · [Doors and radar](../Environment/Soviet_Base/Signal_Station/Review/UE/DoorsAndRadar.mp4) · [Assembly and limits](../Environment/Soviet_Base/Signal_Station/HANDOFF.md)
+
+**Prior review, since approved and installed.** These figures describe the one-piece building. At Gate 02, both conduits turn into roof sockets. The concrete foot now clears the arch by 73.5 mm. Check the corner finishes at LOD0 and LOD1. Inside, 27 cabinet faces use six equipment designs in place of the repeated locker bank. Lift the roof and dish together to see the star, grates and exits in the 17.44 × 8.10 m hall.
+
+[Original V2 brief](../Environment/Soviet_Base/Signal_Station/Prompt/2026-12-23_astra_signal_station_v2.md) · [Gate revision](../Environment/Soviet_Base/Signal_Station/Prompt/2026-12-23_astra_signal_station_gate02.md) · [Corner textures](../Environment/Soviet_Base/Signal_Station/Prompt/2026-12-23_astra_signal_station_corner_textures.md) · [Hall request](../Environment/Soviet_Base/Signal_Station/Prompt/2026-12-23_astra_signal_station_hall.md)
+
+The nine placements use **20,948 / 10,478 / 4,646 / 1,880 triangles** at LOD0 through LOD3. Two materials share four texture maps across the assembly. All 48 routes passed in geometry checks and isolated Unreal Play. The player took 14,336 steps with the other 15 positions occupied. A separate collision test passed 31,098 capsule sweeps. See the [exit routes](../Environment/Soviet_Base/Signal_Station/Review.html#hall) and [test limits](../Environment/Soviet_Base/Signal_Station/HANDOFF.md). Multiplayer performance and installation remain open. No gameplay controller is included.
+
+Both [radar and mast](../Environment/Soviet_Base/Signal_Station/Review/UE/SlowTurn.mp4) and [east aerials](../Environment/Soviet_Base/Signal_Station/Review/UE/WhipTurn.mp4) passed the recorded turns. The [isolated editor measurement](../Environment/Soviet_Base/Signal_Station/Checks/UE/Audit.json) was +0.332 ms GPU and +28 RHI draws. At closed Gate 03, unusually long steps of 137 cm and 411 cm at an 80 cm offset reported early wall contact. Retest any future dash movement there.
+
+The [V1 archive](../Environment/_archive/2026-12-23_SignalStation_V1.zip) preserves the previous proof. Its centered frame used 6,658 triangles at LOD1. The occupied hall showed one local player and 15 unpossessed characters. Keep those measurements with V1.
+
+### Approved drawing
+
+[Review the revised Signal Station](../Environment/Soviet_Base/HQ_Concepts_16/Signal_Station/index.html) · [Front and right](../Environment/Soviet_Base/HQ_Concepts_16/Signal_Station/Signal_Station.png) · [Left end](../Environment/Soviet_Base/HQ_Concepts_16/Signal_Station/Entrance_03.png)
+
+The owner selected the wide A2 silhouette for a new 2D study. A single open-grid dish crowns the left tower. The gold wreath follows the front armor panel. The design interprets three entrances as front 01, right 02 and opposite left 03. Use these two views for the design and the in-engine frames above for the finish.
+
+### Earlier options
+
+[Four 2D studies](../Environment/Soviet_Base/HQ_Concepts_16/index.html) compare two wide halls and two L-shaped plans with separate entrances. The team needs space for 16 players. The silhouettes use the supplied wreath insignia and low deck vents. Clearance checks apply only to the selected 3D model.
+
+The owner paused the smaller [Tech Bunker V2](../Environment/Soviet_Base/HQ_Bunker/Review.html) to choose a larger footprint. Its separate proof remains available for comparison.
+
+## 23 December 2026 · Astra · M64 shape approved, dark walnut ready for review
+
+[Switch finishes in 3D](../Weapons/M64_DarkWalnut/Review.html) · [Unreal comparison](../Weapons/M64_DarkWalnut/Review/UEComparisonSideClose.png) · [Gameplay distance](../Weapons/M64_DarkWalnut/Review/UEComparisonSide.png) · [Handoff](../Weapons/M64_DarkWalnut/HANDOFF.md) · [ZIP](../Weapons/M64_DarkWalnut.zip)
+
+This supersedes the earlier pending shape review. The owner liked the M64 and requested darker wood to distinguish it from the AMK-9. Both releases remain available. The dark colour is an isolated UE 5.9 proof awaiting review. Both versions use the same Unreal paths. Only the base colour package differs. No live install or gameplay change.
+
+## 23 December 2026 · Soviet HQ V2 awaiting visual approval
+
+[Compare V1 and V2](../Environment/Soviet_Base/HQ_Bunker/Review.html#compare) · [Doors and radar](../Environment/Soviet_Base/HQ_Bunker/Review/UE/DoorsAndRadar.mp4) · [Three uniforms](../Environment/Soviet_Base/HQ_Bunker/Checks/Readability.md) · [Claude Fable handoff](../Environment/Soviet_Base/HQ_Bunker/HANDOFF.md)
+
+Astra rebuilt the sloped hull, shell, markings and working vestibule in Blender 5.2.3 LTS. V2 reached 88.10% overlap with the original trace and 2.23 texels/cm hull RMS. Isolated Unreal 5.9 Play confirmed automatic LOD1 at 6,430 triangles, 8,046 swept moves, 7,200 cover traces and the six-second door cycle. Review the low silhouette and the red Conscript in shade. The existing lab snapshot predates later character Blueprint changes. Visual approval, live installation, controller work and 48-player performance remain open.
+
+V2 supersedes the [archived V1 package](../Environment/_archive/2026-12-23_SovietHQ_V1.zip). The original tracing and fresh matched V1 images remain in the comparison. The prompts stay with the asset during the live-project hold.
+
+## 23 December 2026 · Astra · M64 static rifle ready for visual review
+
+[Open the model](../Weapons/M64/Review.html) · [Blender plate](../Weapons/M64/Review/Plate.png) · [AMK-9 left, M64 right](../Weapons/M64/Review/UEComparisonSideClose.png) · [Game camera](../Weapons/M64/Review/UELine.png) · [Handoff](../Weapons/M64/HANDOFF.md) · [Complete package](../Weapons/M64.zip)
+
+The editable model, four static levels and isolated UE 5.9 assets are in `Weapons/M64`. The matched hero silhouette reached 91.37% overlap. All 48 stationary display carriers selected LOD1 at game distance. The carry checks scale only. Visual approval, live installation, rigging, reload and gameplay remain open.
+
+## 23 December 2026 · Astra · Comic Word Studio published
+
+[Live studio](https://mergincanli.github.io/Comic-VFX-Studio/) · [Published revision](https://github.com/Mergincanli/Comic-VFX-Studio/commit/2a7df049341dfde6f3c1c7042163e8772a0065e4) · [Public browser checks](../Tools/ComicWordStudio/Proof/Pages.json)
+
+The public version uses original browser-drawn sun and shade illustrations. Keep the game plates, briefs and source references local. Both downloads passed a clean Chrome test on the live page. For the actual Conscript and cobbles use the local studio below.
+
+[Open the studio](../Tools/ComicWordStudio/index.html) · [16 editable looks](../Tools/ComicWordStudio/Proof/PresetGallery.png) · [2048² sample](../Tools/ComicWordStudio/Proof/SampleAtlas_2048.png) · [Launch and export guide](../Tools/ComicWordStudio/README.md)
+
+The local tool previews custom words on the kit’s sun and shade plates and exports outlined SVGs, single PNGs and separate 4 × 4 atlases. [Offline Chrome checks](../Tools/ComicWordStudio/Proof/BrowserChecks.json) covered both atlas sizes. The [decoded sample](../Tools/ComicWordStudio/Proof/SampleAtlas_2048_Verified.json) has 37 px minimum padding and clear borders through mip 5. Use its own manifest. All 191 original ComicBlast files retained their hashes. No Unreal edits. Visual approval and in-engine checks remain open.
 
 ## 22 December 2026 · Astra · Sidearms awaiting visual approval
 

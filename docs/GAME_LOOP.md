@@ -1,6 +1,6 @@
 # The game loop
 
-Last updated: 2026-12-23 13:55 (Amsterdam)
+Last updated: 2026-12-24 12:45 (Amsterdam)
 
 Cap: 1,000 words. How a match runs, what pays and what you buy. Tags as in [`DECISIONS.md`](DECISIONS.md): **[Settled]** is Mustafa's word for this game, **[Starting point]** his rule or number from the browser game, to be tuned by playing. None of it is built yet; the tasks are in [`OPEN.md`](OPEN.md).
 
@@ -24,7 +24,7 @@ You spawn as the basic soldier with a pistol. You fight and earn, buy a unit tha
 ## Spawning and dying
 
 - [Settled] **You come back as the basic soldier with a pistol**, every time: "You don't lose your money", "you lose your weapon, it drops, and the enemy can use it", "so you have to rebuy the class", the unit "that comes with the weapon" (2026-12-23). This replaces the free pistol recruit for a broke player: nobody is ever locked out.
-- [Starting point] **Where and when** (§2): in your own barracks, in front of the buy terminal, 10 s after you die. If the barracks has fallen: in its ruins, where the terminal is dead, or at the next standing building.
+- [Starting point] **Where and when** (§2): in your own barracks, in front of the buy terminal, 10 s after you die. If the barracks has fallen: in its ruins, where the terminal is dead, or at the next standing building. The Soviets' barracks is the Headquarters, "infantry barracks", with room for 16 (2026-12-23).
 - [Starting point] **Spawn protection** (§2): 3 s against everything; firing or using an ability ends it.
 - [Starting point] **The camera** turns to the centre after each respawn too, with a setting to switch that off (§2).
 

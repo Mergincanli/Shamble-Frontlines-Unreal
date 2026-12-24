@@ -1,6 +1,6 @@
 # Parked
 
-Last updated: 2026-12-23 13:55 (Amsterdam)
+Last updated: 2026-12-24 12:45 (Amsterdam)
 
 Ideas and questions that wait for something else, each with what it waits for. They stay out of [`QUESTIONS.md`](QUESTIONS.md), which holds only what Mustafa can answer now. Bring a row up again once what it waits for exists, and delete it when it moves on. Mustafa asked for this list on 21 December 2026.
 
@@ -13,8 +13,10 @@ Ideas and questions that wait for something else, each with what it waits for. T
 | **A visual cue for the Leaper's landing** | Playtests |
 | **The double barrel (Q102):** the stand-in, a `DoubleBarrel` row in `DT_Weapons` on the SP-70's model with the `SP70` row untouched and slot 3 of the test loadout carrying it; then Astra's model, with holds for the three soldiers in four stances. Its numbers are the Testlines Bagpipe's: 2 shells of 8 pellets at 11 damage, 0.85 s apart, one 2.6 s reload with one sweet spot, spread 0.05 rad aimed and 0.10 from the hip, 34 m, no falloff. Until then the SP-70 is the shotgun to test with | Mustafa's word: "other stuff have priority" (21 December), then "shelved" (22 December), with the BreakRifle built instead |
 | **The SP-70 pump:** its own numbers and shell-by-shell reload (the rest of Q102: one sweet spot, one per shell or none; hold to repeat or a press per shell) | Its return as a higher level or a higher-tier gun |
+| **The active reload as a half circle under the crosshair** (Q52), in step with the bar, against clutter | Playtests of the bar |
 | **Trenches,** run B's main moment | Trenches existing |
 | **From Astra's library:** the half-timbered kit; the damage set | Map 01 needing a second house type; a map needing ruins |
+| **The Tech Bunker,** the smaller Soviet HQ (`HQ_Bunker`, V2). Mustafa paused it for the bigger Headquarters, which is in the game | His word on what it could still be |
 | **The Babushka,** the Soviets' motorcycle with a sidecar | The Samovar in the game |
 | **Progression (Q82):** the loop's start is decided ([`GAME_LOOP.md`](GAME_LOOP.md)). Left: some weapons "unlockable or buyable" on top of the units ("I still have to like brainstorm that", 23 December); weapon levels, with the path from the double barrel to the SP-70; how a dropped gun shows (a Quake-style pickup, or an insignia when you walk over it) | A brainstorm of its own |
 | **What higher tiers add (Q100):** new tricks or more strength | Nothing named yet |

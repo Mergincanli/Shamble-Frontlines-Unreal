@@ -1,12 +1,100 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\WORKFLOW.md`, last changed on the PC on 23 December 2026 at 01:17 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\WORKFLOW.md`, last changed on the PC on 24 December 2026 at 01:50 (Amsterdam time) and copied here on 24 December 2026 at 12:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
 
 # Working from the current assets
 
-## 23 December 2026 · Checking movable building parts
+## 24 December 2026 · Headquarters · Rear equipment
 
-[HQ handoff](../Environment/Soviet_Base/HQ_Bunker/HANDOFF.md) · [Door sweep](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Capsule.svg) · [LOD and cost measurements](../Environment/Soviet_Base/HQ_Bunker/Checks/UE/Audit.json)
+Reference for the split kit from 24 December onward. [Assembly notes](../Environment/Soviet_Base/Signal_Station/HANDOFF.md) · [Blender and FBX](../Environment/Soviet_Base/Signal_Station/Checks/RearBlender/Verification.md) · [Unreal](../Environment/Soviet_Base/Signal_Station/Checks/RearUE/After/Comparison.json) · [Verified split backup](../Environment/_archive/2026-12-24_Headquarters_before_rear.zip).
 
-Preserve a foreground scale marker in the artwork camera. The [matching Play view](../Environment/Soviet_Base/HQ_Bunker/Checks/UE/Artwork.json) reproduces the Blender lens shift with a window into the native frame. Compare automatic and forced world normals at the same camera to separate visible geometry from temporal colour variation. Test pivot sweeps across mixed detail levels and include protrusions in capsule tests. Two extra wheel hulls brought the closed centre stop forward by 16 cm. Verify one complete set of distinct frames before encoding a camera turn. This proof used one isolated HQ. Recheck the latest character Blueprints before any live rollout.
+Keep crossover pipes attached to their own side of a split. Cap the two ends and narrow the roof fitting a little so its sides cannot coincide with the wall socket. Check all 16 wall and roof LOD combinations and each component hidden alone. A roof extension can change the bounds radius even when the footprint is unchanged. Check the original switch distances on both sides of each threshold using paired normal buffers. Compare lit frames separately to catch smaller paint offsets.
+
+The revised split kit uses 20,983 / 10,500 / 4,800 / 2,088 triangles. Rear-view building draw calls stayed at 59 in isolated Play. Preserve both updated exterior sheets alongside the new back and roof. The earlier unmodified-roof guidance applies only to the initial split. No live installation or gameplay code was part of this review.
+
+## 24 December 2026 · Checking outdoor weapon echoes
+
+The first [Garand echo](../Sounds/_archive/Garand_Echo_Revision_2026-12-24_First.zip) met the decay targets but sounded stretched. Listen for a steady pitched ring after the first second, including after a burst. The [second pass](../Sounds/Garand_Echo_Revision/Listen.html) uses irregular reflections at original speed, with the original fade still audible underneath. Use Echo only to compare both at equal playback gain.
+
+Compare the first half-second sample for sample. The revised takes measured −18.5, −25.85 and −35.95 dB relative to the first 100 ms using 100 ms stereo RMS windows beginning at 1, 2 and 3 s. Digital silence begins at 4.15–4.18 s. Eight shots 0.30 s apart stayed below clipping with either take first at both distances. This was an offline test.
+
+## 24 December 2026 · Approved audio handoff
+
+The [approved file map](../Sounds/Approved/Weapon_Audio_2026-12-24/Approved.json) separates identical filenames by room. At 20–50 m the usual far blend can introduce a distant Small take too early. Enforce the 50 m minimum at playback. Test 49 m and 50 m. Once the source files have been updated, use the [pre-edit originals](../Sounds/_archive/Weapon_Audio_2026-12-24_Originals.zip) for any casing rebuild to avoid processing a cleanup twice.
+
+## 23 December 2026 · Weapon listening checks
+
+[Room measurements](../Sounds/Indoor_Revision/Checks/Review.md) · [Casing measurements](../Sounds/AmmoFalling_Revision/Checks/Review.md)
+
+A final fade can still sound cut off. Measure the loss across 100 ms at every sample start down to -40 dB and listen through the handoff from the outdoor body to the room. Use each distance's own recording. Recheck the volume reverb with Claude before approving the in-game balance. For high ringing metal, compare at matched levels and then at actual levels. A 24 kHz listening copy misses the rifle casing's 15.3 kHz ring.
+
+## 23 December 2026 · Sound tool checks
+
+[Project skill](../.agents/skills/sound-tech-artist/SKILL.md) · [Test record and line audit](../Sounds/_work/skill-test/Report.md) · [Manifest](../Sounds/_work/skill-test/SHA256.txt) · [Offline page](../Sounds/_work/skill-test/Listen.html)
+
+On this PC use Blender's Python 3.13.13 with NumPy 2.3.4 and `-B` to keep the skill folder unchanged. Compare the full file list and hashes after use. Keep the matching `sound_check.py` available when rebuilding a recipe that calls `loudest()` or `load()`. Check a music loop's sample join separately from the level of its downbeat. Save the report before any listening test. A decoded WAV and a picture alone provide no evidence of hearing.
+
+## 23 December 2026 · Headquarters · 86 cm wall split
+
+[All 15 captures](../Environment/Soviet_Base/Signal_Station/Headquarters.html) · [Conscript before](../Environment/Soviet_Base/Signal_Station/Review/Split/Occluded.png) · [After](../Environment/Soviet_Base/Signal_Station/Review/Split/Both_Near.png) · [Claude handoff](../Environment/Soviet_Base/Signal_Station/HANDOFF.md) · [UE checks](../Environment/Soviet_Base/Signal_Station/Checks/SplitUE/Audit.json) · [Blender checks](../Environment/Soviet_Base/Signal_Station/Checks/SplitBlender/Scorecard.md)
+
+Keep the low mesh and four upper walls together, with identity transforms, matched extended bounds and shared screen sizes. Test all forced level combinations at the corners, then confirm automatic LOD in Play. Forcing different levels can make a rib overhang the cut. Reassign each full-height wall hull intact. The floor and thresholds keep four hulls. Do not disable collision when hiding the upper walls and the corresponding leaves. Recheck first hits on Shot, all 48 exits with 15 occupied places, door movement and the cursor separately. Camera visibility measurements do not certify gameplay vision. Claude owns the live logic. The prior V2 is installed. This geometry revision remains an isolated handoff.
+
+## 23 December 2026 · Check tiny props in the real post-process
+
+[Isolated proof](../Weapons/Casings/Review.html#game) · [Pixel measurements](../Weapons/Casings/Checks/Ink.csv) · [Six paired captures](../Weapons/Casings/Checks/Pairs.csv)
+
+Custom Depth off can still leave scene ink. Hold transforms fixed, capture Off, 2, 3, repeat Off and hide the objects for a ground reference. Check several rotations. Verify the review crops match the original RGB one for one. For the casing test, repeat profiling with the recommended setting. Alternate which state comes first within pairs, count each render pass and report noisy GPU results as such. Five instanced shapes added five draws each in prepass, base pass and Custom Depth with stencil 3. This covers stationary props only.
+
+## 23 December 2026 · Signal Station V2 · Check the assembled station and all three exits
+
+[Compare V1 and V2](../Environment/Soviet_Base/Signal_Station/Review.html#compare) · [V2 brief](../Environment/Soviet_Base/Signal_Station/Prompt/2026-12-23_astra_signal_station_v2.md) · [Local transforms](../Environment/Soviet_Base/Signal_Station/HANDOFF.md) · [Swept volumes](../Environment/Soviet_Base/Signal_Station/Checks/Blender/Verification.json) · [Unreal collision](../Environment/Soviet_Base/Signal_Station/Checks/UE/cover.json) · [Play measurement](../Environment/Soviet_Base/Signal_Station/Checks/UE/Audit.json)
+
+[Corner and hall revision](../Environment/Soviet_Base/Signal_Station/Review.html#refinement) · [Previous V2 archive](../Environment/_archive/2026-12-23_SignalStation_V2_before_corners.zip)
+
+The one-piece V2 was subsequently approved and installed. Its original test follows. Count the bunker, roof, radar and six leaves together. The nine placements total 20,948 / 10,478 / 4,646 / 1,880 triangles against the station’s limits of 21,000 / 10,500 / 4,800 / 2,200 at LOD0–3. In the isolated Unreal editor, one visible station added 0.332 ms GPU time and 28 RHI draw calls versus the same view with the station hidden. The 13° gameplay view matched forced LOD1. Keep test movement within the verified lanes and review the [Gate 03 diagnostic](../Environment/Soviet_Base/Signal_Station/HANDOFF.md#gate-03-diagnostic) before using large movement steps.
+
+Check cabinet spacing after adding pilasters. From the room, inspect each row in order. Count neighboring designs, confirm gauges and maps face inward and compare panel assignments at LOD0 through LOD2. The 27 panel assignments remain stable through LOD2, with no identical adjacent faces inside any bay. A pair of fans flanks a front pilaster. The packed geometry leaves at least 2.95 cm between the cabinet edges and the pilasters. At LOD0 all five valve hubs align with their painted centers. The narrowest sampling on the cabinet faces is 2.52 texels/cm, rounded. Both interior maps have an 8 px bleed around all 21 charts.
+
+In the [earlier V2 proof](../Environment/_archive/2026-12-23_SignalStation_V2_before_corners.zip), a 411 cm single-frame query at Gate 03 hit the bunker before the expected contact. Keep this diagnostic separate from short-step movement and check the new handoff for current results.
+
+Use `M_SignalStation_Ext` for the 4096² exterior and `M_SignalStation_Int` for the 2048² interior. Each uses sRGB base color and a linear occlusion, roughness and metallic map. Keep both pairs together. Check the 8 px bleed on each side of the 16 px gap between charts. Reuse trim on matching surfaces and keep the three stencils and crest on independent UVs. Inspect the 20° turn for lattice shimmer and compare draw and GPU costs under the same camera and lighting.
+
+### Gate and occupancy checks
+
+Use the same leaf geometry on three pairs of hinges. Mirror Y and yaw between Blender and Unreal, including each end’s closed heading. Test the six leaves in mixed levels of detail. Moving a keeper box across the seam blocked a ray but collided with the opposite leaf. Matching the convex keeper to the shaped lip resolved both. Keep the whole wheel on the right. Check upper gaskets against actual headroom.
+
+Test all 16 starting positions against all three gates while holding the other 15 occupied. Repeat the 48 paths at each mesh level and on the hulls. Separately sweep a real player in Play and show the squad inside. The roof and receiver lift off together for inspection.
+
+The [archived V1 study](../Environment/_archive/2026-12-23_SignalStation_V1.zip) used one local pawn and 15 unpossessed characters. Its isolated visibility timing included editor waits. Neither test establishes a 48-client baseline. No live change was made.
+
+## 23 December 2026 · Check alternate finishes under the same lighting
+
+[Colour checks](../Weapons/M64_DarkWalnut/Checks/Colour.json) · [Protected areas](../Weapons/M64_DarkWalnut/Checks/Freeze.json) · [Unreal checks](../Weapons/M64_DarkWalnut/Checks/UEEvidence.json)
+
+Place the existing family reference, approved model and colour variant in one native gameplay frame. Sample lit wood and a control patch on the steel, then inspect grain up close. The nine padded M64 wood charts contained every colour change. The four FBXs and ORM stayed byte-identical. Cold reopen preserved all 36 checked base colour settings. Two automation conditions failed at startup before Play. Play logged no errors. Both viewers passed after extracting the verified 62-file ZIP. For simultaneous use in Unreal give the new texture and material unique paths before assigning them.
+
+## 23 December 2026 · Soviet HQ V2 · Rechecking a moving entrance
+
+[Controller and pivots](../Environment/Soviet_Base/HQ_Bunker/HANDOFF.md) · [Blender geometry and budget](../Environment/Soviet_Base/HQ_Bunker/Checks/Blender/Scorecard.md) · [Swept paths](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Capsule.svg) · [Engine evidence](../Environment/Soviet_Base/HQ_Bunker/Checks/UE/Audit.json)
+
+V2 replaces the split V1 wheel with a complete right-leaf wheel and rabbet. Use the new relative offsets in the handoff. Both doors follow the same normalized time. Check clearance through the entire motion across independently chosen levels, including collision. Verify tread height and lock protrusion at the chamber, then test the actual capsule in both directions. The occupied opening passed 360 contact checks and the clip decoded to 180 unique frames. Runtime interruptions and networking remain open.
+
+Keep the original [reference mask](../Environment/Soviet_Base/HQ_Bunker/Checks/Reference.json) and camera fixed. Check marking occlusion in perspective as well as chart ownership. The final 01 passed three sightlines at every level. In Play, compare automatic and forced world-normal buffers at the same mark. LOD1 matched all 2,073,600 pixels. The single-building visibility test measured +0.0614 ms GPU and +18 RHI draws. The 48-player match still needs separate measurement. The V1 turn, old pivots and 59-hull guidance are superseded.
+
+## 23 December 2026 · Fit each carried prop to the game camera
+
+[LOD evidence](../Weapons/M64/Checks/UEEvidence.json) · [48 static carries](../Weapons/M64/Checks/UEDensity.json) · [Rebuild guide](../Weapons/M64/HANDOFF.md)
+
+A borrowed 0.51 switch put the M64 on LOD0 at the player and LOD1 just 2.1 m farther into the same view. The M64 proof uses 1 / 0.75 / 0.19 / 0.075. Compare automatic World Normal captures against every forced level at the actual lens, both in hand and free. All 48 display proxies matched LOD1. Keep the prior weapons' settings intact. A single editor timing sample cannot predict networked cost.
+
+Check contacting closed shells for coplanar faces on both sides, including hidden trim. Inspect the smallest LOD separately for a detached guard and drift at the muzzle. The M64 needed its port faces triangulated consistently in both scenes. Compare the resulting rest surfaces, report the worst difference on retained editable quads, then reopen the FBXs and inspect both sides under the game grade.
+
+## 23 December 2026 · Verify the downloaded comic texture
+
+The [public site](https://mergincanli.github.io/Comic-VFX-Studio/) publishes the root of main from [its separate checkout](../../workshop/Comic-VFX-Studio/). Keep the public street illustration in that checkout. The offline studio embeds game artwork and Blender metadata in js/street.js. Never copy that file into the public build. Check the outgoing files and commit history before pushing. [Live verification](../Tools/ComicWordStudio/Proof/Pages.json) covers the demo, pop, six fonts, 16 presets, single PNG and full 2048² atlas.
+
+[Studio guide](../Tools/ComicWordStudio/README.md) · [Independent PNG check](../Tools/ComicWordStudio/tests/verify.cjs) · [Sample manifest](../Tools/ComicWordStudio/Proof/Words_Manifest.json)
+
+Canvas round-trips discard RGB at zero alpha. Write the dilated RGBA bytes directly to PNG. Reopen the download as raw bytes, test gutters and enclosed counters against opaque colours in their own cell, then check every border at mips 0–5 without rounding away tiny leaks. The new 16-slot pack has its own indices. Keep slots 12–15 reserved in the original kit. Browser checks leave texture compression, temporal stability, occlusion and the coarser mip tail open in Play.
 
 ## 22 December 2026 · Checking small held props
 
