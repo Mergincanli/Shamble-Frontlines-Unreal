@@ -42,7 +42,7 @@
 - Prompt style that works: the goal, the exact technique, constraints ("leave the environment as it is"), sliders exposed as parameters, a before and after check, and save.
 - Check in to Lore at every good milestone.
 - Give every prompt a time budget, for example: *"Budget: about 30 minutes. Use the smallest test that proves the point. If a step needs a new measuring tool or more than 20 captures, stop and ask me first."* Without one, the foliage bug took two and a half hours.
-- Have it write a file in the project's `docs` folder for every task, and start a new chat by reading `docs/README.md` there, then `docs/HANDOFF.md`, the last chat's handover. A new chat on 14 December picked up cleanly that way.
+- Have it write a file in the project's `docs` folder for every task, and start a new chat by reading `docs/README.md` there, then `docs/HANDOFF.md`, the last chat's handover. A new chat on 14 December picked up cleanly that way. The first prompt is reading only, the task comes second (Mustafa, 19 December).
 - State what a prompt builds on. The shooting prompt ran without the rifle prompt before it, so the assistant built a smaller base of its own.
 - One Unreal Assistant chat at a time, or tell each chat to reload from disk what it changes. Two chats saved over each other's open files on 13 December.
 - Switch Nanite off after importing a low-poly mesh; it is on by default in this project.

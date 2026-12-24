@@ -1,10 +1,24 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, last changed there on 22 December 2026 at 18:34 (Amsterdam time) and copied here on 23 December at 01:30. Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, last changed there on 24 December 2026 at 00:36 (Amsterdam time) and copied here on 24 December at 12:30. Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
 > **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and copies on the same machine. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven (Q86, in [`PARKED.md`](PARKED.md)).
 >
-> **Word for word below this note, except two places** in square brackets, where the laptop's exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
+> **Word for word below this note, except three places** in square brackets, where the laptop's exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
 
 # Shamble Frontlines · UE 5.9 performance and engineering standards
+
+## 23 December 2026 · Astra · Conventional Fire in Lvl_Design_01
+
+[Proof and method](VFX/COMIC_BLAST.md) · [One and five](VFX/tools/comic_blast/Normal/report.md) · [48 local shooters](VFX/tools/comic_blast/Crowd/report.md) · [Two forms](VFX/tools/comic_blast/TwoForms/report.md)
+
+Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. [The same high-end gaming laptop], D3D12, Epic 100%. CSV reports 1920 × 1080 and the floating viewport reports 1920 × 1082. The table shows whole-scene p95 baseline → effect. The right column is the median of the five within-pair changes in p95. GT means game thread.
+
+| Case | GPU ms | GT ms | RHI draws | CustomDepth draws | Frame p99 ms on | Paired GPU ms / GT ms / draws |
+|---|---:|---:|---:|---:|---:|---:|
+| One | 7.27 → 7.37 | 30.35 → 31.81 | 485 → 508 | 13 → 22 | 36.33 | +0.18 / +1.36 / +21 |
+| Five | 7.23 → 7.36 | 29.62 → 29.54 | 485 → 601 | 13 → 54 | 32.21 | +0.23 / −1.44 / +115 |
+| Five plus 48 firing | 9.78 → 10.41 | 38.91 → 41.38 | 720 → 843 | 101 → 142 | 45.95 | +0.60 / +4.44 / +119 |
+
+**Gym diagnostic only.** Against the proposed budget, GPU and full-combat draws fit 11 ms and 900 p95. GT exceeded 9 ms and frame p99 exceeded 16.67 ms even without the blasts. The crowded paired GT change at the median was +0.516 ms, rising to +4.438 ms at p95, above the 2 ms shared reserve. At the held peak in the ordinary Gym CustomDepth was 0.018 / 0.027 / 0.024 ms for zero / one / five. Five pooled components were reused and idle after 2.03 s. A separate direct two-form test saved 44 p95 draws per paired median with inconsistent GT and GPU changes. No approval or multiplayer performance claim.
 
 ## 20 December 2026 · Astra · Peacekeeper and SP-70
 
@@ -63,6 +77,24 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 - [Project preservation record](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/protection.json) · [Measured breakdown and region exports](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Findings.md). The reference lives under the project’s Lore-managed docs. The multi-gigabyte local evidence stays outside `Saved` and the game Content folder.
 
 ## Root-Cause Findings Log
+
+### 23 December 2026 · Unreal Assistant · Casings for every gun
+
+One Niagara system per machine (`NS_Casings`, CPU, 500 places since 24 December, 150 before, five meshes of 60 triangles) for every gun's casings. Editor Play, `Lvl_Design_01`, casings off and on in turn within one session, medians of the CSV profiler.
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · 150 casings in view | +14 draw calls, GPU between 0 and +0.1 ms, `Effects` on the game thread +0.05 ms, 0.07 ms on worker threads. | 24 and 48 soldiers. |
+| Measured · one casing | About 0.03 to 0.05 ms of game thread, its two line traces included (timed from Python, so an upper limit). At 110 shots a second and 40 frames a second: about 0.1 ms a frame. | 48 soldiers. |
+| Measured · whole frame, only casings dropping | Median of five pairs +0.05 ms, between −0.7 and +0.9. | 48 soldiers standing, 120 casings a second. |
+| Not settled · whole frame, all 48 firing | Three sessions of five pairs: medians +1.2, 0.0 and +1.6 ms, single pairs −1.5 to +5.8. The parts that differed (animation, UI, physics) are not the casings', and the run above shows no such cost. Read it as noise of the fight. | Frames of 25 to 32 ms in the editor. |
+| Measured · 24 December, all places full against none | **150, 300 and 500 cost the same:** +14 to +15 draw calls, GPU +0.03 to +0.09 ms, `Effects` on the game thread +0.04 to +0.05 ms, on worker threads 0.07 / 0.07 / 0.08 ms. | One soldier, four pairs per limit, a session each. |
+| Measured · 24 December, game and render thread in total | Pairs between −0.5 and +3.8 ms at every limit: noise of the editor, no trend with the number. Nothing smaller than about 0.5 ms can be read from it. | Frames of 17 ms. |
+| Measured · 24 December, one throw into the lists | 22, 24 and 19 µs at 150, 300 and 500 places (timed from Python, an upper limit). The engine writes only that entry, not the list. | |
+| At rest | Paused and hidden: no tick, no draw. One system in the world, no pool. | |
+| Rejected | One pooled system per casing: +450 draw calls for 150, because each system is its own batch three times over. | |
+
+Not measured: packaged, network. Scripts: `weapons/tools/casings_1223/play_crowd.py`, `play_limit.py`.
 
 ### 22 December 2026 · Unreal Assistant · Map 01's ground textures
 

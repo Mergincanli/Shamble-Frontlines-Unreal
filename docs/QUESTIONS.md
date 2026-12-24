@@ -1,8 +1,8 @@
 # Open questions
 
-Last updated: 2026-12-23 13:55 (Amsterdam)
+Last updated: 2026-12-24 12:45 (Amsterdam)
 
-Next question number: Q112
+Next question number: Q114
 
 Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An answer goes into [`DECISIONS.md`](DECISIONS.md) with its reason, and the question moves to [`archive/answered-questions.md`](archive/answered-questions.md). "Lean" is the advisor's suggestion, not a decision. Before you add or ask one, check [`DECISIONS.md`](DECISIONS.md) and, for match, money and buying, [`GAME_LOOP.md`](GAME_LOOP.md).
 
@@ -25,6 +25,10 @@ Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An an
 **Q110. Should the cursor stop on the Leaper's legs?** Since shots have their own channel, the cursor's ray passes a leg and lands on the ground behind it, so a shot aimed at a leg mostly hits the hull: 11 of 25 tries, the leg itself 1 (before: 5). Lean: yes, once damage per part exists; until then the hull takes the hit and nothing is lost.
 
 **Q111. The BreakRifle's damage and tier.** Its job and its price are decided ([`DECISIONS.md`](DECISIONS.md)). It still runs on the AMK-9's numbers: 50 damage, 200 m, 2.9 s from shot to shot. Open: its damage against vehicles and against a soldier, its tier, and whether the aim line hides while the rifle is open. Lean: a damage type of its own in the damage table; Tier 2, because anti-tank becomes a must there; two hits for a soldier, so the AMK-9 stays the better rifle against infantry.
+
+**Q112. Do leaves open around your soldier?** Houses do nothing from outside (24 December, [`DECISIONS.md`](DECISIONS.md)). Trees weren't part of that answer: he had asked for "tree's and other sudden objects that can block it" the night before. Either the leaves open in a circle around your own soldier, or a tree stays solid and you can lose sight of him under it. Lean: the leaves open, trunk and branches stay; garden walls, crates and vehicles stay solid.
+
+**Q113. Two timings to feel in the Gym.** (a) Walking out of the Headquarters, the roof is back at once and the walls 0.2 s later; should the roof wait for the walls? (b) A click while a pistol comes up waits 0.17 s, so the shot leaves a raised arm (`FireAfterAimS`, 0 switches it off). The rifles don't wait, which he chose. Both were picked by the Claude chats, not by him. Lean: (a) yes; (b) keep it unless it feels slow.
 
 ## Parked
 

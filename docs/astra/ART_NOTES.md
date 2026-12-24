@@ -1,10 +1,72 @@
-> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\ART_NOTES.md`, last changed on the PC on 23 December 2026 at 01:17 (Amsterdam time) and copied here on 23 December 2026 at 01:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
+> **Copy for Astra's cloud chats.** `D:\ChetGTP\outputs\Docs\ART_NOTES.md`, last changed on the PC on 24 December 2026 at 01:47 (Amsterdam time) and copied here on 24 December 2026 at 12:30. Word for word below this note. The PC's file is the master. Which links work from GitHub: see the note on top of [README.md](README.md).
 
 # What makes this street work
 
-## 23 December 2026 · Soviet armor and a red uniform
+## 24 December 2026 · Headquarters · Rear equipment
 
-The [HQ proof](../Environment/Soviet_Base/HQ_Bunker/Review.html#game) uses dusty warm red oxide with a cooler steel vault and heavy concrete feet. The sampled Conscript coat came closest to the adjacent plate in shade at 20.7 ΔE76. A separate #D41414 material probe under the same lighting measured 25.3. Keep the actual wardrobe and the faction target visible as separate comparisons. The [patch readings](../Environment/Soviet_Base/HQ_Bunker/Checks/Readability.md) describe this camera only. Review the higher dome, offset radar and rear shadow hatching before approving the art. No general palette change.
+The four service covers on the back repeated without a purpose. The [chosen study](../Environment/Soviet_Base/Headquarters_Rear_Studies/04_FanControl.png) ties two outlets to the hall fans and runs a single pair of conduits into a switch box. Put the [horns](../Environment/Soviet_Base/Signal_Station/Review/Rear/Loudspeaker.png) high in the third bay and leave the second bay free of fittings. Keep the two front plates. [Rear before](../Environment/Soviet_Base/Signal_Station/Review/Rear/Before.png) · [Isolated build](../Environment/Soviet_Base/Signal_Station/Review/Rear/After.png) · [Front](../Environment/Soviet_Base/Signal_Station/Review/Rear/FrontAfter.png).
+
+At game scale, follow the silhouette of the three blades and the switch mark through each LOD. A projecting box shifts in a pitched camera when its detail becomes flat. Include its sloped top in the distant trim and compare both poses at one distance. The viewer includes the lit pairs. This library proof awaits review.
+
+## 23 December 2026 · Headquarters · 86 cm wall split
+
+[All 15 captures](../Environment/Soviet_Base/Signal_Station/Headquarters.html) · [Conscript before](../Environment/Soviet_Base/Signal_Station/Review/Split/Occluded.png) · [After](../Environment/Soviet_Base/Signal_Station/Review/Split/Both_Near.png) · [Claude handoff](../Environment/Soviet_Base/Signal_Station/HANDOFF.md) · [UE checks](../Environment/Soviet_Base/Signal_Station/Checks/SplitUE/Audit.json) · [Blender checks](../Environment/Soviet_Base/Signal_Station/Checks/SplitBlender/Scorecard.md)
+
+The installed Headquarters uses the approved one-piece Signal Station V2. The revised cutaway reuses its two materials. Project the tapered end in metres onto the existing concrete jamb and keep the horizontal cap inside the darker area free of tie holes. A direct fit of the old hidden steel tile stretched its bolts. The revised flat cap spans each union of wall, gate and equipment outlines. The 4 mm lip over the 86 cm cut stays with the upper wall. Check each single wall removal and adjacent pair. The solid model, comparison gallery and orbit on the old review page remain useful as historical references.
+
+## 23 December 2026 · Read a casing by its colour and length
+
+[Matched ink crops](../Weapons/Casings/Review/Ink.png) · [Mouths](../Weapons/Casings/Review/UEDetail.png) · [Primers](../Weapons/Casings/Review/UEPrimer.png)
+
+On warm stone a pistol case can measure 5 × 2 pixels. A painted red band cannot carry identification at this distance. Keep the stubby yellow shape distinct from the longer olive taper and the warm rifle brass. In this isolated proof Off and stencil 2 left heavy dark edges. Stencil 3 preserved the colour at three angles. This recommendation is for the five loose casings only, pending review. The unchanged BreakRifle shell is still the widest.
+
+## 23 December 2026 · Signal Station V2 · Approved before the split
+
+[Compare the revisions](../Environment/Soviet_Base/Signal_Station/Review.html#refinement) · [Gate 02](../Environment/Soviet_Base/Signal_Station/Review/UE/Corner02Front.png) · [Hall](../Environment/Soviet_Base/Signal_Station/Review/UE/Hall.png) · [Previous V2 archive](../Environment/_archive/2026-12-23_SignalStation_V2_before_corners.zip)
+
+At Gate 02, both conduits turn into roof sockets. The concrete foot now clears the arch by 73.5 mm. Check the corner finishes at LOD0 and LOD1. At the bend, check that each conduit keeps its diameter and spacing. Across corner faces, inspect concrete courses, vertical weathering and highlights along the chamfer in both sun and shade.
+
+The previous wall repeated the same pressure gauge down the hall. The new perimeter mixes field radios, glass-covered maps, first-aid cases, shutoff valves with brass gauges, supply lockers and fan grilles. Their large shapes and colors break the pattern at gameplay distance. The existing interior material carries the equipment graphics. The physical shelf edges, valve hubs and map rail sit in front of the paint. The floor markings still carry the navigation cues.
+
+### Earlier V2 checks
+
+Check conduit endpoints at gameplay LOD as well as close range. The revised service pipes bend into visible steel sockets at both levels. Check the Conscript against the concrete and the upper crimson separately. The boot improves separation behind the head, while the coat is closer in tone to the upper armor. [Sun and shade](../Environment/Soviet_Base/Signal_Station/Review.html#play)
+
+[Compare V1 and V2](../Environment/Soviet_Base/Signal_Station/Review.html#compare) · [Main view](../Environment/Soviet_Base/Signal_Station/Review/UE/Hero.png) · [West end](../Environment/Soviet_Base/Signal_Station/Review/UE/Entrance03.png) · [Wreath](../Environment/Soviet_Base/Signal_Station/Review/UE/Insignia.png) · [Tower](../Environment/Soviet_Base/Signal_Station/Review/UE/Tower.png) · [Geometry report](../Environment/Soviet_Base/Signal_Station/Checks/Blender/Scorecard.md)
+
+V2 follows the [heavier architectural brief](../Environment/Soviet_Base/Signal_Station/Prompt/2026-12-23_astra_signal_station_v2.md) and awaits visual approval in isolation. Compare the chamfered brows and recessed doors at entrance 03, then turn across the front to see the gold relief catch light. On the revised chart, the 01 stencil center moved from U 0.374 to U 0.472. Check the visible digits between the rib and jamb at each LOD. Check the ink at the thresholds in shade and watch the pennant against the rotating steel lattice.
+
+Vary the matte crimson between slabs. Place oil trails under fittings and wear along edges, with darker dirt where the poured concrete meets the ground. Amber lamp bounce is painted into the exterior. Judge all three factions against the armor in sun and shade. With the roof off, check that the muted star stays behind the squad and each pair of arrows points toward its matching gate.
+
+### V1 reference · superseded by the new materials and stencil placement
+
+The first 01 faced away from the viewer on a chamfer. The projecting gate then hid the relocated stencil. A shallow forward armor plate and a stencil centered at U 0.416 clear the rib and jamb together. Check the actual bright pixels in the final UV layout from both the front and an oblique view at every LOD. One unique UV tile alone does not guarantee visibility.
+
+The approved drawing puts a single open dish above the left tower. The [V1 archive](../Environment/_archive/2026-12-23_SignalStation_V1.zip) shows the former flat wreath on the sloped wall and one atlas at 1.3–1.4 texels/cm on floor and deck, 2.14 on exterior armor and 3.41 on the crest. V2 splits the exterior and interior into separate materials to sharpen the floor and wall detail.
+
+## 23 December 2026 · Distinguish the M64 from the AMK-9
+
+[Three stocks in one frame](../Weapons/M64_DarkWalnut/Review/UEComparisonSide.png) · [Stock and upper cover](../Weapons/M64_DarkWalnut/Checks/FinishComparison.png) · [Samples](../Weapons/M64_DarkWalnut/Checks/Colour.json)
+
+The original M64 and AMK-9 stocks measured almost the same lightness at gameplay distance, L* 45.8 and 44.7. For the requested alternate, preserve the approved shape, tapered grain and steel. Take the main walnut toward red-brown `#572B28` and the upper cover toward warmer oxblood `#713329` before highlights. The dark stock reads L* 25.9 in the same frame. Use the rightmost soldier to judge this candidate. The earlier amber finish remains available.
+
+## 23 December 2026 · Soviet HQ V2 · Red armor and uniform contrast
+
+[Look at the ribs](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Buttress.png) · [Shade](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Shadow.png) · [Readings for all three uniforms](../Environment/Soviet_Base/HQ_Bunker/Checks/Readability.md) · [Concept overlay](../Environment/Soviet_Base/HQ_Bunker/Review.html#match)
+
+The steeper ribs initially covered part of the 01 stencil and brought the lower red panel closer to the Conscript’s coat. The revised numeral sits lower inside the available face. A pale band of concrete dust on the lower ribs lifts the background against the helmet while keeping the contact line dark. Matching V1 and V2 at fixed sample points gives Conscript separation of 26.18 → 30.28 in sun and 18.72 → 21.89 ΔE76 in shade. The separate #D41414 test measures 36.47 and 25.67 in V2. The lab wardrobe and comic treatment stayed unchanged.
+
+For this proof, warm oxide plates share neutral returns and trim. Keep the two stars, numeral and hatch unique. The roof-only projection reads 1.97 texels/cm against 2.23 hull RMS. Confirm the [visible detail](../Environment/Soviet_Base/HQ_Bunker/Review/UE/Paint.png) before approving. These measurements supersede the old V1 staging, which used a different Imperial mark. They set no project-wide palette rule.
+
+## 23 December 2026 · M64 silhouette and finish
+
+[Art overlay](../Weapons/M64/Review.html#art/paint) · [UE close-up](../Weapons/M64/Review/UEBeauty.png) · [Gameplay lineup](../Weapons/M64/Review/UELine.png)
+
+Use the side drawing for the length and wrist curve, then fit a perspective camera to the hero view. The isolated M64 keeps the sight above the barrel, the long bar on the reverse and a shorter recess on the hero side. Keep the three front openings legible in profile. The main walnut mass carries flowing tapered lines. A finer, warmer stroke separates the amber upper section from the walnut at game scale. Leave silhouette ink to the project. This is a review candidate pending the owner's decision.
+
+## 23 December 2026 · Comic Word Studio lettering
+
+[Compare the 16 looks](../Tools/ComicWordStudio/Proof/PresetGallery.png) with the [recovered references](../Tools/ComicWordStudio/Reference/README.md). For Classic BANG!! enlarge the letters towards the punctuation, grow the dots down the face and sweep a solid dark copy down-right. Keep the red rays on the preview stage so the exported sprite can sit on any street. The bright split colours belong to legacy sound words only. Preserve the existing uniform palette and the twelve original hand cuts. The [sun](../Tools/ComicWordStudio/Proof/Street.png) and [shade](../Tools/ComicWordStudio/Proof/Shade.png) previews use the original 180 cm proxy. These new presets await visual review.
 
 ## 22 December 2026 · Sidearms at 27–49 pixels
 
