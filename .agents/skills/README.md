@@ -1,6 +1,6 @@
 # Astra's skills
 
-Copies of the three skills Astra (the Blender artist) works with, taken from Mustafa's PC so her cloud chats can read them. The folder on the PC is `D:\ChetGTP\outputs\.agents\skills`, where her chats write them; a change there is pushed here when it is ready, and for her rules GitHub's `main` is the master (Mustafa, 19 December 2026; the routine is in `docs/HANDOVER.md`). The fourth, `vfx-tech-artist`, was written here for Astra and the Unreal Assistant together, and the fifth, `unreal-animator`, for animation inside Unreal.
+Copies of the three skills Astra (the Blender artist) works with, taken from Mustafa's PC so her cloud chats can read them. The folder on the PC is `D:\ChetGTP\outputs\.agents\skills`, where her chats write them; a change there is pushed here when it is ready, and for her rules GitHub's `main` is the master (Mustafa, 19 December 2026; the routine is in `docs/HANDOVER.md`). The fourth, `vfx-tech-artist`, was written here for Astra and the Unreal Assistant together, the fifth, `unreal-animator`, for animation inside Unreal, and the sixth is Astra's own `sound-engineer`.
 
 | Skill | For | Last changed on the PC | Copied here |
 |---|---|---|---|
@@ -9,13 +9,23 @@ Copies of the three skills Astra (the Blender artist) works with, taken from Mus
 | `animation-tech-artist` | Character motion on an existing rig: locomotion, foot slide, carries and grips, aim and weapon changes, clothing in motion, crouch, Blend Spaces, transitions in the engine, matched replays and rebuilds. With eight guides in `references/` | 20 December 2026, 15:21 (the files' time in the zip Mustafa sent) | 20 December 2026, 15:38 |
 | `vfx-tech-artist` | Combat effects in Blender and Niagara: explosions, muzzle flashes, hits and comic sound words. With four guides in `references/` | Not in Astra's two folders yet. For the Unreal Assistant: put in the Unreal project's `docs/Claude outputs` on 22 December 2026 | Written here on 22 December 2026 |
 | `unreal-animator` | Animation inside Unreal 5.9: locomotion, the Animation Blueprint, hands and layers, making clips, plugins, proof. With seven guides in `references/` and one read-only check in `scripts/` | For the Unreal Assistant: in the Unreal project's `.claude/skills` since 22 December 2026, 19:40, the first version | Written here on 22 December 2026 |
+| `sound-engineer` | Sound of any kind: effects, guns, steps, vehicles, ambience, interface, music, and repairing recordings. With eight guides in `references/` and five Python tools in `scripts/` | 23 December 2026, 22:44 (the release zip) | 24 December 2026, 00:35 |
 
 Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged on the PC since their copy. On 19 December at 00:45 the Imperial soldier's additions (below) went into both skill folders on the PC, `D:\ChetGTP\outputs\.agents\skills` and `C:\Users\MErgi\.codex\skills`, which match file for file, and then here. On 20 December the upgraded animation skill (below) came as a zip that Mustafa sent at 15:32. His PC was not linked then, so it was not compared with the two skill folders there.
 
 - The files of Astra's three skills are word for word, with one exception: one sentence of `senior-tech-artist/SKILL.md` that describes Mustafa instead of the work is left out here (this repo holds nothing personal, see `docs/HANDOVER.md`).
 - The skills tell Astra to read the project's `AGENTS.md` first. For Astra that file is `docs/ART_DIRECTION.md` in this repo. Where a skill names the handover notes (`Docs/`, until 18 December `Docs/Blender Modeler V1`), read `docs/astra/`.
-- The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. Astra's animation skill has no scripts; `unreal-animator` has one, which only reads clips.
-- `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`, `$vfx-tech-artist`). In Mustafa's cloud chats the name does not load (he tried it on 18 December). There the chat reads the `SKILL.md` as a file: `docs/HANDOVER.md` has one line per skill to paste before a task.
+- The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. Astra's animation skill has no scripts; `unreal-animator` has one, which only reads clips. The five of `sound-engineer` read WAV and JSON files and write new sounds, pictures and pages; none of them uses the network.
+- `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`, `$vfx-tech-artist`, `$sound-engineer`). In Mustafa's cloud chats the name does not load (he tried it on 18 December). There the chat reads the `SKILL.md` as a file: `docs/HANDOVER.md` has one line per skill to paste before a task.
+
+## The sound skill (23 December)
+
+Mustafa asked for a sound skill for Astra. A first draft was written here; he had Astra turn it into something Astra found more suitable, and that version is the one in use: "it did a good job" (24 December). It is copied word for word from `D:\ChetGTP\outputs\Tools\AstraSoundEngineer\sound-engineer.zip`; the PC has it in `C:\Users\MErgi\.codex\skills\sound-engineer`.
+
+- It is general on purpose and holds nothing about this game. For a sound that goes into the game, also read `docs/sound/SOUND.md` in the Unreal project (slots, names, distances, limits) and the sound lines in `docs/DECISIONS.md`.
+- `SKILL.md`: the way of working in six steps, which guide to open, the delivery standard.
+- `references/`: weapons, effects, movement, spaces and loops, interface, music, review, and the recipes for the tools.
+- `scripts/`: `render.py` and `soundkit.py` make sounds, `arrange.py` times and mixes, `sound_check.py` measures and draws, `listening_page.py` makes a page to compare by ear.
 
 ## The Unreal animation skill (22 December)
 
