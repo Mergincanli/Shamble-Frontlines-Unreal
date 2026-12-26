@@ -1,0 +1,77 @@
+# Shamble Generator
+
+Last updated: 2026-12-27 00:50 (Amsterdam)
+
+A weapon generator for Shamble Frontlines: guns that grow during a match the way a build grows in a roguelike. Mustafa's brief has four stages, with a stop after each, because his picks steer the next.
+
+| Stage | What | Where it stands |
+|---|---|---|
+| 1 | Research database and lessons | **Done, waiting for his marks** |
+| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | Not started |
+| 3 | Generator page: roll, play a match, firing range from above, tree, library, export | Not started |
+| 4 | Two prompts: Unreal Assistant and Astra | On his go |
+
+## Start here
+
+1. [`lessons.md`](lessons.md): twelve lessons, each with its evidence.
+2. [The page](https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS) (private to Mustafa): he marks every idea love, maybe or no, and can leave a note. The marks sit in the page's database, collection `marks`, one entry per idea id. Read them before Stage 2, and keep the ids as they are.
+3. `tables/`: open a table only when you need it. They are big.
+
+## What is in the tables
+
+Each one is there as JSON and as CSV.
+
+| Table | Rows | One row is |
+|---|---:|---|
+| `mechanisms` | 332 | an idea, with gain, price, how it looks from above, fit, and what it takes to build |
+| `sightings` | 1,777 | one idea in one game, with its numbers and source |
+| `guns` | 1,017 | a gun. `x_` is the ratio to that game's plain gun of the same family, `v_` to the gun it is a version of |
+| `combinations` | 244 | two things that make a third |
+| `pacing` | 78 | levels, choices, luck and loss in one game |
+| `makers` | 85 | what a designer said about it, in our words |
+| `conflicts` | 194 | a place where two sources disagree |
+| `closing_check` | 40 | a reading done only to see if a group still gave new ideas |
+
+An empty field means the number was not found. Of the ideas, 149 fit, 149 are a maybe and 34 don't fit. 40 of them bend one of Mustafa's rules, and `breaks` says which.
+
+| Group | Games or series | Guns | Ideas seen |
+|---|---:|---:|---:|
+| Gun generators | 11 | 199 | 164 |
+| Top-down and roguelike | 21 | 234 | 208 |
+| Guns that level or fork | 18 | 253 | 162 |
+| Player against player | 24 | 254 | 194 |
+| Factions and odd guns | 3 | 41 | 53 |
+| Real guns up to the mid 1980s | 1 | 36 | 28 |
+
+Every group met his stop rule: its last three games gave no new idea. 26 more games were read only for that check.
+
+## How sure it is
+
+- A random 5% (149 rows) was opened again at the source: 15 wrong, 24 imprecise. All fixed.
+- Then 2,345 rows got a second reading, which led to 140 corrections. A fresh random 120 rows: 8 wrong, 15 imprecise. Fixed too. So expect about 1 row in 15 to hold a mistake, and open the source before you build on one number.
+- Player against player has the thinnest evidence. Several of those wikis turn scripts away, so patch notes, guides and interviews were used.
+- Seven everyday ideas, such as loading shell by shell, were missed by every reader and added by hand. More of that kind may be missing.
+- Late pages for Cyberpunk, Tarkov, Hades, Nuclear Throne, Roboquest and Gunfire Reborn were not read again.
+
+## What Mustafa decided in the brief
+
+For him to read; nothing here is in [`DECISIONS.md`](../docs/DECISIONS.md) yet.
+
+- The project is called Shamble Generator.
+- Two players who start with the same shotgun should end up with guns that play differently.
+- Working words: family, base gun, amp, variant, sub-variant, ammo, faction effect, recipe.
+- More barrels, and barrels that point in more than one direction, are wanted.
+- Each idea is marked by what it costs to build: numbers only, new behaviour or new art.
+- The generator has no AI inside: the same seed gives the same gun.
+- Base numbers stay in `DT_Weapons` and parts get their own tables. A finished gun is its base row plus a short list of part numbers. Picks are applied once and nothing runs every frame.
+- Names, text and pictures from other games stay out of the game. They are here only as sources.
+
+Still open, asked one at a time in Stage 2: where a level lives (gun or player), whether Tier 1 guns get faction ammo, what the Empire's "energy" is, and when a variant is really another gun.
+
+One change to his words to propose there: give every card a place on the gun (barrel, feed, trigger, load, stock), one card per place. Fifteen games keep clashing cards apart that way.
+
+## Run the page from this folder
+
+`python3 scripts/make_page_data.py`, then `python3 -m http.server -d page`. Outside Claude the marks are not kept.
+
+The source snippets behind each row stay out of this public repo. They are in the project's files on Claude, under `weapon-generator/research/rows/`.

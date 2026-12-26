@@ -1,0 +1,660 @@
+[
+ {
+  "id": "small-then-big",
+  "group": "Levels",
+  "title": "A small step first, then one that changes the gun",
+  "text": [
+   "Overwatch 2 gives two upgrades in a match: a small one, then one that changes how you play. The makers tried two to four levels and kept three. Their first version gave everybody the same fixed upgrades, and it was too weak to notice.",
+   "In Ratchet & Clank every level of the electric shotgun adds something you see: hold for a narrow blast, then shots that lock on, then lightning that jumps."
+  ],
+  "you": "Three or four levels are enough. One of them is the fork that changes the gun. That also solves your rule without a marker: a gun that behaves differently can be heard and seen.",
+  "fig": {
+   "k": "stairs",
+   "cap": "One match in Overwatch 2",
+   "steps": [
+    [
+     "Level 1",
+     "the plain hero"
+    ],
+    [
+     "Level 2",
+     "1 of 2 small ones"
+    ],
+    [
+     "Level 3",
+     "1 of 2 big ones"
+    ]
+   ]
+  },
+  "src": [
+   {
+    "t": "Overwatch 2, makers on Xbox Wire, 2025",
+    "u": "https://news.xbox.com/en-us/2025/02/12/deep-dive-overwatch-2-new-perks-system"
+   },
+   {
+    "t": "Overwatch 2, answers of the makers, 2025",
+    "u": "https://overwatch.blizzard.com/en-us/news/24179365/director-s-take-catch-up-on-our-ama/"
+   },
+   {
+    "t": "Ratchet & Clank, Shock Blaster",
+    "u": "https://ratchetandclank.fandom.com/wiki/Shock_Blaster"
+   }
+  ],
+  "ideas": [
+   "one-pick-per-tier",
+   "power-shows",
+   "big-card-at-set-time"
+  ]
+ },
+ {
+  "id": "flat-ladder",
+  "group": "Levels",
+  "title": "The best gun stays close to the plain one",
+  "text": [
+   "Where people fight people, the top step of a gun is only a little stronger. In Fortnite a gun gains between a fifth and a good third from the lowest to the highest colour. Deadlock lets it double, and has four separate rules to help the side that is behind.",
+   "Against monsters the step may be huge, because the monsters grow too."
+  ],
+  "you": "Let all levels together add at most about a third in harm and put the rest into new behaviour. Your TYPE-69 needs 8 hits for 100 health. With a fifth more harm it needs 7. That is a level people feel and can still fight.",
+  "fig": {
+   "k": "bars",
+   "cap": "Harm of the top step, plain gun = 1",
+   "max": 4,
+   "ref": 1,
+   "rows": [
+    {
+     "n": "Fortnite rifle",
+     "v": 1.2,
+     "t": "1.2×",
+     "hot": 0
+    },
+    {
+     "n": "Fortnite EvoChrome",
+     "v": 1.28,
+     "t": "1.28×",
+     "hot": 0
+    },
+    {
+     "n": "Fortnite pump",
+     "v": 1.37,
+     "t": "1.37×",
+     "hot": 0
+    },
+    {
+     "n": "Deadlock, levels",
+     "v": 1.97,
+     "t": "1.97×",
+     "hot": 0
+    },
+    {
+     "n": "Deadlock, money",
+     "v": 2.15,
+     "t": "2.15×",
+     "hot": 0
+    },
+    {
+     "n": "Zombies, monsters only",
+     "v": 3.75,
+     "t": "3.75×",
+     "hot": 1
+    }
+   ]
+  },
+  "note": "Zombies is the double barrel Olympia of Call of Duty: 8 pellets of 80 become 12 of 200.",
+  "src": [
+   {
+    "t": "Fortnite, rifle",
+    "u": "https://fortnite.weirdgloop.org/w/Assault_Rifle"
+   },
+   {
+    "t": "Fortnite, pump",
+    "u": "https://fortnite.weirdgloop.org/w/Pump_Shotgun"
+   },
+   {
+    "t": "Fortnite, EvoChrome",
+    "u": "https://fortnite.weirdgloop.org/w/EvoChrome_Shotgun"
+   },
+   {
+    "t": "Deadlock, game data",
+    "u": "https://github.com/SteamDatabase/GameTracking-Deadlock/blob/master/game/citadel/pak01_dir/scripts/heroes.vdata"
+   },
+   {
+    "t": "Call of Duty, Olympia",
+    "u": "https://callofduty.fandom.com/wiki/Olympia"
+   }
+  ],
+  "ideas": [
+   "steps-for-loyalty",
+   "frame-sets-the-beat"
+  ]
+ },
+ {
+  "id": "luck-picks",
+  "group": "Levels",
+  "title": "Luck picks the card, never how strong it is",
+  "text": [
+   "Skillshot City is the closest relative of your idea: seen from above, people against people, a gun build that grows. Its rare cards used to give up to four levels and common ones one. The maker took that out, because one player could stand at twelve levels while another had three.",
+   "SYNTHETIK shows the kind way. A rare part comes as one more choice and never pushes out a normal one."
+  ],
+  "you": "A rare card is a fourth card on the table. It is wilder, and it is not stronger. In step 2 I test this against the player who is always unlucky.",
+  "fig": {
+   "k": "bars",
+   "cap": "Extra steps from cards in one match of Skillshot City, before June 2025",
+   "max": 12,
+   "rows": [
+    {
+     "n": "Old player, rare cards",
+     "v": 12,
+     "t": "12",
+     "hot": 1
+    },
+    {
+     "n": "New player, common cards",
+     "v": 3,
+     "t": "3",
+     "hot": 0
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Skillshot City, patch note, 2025-06-16",
+    "u": "https://steamdb.info/patchnotes/18883135"
+   },
+   {
+    "t": "SYNTHETIK, attachments",
+    "u": "https://synthetik.fandom.com/wiki/Attachments"
+   }
+  ],
+  "ideas": [
+   "rare-extra-card",
+   "pick-one-of-few",
+   "lock-card",
+   "banish-card"
+  ]
+ },
+ {
+  "id": "where-it-lives",
+  "group": "Levels",
+  "title": "A level that sticks to one thing makes people stick to it",
+  "text": [
+   "In Overwatch 2 your progress belongs to the hero you play. Take another one and you start at level 1. Since then people change heroes about a quarter less."
+  ],
+  "you": "A level in the gun does the same: people keep a gun that is wrong for the moment. Your rule that a dropped gun keeps its level pulls the other way, because the better gun lies on the ground. I will play both versions in step 2 and show you the numbers.",
+  "fig": {
+   "k": "bars",
+   "cap": "Hero changes in a match, before = 100",
+   "max": 100,
+   "rows": [
+    {
+     "n": "Before upgrades",
+     "v": 100,
+     "t": "100",
+     "hot": 0
+    },
+    {
+     "n": "With upgrades",
+     "v": 75,
+     "t": "about 75",
+     "hot": 1
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Overwatch 2, answers of the makers, 2025",
+    "u": "https://overwatch.blizzard.com/en-us/news/24179365/director-s-take-catch-up-on-our-ama/"
+   },
+   {
+    "t": "Overwatch 2, patch note, 2025-02-18",
+    "u": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2025/2"
+   }
+  ],
+  "ideas": [
+   "grows-with-use",
+   "hand-it-over",
+   "one-level-for-all"
+  ]
+ },
+ {
+  "id": "slug-price",
+  "group": "The shotgun",
+  "title": "A slug pays for its reach with harm",
+  "text": [
+   "In Hunt a slug kills with one hit from 26 metres instead of 15 and does a tenth less. In Tarkov a plain slug does about half of a full shell.",
+   "Two games let the slug hit as hard as the whole shell. In ARC Raiders that is the last level of a gun, bought dearly. And Helldivers 2 had to cut its slug gun, because people used it as their sniper rifle, and it was better at that job than the sniper rifles."
+  ],
+  "you": "Your rule stands: a slug loses the long duel. But look at the clock. Your rifle needs two hits with about 2.5 seconds between them, or 2 after a perfect reload. The SP-70 fires every 0.9 seconds, so three slugs take 1.8. Far away a slug must need four hits, or it wins.",
+  "fig": {
+   "k": "bars",
+   "cap": "Harm of one slug, a full shell of pellets = 1",
+   "max": 1.2,
+   "ref": 1,
+   "rows": [
+    {
+     "n": "ARC Raiders, last level",
+     "v": 1.11,
+     "t": "1.11",
+     "hot": 0
+    },
+    {
+     "n": "PlanetSide 2, up close",
+     "v": 1.0,
+     "t": "1.00",
+     "hot": 0
+    },
+    {
+     "n": "Hunt: Showdown",
+     "v": 0.9,
+     "t": "0.90",
+     "hot": 0
+    },
+    {
+     "n": "Helldivers 2",
+     "v": 0.68,
+     "t": "0.68",
+     "hot": 0
+    },
+    {
+     "n": "Tarkov, plain slug",
+     "v": 0.54,
+     "t": "0.54",
+     "hot": 1
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Hunt, Romero 77",
+    "u": "https://huntshowdown.fandom.com/wiki/Romero_77"
+   },
+   {
+    "t": "Tarkov, ammunition data",
+    "u": "https://tarkov.dev/ammo"
+   },
+   {
+    "t": "PlanetSide 2, patch note, 2022-03-30",
+    "u": "https://www.planetside2.com/patch-notes/arsenal-update-patch-notes"
+   },
+   {
+    "t": "Helldivers 2, Slugger",
+    "u": "https://helldivers.wiki.gg/wiki/SG-8S_Slugger"
+   },
+   {
+    "t": "Helldivers 2, maker on PC Gamer, 2024",
+    "u": "https://www.pcgamer.com/games/third-person-shooter/helldivers-2-dev-nerfed-everyones-favorite-shotgun-because-it-was-hands-down-the-best-sniper-rifle-in-the-game"
+   },
+   {
+    "t": "ARC Raiders, Amplification",
+    "u": "https://arcraiders.wiki/wiki/Amplification"
+   }
+  ],
+  "ideas": [
+   "one-slug",
+   "three-balls",
+   "keeps-damage"
+  ]
+ },
+ {
+  "id": "shell-ceiling",
+  "group": "The shotgun",
+  "title": "Put a ceiling on one shell, a lower one on fast guns",
+  "text": [
+   "Fortnite did not take pellets away. It decided how much one shell may take from a man, however well it hits. Fast guns get the low ceilings.",
+   "There is a floor as well: once the shell hits, at least three pellets count. That takes the bad luck out."
+  ],
+  "you": "Your SP-70 does 8 × 13 = 104 up close against 100 health, so one shell only kills when every pellet hits. That is a fine rule. More pellets would quietly make it easy. So a card with more pellets needs a ceiling just above 100, and a fast shotgun one well below.",
+  "fig": {
+   "k": "bars",
+   "cap": "The most one shell can take in Fortnite",
+   "max": 200,
+   "rows": [
+    {
+     "n": "Pump, 0.7 shots a second",
+     "v": 185,
+     "t": "185",
+     "hot": 0
+    },
+    {
+     "n": "Heavy, 1 a second",
+     "v": 145,
+     "t": "145",
+     "hot": 0
+    },
+    {
+     "n": "EvoChrome, 1.5 a second",
+     "v": 135,
+     "t": "135",
+     "hot": 0
+    },
+    {
+     "n": "Drum, 3 a second",
+     "v": 75,
+     "t": "75",
+     "hot": 1
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Fortnite, pump",
+    "u": "https://fortnite.weirdgloop.org/w/Pump_Shotgun"
+   },
+   {
+    "t": "Fortnite, heavy",
+    "u": "https://fortnite.weirdgloop.org/w/Heavy_Shotgun"
+   },
+   {
+    "t": "Fortnite, EvoChrome",
+    "u": "https://fortnite.weirdgloop.org/w/EvoChrome_Shotgun"
+   },
+   {
+    "t": "Fortnite, drum",
+    "u": "https://fortnite.weirdgloop.org/w/Drum_Shotgun"
+   }
+  ],
+  "ideas": [
+   "one-shell-ceiling",
+   "sure-pellets",
+   "never-fewer-hits",
+   "drum"
+  ]
+ },
+ {
+  "id": "beat",
+  "group": "The shotgun",
+  "title": "The time between shots is the best knob",
+  "text": [
+   "The sniper rifle in Halo 3 also won up close. The fix was one number: 0.5 seconds between shots became 0.7. A smaller magazine was not felt, and a slower reload had to be so slow that the gun felt broken.",
+   "Destiny 2 builds every shotgun on a frame. The frame fixes the beat and the punch, and parts only trim the rest."
+  ],
+  "you": "Give every variant its own beat and let no card change it by much. It is the fairest price, and the one thing everybody hears from the other end of the street.",
+  "fig": {
+   "k": "bars",
+   "cap": "Shots a minute per shotgun frame in Destiny 2",
+   "max": 140,
+   "rows": [
+    {
+     "n": "Brutal, hit bar 80",
+     "v": 55,
+     "t": "55",
+     "hot": 0
+    },
+    {
+     "n": "Precise, hit bar 70",
+     "v": 65,
+     "t": "65",
+     "hot": 0
+    },
+    {
+     "n": "Light, hit bar 65",
+     "v": 80,
+     "t": "80",
+     "hot": 0
+    },
+    {
+     "n": "Fast, hit bar 65",
+     "v": 140,
+     "t": "140",
+     "hot": 1
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Halo 3, talk at GDC 2010",
+    "u": "https://gdcvault.com/play/1012211"
+   },
+   {
+    "t": "The talk retold, in Russian",
+    "u": "https://skillbox.ru/media/gamedev/balans-oruzhiya-v-halo-neobychnyy-podkhod-dizaynera-dzheymi-grizmera/"
+   },
+   {
+    "t": "Destiny 2, item data",
+    "u": "https://www.light.gg/db/"
+   }
+  ],
+  "ideas": [
+   "frame-sets-the-beat",
+   "slow-heavy-hit",
+   "single-shell-rhythm"
+  ]
+ },
+ {
+  "id": "barrel-brake",
+  "group": "The shotgun",
+  "title": "More barrels need a brake",
+  "text": [
+   "Mothergunship lets you bolt about thirty barrels on one gun. All of them must point forward, and every barrel drinks from one tank, so the big gun fires once and then waits. In Archero 2 each extra front arrow takes 15% off all of them.",
+   "Barrels that point apart or back have no such price there. They are weak alone and wake up with a second card, such as a bounce off the wall."
+  ],
+  "you": "Yes to four barrels side by side, with the harm shared between them. Side and rear barrels are open ground: side barrels turned up in two games, rear ones in nine. Each needs a partner card, and all pellets together stay near 8, for the frame rate too.",
+  "fig": {
+   "k": "pics",
+   "cap": "Four ways to add barrels, and what holds them back",
+   "items": [
+    [
+     "more-barrels",
+     "Side by side",
+     "each one weaker"
+    ],
+    [
+     "splayed-barrels",
+     "Apart",
+     "misses the one in front"
+    ],
+    [
+     "broadside",
+     "To both sides",
+     "needs walls"
+    ],
+    [
+     "shoots-behind",
+     "Backwards",
+     "weak alone"
+    ]
+   ]
+  },
+  "src": [
+   {
+    "t": "Mothergunship, maker’s interview, 2017",
+    "u": "https://gamewatcher.com/interviews/mothergunship-interview/12833"
+   },
+   {
+    "t": "Archero 2, skills",
+    "u": "https://archero-2.game-vault.net/wiki/Skills"
+   },
+   {
+    "t": "Archero, best pairs",
+    "u": "https://progameguides.com/archero/archero-best-abilities"
+   }
+  ],
+  "ideas": [
+   "more-barrels",
+   "broadside",
+   "shoots-behind",
+   "splayed-barrels",
+   "barrels-share-tank",
+   "extra-hits-fade"
+  ]
+ },
+ {
+  "id": "places",
+  "group": "Cards",
+  "title": "Every part has one place on the gun",
+  "text": [
+   "The simplest way to stop two cards from clashing is a place they both want. Fifteen of the games do it. In Hades an upgrade that clashes is not even offered once you hold its rival.",
+   "Borderlands 4 also counts: the better the gun, the more special parts it may carry."
+  ],
+  "you": "Five places: barrel, feed, trigger, load, stock. One card in each. So nobody stacks three barrels, and the game always knows which cards to leave out.",
+  "fig": {
+   "k": "gun",
+   "cap": "One card per place"
+  },
+  "src": [
+   {
+    "t": "Hades, Daedalus Hammer",
+    "u": "https://hades.fandom.com/wiki/Daedalus_Hammer"
+   },
+   {
+    "t": "Borderlands 4, parts",
+    "u": "https://borderlands.fandom.com/wiki/Borderlands_4_Parts_System"
+   },
+   {
+    "t": "Dead Cells, affixes",
+    "u": "https://deadcells.wiki.gg/wiki/Affixes"
+   }
+  ],
+  "ideas": [
+   "same-slot-excludes",
+   "only-what-fits",
+   "slots-by-rarity",
+   "body-and-load"
+  ]
+ },
+ {
+  "id": "first-recipe",
+  "group": "Cards",
+  "title": "Help the first recipe happen",
+  "text": [
+   "Hidden pairs are only fun when you meet them. Enter the Gungeon has hundreds and quietly helps: once you hold one half, the other half turns up more often. After your first pair of the run it nearly stops helping.",
+   "In Brotato most guns and items are made to work on their own. The pairs are there for those who look for them."
+  ],
+  "you": "Every card has to be good alone. And when a soldier holds “bigger magazine”, let “faster reload” show up a bit more often, until he has one recipe. The same rule for everybody.",
+  "fig": {
+   "k": "bars",
+   "cap": "How much more often the missing half turns up",
+   "max": 6,
+   "ref": 1,
+   "rows": [
+    {
+     "n": "New save",
+     "v": 6,
+     "t": "6×",
+     "hot": 1
+    },
+    {
+     "n": "Later, before the first pair of a run",
+     "v": 1.8,
+     "t": "1.8×",
+     "hot": 0
+    },
+    {
+     "n": "After the first pair",
+     "v": 1.12,
+     "t": "1.12×",
+     "hot": 0
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Enter the Gungeon, synergies",
+    "u": "https://enterthegungeon.wiki.gg/wiki/Synergies"
+   },
+   {
+    "t": "Brotato, maker’s interview, in French, 2024",
+    "u": "https://news.xbox.com/fr-fr/2024/02/09/entretien-exclusif-avec-thomas-gervraud-brotato-le-jeu-qui-a-de-la-patate/"
+   }
+  ],
+  "ideas": [
+   "recipe-pull",
+   "earned-name",
+   "combo-tasks"
+  ]
+ },
+ {
+  "id": "one-gun-three-sides",
+  "group": "Three sides",
+  "title": "One gun, one trait per side",
+  "text": [
+   "PlanetSide 2 has three sides at war, like you. All three have the same plain shotgun under three names. In 2022 each side also got a version with its own trait: one fires as long as you hold, one carries more shells, one has no magazine but runs hot.",
+   "Its makers learned two more things. Changing how a side’s gun works upsets people more than changing its numbers. And the corner where a side starts decided more than how many people it had."
+  ],
+  "you": "Lightning, cryo and psionics each add one behaviour to the same gun and pay one price for it. And on the three-sided map, let the sides change corners from match to match.",
+  "fig": {
+   "k": "pics",
+   "cap": "The three traits",
+   "items": [
+    [
+     "full-auto",
+     "Red side",
+     "hold the trigger, more kick"
+    ],
+    [
+     "drum",
+     "Blue side",
+     "10 shells, slower reload"
+    ],
+    [
+     "heat-not-magazine",
+     "Purple side",
+     "6 shots, then it is too hot"
+    ]
+   ]
+  },
+  "src": [
+   {
+    "t": "PlanetSide 2, patch note, 2022-03-30",
+    "u": "https://www.planetside2.com/patch-notes/arsenal-update-patch-notes"
+   },
+   {
+    "t": "PlanetSide 2, on starting corners, 2014",
+    "u": "https://www.planetside2.com/news/wds-new-rules-new-scoring-new-rewards"
+   },
+   {
+    "t": "PlanetSide 2, on the traits, 2014",
+    "u": "https://www.planetside2.com/news/josh-sanchez-on-planetside2-balance"
+   }
+  ],
+  "ideas": [
+   "maker-rule",
+   "chain-lightning",
+   "freeze-build-up",
+   "bounce"
+  ]
+ },
+ {
+  "id": "behind",
+  "group": "Three sides",
+  "title": "Help the side that is behind, slowly, and only for what it does",
+  "text": [
+   "Deadlock paid a fixed extra even for the smallest gap, and people steered towards it. It was taken out in September 2026. Heroes of the Storm dropped the big lump of experience for a fallen fort, and the gap between the sides shrank."
+  ],
+  "you": "No bonus for waiting. A kill on somebody with a higher level pays more, a tiny lead changes nothing, and no single event throws a side two levels ahead.",
+  "fig": {
+   "k": "bars",
+   "cap": "Gap in experience between two sides in Heroes of the Storm, before = 100",
+   "max": 100,
+   "rows": [
+    {
+     "n": "With lump rewards",
+     "v": 100,
+     "t": "100",
+     "hot": 0
+    },
+    {
+     "n": "Without them",
+     "v": 87,
+     "t": "about 87",
+     "hot": 1
+    }
+   ]
+  },
+  "src": [
+   {
+    "t": "Deadlock, patch note, 2026-09-16",
+    "u": "https://store.steampowered.com/news/app/1422450/view/698776157349216434"
+   },
+   {
+    "t": "Heroes of the Storm, looking back, 2019",
+    "u": "https://us.forums.blizzard.com/en/heroes/t/2019-gameplay-update-retrospective/17056"
+   }
+  ],
+  "ideas": [
+   "underdog-bonus",
+   "lead-worth-less",
+   "level-ceiling",
+   "poor-first"
+  ]
+ }
+]
