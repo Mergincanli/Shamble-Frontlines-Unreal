@@ -36,7 +36,9 @@ The word is a masked sprite in the blast's own Niagara system, facing the camera
 |---|---|---|
 | 1 | 240 cm wide | About 268 px |
 | 2 | 180 cm wide | About 200 px |
-| 3 | 110 cm wide | About 123 px |
+| 3, gunfire | Per gun: pistol 45 cm, SMG 66, shotgun 75, M1 Garand 88, AMK-9 92, BreakRifle 100 | About 50 to 112 px |
+
+Mustafa set the gunfire sizes on 25 December 2026: pistols small, SMG bigger, rifles biggest, tanks their own scale. His words and the rest of the rules for gun words are in [`DECISIONS.md`](../../../../docs/DECISIONS.md) ("Gun words"). They run in `BP_ComicEffects`, which keeps three places, so the tier 3 row in section 4 is for other local effects.
 
 ## 3. The pop
 
@@ -64,7 +66,7 @@ Forty-eight players can fire at once and the screen has room for three or four w
 
 - **The limits are the priority.** The last places stay free for the higher tier, so nothing has to be removed halfway through its pop. A word that is refused is dropped. A queued word would arrive after its bang.
 - **Four is the ceiling** on active words, as Mustafa's starting point of 3–4. Lower it before raising it.
-- **A source** is a soldier, a vehicle or an ability. A TYPE-69 fires ten times a second and gets one word per burst.
+- **A source** is a soldier, a vehicle or an ability. A gun is the exception since 25 December 2026: automatic fire stacks its words, big to small, with a TYPE-69 showing one on every second shot.
 - **Other players' gunfire never asks.** Their tracers, flashes and hits already tell the story.
 - **Off screen, no word.** An event outside the view uses no place.
 - **A word is information.** For a hit or a kill, show it only when the local player can see that soldier. Q59 lets an unseen enemy's shots and hit marks show. A KRAK over an unseen head would tell more.

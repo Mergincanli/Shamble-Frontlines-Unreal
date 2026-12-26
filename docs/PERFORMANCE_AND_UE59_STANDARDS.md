@@ -1,4 +1,4 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, last changed there on 24 December 2026 at 00:36 (Amsterdam time) and copied here on 24 December at 12:30. Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 25 December 2026 at 20:25 (Amsterdam time). The rows of that night, for the comic gunfire and the detail levels, follow with the next copy. Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
 > **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and copies on the same machine. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven (Q86, in [`PARKED.md`](PARKED.md)).
 >
@@ -78,6 +78,17 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 
 ## Root-Cause Findings Log
 
+### 25 December 2026 · Unreal Assistant · Damage, step 1
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · one shot | TYPE-69: 0.28 → 0.28 ms. SP-70: 0.45 → 0.49 ms; its nine medians after lie between 0.43 and 0.75, so read "about the same, perhaps a little more". Medians of 3 turns before, 9 after; 5 × 200 shots a turn. | PIE, `Lvl_Design_01`, a dummy at 5 m. |
+| Ticks | None added: 22 actors and 48 parts tick, as before. Health, numbers and the health readout run on events. | The same. |
+| Measured · 48 soldiers | Game thread 28.6, 29.6, 29.3 → 30.0, 30.5, 29.2 ms a frame. The runs differ among themselves by about 1 ms, so a difference this small can't be told from chance. | PIE, 48 standing soldiers, three captures of 240 frames each. |
+| Online | `Health` and `bDead` replicate on change. Only the server takes health away. | Listen server and one client in one editor. |
+
+Scripts and results: `docs/tools/damage_1224/play_cost.py`, `before_cost_*.json`, `after_cost_*.json`.
+
 ### 23 December 2026 · Unreal Assistant · Casings for every gun
 
 One Niagara system per machine (`NS_Casings`, CPU, 500 places since 24 December, 150 before, five meshes of 60 triangles) for every gun's casings. Editor Play, `Lvl_Design_01`, casings off and on in turn within one session, medians of the CSV profiler.
@@ -145,7 +156,7 @@ Not measured: packaged, network. Scripts: `weapons/tools/casings_1223/play_crowd
 | Measured · D1 | The Hornet's reach view starts off. While aiming, `BP_Hornet.UpdateGunArc` 0.84 to 1.07 ms with it on, 0.06 to 0.07 ms off; in one session on 0.97 against off 0.06. Print String calls a frame 1 → 0. Editor timing per function, which inflates Blueprint calls: read the share, not the size. | PIE, `Lvl_Design_01`, the local rider only. |
 | Measured · C8 | `BPC_HandlingClock.FireDue` leaves early while the next event is ahead. Events, order and times unchanged on 8 reloads; the saving per running clock is too small to measure here. | PIE, one soldier, three weapons. |
 | Correctness · C3 | A put-away AMK-9 no longer starts a queued reload when its bolt runs out (it ticked and played its sound while hidden). | |
-| Found · B7, not changed | The knock-down's looping 0.016 s timer runs **KnockStep** 2 times a frame at 30 fps; each call drags the ragdoll: the body ended up to 80 m away. Max Once Per Frame: 1 call, 1.6 to 1.8 m. A visible change, so it waits for Mustafa. | PIE, `t.MaxFPS 30`, put back to 0 after. |
+| Found · B7, fixed on 24 December 2026 | The knock-down's looping 0.016 s timer runs **KnockStep** 2 times a frame at 30 fps; each call drags the ragdoll: the body ended up to 80 m away. Max Once Per Frame: 1 call, 1.6 to 1.8 m. It waited for Mustafa on 21 December; it has Max Once Per Frame since 24 December. | PIE, `t.MaxFPS 30`, put back to 0 after. |
 | Ticks | No tick added or removed by these changes. | |
 
 ### 21 December 2026 · Unreal Assistant · Review of the Blueprints that run in play
