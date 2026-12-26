@@ -1,8 +1,8 @@
 # The game loop
 
-Last updated: 2026-12-24 12:45 (Amsterdam)
+Last updated: 2026-12-26 02:15 (Amsterdam)
 
-Cap: 1,000 words. How a match runs, what pays and what you buy. Tags as in [`DECISIONS.md`](DECISIONS.md): **[Settled]** is Mustafa's word for this game, **[Starting point]** his rule or number from the browser game, to be tuned by playing. None of it is built yet; the tasks are in [`OPEN.md`](OPEN.md).
+Cap: 1,000 words. How a match runs, what pays and what you buy. Tags as in [`DECISIONS.md`](DECISIONS.md): **[Settled]** is Mustafa's word for this game, **[Starting point]** his rule or number from the browser game, to be tuned by playing. Built so far: soldiers' damage, and four buy terminals that only look right; tasks: [`OPEN.md`](OPEN.md).
 
 ## Where the rules come from
 
@@ -30,9 +30,9 @@ You spawn as the basic soldier with a pistol. You fight and earn, buy a unit tha
 
 ## What you buy
 
-- [Settled] **The terminal sells units, and the weapon is attached to the unit** (2026-12-23). With the shared kits (Q71) this reads as your faction's own soldier with the rifle, the SMG or the shotgun at Tier 1; that reading is the advisor's.
+- [Settled] **The terminal sells units, and the weapon is attached to the unit** (2026-12-23). With the shared kits (Q71) this reads as your faction's own soldier with the rifle, the SMG or the shotgun at Tier 1; that reading is the advisor's. The terminal's screen has three signs: helmet, rifle, tank.
 - [Starting point] **Progression inside the match**: "you start as a normal soldier with a pistol", then buy your way to better weapons. Some weapons may become unlockable or buyable on top; he still wants to brainstorm that (Q82, [`PARKED.md`](PARKED.md)).
-- [Starting point] **Prices**: a Tier 1 unit 100 (§5), the BreakRifle 400. The Hornet and the Leaper have none yet.
+- [Starting point] **Prices**: a Tier 1 unit 100 (§5), the BreakRifle 400. The vehicles have none yet.
 
 ## Money
 

@@ -8,6 +8,15 @@ Read this only when Mustafa asks for it.
 
 Newest on top.
 
+**Q110. Should the cursor stop on the Leaper's legs?** Answered 25 December 2026.
+- **Answer:** yes. You aim exactly where you point, on soldiers and on the Leaper; its shot shapes follow the model since the evening of that day.
+
+**Q112. Do leaves open around your soldier?** Answered 24 December 2026.
+- **Answer:** start with the same circle for trees and buildings, outside too. It never shows a hidden enemy. A fading tree comes only if play tests ask for it.
+
+**Q113 (a). Should the Headquarters' roof wait for its walls when you walk out?** Answered 24 December 2026.
+- **Answer:** no: "the way it is now is good. Just snap back." Part (b), the pistols' wait, is still open.
+
 The answers below are from a voice call on Wednesday 23 December 2026, on his walk. Speech recognition can mishear a word. The match and buying rules of the same call had no question numbers and are in `GAME_LOOP.md`.
 
 **Q111. What is the BreakRifle for?** It runs on the AMK-9's numbers: 50 damage, 200 m, no falloff or spread, and 2.9 s from shot to shot against the AMK-9's 2.5 s. So today it is a slower AMK-9. Open: its damage, which the Unreal Assistant asks for first; its tier and who carries it; its own sounds; whether the aim line hides while the rifle is open. Lean: give it a job the AMK-9 can't do. Against 100 health a soldier takes two hits (then it stays the worse AMK-9) or one (then it rules long range), so make the heavy round a damage type of its own in the damage table, strong against Tier 1 vehicles, and try the one-hit kill only in a playtest.

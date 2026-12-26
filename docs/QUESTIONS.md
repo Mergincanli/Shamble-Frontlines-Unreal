@@ -1,6 +1,6 @@
 # Open questions
 
-Last updated: 2026-12-24 12:45 (Amsterdam)
+Last updated: 2026-12-26 02:15 (Amsterdam)
 
 Next question number: Q114
 
@@ -10,7 +10,7 @@ Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An an
 
 **Q55. How far do sounds carry, by ear, and where does the sound range live?** The reach is set; Mustafa still has to hear it, at the PC. The range stands at the first gym's east edge (Map 01 has a `BP_SoundRange` too). Open since the gym merge: it stays there, or gets a gym of its own.
 
-**Q72. The TYPE-69's feel.** Mustafa's own, with the spray tool. He set 13 rounds and 0.1 s a shot (600 a minute) on 21 December: a magazine is 104 damage and empties in 1.2 s, so against 100 health every round has to hit, inside the 15 m before the falloff. Still open: whether spread builds while held (at this rate only with a recovery below 0.050 rad/s, or more per shot); hip fire (`AllowHipFire`, built, off); the active reload on a magazine gun; a reload sound; the extended magazine as a level-up.
+**Q72. The TYPE-69's feel.** Mustafa's own, with the spray tool. He set 13 rounds and 0.1 s a shot (600 a minute) on 21 December: a magazine empties in 1.2 s; at 13 damage a round since 25 December, eight of the 13 bring a soldier down. Still open: whether spread builds while held (at this rate only with a recovery below 0.050 rad/s, or more per shot); hip fire (`AllowHipFire`, built, off); the active reload on a magazine gun; a reload sound; the extended magazine as a level-up.
 
 **Q78. How does a kit show on the soldier?** Mustafa answered this on his walk of 22 December, but that walk's notes never reached this repo. Don't ask it again: it waits for the notes. The choice was weapon and carry only, or small look variants such as armour pads on the Peacekeeper with the shotgun.
 
@@ -22,13 +22,9 @@ Cap: 1,200 words. Open or part-open questions only; numbers are permanent. An an
 
 **Q107. `Lvl_` or `L_` for new levels?** Mustafa's naming page has no level prefix ([`Namingconventions.md`](Namingconventions.md)). Six levels use `Lvl_` and three `L_`, both showcase gyms among them. Lean: `Lvl_`, as six of the nine have it; until he picks, a new level takes the prefix of the levels it belongs with.
 
-**Q110. Should the cursor stop on the Leaper's legs?** Since shots have their own channel, the cursor's ray passes a leg and lands on the ground behind it, so a shot aimed at a leg mostly hits the hull: 11 of 25 tries, the leg itself 1 (before: 5). Lean: yes, once damage per part exists; until then the hull takes the hit and nothing is lost.
+**Q111. The BreakRifle's damage and tier.** Its job and its price are decided ([`DECISIONS.md`](DECISIONS.md)). It still runs on the AMK-9's numbers: 50 damage, 200 m, 2.9 s from shot to shot. Open: its damage against vehicles and against a soldier, its tier, and whether the aim line hides while the rifle is open. Lean: 100 damage of the type AntiTank: 2 hits for a soldier, 3 for the Hornet, 6 for the Leaper; Tier 2, because anti-tank becomes a must there.
 
-**Q111. The BreakRifle's damage and tier.** Its job and its price are decided ([`DECISIONS.md`](DECISIONS.md)). It still runs on the AMK-9's numbers: 50 damage, 200 m, 2.9 s from shot to shot. Open: its damage against vehicles and against a soldier, its tier, and whether the aim line hides while the rifle is open. Lean: a damage type of its own in the damage table; Tier 2, because anti-tank becomes a must there; two hits for a soldier, so the AMK-9 stays the better rifle against infantry.
-
-**Q112. Do leaves open around your soldier?** Houses do nothing from outside (24 December, [`DECISIONS.md`](DECISIONS.md)). Trees weren't part of that answer: he had asked for "tree's and other sudden objects that can block it" the night before. Either the leaves open in a circle around your own soldier, or a tree stays solid and you can lose sight of him under it. Lean: the leaves open, trunk and branches stay; garden walls, crates and vehicles stay solid.
-
-**Q113. Two timings to feel in the Gym.** (a) Walking out of the Headquarters, the roof is back at once and the walls 0.2 s later; should the roof wait for the walls? (b) A click while a pistol comes up waits 0.17 s, so the shot leaves a raised arm (`FireAfterAimS`, 0 switches it off). The rifles don't wait, which he chose. Both were picked by the Claude chats, not by him. Lean: (a) yes; (b) keep it unless it feels slow.
+**Q113. Does a pistol's short wait feel right?** A click while a pistol comes up waits 0.17 s, so the shot leaves a raised arm (`FireAfterAimS`, 0 switches it off). The rifles don't wait, which he chose. Lean: keep it unless it feels slow.
 
 ## Parked
 
