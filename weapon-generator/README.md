@@ -49,7 +49,7 @@ Every group met his stop rule: its last three games gave no new idea. 26 more ga
 
 - A random 5% (149 rows) was opened again at the source: 15 wrong, 24 imprecise. All fixed.
 - Then 2,345 rows got a second reading, which led to 140 corrections. A fresh random 120 rows: 8 wrong, 15 imprecise. Fixed too. So expect about 1 row in 15 to hold a mistake, and open the source before you build on one number.
-- After Mustafa's first look every idea card was read against his docs and its sources: all texts rewritten, about 315 wrong or half-true lines corrected, 3 double cards merged, 57 games filed under the wrong idea moved or taken out, and 102 pictures redrawn.
+- After Mustafa's first look every idea card was read against his docs and its sources: all texts rewritten, about 315 wrong or half-true lines corrected, 3 double cards merged, 50 sightings under the wrong idea moved or taken out, and 102 pictures redrawn.
 - Player against player has the thinnest evidence. Several of those wikis turn scripts away, so patch notes, guides and interviews were used.
 - Seven everyday ideas, such as loading shell by shell, were missed by every reader and added by hand. More of that kind may be missing.
 - Late pages for Cyberpunk, Tarkov, Hades, Nuclear Throne, Roboquest and Gunfire Reborn were not read again.
