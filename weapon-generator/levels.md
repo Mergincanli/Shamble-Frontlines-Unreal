@@ -1,8 +1,8 @@
 # How a gun levels
 
-Last updated: 2026-12-27 03:20 (Amsterdam)
+Last updated: 2026-12-27 13:30 (Amsterdam)
 
-Stage 2 of the Shamble Generator. Everything here is a proposal; Mustafa decides. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
+Stage 2 of the Shamble Generator. Mustafa answered two of the four questions; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
 
 ## The proposal in short
 
@@ -14,7 +14,7 @@ Stage 2 of the Shamble Generator. Everything here is a proposal; Mustafa decides
 | 4 | A second amp | Luck shows three, you pick one |
 | 5 | A sub-variant, a twist inside your variant | Always the three of your variant |
 
-A recipe comes on top: two picks that fit together unlock a hidden third, at most one for each gun.
+A recipe comes on top: two picks that fit together unlock a hidden third, at most one for each gun. What you picked for a kind of gun stays with you until the match ends.
 
 ## Three ways to level
 
@@ -55,35 +55,44 @@ Luck decides which cards you see, never how strong they are. Two equally good pl
 
 | | The lucky one wins |
 |---|---:|
-| The mix, one free redraw for each gun | 58 |
+| The mix, one free redraw for each kind of gun | 58 |
 | The mix | 59 |
 | Rare cards 2 or 4 times as strong | 65 |
 | The same, but no choice | 68 |
 
 The games between people went the same way. Skillshot City took rare cards worth up to four levels out ([patch notes](https://steamdb.info/patchnotes/18883135)), Overwatch 2 shows everybody the same two cards ([patch notes](https://overwatch.blizzard.com/en-us/news/patch-notes/live/2025/2)), and Omega Strikers lays eight open cards on one table ([guide](https://www.highgroundgaming.com/omega-strikers-best-awakenings/)).
 
-Rules that follow: no rare cards; three cards from three different places; a full place is never offered again; the missing half of a recipe comes three times as often (85 in 100 who go for a recipe get one, 67 without that help); one free redraw for each gun; a recipe is a trick and hardly any stronger.
+Rules that follow: no rare cards; three cards from three different places; a full place is never offered again; the missing half of a recipe comes three times as often (85 in 100 who go for a recipe get one, 67 without that help); one free redraw for each kind of gun; a recipe is a trick and hardly any stronger.
 
 ## 35 minutes, 48 players
 
-300 matches for each way. Weak is one of the five weakest of 48, strong one of the five strongest.
+With Mustafa's choice: the level stays with the player. 300 matches. Weak is one of the five weakest of 48, strong one of the five strongest.
 
-| Weak / average / strong | Level in the gun | Level in the player | In the gun, with a head start |
-|---|---|---|---|
-| Time with a variant | 18 / 36 / 61% | 75 / 83 / 87% | 59 / 83 / 93% |
-| Time with a finished gun | 4 / 13 / 34% | 24 / 47 / 58% | 7 / 19 / 43% |
-| Cards picked in a match | 17 / 24 / 25 | 5 / 5 / 4 | 10 / 14 / 15 |
+| Main gun | Weak | Average | Strong |
+|---|---:|---:|---:|
+| First amp | minute 2 | minute 1 | minute 1 |
+| Variant | minute 5 | minute 4 | minute 3 |
+| Second amp | minute 16 | minute 11 | minute 8 |
+| Sub-variant | minute 31 | minute 21 | minute 15 |
+| Cards picked in a match, all guns | 8 | 9 | 9 |
+| Time with a variant in hand | 76% | 84% | 89% |
 
-Points: 1 for each damage, 50 for the last hit, 25 for each level the enemy's gun was higher, about 45 a minute for work on an objective. Levels 2 to 5 cost 100, 250, 450 and 700 points in the gun, and 350, 900, 1,700 and 2,800 in the player.
+- **Points:** 1 for each damage, 50 for the last hit, 25 for each level the enemy's gun was higher, about 45 a minute for work on an objective. They go to the kind of gun you hold. A kind that is behind your best one earns double.
+- **Levels 2 to 5** come at 150, 450, 1,200 and 2,200 points.
+- **Speed is the dial.** Levels that cost 40% less finish the main gun around minute 12, levels that cost 60% more around minute 35.
+- **Guesses:** nine were changed one by one. The average variant stayed between minute 3 and 5, the finished gun between minute 16 and 27.
+- **Who wins** hardly changes. The strong player stands at 32–12 with levels and at 32–13 without.
 
-Six guesses were changed one by one (more or fewer fights, stronger guns, more skill, no looting, no objective points). Each time the plain level in the gun came out far behind the other two.
+The two other ways are still in `levels/scripts/match_runs.js` and on the page, next to this one.
 
-## Four questions for Mustafa, one at a time
+## The four questions
 
-1. **Where does a level live?** Advice: in the gun, with a head start. The gun keeps its level when it drops, as decided. Your next gun of that kind starts at level 2 once you had a variant, and at level 3 once you had a finished one.
-2. **Do Tier 1 guns get faction ammo?** Advice: no. It would cost all nine sub-variants, and one side's ammo could become the best Tier 1 gun.
-3. **What is the Empire's "energy"?** Advice: it is how psionic shots look. A third kind of damage would look like the Allies' prism from above.
-4. **When is a variant really another gun?** Advice: three tests. Same distance, same hold and outline, same kind of damage. If one is false, it is a new gun with its own row and price.
+1. **Where does a level live? In the player** (Mustafa, 27 December 2026). Worked out with the rule of his browser game ([`LOOP_V2.md`](https://github.com/Mergincanli/Shamble-Frontlines/blob/main/docs/LOOP_V2.md) §13): every kind of gun has its own track, it survives death and switching, and it starts again with the next match.
+   - This changes Q82 in [`DECISIONS.md`](../docs/DECISIONS.md), where the level stays on the dropped gun. Proposal: keep that part too. Whoever takes your gun gets it with your level and cards, until they fall. It keeps the bounty and the comeback he wanted, and in the simulation it doesn't change who wins.
+   - A Tier 2 shotgun goes on with the track of the Tier 1 shotgun. That is a reading of "progress belongs to the weapon type", not his word.
+2. **Do Tier 1 guns get faction ammo? No, only from Tier 2** (Mustafa, 27 December 2026).
+3. **What is the Empire's "energy"?** Open. Advice: it is how psionic shots look. A third kind of damage would look like the Allies' prism from above.
+4. **When is a variant really another gun?** Open. Advice: three tests. Same distance, same hold and outline, same kind of damage. If one is false, it is a new gun with its own row and price.
 
 ## Good ideas that break a rule
 
@@ -96,7 +105,7 @@ Six guesses were changed one by one (more or fewer fights, stronger guns, more s
 - The numbers of the SP-70, TYPE-69 and AMK-9 come from [`docs/STATE.md`](../docs/STATE.md). What the cards do to them is a proposal.
 - How much each kind of fight counts, 0.4 s to react, 0.2 s for a quarter turn. Half the enemies are already hurt, half the fights start with a half-empty gun.
 - Pushes, slowing down, bounces, piercing and damage to buildings are judged by hand (`soft` in the cards). The firing range in stage 3 has to test them.
-- About 20 deaths for an average player, 14 seconds of walking after each, Tier 2 at minute 14.
+- About 20 deaths for an average player, 14 seconds of walking after each, Tier 2 at minute 14. You buy your favourite kind of gun 7 times out of 10.
 - The Tier 2 shotgun's body: 8 pellets of 14, 0.8 s, 8 shells.
 - The double barrel can't have a drum, so it needs its own third variant when it comes back.
 - No ideas were marked on the stage 1 page yet, so the choice of ideas is Claude's own.
@@ -107,4 +116,4 @@ From `levels/scripts/`, with Node and nothing else to install:
 
 `node builds.js && node luck.js && node match_runs.js 300 && node collect.js && node export.js`
 
-It takes about half a minute, and the same seed gives the same results. `tune.js`, `hard_rules.js` and `tier2.js` print the checks. The page runs from `levels/page/` with `python3 -m http.server -d levels/page`.
+It takes about 40 seconds, and the same seed gives the same results. `tune.js`, `hard_rules.js` and `tier2.js` print the checks. The page runs from `levels/page/` with `python3 -m http.server -d levels/page`.

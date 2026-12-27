@@ -5,13 +5,11 @@ const M = require('../page/match.js'),
 const out = { modes: {}, speed: {}, sure: {} };
 out.modes.none = M.many({ need: [0, 0, 1e9, 1e9, 1e9, 1e9], floor: () => 1 }, n);
 for (const m in M.MODES) out.modes[m] = M.many(m, n);
-const g = M.MODES.gun,
-  b = M.MODES.both,
+const P = M.MODES.player,
   k = Math.round(n / 3);
-for (const f of [0.6, 1, 1.6]) {
-  out.speed['gun' + f] = M.many({ ...g, need: g.need.map((x) => x * f) }, k);
-  out.speed['both' + f] = M.many({ ...b, need: b.need.map((x) => x * f) }, k);
-}
+// the chosen way at other speeds, and without a level on the dropped gun
+for (const f of [0.6, 1.6]) out.speed['player' + f] = M.many({ ...P, need: P.need.map((x) => x * f) }, k);
+out.speed.bare = M.many({ ...P, bare: true }, n);
 // what if my guesses are off
 const alt = {
   'more fights': { meet: 0.017 },
@@ -20,8 +18,11 @@ const alt = {
   'skill counts more': { skill: 0.8 },
   'nobody loots': { loot: 0 },
   'no objective XP': { objective: 0 },
+  'one kind of gun': { habit: 1 },
+  'switches a lot': { habit: 0.4 },
+  'no catching up': { catchUp: 1 },
 };
-for (const a in alt) for (const m of ['gun', 'player', 'both']) out.sure[a + '|' + m] = M.many(m, Math.round(n / 5), alt[a]);
+for (const a in alt) out.sure[a] = M.many('player', k, alt[a]);
 fs.writeFileSync(__dirname + '/../tables/match.json', JSON.stringify(out));
 const l = (t, o) =>
   console.log(
@@ -29,7 +30,7 @@ const l = (t, o) =>
     ['weak', 'average', 'strong']
       .map((g) => {
         const x = o[g];
-        return `${g[0]}: K${x.kills}/D${x.deaths} forked ${Math.round(x.forked * 100)}% L5 ${Math.round(x.five * 100)}% fork@${x.fork} guns→fork ${Math.round(x.gunFork * 100)}% →L5 ${Math.round(x.gunFive * 100)}% picks ${x.picks} loot ${x.looted}`;
+        return `${g[0]}: K${x.kills}/D${x.deaths} forked ${Math.round(x.forked * 100)}% L5 ${Math.round(x.five * 100)}% at ${x.at} picks ${x.picks} loot ${x.looted}`;
       })
       .join(' | '),
   );

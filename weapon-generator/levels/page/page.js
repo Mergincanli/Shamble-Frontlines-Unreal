@@ -164,23 +164,26 @@
     [1, "You buy a soldier with a shotgun for 100 credits. It is as plain as everybody else's.", { buy: 1 }],
     [2, 'Two enemies in a doorway. You get one, your team gets the other.', { up: 1 }],
     [4, 'You help to hold the silo and win the next fight as well.', { up: 1 }],
-    [6, 'Somebody with an SMG comes from behind. You fall, and your gun lies there for them.', { lose: 1 }],
-    [7, 'New soldier, new shotgun. You had a variant before, so this one starts at level 2.', { buy: 2 }],
-    [9, 'You defend the tech box at your deposit.', { up: 1 }],
-    [12, 'Three kills along the main street.', { up: 1 }],
-    [14, 'You beat somebody with a level 5 gun. That pays extra.', { up: 1 }],
-    [17, 'A Tier 2 vehicle gets you. Your shells did nothing to it, as it should be.', { lose: 1 }],
-    [18, 'Your side has Tier 2 now. You buy its own shotgun. You had a finished gun before, so this one starts at level 3.', { buy: 3, tier: 2 }],
-    [23, 'You win the fight for the crossing.', { up: 1 }],
-    [28, 'Your last building still stands, thanks to you.', { up: 1 }],
-    [35, 'The match is over.', { end: 1 }],
+    [6, 'Somebody with an SMG comes from behind and you fall. Your gun lies there, and whoever takes it has your level until they fall.', {}],
+    [7, 'New soldier, new shotgun. Your track is still there, so it is the same gun as before.', {}],
+    [9, 'You beat somebody with a better shotgun and take it. You use it as it is, until you fall.', { take: 4 }],
+    [11, 'Three kills along the main street. What you earn goes to your own shotgun.', { up: 1 }],
+    [13, 'A Tier 2 vehicle gets you. Shells do nothing to it, as it should be. The taken gun is gone, your own waits for you.', { drop: 1 }],
+    [15, "Your side has Tier 2 now. You buy its own shotgun, with your side's effect built in. Your cards come along.", { tier: 2 }],
+    [18, 'For one life you try the SMG. It has its own track, and it earns double because it is behind your shotgun.', {}],
+    [21, 'Back with the shotgun you win the fight for the crossing.', { up: 1 }],
+    [28, 'Your last building still stands, thanks to you.', {}],
+    [35, 'The match is over. The next one starts at level 1 again.', { end: 1 }],
   ];
   const WAYS = {
     tree: [
       'Fixed tree',
       'You see the same three cards at every level, every time. You can plan everything, and after three matches nothing surprises you.',
     ],
-    draft: ['Pure draft', 'Everything lies in one pile: amps, variants and sub-variants. Exciting, but the variant you want may never come.'],
+    draft: [
+      'Pure draft',
+      'Everything lies in one pile: amps, variants and sub-variants. Exciting, but the variant you want may never come, and you have one track for the whole match.',
+    ],
     mix: [
       'The mix (my pick)',
       'The variant always comes at level 3 and the sub-variant at level 5, and you always see all three. The amps between them are a draw.',
@@ -188,7 +191,6 @@
   };
   let S = Object.assign({ way: 'mix', seed: 7, faction: 'soviets', picks: [] }, store.get('match', {}));
   if (!WAYS[S.way] || !C.FACTIONS[S.faction] || !Array.isArray(S.picks)) S = { way: 'mix', seed: 7, faction: 'soviets', picks: [] };
-  const HEAD = { 1: 'level 1', 2: 'level 2', 3: 'level 3' };
   function play() {
     // everything follows from the seed and the picks, so going back is just one pick less
     const rand = R.rng(S.seed * 977 + 5),
@@ -200,6 +202,8 @@
       fresh = true,
       need = null,
       where = null,
+      taken = null,
+      before = [],
       seen = new Set(),
       got = [],
       used = 0;
@@ -251,30 +255,28 @@
       const entry = { m, t, cards: [] };
       log.push(entry);
       const n0 = got.length;
-      if (e.lose) {
-        entry.lost = own.slice();
-        own = [];
-        level = 0;
-        continue;
+      if (e.buy) level = 1;
+      if (e.tier) tier = e.tier;
+      if (e.take) {
+        // somebody else's gun, drawn with its own luck so that it never touches your cards
+        const luck = R.rng(S.seed * 31 + 3);
+        taken = [];
+        for (let L = 2; L <= e.take; L++) {
+          const cards = D.offer('mix', 'shotgun', taken, L, luck);
+          taken.push(cards[Math.floor(luck() * cards.length)].id);
+        }
+        entry.taken = { ids: taken, level: e.take };
       }
+      if (e.drop) taken = null;
       if (e.end) break;
-      if (e.buy) {
-        own = [];
-        level = 1;
-        fresh = true;
-        tier = e.tier || 1;
-        let ok = true;
-        for (let L = 2; L <= e.buy && ok; L++) ok = step(L);
-        entry.cards = got.slice(n0);
-        if (!ok) break;
-      }
       if (e.up) {
         const ok = step(level + 1);
         entry.cards = got.slice(n0);
         if (!ok) break;
-      }
+        before = [];
+      } else before.push(entry);
     }
-    return { log, own, level, tier, need, where, seen, got, used };
+    return { log, own, level, tier, need, where, seen, got, used, before, taken };
   }
   const partsOf = (own, tier) => [...own.map((id) => D.find('shotgun', id)), ...(tier === 2 ? [C.FACTIONS[S.faction].effect] : [])];
   const groundOf = (tier) => (tier === 2 ? C.BASE.T2SHOT : BASE);
@@ -330,7 +332,7 @@
         return `<li class="${c ? 'on' : ''}"><small>${n}</small>${c ? c.name : 'plain'}</li>`;
       })
       .join('');
-    return `<div class="pic">${P.level ? pic : '<p class="gone">Your gun is gone.</p>'}</div><div class="who"><span class="lvl" aria-label="Level ${P.level}">${P.level || '-'}</span><div><h3>${P.level ? gunName(own, tier) : 'No gun'}</h3><p class="soft">${tier === 2 ? 'Tier 2, ' + C.FACTIONS[S.faction].name + ': ' + C.FACTIONS[S.faction].word.toLowerCase() : 'Tier 1'}${last ? ', recipe: ' + last.name : ''}</p></div></div><ul class="places">${place}</ul>${P.level ? `<p class="lead">Next to a plain SP-70</p>${bars(own, tier)}` : ''}`;
+    return `<div class="pic">${pic}</div><div class="who"><span class="lvl" aria-label="Level ${P.level}">${P.level}</span><div><h3>${gunName(own, tier)}</h3><p class="soft">${tier === 2 ? 'Tier 2, ' + C.FACTIONS[S.faction].name + ': ' + C.FACTIONS[S.faction].word.toLowerCase() : 'Tier 1'}${last ? ', recipe: ' + last.name : ''}</p></div></div><ul class="places">${place}</ul><p class="lead">Next to a plain SP-70</p>${bars(own, tier)}`;
   }
   function card(c, P) {
     const own = P.own;
@@ -342,6 +344,11 @@
       half = c.kind === 'amp' ? F.recipes.find((q) => q.need.includes(c.id) && q.need.some((n) => n !== c.id && own.includes(n))) : null;
     return `<button class="card ${c.kind}" data-pick="${c.id}"><span class="pic">${picture(parts[parts.length - 1], parts, groundOf(P.tier))}</span><span class="ct"><b>${c.name}</b><small>${c.kind === 'amp' ? C.PLACES[c.place] : kindName[c.kind]}</small></span><span class="pl">${r.play}</span>${gp(r)}${half ? `<span class="half">Finishes the recipe ${half.name}</span>` : ''}</button>`;
   }
+  const took = (g) => `${gunName(g.ids, 1)}, level ${g.level}: ${g.ids.map((i) => D.find('shotgun', i).name).join(', ')}`;
+  const tale = (list) =>
+    list.length
+      ? `<ol class="tale">${list.map((l) => `<li><b>${l.m}'</b><span>${l.t}${l.taken ? ` <em>${took(l.taken)}</em>` : ''}</span></li>`).join('')}</ol>`
+      : '';
   function draw() {
     const P = play();
     S.picks = S.picks.slice(0, P.used);
@@ -354,13 +361,13 @@
     if (P.need) {
       const n = P.need.cards.length;
       $('now').innerHTML =
-        `<p class="min">Minute ${P.where[0]}</p><p class="ev">${P.where[1]}</p><p class="lead">${P.need.why === 'Hidden recipe' ? 'Two of your picks fit together. A hidden recipe:' : P.need.why + ': pick one of ' + (n === 3 ? 'three' : n)}</p>`;
+        `${tale(P.before)}<p class="min">Minute ${P.where[0]}</p><p class="ev">${P.where[1]}</p><p class="lead">${P.need.why === 'Hidden recipe' ? 'Two of your picks fit together. A hidden recipe:' : P.need.why + ': pick one of ' + (n === 3 ? 'three' : n)}</p>`;
       $('deal').innerHTML = P.need.cards.map((c) => card(c, P)).join('');
       $('deal').className = 'deal n' + n;
     } else {
       const rec = P.got.filter((i) => F.recipes.some((r) => r.id === i)).length;
       $('now').innerHTML =
-        `<p class="min">Minute 35</p><p class="ev">The match is over. You picked ${P.got.length} cards for three guns and saw ${P.seen.size} different ones${rec ? `, with ${rec} recipe${rec > 1 ? 's' : ''}` : ''}.</p><p class="lead">Now play the same match in another way</p>`;
+        `${tale(P.before)}<p class="min">Minute 35</p><p class="ev">The match is over. You picked ${P.got.length} cards for your shotgun${rec ? ', a recipe among them,' : ''} and saw ${P.seen.size} different ones. The next match starts at level 1 again.</p><p class="lead">Now play the same match in another way</p>`;
       $('deal').className = 'deal end';
       $('deal').innerHTML = Object.entries(WAYS)
         .filter(([k]) => k !== S.way)
@@ -374,7 +381,7 @@
     $('log').innerHTML = P.log
       .map(
         (l) =>
-          `<li><b>${l.m}'</b><span>${l.t}${l.cards.length ? ` <em>${l.cards.map((i) => D.find('shotgun', i).name).join(', ')}</em>` : ''}${l.lost && l.lost.length ? ` <em>Lost: ${l.lost.map((i) => D.find('shotgun', i).name).join(', ')}</em>` : ''}</span></li>`,
+          `<li><b>${l.m}'</b><span>${l.t}${l.cards.length ? ` <em>${l.cards.map((i) => D.find('shotgun', i).name).join(', ')}</em>` : ''}${l.taken ? ` <em>${took(l.taken)}</em>` : ''}</span></li>`,
       )
       .join('');
   }
@@ -445,7 +452,7 @@
       'You also get its sub-variant',
       q.map((k) => L[k].sub),
       p,
-    )}${row('Finished guns that can happen', [81, 'over 4,000', X.n.toLocaleString('en')], (v) => v)}${row('What can go wrong', ['Everybody follows the same guide after a week', 'One match in three you never see your variant', 'You may wait for one certain amp: you see it in 3 guns out of 10'], (v) => v)}</tbody>`;
+    )}${row('Finished guns that can happen', [81, 'over 4,000', X.n.toLocaleString('en')], (v) => v)}${row('What can go wrong', ['Everybody follows the same guide after a week', 'One match in three your variant never comes', 'You may wait for one certain amp: you see it in 3 guns out of 10'], (v) => v)}</tbody>`;
   }
 
   // ---------- every card
@@ -582,7 +589,7 @@
       '<b>Three cards from three different places</b> on the gun, so a draw never shows the same idea twice.',
       '<b>Only cards that fit.</b> A full place is never offered again.',
       `<b>The missing half of a recipe comes three times as often.</b> Then ${pc(L.recipe[3])} in 100 players who go for a recipe get one. Without that help it is ${pc(L.recipe[1])}.`,
-      '<b>One free redraw for each gun.</b>',
+      '<b>One free redraw for each kind of gun.</b>',
       '<b>A recipe is a trick, not power.</b>',
     ]
       .map((t) => `<li>${t}</li>`)
@@ -631,19 +638,26 @@
 
   // ---------- pace
   const M = X.pace.modes,
+    OWN = M.player,
+    GUNS = [
+      ['Your main gun', 'a'],
+      ['Your second kind', 'b'],
+      ['Your third kind', 'c'],
+    ],
     MODE = [
-      ['gun', 'In the gun', 'a'],
-      ['player', 'In the player', 'b'],
-      ['both', 'In the gun, with a head start', 'c'],
+      ['player', 'In the player (your choice)'],
+      ['gun', 'In the gun'],
+      ['both', 'In the gun, with a head start'],
     ],
     GR = [
       ['weak', 'Weak player', 'one of the five weakest of 48'],
       ['average', 'Average player', 'around the middle'],
       ['strong', 'Strong player', 'one of the five strongest'],
-    ];
+    ],
+    at = (g, i) => Math.round(OWN[g].at[i]);
   $('pace-lead').innerHTML =
-    `An average player falls about ${Math.round(M.gun.average.deaths)} times in a match. So a level in the gun lives for a minute or two, and a level in the player lives for the whole match. With a head start the gun still changes hands, and weak players see their variant too.`;
-  $('key').innerHTML = MODE.map(([k, n, c]) => `<span class="${c}"><i></i>${n}</span>`).join('');
+    `An average player falls about ${Math.round(OWN.average.deaths)} times, but every kind of gun keeps its track. The first variant comes around minute ${at('average', 1)} and the main gun is finished around minute ${at('average', 3)}. A strong player is there at minute ${at('strong', 3)}, a weak one at minute ${at('weak', 3)}, so nobody is left out.`;
+  $('key').innerHTML = GUNS.map(([n, c]) => `<span class="${c}"><i></i>${n}</span>`).join('');
   function lines() {
     $('lines').innerHTML = GR.map(
       ([g, n, s], i) => `<figure><figcaption><b>${n}</b><small>${s}</small></figcaption><div class="plot" data-g="${g}"></div></figure>`,
@@ -656,7 +670,7 @@
         Px = (m) => l + ((w - l - 6) * m) / 34,
         Py = (v) => h - b - ((v - 1) / 4) * (h - b - 10),
         g = el.dataset.g;
-      el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Average gun level per minute">${[1, 2, 3, 4, 5].map((v) => `<path class="${v === 3 ? 'fork' : 'grid-l'}" d="M${l} ${Py(v)}H${w - 6}"/><text x="2" y="${Py(v) + 4}">${v}</text>`).join('')}<text x="${w - 8}" y="${Py(3) - 5}" text-anchor="end">variant</text>${[1, 10, 20, 30].map((m) => `<text x="${Px(m - 1)}" y="${h - 5}" text-anchor="middle">${m === 1 ? '1' : m + "'"}</text>`).join('')}${MODE.map(([k, , c]) => `<path class="ln ${c}" d="${M[k][g].line.map((v, m) => (m ? 'L' : 'M') + Px(m).toFixed(1) + ' ' + Py(v).toFixed(1)).join('')}"/>`).join('')}<path class="hair" d=""/></svg><div class="tip" hidden></div>`;
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Average level of each kind of gun per minute">${[1, 2, 3, 4, 5].map((v) => `<path class="${v === 3 ? 'fork' : 'grid-l'}" d="M${l} ${Py(v)}H${w - 6}"/><text x="2" y="${Py(v) + 4}">${v}</text>`).join('')}<text x="${w - 8}" y="${Py(3) - 5}" text-anchor="end">variant</text>${[1, 10, 20, 30].map((m) => `<text x="${Px(m - 1)}" y="${h - 5}" text-anchor="middle">${m === 1 ? '1' : m + "'"}</text>`).join('')}${GUNS.map(([, c], k) => `<path class="ln ${c}" d="${OWN[g].own.map((v, m) => (m ? 'L' : 'M') + Px(m).toFixed(1) + ' ' + Py(v[k]).toFixed(1)).join('')}"/>`).join('')}<path class="hair" d=""/></svg><div class="tip" hidden></div>`;
       const svg = el.firstChild,
         tip = el.lastChild,
         move = (e) => {
@@ -665,7 +679,7 @@
           svg.querySelector('.hair').setAttribute('d', `M${Px(m)} 8V${h - b}`);
           tip.hidden = false;
           tip.style.left = Math.min(w - 190, Math.max(0, Px(m) - 90)) + 'px';
-          tip.innerHTML = `<b>Minute ${m + 1}</b>${MODE.map(([k, n, c]) => `<span class="${c}"><i></i>${n} <b>${M[k][g].line[m].toFixed(1)}</b></span>`).join('')}`;
+          tip.innerHTML = `<b>Minute ${m + 1}</b>${GUNS.map(([n, c], k) => `<span class="${c}"><i></i>${n} <b>${OWN[g].own[m][k].toFixed(1)}</b></span>`).join('')}`;
         };
       svg.onpointermove = move;
       svg.onpointerdown = move;
@@ -687,44 +701,64 @@
     seen.observe($('lines'));
   }
   {
+    const row = (n, f) => `<tr><td><b>${n}</b></td>${GR.map(([g]) => `<td>${f(OWN[g], g)}</td>`).join('')}</tr>`,
+      kd = (x) => Math.round(x.kills) + '–' + Math.round(x.deaths);
+    $('pacetable').innerHTML = `<thead><tr><th></th>${GR.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${[
+      ['First amp', (x, g) => 'minute ' + at(g, 0)],
+      ['Variant', (x, g) => 'minute ' + at(g, 1)],
+      ['Second amp', (x, g) => 'minute ' + at(g, 2)],
+      ['Sub-variant', (x, g) => 'minute ' + at(g, 3)],
+      ['Cards you pick in a match', (x) => Math.round(x.picks)],
+      ['Time with a variant in your hands', (x) => pc(x.forked) + '%'],
+      ['Better guns you take from others', (x) => Math.round(x.looted)],
+      ['Kills and deaths', kd],
+    ]
+      .map(([n, f]) => row(n, f))
+      .join('')}</tbody>`;
     const tri = (k, f) => GR.map(([g]) => f(M[k][g])).join(' / ');
-    $('pacetable').innerHTML = `<thead><tr><th>Weak / average / strong</th>${MODE.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${[
+    $('waystable').innerHTML = `<thead><tr><th>Weak / average / strong</th>${MODE.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${[
       ['Time with a variant in your hands', (x) => pc(x.forked) + '%'],
       ['Time with a finished gun', (x) => pc(x.five) + '%'],
-      ['First variant, minute', (x) => Math.round(x.fork)],
       ['Cards you pick in a match', (x) => Math.round(x.picks)],
-      ['Better guns you take from others', (x) => Math.round(x.looted)],
-      ['Kills and deaths', (x) => Math.round(x.kills) + '–' + Math.round(x.deaths)],
+      ['Kills and deaths', kd],
     ]
       .map(([n, f]) => `<tr><td><b>${n}</b></td>${MODE.map(([k]) => `<td>${tri(k, f)}</td>`).join('')}</tr>`)
       .join('')}</tbody>`;
-    const N = MATCH.MODES;
-    $('xp').innerHTML =
-      `<thead><tr><th>Level</th><th>In the gun, both ways</th><th>In the player</th></tr></thead><tbody>${[2, 3, 4, 5].map((l) => `<tr><td><b>${l}</b></td><td>${N.gun.need[l]} points</td><td>${N.player.need[l].toLocaleString('en')} points</td></tr>`).join('')}<tr><td><b>Points</b></td><td colspan="2">1 for each damage, 50 for the last hit, 25 for each level the enemy's gun was higher than yours, about 45 a minute for work on an objective.</td></tr></tbody>`;
-    const Y = X.pace.sure,
-      g = (k, m, p = 'average') => Y[k + '|' + m][p],
+    const need = MATCH.MODES.player.need,
+      Y = X.pace.sure,
       s = X.pace.speed,
-      range = (m, p) => {
-        const v = Object.keys(Y)
-          .filter((k) => k.endsWith('|' + m))
-          .map((k) => pc(Y[k][p].forked));
-        return Math.min(...v) + ' to ' + Math.max(...v) + '%';
+      span = (i, g = 'average') => {
+        const v = Object.values(Y).map((x) => x[g].at[i]);
+        return `minute ${Math.round(Math.min(...v))} and ${Math.round(Math.max(...v))}`;
       };
+    $('xp').innerHTML = `<thead><tr><th>Points you get</th><th>For</th></tr></thead><tbody>${[
+      ['1', 'each damage'],
+      ['50', 'the last hit'],
+      ['25', "each level the enemy's gun was higher than yours"],
+      ['about 45', 'a minute of work on an objective'],
+      ['double', 'a kind of gun that is behind your best one'],
+    ]
+      .map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`)
+      .join('')}</tbody>`;
+    $('need').innerHTML =
+      `You reach level 2 at ${need[2]} points, level 3 at ${need[3]}, level 4 at ${need[4].toLocaleString('en')} and level 5 at ${need[5].toLocaleString('en')}. Points go to the kind of gun you hold.`;
     $('sure').innerHTML = [
-      `I changed six guesses one by one: more or fewer fights, stronger guns, more skill, no looting, no points for objectives. Each time the plain level in the gun came out far behind the other two.`,
-      `An average player has a variant ${range('gun', 'average')} of the time with the level in the gun, ${range('both', 'average')} with the head start and ${range('player', 'average')} with the level in the player.`,
-      `Speed matters more. Make levels 40% cheaper and the average player has a variant ${pc(s['gun0.6'].average.forked)}% of the time in the gun. Make them 60% dearer and it is ${pc(s['gun1.6'].average.forked)}%.`,
-      `Levels hardly change who wins. Without any levels the strong player stands at ${Math.round(M.none.strong.kills)}–${Math.round(M.none.strong.deaths)}, with a head start at ${Math.round(M.both.strong.kills)}–${Math.round(M.both.strong.deaths)}.`,
+      `I changed ${Object.keys(Y).length} guesses one by one, such as more fights, no looting, or never switching guns. The average player got the variant between ${span(1)}, and the finished gun between ${span(3)}.`,
+      `Speed is the dial to turn. Levels that cost 40% less finish the main gun around minute ${Math.round(s['player0.6'].average.at[3])}, levels that cost 60% more around minute ${Math.round(s['player1.6'].average.at[3])}.`,
+      `Your level on the dropped gun is safe to keep. A weak player takes ${Math.round(OWN.weak.looted)} better guns in a match instead of ${Math.round(s.bare.weak.looted)}, and the strong player stands at ${kd(OWN.strong)} either way.`,
+      `Levels hardly change who wins. Without any levels the strong player stands at ${kd(M.none.strong)}.`,
     ]
       .map((t) => `<li>${t}</li>`)
       .join('');
+    if (kd(OWN.strong) !== kd(s.bare.strong))
+      console.warn('the strong player does not stand the same with and without a level on the dropped gun', kd(s.bare.strong));
   }
 
   // ---------- the four questions
   $('qs').innerHTML = [
     [
       'Where does a level live?',
-      'In Unreal it stays on the dropped gun. In the browser game it stayed with the player. It decides how fast levels have to come.',
+      'Your Unreal rule left it on the dropped gun, your browser game kept it with the player.',
       [
         [
           'In the gun',
@@ -734,9 +768,9 @@
         ],
         [
           'In the player',
-          'You keep everything when you fall, so a level must cost about four times as much.',
-          `Even a weak player holds a variant ${pc(M.player.weak.forked)}% of the time.`,
-          `You pick only ${Math.round(M.player.average.picks)} cards in a whole match. From minute 25 on the average gun is finished, so your dropped one is worth little.`,
+          'Every kind of gun has its own track. It survives death and switching, and starts again with the next match. The gun you drop also keeps your level, for whoever takes it, until they fall.',
+          `Even a weak player holds a variant ${pc(M.player.weak.forked)}% of the time, and you never lose what you picked.`,
+          `You pick about ${Math.round(M.player.average.picks)} cards in a match instead of ${Math.round(M.gun.average.picks)}, and you play one build for each kind of gun.`,
         ],
         [
           'In the gun, with a head start',
@@ -745,7 +779,8 @@
           'One more rule to explain, but one line at the terminal does it.',
         ],
       ],
-      2,
+      1,
+      1,
     ],
     [
       'Do Tier 1 guns get faction ammo?',
@@ -760,11 +795,12 @@
         [
           'Yes, as the last level',
           "The level 5 sub-variant would be replaced by your side's ammo.",
-          'Sides feel different from about minute 5.',
+          `Sides feel different before Tier 2, but only once a gun is finished, around minute ${at('average', 3)}.`,
           "All nine sub-variants go, and one side's ammo can become the best Tier 1 gun. Then your safety net is gone.",
         ],
       ],
       0,
+      1,
     ],
     [
       'What is the Empire\'s "energy"?',
@@ -806,8 +842,8 @@
     ],
   ]
     .map(
-      ([q, s, o, best], i) =>
-        `<section class="q"><h3>${q}</h3><p>${s}</p><div class="opts n${o.length}">${o.map(([n, t, a, b], j) => `<div class="${j === best ? 'best' : ''}"><h4>${n}${j === best ? '<small>my advice</small>' : ''}</h4><p>${t}</p><div class="gp"><b class="up" aria-label="Gain">+</b><span>${a}</span><b class="dn" aria-label="Price">−</b><span>${b}</span></div></div>`).join('')}</div>${i === 3 ? `<p class="soft">How strong may it get? A finished Tier 1 shotgun is about ${Math.round((X.q.mid - 1) * 100)}% better than a plain one. A fresh Tier 2 shotgun starts at ${Math.round((X.t2 - 1) * 100)}% better, and it levels too. So Tier 2 stays worth buying.</p>` : ''}</section>`,
+      ([q, s, o, best, chosen], i) =>
+        `<section class="q"><h3>${q}</h3><p>${s}</p><div class="opts n${o.length}">${o.map(([n, t, a, b], j) => `<div class="${j === best ? 'best' : ''}"><h4>${n}${j === best ? `<small>${chosen ? 'your choice' : 'my advice'}</small>` : ''}</h4><p>${t}</p><div class="gp"><b class="up" aria-label="Gain">+</b><span>${a}</span><b class="dn" aria-label="Price">−</b><span>${b}</span></div></div>`).join('')}</div>${i === 3 ? `<p class="soft">How strong may it get? A finished Tier 1 shotgun is about ${Math.round((X.q.mid - 1) * 100)}% better than a plain one. A fresh Tier 2 shotgun starts at ${Math.round((X.t2 - 1) * 100)}% better, and it levels too. So Tier 2 stays worth buying.</p>` : ''}</section>`,
     )
     .join('');
 
@@ -825,6 +861,7 @@
       'A twist inside one variant, at level 5. Barrels on several sides moved here, because they only make sense on a gun that already has four.',
     ],
     ['Ammo', 'No layer any more, but the Load place. Slug is the exception: it changes the whole gun, so it is a variant.'],
+    ['Track', 'Everything you picked for one kind of gun. It stays with you until the match ends, also when you fall or switch.'],
     ['Faction effect', 'Part of the gun you buy or loot from Tier 2 up, never a card.'],
     ['Recipe', 'Two picks unlock a hidden third.'],
   ]
@@ -849,7 +886,8 @@
     .join('');
   $('guess2').innerHTML = [
     "Pushes, slowing down, bounces, piercing and extra damage to buildings can't be measured in a duel. I judged those by hand, and the firing range in stage 3 has to test them.",
-    'In the match an average player dies about 20 times, falls out for 10 seconds and walks for 14. Tier 2 opens at minute 14.',
+    'In the match an average player dies about 20 times, falls out for 10 seconds and walks for 14. You buy your favourite kind of gun 7 times out of 10. Tier 2 opens at minute 14.',
+    'A Tier 2 shotgun goes on with the track of your Tier 1 shotgun. That is how I read the rule of your browser game, that progress belongs to the kind of gun.',
     "The double barrel can't have a drum, so it needs its own third variant when it comes back.",
     'What a line of a shot costs the server is an estimate from your two measurements.',
   ]

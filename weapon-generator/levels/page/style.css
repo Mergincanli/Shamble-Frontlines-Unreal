@@ -576,6 +576,28 @@ details[open] > summary::after {
   font-weight: 700;
   display: block;
 }
+.tale {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 15px;
+  max-width: 68ch;
+}
+.tale li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 6px;
+  line-height: 1.4;
+}
+.tale em {
+  font-style: normal;
+  font-weight: 700;
+  display: block;
+  color: var(--ink);
+}
 /* cards */
 .grid {
   display: grid;
@@ -1225,4 +1247,9 @@ h3 + .list {
   stroke-width: 1.8;
   stroke-dasharray: 5 5;
   opacity: 0.7;
+}
+
+.two + details {
+  margin-top: 24px;
+  border-bottom: 1px solid var(--rule);
 }

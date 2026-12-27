@@ -19,7 +19,7 @@
         <h1>Shamble gun levels</h1>
         <p>
           My pick is the mix. The two big choices always come at levels 3 and 5, so you can plan. The small steps between them are a draw of three, so
-          you still get surprised.
+          you still get surprised. What you picked stays with you when you fall.
         </p>
         <ol class="ladder" id="ladder"></ol>
       </div>
@@ -173,19 +173,24 @@
             <div>
               <h3>What earns a level</h3>
               <table class="stack" id="xp"></table>
+              <p class="soft" id="need"></p>
             </div>
             <div>
               <h3>What if I guessed wrong?</h3>
               <ul class="list" id="sure"></ul>
             </div>
           </div>
+          <details>
+            <summary>The other two ways, next to yours</summary>
+            <table class="stack" id="waystable"></table>
+          </details>
         </div>
       </section>
 
       <section class="band aqua" id="questions">
         <div>
           <h2>Four questions, one at a time</h2>
-          <p class="intro">Your rules pull against each other here. I ask you the first one in the thread, and the next one after your answer.</p>
+          <p class="intro">Your rules pull against each other here. I ask them in the thread, one after the other.</p>
           <div id="qs"></div>
         </div>
       </section>
