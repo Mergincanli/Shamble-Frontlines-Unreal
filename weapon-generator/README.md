@@ -1,23 +1,24 @@
 # Shamble Generator
 
-Last updated: 2026-12-27 01:40 (Amsterdam)
+Last updated: 2026-12-27 03:20 (Amsterdam)
 
 A weapon generator for Shamble Frontlines: guns that grow during a match the way a build grows in a roguelike. Mustafa's brief has four stages, with a stop after each, because his picks steer the next.
 
 | Stage | What | Where it stands |
 |---|---|---|
-| 1 | Research database and lessons | **Done, waiting for his marks** |
-| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | Not started |
+| 1 | Research database and lessons | Done. No marks saved yet |
+| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | **Done, waiting for his four answers** |
 | 3 | Generator page: roll, play a match, firing range from above, tree, library, export | Not started |
 | 4 | Two prompts: Unreal Assistant and Astra | On his go |
 
 ## Start here
 
-1. [`lessons.md`](lessons.md): twelve lessons, each with its evidence.
-2. [The page](https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS) (private to Mustafa): he marks every idea love, maybe or no, and can leave a note. The marks sit in the page's database, collection `marks`, one entry per idea id. Read them before Stage 2, and keep the ids as they are.
-3. `tables/`: open a table only when you need it. They are big.
+1. [`levels.md`](levels.md): the upgrade system of stage 2, with the four open questions. Every card is in [`levels/cards.md`](levels/cards.md), and [this page](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) lets him play a match (private to Mustafa).
+2. [`lessons.md`](lessons.md): twelve lessons from the research, each with its evidence.
+3. [The idea page](https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS) (private to Mustafa): he marks every idea love, maybe or no, and can leave a note. The marks sit in the page's database, collection `marks`, one entry per idea id. Read them before Stage 3 and swap cards where he said no. Keep the ids as they are: `from` in the cards points to them.
+4. `tables/`: open a table only when you need it. They are big.
 
-## What is in the tables
+## What is in the research tables
 
 Each one is there as JSON and as CSV.
 
@@ -67,11 +68,9 @@ For him to read; nothing here is in [`DECISIONS.md`](../docs/DECISIONS.md) yet.
 - Base numbers stay in `DT_Weapons` and parts get their own tables. A finished gun is its base row plus a short list of part numbers. Picks are applied once and nothing runs every frame.
 - Names, text and pictures from other games stay out of the game. They are here only as sources.
 
-Still open, asked one at a time in Stage 2: where a level lives (gun or player), whether Tier 1 guns get faction ammo, what the Empire's "energy" is, and when a variant is really another gun.
+Still open, asked one at a time: where a level lives (gun or player), whether Tier 1 guns get faction ammo, what the Empire's "energy" is, and when a variant is really another gun. [`levels.md`](levels.md) has the advice for each.
 
-One change to his words to propose there: give every card a place on the gun (barrel, feed, trigger, load, stock), one card per place. Fifteen games keep clashing cards apart that way.
-
-## Run the page from this folder
+## Run the idea page from this folder
 
 `python3 scripts/make_page_data.py`, then `python3 -m http.server -d page`. Outside Claude the marks are not kept.
 
