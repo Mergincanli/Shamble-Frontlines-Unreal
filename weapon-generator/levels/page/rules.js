@@ -75,6 +75,19 @@
     blast: 0,
     every: 0,
     nthHit: 0,
+    chainK: 1, // each further jump of the lightning does this share of the one before
+    // the numbers below change nothing in the counting here: they need walls or enemies who move, and the firing range of the generator plays them
+    bounce: 0,
+    bounceKeep: 1,
+    bend: 0,
+    slow: 0, // [share, seconds, hits until it is complete]
+    push: 0,
+    wallHit: 0,
+    wallPierce: 0,
+    mark: 0,
+    settle: 0,
+    runLoad: 0,
+    twoFree: 0,
   };
   // a card may read differently once the gun has forked, so no card is ever wasted
   const opsOf = (p, vid) => {
@@ -127,12 +140,10 @@
 
   // ---- one pull of the trigger, seen from above. Enemies are circles of 35 cm.
   const BODY = 0.35;
-  function pull(g, aim, foes, state, rand) {
+  // everything that leaves the barrels: where it starts, its direction and how hard it hits. The generator's firing range uses the same list.
+  function pellets(g, aim, state, rand) {
     const out = [],
-      got = new Map(),
-      cnt = new Map(),
-      n = g.pellets,
-      add = (f, d) => got.set(f, (got.get(f) || 0) + d);
+      n = g.pellets;
     const fan = Math.max(g.fanMin, Math.min(g.fanMax || 99, g.fan + g.fanGrow * state.run)) * (state.still ? g.still : 1);
     const grown = g.pelletGrow ? Math.max(0, Math.min(g.pelletMax - n, g.pelletGrow * state.run)) : 0;
     let mult = 1;
@@ -151,59 +162,75 @@
         if (fan) {
           off = np > 1 ? -fan + (2 * fan * (i + rand())) / np : fan * (2 * rand() - 1);
         }
-        const a = dir + off * RAD,
-          cx = Math.cos(a),
-          sy = Math.sin(a);
-        let list = [];
-        for (const f of foes) {
-          if (f.hp <= 0 && !state.show) continue;
-          const dx = f.x - ox,
-            dy = f.y - oy,
-            t = dx * cx + dy * sy;
-          if (t <= 0) continue;
-          const p = Math.abs(dx * sy - dy * cx);
-          if (p < BODY && t <= g.reach) list.push([t - Math.sqrt(BODY * BODY - p * p), f]);
-        }
-        list.sort((p, q) => p[0] - q[0]);
-        let k = 1,
-          end = g.reach;
-        for (let j = 0; j < list.length; j++) {
-          const [t, f] = list[j];
-          const d = g.dmg * mult * (ln[3] || 1) * ((n * (ln[2] || 1)) / Math.max(1, Math.round(n * (ln[2] || 1)))) * fall(g, t) * k;
-          add(f, d);
-          cnt.set(f, (cnt.get(f) || 0) + 1);
-          end = t;
-          if (g.carry && j === 0 && np === 1) {
-            const [cn, cd, cf] = g.carry,
-              hx = ox + cx * t,
-              hy = oy + sy * t;
-            for (let c = 0; c < cn; c++) {
-              const ca = a + (-cf + (2 * cf * (c + 0.5)) / cn) * RAD,
-                ux = Math.cos(ca),
-                uy = Math.sin(ca);
-              let b = null,
-                bt = 8;
-              for (const o of foes) {
-                if (o === f || (o.hp <= 0 && !state.show)) continue;
-                const qx = o.x - hx,
-                  qy = o.y - hy,
-                  q = qx * ux + qy * uy;
-                if (q > 0 && q < bt && Math.abs(qx * uy - qy * ux) < BODY) {
-                  b = o;
-                  bt = q;
-                }
-              }
-              if (b) add(b, cd);
-              out.push({ x: hx, y: hy, a: ca, len: bt, hit: b, carry: 1 });
-            }
-          }
-          if (!g.pierce) break;
-          k *= g.pierce;
-          end = g.reach;
-        }
-        out.push({ x: ox, y: oy, a, len: end, hit: list.length ? list[0][1] : null, li });
+        out.push({
+          x: ox,
+          y: oy,
+          a: dir + off * RAD,
+          li,
+          np,
+          dmg: g.dmg * mult * (ln[3] || 1) * ((n * (ln[2] || 1)) / Math.max(1, Math.round(n * (ln[2] || 1)))),
+        });
       }
     });
+    return out;
+  }
+  function pull(g, aim, foes, state, rand) {
+    const out = [],
+      got = new Map(),
+      cnt = new Map(),
+      add = (f, d) => got.set(f, (got.get(f) || 0) + d);
+    for (const { x: ox, y: oy, a, li, np, dmg } of pellets(g, aim, state, rand)) {
+      const cx = Math.cos(a),
+        sy = Math.sin(a);
+      let list = [];
+      for (const f of foes) {
+        if (f.hp <= 0 && !state.show) continue;
+        const dx = f.x - ox,
+          dy = f.y - oy,
+          t = dx * cx + dy * sy;
+        if (t <= 0) continue;
+        const p = Math.abs(dx * sy - dy * cx);
+        if (p < BODY && t <= g.reach) list.push([t - Math.sqrt(BODY * BODY - p * p), f]);
+      }
+      list.sort((p, q) => p[0] - q[0]);
+      let k = 1,
+        end = g.reach;
+      for (let j = 0; j < list.length; j++) {
+        const [t, f] = list[j];
+        const d = dmg * fall(g, t) * k;
+        add(f, d);
+        cnt.set(f, (cnt.get(f) || 0) + 1);
+        end = t;
+        if (g.carry && j === 0 && np === 1) {
+          const [cn, cd, cf] = g.carry,
+            hx = ox + cx * t,
+            hy = oy + sy * t;
+          for (let c = 0; c < cn; c++) {
+            const ca = a + (-cf + (2 * cf * (c + 0.5)) / cn) * RAD,
+              ux = Math.cos(ca),
+              uy = Math.sin(ca);
+            let b = null,
+              bt = 8;
+            for (const o of foes) {
+              if (o === f || (o.hp <= 0 && !state.show)) continue;
+              const qx = o.x - hx,
+                qy = o.y - hy,
+                q = qx * ux + qy * uy;
+              if (q > 0 && q < bt && Math.abs(qx * uy - qy * ux) < BODY) {
+                b = o;
+                bt = q;
+              }
+            }
+            if (b) add(b, cd);
+            out.push({ x: hx, y: hy, a: ca, len: bt, hit: b, carry: 1 });
+          }
+        }
+        if (!g.pierce) break;
+        k *= g.pierce;
+        end = g.reach;
+      }
+      out.push({ x: ox, y: oy, a, len: end, hit: list.length ? list[0][1] : null, li });
+    }
     if (g.blast) for (const o of foes) if (o.hp > 0 && Math.hypot(o.x, o.y) < g.blast[1] + BODY) add(o, g.blast[0]);
     if (g.third)
       for (const [f] of [...got])
@@ -237,7 +264,7 @@
             }
           }
         if (!best) break;
-        add(best, g.chain);
+        add(best, g.chain * g.chainK ** j);
         out.push({ chain: [from.x, from.y, best.x, best.y] });
         from = best;
       }
@@ -427,6 +454,6 @@
     for (let k = 0; k < 6; k++) s += clock(g, [[d, 0]], 1, hp, 5 + k * 13).t - g.raise;
     return s / 6;
   }
-  root.RULES = { rng, hash, build, pull, clock, times, strength, kill, fall, SITES, WEIGHTS, BODY, RAD };
+  root.RULES = { DEF, rng, hash, build, pellets, pull, clock, times, strength, kill, fall, SITES, WEIGHTS, BODY, RAD };
   if (typeof module !== 'undefined') module.exports = root.RULES;
 })(typeof self !== 'undefined' ? self : globalThis);

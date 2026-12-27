@@ -1979,6 +1979,193 @@
       ['fan', 'mul', 0.8],
     ],
   };
-  root.CARDS = { BASE, PLACES, FAMILY: F, FACTIONS, FACTION_OUTLINE, ENERGY };
+  // ---- for the generator (stage 3): the Tier 2 bodies of the SMG and the rifle, and one faction part for each family and side
+  BASE.T2SMG = {
+    id: 'T2SMG',
+    name: 'Tier 2 SMG',
+    family: 'smg',
+    tier: 2,
+    pellets: 1,
+    dmg: 14,
+    fan: 3.3,
+    beat: 0.1,
+    mag: 15,
+    swap: 1.8,
+    full: 15,
+    end: 35,
+    min: 0.2,
+    reach: 55,
+    raise: 0.3,
+    scale: { dmg: 14 / 13, mag: 15 / 13, swap: 1.8 / 1.9 },
+  };
+  BASE.T2RIFLE = {
+    id: 'T2RIFLE',
+    name: 'Tier 2 rifle',
+    family: 'rifle',
+    tier: 2,
+    pellets: 1,
+    dmg: 54,
+    fan: 0,
+    beat: 1.95,
+    mag: 99,
+    full: 200,
+    end: 201,
+    min: 1,
+    reach: 200,
+    raise: 0.25,
+    scale: { dmg: 54 / 50, beat: 1.95 / 2.49, swap: 1.95 / 2.49 },
+  };
+  ENERGY.play = 'You hold a beam on the enemy, and it also bites through the armour of a Tier 1 vehicle.';
+  const FACTION_PARTS = {
+    shotgun: { soviets: FACTIONS.soviets.effect, allies: FACTIONS.allies.effect, empire: FACTIONS.empire.effect },
+    smg: {
+      soviets: {
+        id: 'smg-lightning',
+        kind: 'faction',
+        name: 'Lightning',
+        play: 'You keep firing into the crowd, and every fifth round spreads to the next one.',
+        gain: 'Every fifth round that hits jumps to an enemy within 4 m, for 26 damage',
+        price: 'Each round does 4% less',
+        see: 'A short jagged line from one enemy to the next',
+        hear: 'RAKKA-tzzk',
+        from: ['chain-lightning'],
+        ops: [
+          ['chain', 'set', 26],
+          ['every', 'set', 5],
+          ['dmg', 'mul', 0.96],
+          ['soft', 'add', 0.03],
+        ],
+      },
+      allies: {
+        id: 'smg-cold',
+        kind: 'faction',
+        name: 'Cold',
+        play: 'You stay on one enemy and he can hardly leave. Let go and the cold is gone.',
+        gain: 'Hits build up cold, to a fifth slower after five hits',
+        price: 'It fades within a second, and the damage starts to drop 2 m sooner',
+        see: 'A pale blue rim that grows with every hit',
+        hear: 'RAKKA-tss',
+        from: ['slow'],
+        ops: [
+          ['full', 'add', -2],
+          ['soft', 'add', 0.08],
+        ],
+      },
+      empire: ENERGY,
+    },
+    rifle: {
+      soviets: {
+        id: 'rifle-lightning',
+        kind: 'faction',
+        name: 'Lightning',
+        play: 'You wait until they stand together. One hit reaches three of them.',
+        gain: 'A hit jumps on twice within 4 m, at half the damage each time',
+        price: 'Ready 2% later, and nothing extra against one enemy alone',
+        see: 'A jagged red line through three enemies',
+        hear: 'KRAK-tzzk',
+        from: ['chain-lightning'],
+        ops: [
+          ['chain', 'set', 27],
+          ['chainN', 'set', 2],
+          ['chainK', 'set', 0.5],
+          ['beat', 'mul', 1.02],
+          ['soft', 'add', 0.05],
+        ],
+      },
+      allies: {
+        id: 'rifle-prism',
+        kind: 'faction',
+        name: 'Prism',
+        play: 'You shoot the one in front to reach the ones behind him.',
+        gain: 'Behind the first enemy the round splits into three rays of 27 damage',
+        price: 'Ready 2% later, and nothing extra against one enemy alone',
+        see: 'One straight blue line that opens into three',
+        hear: 'KRAK-tiiing',
+        from: ['forks-on-hit'],
+        ops: [
+          ['carry', 'set', [3, 27, 16]],
+          ['beat', 'mul', 1.02],
+          ['soft', 'add', 0.05],
+        ],
+      },
+      empire: {
+        id: 'rifle-bounce',
+        kind: 'faction',
+        name: 'Bouncing arrow',
+        play: 'You shoot at two walls and hit the enemy behind the corner. The aim line shows the way.',
+        gain: 'The arrow bounces off two walls and keeps 80% each time',
+        price: 'Ready 5% later',
+        see: 'One plum arrow, with a small star at every wall',
+        hear: 'THRUM-ping-ping',
+        from: ['bounce'],
+        ops: [
+          ['beat', 'mul', 1.05],
+          ['soft', 'add', 0.08],
+        ],
+      },
+    },
+  };
+  // What only a place with walls and moving enemies can show: bounces, pushes, cold. Same form as ops. The counting in rules.js skips these numbers, `soft` stands in for them there.
+  const SEEN = {
+    bounce: {
+      ops: [
+        ['bounce', 'set', 1],
+        ['bounceKeep', 'set', 0.6],
+      ],
+      on: {
+        'slug-gun': [
+          ['bounce', 'set', 1],
+          ['bounceKeep', 'set', 1.2],
+        ],
+        'four-barrel': [
+          ['bounce', 'set', 1],
+          ['bounceKeep', 'set', 0.6],
+        ],
+        'drum-automatic': [
+          ['bounce', 'set', 1],
+          ['bounceKeep', 'set', 0.6],
+          ['bend', 'set', 10],
+        ],
+      },
+    },
+    'rifle-bounce': {
+      ops: [
+        ['bounce', 'set', 2],
+        ['bounceKeep', 'set', 0.8],
+      ],
+    },
+    'cold-prism': {
+      ops: [['slow', 'set', [0.25, 0.8, 1]]],
+      on: { 'slug-gun': [], 'four-barrel': [['slow', 'set', [0.25, 0.8, 4]]], 'drum-automatic': [['slow', 'set', [0.25, 0.8, 4]]] },
+    },
+    'smg-cold': { ops: [['slow', 'set', [0.2, 0.8, 5]]] },
+    'walking-wall': { ops: [['slow', 'set', [0.15, 0.5, 5]]] },
+    'rifle-push': { ops: [['push', 'set', 1.4]] },
+    'wall-of-lead': { ops: [['push', 'set', 0.7]] },
+    'pocket-cannon': { ops: [['push', 'set', 1.2]] },
+    'pile-driver': {
+      ops: [
+        ['push', 'set', 0.5],
+        ['wallHit', 'set', 10],
+      ],
+    },
+    'through-the-wall': { ops: [['wallPierce', 'set', 0.5]] },
+    'first-word': { ops: [['mark', 'set', [0.1, 4]]] },
+    'door-keeper': { ops: [['settle', 'set', [0.25, 1]]] },
+    'hit-and-run': { ops: [['runLoad', 'set', 1]] },
+    'two-in-one-line': { ops: [['twoFree', 'set', 1]] },
+  };
+  {
+    const all = [
+      ...Object.values(F).flatMap((f) => [...f.amps, ...f.variants, ...Object.values(f.subs).flat(), ...f.recipes]),
+      ...Object.values(FACTION_PARTS).flatMap((f) => Object.values(f)),
+    ];
+    for (const id in SEEN) {
+      const c = all.find((x) => x.id === id);
+      c.ops = [...(c.ops || []), ...SEEN[id].ops];
+      for (const v in c.on || {}) c.on[v].ops = [...(c.on[v].ops || []), ...((SEEN[id].on || {})[v] || SEEN[id].ops)];
+    }
+  }
+  root.CARDS = { BASE, PLACES, FAMILY: F, FACTIONS, FACTION_OUTLINE, ENERGY, FACTION_PARTS };
   if (typeof module !== 'undefined') module.exports = root.CARDS;
 })(typeof self !== 'undefined' ? self : globalThis);
