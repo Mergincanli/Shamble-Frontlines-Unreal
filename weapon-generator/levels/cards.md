@@ -133,7 +133,7 @@ On a variant some amps read differently:
 
 | Variant | How it plays | Gain | Price |
 |---|---|---|---|
-| **Long drum** | You pin a doorway for five seconds, and everybody waits for you to run dry. | 34 rounds without a break | A change of more than 3 seconds, a slower beat, and you walk a tenth slower |
+| **Long drum** | You pin a doorway for four seconds, and everybody waits for you to run dry. | 34 rounds without a break | A cone 40% wider, a fifth slower, more than 3 seconds to change, and you walk a tenth slower |
 | **Burst SMG** | Three rounds land before the other one can step aside. Then you step aside yourself. | Three rounds in a tenth of a second | A pause after every three, 12 rounds instead of 13, and holding the trigger does nothing extra |
 | **Twin barrels** | Two lines side by side. You sweep a group and still hold one enemy. | Two rounds a shot, as far apart as shoulders | Each round does 40% less, and the change takes a bit longer |
 
@@ -166,7 +166,7 @@ On a variant some amps read differently:
 | Recipe | Needs | Gain | Price |
 |---|---|---|---|
 | **Two magazines, one roll of tape** | Longer magazine + Quick change | Every second change is instant | The one after that takes the full time |
-| **Buzz saw** | Faster trigger + Long drum | It never reloads | After five seconds of fire it is too hot for three |
+| **Buzz saw** | Faster trigger + Long drum | It never reloads | After four seconds of fire it is too hot for three |
 
 ### Faction effects, from Tier 2
 

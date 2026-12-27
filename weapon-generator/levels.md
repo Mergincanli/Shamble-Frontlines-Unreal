@@ -1,8 +1,8 @@
 # How a gun levels
 
-Last updated: 2026-12-27 15:15 (Amsterdam)
+Last updated: 2026-12-27 15:21 (Amsterdam)
 
-Stage 2 of the Shamble Generator. Mustafa answered three of the four questions; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
+Stage 2 of the Shamble Generator. Mustafa answered the four questions at the end; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
 
 ## The proposal in short
 
@@ -47,7 +47,7 @@ Strength is a mix of six kinds of fights (room, doorway, street, group, a long r
 - No gun with a variant kills a healthy soldier with one pull. From 18 m on the plain AMK-9 beats every finished shotgun. A pull never draws more than 20 lines.
 - Damage stays `Bullet`, so no card hurts a Tier 2 vehicle. No card freezes or stuns.
 
-Worth knowing about today's numbers: against an enemy who stands still, the TYPE-69 is the fastest of the three plain guns only at 6 and 7 m. Hitting while both run is not in that count.
+Worth knowing about today's numbers: against an enemy who stands still, the TYPE-69 is the fastest of the three plain guns only at 6 and 7 m. When half of the enemies are already hurt, it is only at 12 m. Hitting while both run is not in that count.
 
 ## How luck stays fair
 
@@ -96,12 +96,17 @@ The two other ways are still in `levels/scripts/match_runs.js` and on the page, 
    - **What it does:** 90% of its damage reaches a soldier, 75% a Tier 1 vehicle and nothing a Tier 2 vehicle, so anti-tank stays a must there. Bullets do 100, 50 and 0. The cone is a fifth narrower, which makes it as strong as bullets against soldiers. Buildings have no damage numbers in the docs yet; there it would count as bullets.
    - **How you know it from above:** a thick plum beam in short pulses with rings, that stops at the first thing it hits. The Allies' prism is one straight blue line that splits in three, and the arrows are thin lines that bounce. The shape differs too, not only the colour.
    - **For Unreal:** one new name in `E_WeaponDamageType` and one new row in `DT_Damage`. The Hornet's held beam could use the same type.
-4. **When is a variant really another gun?** Open. Advice: three tests. Same distance, same hold and outline, same kind of damage. If one is false, it is a new gun with its own row and price.
+4. **When is a variant really another gun? When it fails one of three tests** (Mustafa, 27 December 2026). Then it gets its own row and its own price.
+   - **Distance:** it still wins where its family wins. The plain shotgun is quickest from 2 to 11 m, the SMG at 12 m and the rifle from 13 m on. A variant may take 2 m from another kind, or lose 2 m of its own. The 2 m is a proposal.
+   - **Hold and outline from above:** the grip and the body of the base gun stay, and barrels, drums and muzzles may come on top. Judged by hand until the models are there.
+   - **Damage type:** no card changes it.
+   - **Result:** all 30 variants and sub-variants pass. The SMG's long drum and its two sub-variants failed at first, because they beat the rifle up to 17 or 19 m. The cone is now 40% wider, so they stop at 14 m. The slug gun and the four-barrel sit right at the edge: one metre more and they are guns of their own.
+   - This compares plain guns with plain variants. With amps, a finished slug gun can beat a plain AMK-9 up to 17 m, and none does from 18 m on.
 
 ## Good ideas that break a rule
 
 - **Both barrels at once** on the double barrel. One pull would kill healthy soldiers further away, unless both together stay under 100.
-- **A shell that cracks light armour.** Tier 2 vehicles take no normal bullets.
+- **A shell that cracks light armour.** Tier 2 vehicles take no normal bullets. It fails the third test, so it would be a gun of its own.
 - **Cold that freezes.** Whoever stands still has no fun.
 
 ## What is a guess
@@ -120,4 +125,4 @@ From `levels/scripts/`, with Node and nothing else to install:
 
 `node builds.js && node luck.js && node match_runs.js 300 && node collect.js && node export.js`
 
-It takes about 40 seconds, and the same seed gives the same results. `tune.js`, `hard_rules.js` and `tier2.js` print the checks. The page runs from `levels/page/` with `python3 -m http.server -d levels/page`.
+It takes about 40 seconds, and the same seed gives the same results. `tune.js`, `hard_rules.js`, `tier2.js` and `three_tests.js` print the checks. The page runs from `levels/page/` with `python3 -m http.server -d levels/page`.

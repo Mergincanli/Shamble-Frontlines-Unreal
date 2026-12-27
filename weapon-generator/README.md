@@ -7,7 +7,7 @@ A weapon generator for Shamble Frontlines: guns that grow during a match the way
 | Stage | What | Where it stands |
 |---|---|---|
 | 1 | Research database and lessons | Done. No marks saved yet |
-| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | **Done, three of four answers in** |
+| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | **Done, all four answers in** |
 | 3 | Generator page: roll, play a match, firing range from above, tree, library, export | Not started |
 | 4 | Two prompts: Unreal Assistant and Astra | On his go |
 
@@ -64,6 +64,7 @@ On 27 December 2026:
 - **Levels stay with the player** after death, as in the browser game. This changes Q82 in `DECISIONS.md` (line "Weapons level up in a match") and the row "Gun levels" in `GAME_LOOP.md`.
 - **Tier 1 guns get no faction ammo.** Faction effects start at Tier 2.
 - **The Empire's energy is its own kind of damage**, next to the arrows that bounce. This adds to the line "Themes" in `DECISIONS.md`, and it needs a new damage type and a new row in the damage table. Which gun fires it and the numbers are proposals.
+- **A variant becomes a gun of its own when it fails one of three tests:** it wins at the same distance, it keeps its hold and outline from above, and it does the same damage type. A gun of its own gets its own row and price.
 
 In the brief, 26 December 2026:
 
@@ -76,7 +77,7 @@ In the brief, 26 December 2026:
 - Base numbers stay in `DT_Weapons` and parts get their own tables. A finished gun is its base row plus a short list of part numbers. Picks are applied once and nothing runs every frame.
 - Names, text and pictures from other games stay out of the game. They are here only as sources.
 
-Still open: when a variant is really another gun. [`levels.md`](levels.md) has the advice.
+The four questions of stage 2 are answered. [`levels.md`](levels.md) shows how each answer is worked out, and what in there is still a proposal.
 
 ## Run the idea page from this folder
 

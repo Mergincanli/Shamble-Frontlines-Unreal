@@ -602,7 +602,7 @@
       C.BASE.AMK9,
       'Rifle',
       'AMK-9',
-      'Wins from about 15 m on. It has one round, so its Magazine place becomes a Sight, and the cards play with the wait between two shots.',
+      'Wins from about 13 m on. It has one round, so its Magazine place becomes a Sight, and the cards play with the wait between two shots.',
     ],
   ]
     .map(([k, b, n, gun, say]) => {
@@ -887,11 +887,12 @@
         ],
       ],
       0,
+      1,
     ],
   ]
     .map(
       ([q, s, o, best, chosen], i) =>
-        `<section class="q"><h3>${q}</h3><p>${s}</p><div class="opts n${o.length}">${o.map(([n, t, a, b], j) => `<div class="${j === best ? 'best' : ''}"><h4>${n}${j === best ? `<small>${chosen ? 'your choice' : 'my advice'}</small>` : ''}</h4><p>${t}</p><div class="gp"><b class="up" aria-label="Gain">+</b><span>${a}</span><b class="dn" aria-label="Price">−</b><span>${b}</span></div></div>`).join('')}</div>${i === 3 ? `<p class="soft">How strong may it get? A finished Tier 1 shotgun is about ${Math.round((X.q.mid - 1) * 100)}% better than a plain one. A fresh Tier 2 shotgun starts at ${Math.round((X.t2 - 1) * 100)}% better, and it levels too. So Tier 2 stays worth buying.</p>` : ''}</section>`,
+        `<section class="q"><h3>${q}</h3><p>${s}</p><div class="opts n${o.length}">${o.map(([n, t, a, b], j) => `<div class="${j === best ? 'best' : ''}"><h4>${n}${j === best ? `<small>${chosen ? 'your choice' : 'my advice'}</small>` : ''}</h4><p>${t}</p><div class="gp"><b class="up" aria-label="Gain">+</b><span>${a}</span><b class="dn" aria-label="Price">−</b><span>${b}</span></div></div>`).join('')}</div>${i === 3 ? `<p><b>All ${X.tests.n} variants and sub-variants on this page went through your tests, and ${X.tests.pass === X.tests.n ? 'all of them' : X.tests.pass} pass.</b> The SMG's long drum failed at first, because it beat the rifle up to 17 m. Its cone is wider now, so it stops at 14 m. The slug gun and the four-barrel sit right at the edge: they take ${X.tests.slug} m from the rifle, and ${X.tests.border} m is the most I allow. That number is my guess. The outline is my judgement too, until the models are there.</p><p class="soft">How strong may it get? A finished Tier 1 shotgun is about ${Math.round((X.q.mid - 1) * 100)}% better than a plain one. A fresh Tier 2 shotgun starts at ${Math.round((X.t2 - 1) * 100)}% better, and it levels too. So Tier 2 stays worth buying.</p>` : ''}</section>`,
     )
     .join('');
 
@@ -909,6 +910,7 @@
       'A twist inside one variant, at level 5. Barrels on several sides moved here, because they only make sense on a gun that already has four.',
     ],
     ['Ammo', 'No layer any more, but the Load place. Slug is the exception: it changes the whole gun, so it is a variant.'],
+    ['A gun of its own', 'What fails one of your three tests: distance, outline or damage type. It gets its own row and its own price.'],
     ['Track', 'Everything you picked for one kind of gun. It stays with you until the match ends, also when you fall or switch.'],
     ['Faction effect', 'Part of the gun you buy or loot from Tier 2 up, never a card.'],
     ['Recipe', 'Two picks unlock a hidden third.'],
@@ -919,7 +921,7 @@
     `<p>Yes, keep it. In ARC Raiders "Amplification" is the last step of 15 guns, after level IV. It has its own page, button and list of perks (<a href="https://arcraiders.wiki/wiki/Amplification">wiki</a>). Ours is the smallest step, so nobody mixes them up, as long as the game never writes "Amplification" or "amplify".</p><p>One thing to know: "amp" also sounds like electricity, and that is the Soviets' theme.</p>`;
   $('breaks').innerHTML = [
     '<b>Both barrels at once.</b> The best moment a double barrel can have. It breaks your rule that one shell never kills with it, unless both together stay under 100.',
-    '<b>A shell that cracks light armour.</b> People will ask for it. It breaks the rule that Tier 2 vehicles take no normal bullets.',
+    '<b>A shell that cracks light armour.</b> People will ask for it. It breaks the rule that Tier 2 vehicles take no normal bullets. By your third test it would be a gun of its own.',
     '<b>Cold that freezes.</b> Clear to see from above, but the one who stands still has no fun. That is why ours only slows down.',
   ]
     .map((t) => `<li>${t}</li>`)

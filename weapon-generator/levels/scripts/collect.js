@@ -3,7 +3,8 @@ const fs = require('fs'),
   R = require('../page/rules.js'),
   C = require('../page/cards.js'),
   D = require('../page/draft.js'),
-  M = require('../page/match.js');
+  M = require('../page/match.js'),
+  T3 = require('./three_tests.js');
 const pace = JSON.parse(fs.readFileSync(__dirname + '/../tables/match.json')),
   luck = JSON.parse(fs.readFileSync(__dirname + '/../tables/luck.json')),
   en = JSON.parse(fs.readFileSync(__dirname + '/../tables/builds_shotgun.json'));
@@ -62,6 +63,7 @@ const out = {
   dist,
   ttk,
   checks: { one, far, maxLines },
+  tests: { n: T3.out.length, pass: T3.pass(), border: T3.BORDER, slug: T3.out.find((r) => r.id === 'slug-gun').taken },
   cardMean,
   luck,
   pace: { modes: slim(pace.modes), speed: slim(pace.speed), sure: slim(pace.sure) },
