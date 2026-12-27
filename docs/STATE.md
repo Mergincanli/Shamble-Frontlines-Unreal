@@ -11,7 +11,7 @@ Cap: 2,000 words. What the Unreal project and Astra's library hold now. Paths si
 | Engine | Unreal Engine 5.9, Blueprint only; plugins `Kimodo` and `AnimGenOffline` (21 Dec); `D:\Unreal Engine\Projects\Project DingerDoot\ShambleFrontlinesUnreal` |
 | Lore | Local server on the PC, a revision per save ([`LORE.md`](LORE.md)). Last check-in by Mustafa: 26 Dec, 01:35, the nine guns with their comic effects |
 | Unreal Assistant | Claude Code in the editor; Opus 5.6 at Xhigh since 21 Dec |
-| Blender | PC 5.2.3 LTS, Blender Lab MCP add-on 1.0.3; cloud 4.3.2 |
+| Blender | PC 5.2.3 LTS, Blender Lab MCP add-on 1.0.3; cloud 4.3.2. Plants: TreeGen 2.30.0 |
 
 ## Levels & Maps
 

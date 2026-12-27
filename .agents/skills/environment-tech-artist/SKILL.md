@@ -1,6 +1,6 @@
 ---
 name: environment-tech-artist
-description: Use for Blender and Unreal environment art, modular building kits, interiors, ruins, foliage, trees, ground scatter, set dressing and static props. Plan or build, match the approved look, audit visual seams, repetition, traversal, UVs, collision, foliage, LODs, performance and regressions against saved assets and Unreal captures. For a character, vehicle or rigged unit use senior-tech-artist.
+description: Use for Blender and Unreal environment art, modular building kits, interiors, ruins, foliage, trees, TreeGen (ProcThreeTree) vegetation, ground scatter, set dressing and static props. Plan or build, match the approved look, audit visual seams, repetition, traversal, UVs, collision, foliage, LODs, performance and regressions against saved assets and Unreal captures. For a character, vehicle or rigged unit use senior-tech-artist.
 ---
 
 # Environment Tech Artist
@@ -48,6 +48,7 @@ Read the relevant guides before planning the comparison. Run the applicable chec
 
 ### Foliage and scatter
 
+- For new vegetation and seeded variants, start with [TreeGen and the Shamble look](references/treegen.md). Use it to compare species, branches and planting options. Keep approved plants intact unless the brief requests a replacement. [Recipes, transform converter and Blender trials](references/treegen-tools.md) are optional tools.
 - For a tree, read [the stylized tree guide](references/stylized-trees.md) before modelling. Its triangle ceilings and engine settings apply to Shamble Frontlines.
 - Work from the canopy mass, trunk or stem rhythm and clump silhouette. Check top-down coverage, gaps, negative space and ground contact across several scales and rotations. Put the placement pivot at the planting datum. Define bury depth, slope limit, soil, wetness, shade and exclusion zones. Use reproducible scatter seeds. Keep paths, sightlines and interaction points open.
 - Choose solid geometry or cutout cards according to projected density and cost. Trim empty card area and avoid coplanar stacks. Test opacity coverage through mips, alpha thresholds, edge dilation, normal direction and the two-sided shading model in Unreal. Keep the shading coherent across the canopy. Deliberately open cards are allowed. Validate any closed trunk separately.

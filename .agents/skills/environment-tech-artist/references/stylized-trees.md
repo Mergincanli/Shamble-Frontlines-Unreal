@@ -1,5 +1,7 @@
 # Build a stylized tree for Shamble Frontlines
 
+For species trials, seeded variations or a branch scaffold, start with [TreeGen](treegen.md). Apply the following construction and proof checks to the shaped tree.
+
 Use this for new street, square and courtyard trees, and for a replacement Mustafa asks for. The installed urban flora keeps its approved look. The numbers are starting points for this game, and those marked * are estimates to replace with measurements. The project `AGENTS.md` and the latest brief win.
 
 The tree has to hold up in a close-up and at the game camera. That camera stands 34.7 m behind the soldier along the ground, about 42 m away in a straight line, where 1 px covers about 1 cm.
@@ -67,7 +69,7 @@ blender -b --factory-startup --disable-autoexec "Tree.blend" --python-exit-code 
 | Tall boulevard tree | 4,500 | 2,200* | 1,000 | 450* |
 | Small courtyard tree | 2,800 | 1,400* | 650 | 300* |
 
-- LOD2 is the game camera's level. Unreal switches on screen size, and this narrow lens keeps a tree large: bounds radius ÷ tan 6.5° ÷ distance. A 6 m radius gives about 1.25 at 42 m. Set the LOD2 switch above the largest value the tree reaches in Play, or the game camera shows LOD0.
+- Aim for LOD2 at the game camera on the boulevard study. Follow the actual asset and quality brief for other plantings. The narrow lens keeps a tree large. Bounds radius ÷ tan 6.5° ÷ distance gives about 1.25 for a 6 m radius at 42 m before engine factors. Calibrate screen sizes against the real player camera and verify automatic selection in Play for each target quality.
 - The graphics rule holds Medium at LOD2 and Low at LOD3 as their best level. LOD3 is therefore a gameplay level too and has to keep the tiers and gaps.
 - Masked cards are drawn again for custom depth and shadows. Record that with the overdraw of the densest planned street in [the cost record](cost.md). The 48-player budgets are still proposals, so report against them without claiming a pass.
 

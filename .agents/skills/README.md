@@ -5,7 +5,7 @@ Copies of the three skills Astra (the Blender artist) works with, taken from Mus
 | Skill | For | Last changed on the PC | Copied here |
 |---|---|---|---|
 | `senior-tech-artist` | Units: characters, vehicles, weapons. Since 19 December with one guide (`references/`) and one read-only check (`scripts/`) | 19 December 2026, 00:45 | 19 December 2026, 00:47 |
-| `environment-tech-artist` | The world: building kits, foliage, props. With its guides (`references/`), its checks (`scripts/`) and an example inventory | 16 December 2026 | 18 December 2026, 20:12; tree guide added here on 21 December 2026, not on the PC yet |
+| `environment-tech-artist` | The world: building kits, foliage, props, and since 27 December plants grown with TreeGen. With its guides (`references/`), its checks and tree builder (`scripts/`) and two examples | 27 December 2026 (Astra's release zip; Astra reports both PC folders are the same) | 27 December 2026 |
 | `animation-tech-artist` | Character motion on an existing rig: locomotion, foot slide, carries and grips, aim and weapon changes, clothing in motion, crouch, Blend Spaces, transitions in the engine, matched replays and rebuilds. With eight guides in `references/` | 20 December 2026, 15:21 (the files' time in the zip Mustafa sent) | 20 December 2026, 15:38 |
 | `vfx-tech-artist` | Combat effects in Blender and Niagara: explosions, muzzle flashes, hits and comic sound words. With four guides in `references/` | Not in Astra's two folders yet. For the Unreal Assistant: put in the Unreal project's `docs/Claude outputs` on 22 December 2026 | Written here on 22 December 2026 |
 | `unreal-animator` | Animation inside Unreal 5.9: locomotion, the Animation Blueprint, hands and layers, making clips, plugins, proof. With seven guides in `references/` and one read-only check in `scripts/` | For the Unreal Assistant: in the Unreal project's `.claude/skills` since 22 December 2026, 19:40, the first version | Written here on 22 December 2026 |
@@ -15,7 +15,7 @@ Times are Amsterdam time. On 18 December at 22:25 the first two were unchanged o
 
 - The files of Astra's three skills are word for word, with one exception: one sentence of `senior-tech-artist/SKILL.md` that describes Mustafa instead of the work is left out here (this repo holds nothing personal, see `docs/HANDOVER.md`).
 - The skills tell Astra to read the project's `AGENTS.md` first. For Astra that file is `docs/ART_DIRECTION.md` in this repo. Where a skill names the handover notes (`Docs/`, until 18 December `Docs/Blender Modeler V1`), read `docs/astra/`.
-- The environment skill's scripts only read a Blender scene, pictures or JSON and write one new report file. They change no scene and reach nothing outside the folder they are given. Astra's animation skill has no scripts; `unreal-animator` has one, which only reads clips. The five of `sound-engineer` read WAV and JSON files and write new sounds, pictures and pages; none of them uses the network.
+- The environment skill's checks only read a Blender scene, pictures or JSON and write one new report file. Its tree builder (`scripts/treegen/` and `treegen_transforms.py`) makes new files in a new folder and refuses to overwrite one. None of them changes an existing scene or uses the network. Astra's animation skill has no scripts; `unreal-animator` has one, which only reads clips. The five of `sound-engineer` read WAV and JSON files and write new sounds, pictures and pages; none of them uses the network.
 - `.agents/skills` at the top of a repo is where Codex looks for skills, so a chat that works in a checkout of this repo may load them by name (`$senior-tech-artist`, `$environment-tech-artist`, `$animation-tech-artist`, `$vfx-tech-artist`, `$sound-engineer`). In Mustafa's cloud chats the name does not load (he tried it on 18 December). There the chat reads the `SKILL.md` as a file: `docs/HANDOVER.md` has one line per skill to paste before a task.
 
 ## The sound skill (23 December)
@@ -53,9 +53,20 @@ Mustafa asked for it so that Astra's meshes and masks and the Unreal Assistant's
 
 The five layers, the fire colours, the word rules and the proof gate are Mustafa's. The other three palettes are proposals for him to pick from. How the post-process treats an effect was read from the shader's text on the PC and has not been tried in the editor, so the skill starts with that test.
 
+## TreeGen, for plants (27 December)
+
+Mustafa found [TreeGen Studio](https://samg-coder.github.io/ProcThreeTree/), a free plant generator (MIT licence), and had Astra build it into the environment skill. TreeGen gives the species, the branches and quick variations; the drawn look, the detail levels and the proof stay ours.
+
+- `environment-tech-artist/references/treegen.md`: start here. From a species and a seed to our Living Comic look, with hedges, small plants, triangle counts and the checks.
+- `environment-tech-artist/references/treegen-tools.md`: the three routes. The website without installing anything, a converter for its export, or a repeatable build with Node and Blender.
+- `environment-tech-artist/examples/treegen.json`: recipes for a poplar, a birch, an oak and a pine.
+- `environment-tech-artist/scripts/treegen/`: the builder behind those four trees, with TreeGen's licence text, which stays with it.
+
+Checked here before the copy: all links inside the skill open, the converter turns its export the right way round and refuses broken files, and the Node script gives the triangle counts the guide names for the pine and the hazel (run with TreeGen 2.28.0; the guide pins 2.30.0). The four finished trees were built and measured by Astra on the PC and not rebuilt here. Nothing of this has been in Unreal yet.
+
 ## The stylized tree guide (21 December)
 
-Mustafa asked for it because new trees came out as flat paper cards or as dense balls. It was written here, so the two skill folders on the PC still hold the version of 16 December until it is copied there.
+Mustafa asked for it because new trees came out as flat paper cards or as dense balls. It was written here; Astra has it on the PC too.
 
 - `environment-tech-artist/references/stylized-trees.md`: species and boughs, cluster cards around a dark core, the Geometry Nodes setup with normals from a smooth guide, the Unreal 5.9 settings and triangle ceilings, and the proof at both distances. Linked from the risk table in `SKILL.md`, from its foliage section and from `AUDIT.md`.
 - `environment-tech-artist/scripts/check_canopy_normals.py`: read-only check that leaf cards carry the guide's smooth normals and not their own.
