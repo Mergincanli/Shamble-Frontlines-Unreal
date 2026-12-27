@@ -1,6 +1,6 @@
 # How a gun levels
 
-Last updated: 2026-12-27 15:35 (Amsterdam)
+Last updated: 2026-12-27 15:15 (Amsterdam)
 
 Stage 2 of the Shamble Generator. Mustafa answered three of the four questions; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
 
