@@ -54,10 +54,10 @@
    "Where people fight people, the top step of a gun is only a little stronger. In Fortnite a gun gains between a fifth and a good third from the lowest to the highest colour. Deadlock lets it double, and has four separate rules to help the side that is behind.",
    "Against monsters the step may be huge, because the monsters grow too."
   ],
-  "you": "Let all levels together add at most about a third in harm and put the rest into new behaviour. Your TYPE-69 needs 8 hits for 100 health. With a fifth more harm it needs 7. That is a level people feel and can still fight.",
+  "you": "Let all levels together add at most about a third in damage and put the rest into new behaviour. Your TYPE-69 needs 8 hits for 100 health. With a fifth more damage it needs 7. That is a level people feel and can still fight.",
   "fig": {
    "k": "bars",
-   "cap": "Harm of the top step, plain gun = 1",
+   "cap": "Damage of the top step, plain gun = 1",
    "max": 4,
    "ref": 1,
    "rows": [
@@ -218,7 +218,7 @@
  {
   "id": "slug-price",
   "group": "The shotgun",
-  "title": "A slug pays for its reach with harm",
+  "title": "A slug pays for its reach with damage",
   "text": [
    "In Hunt a slug kills with one hit from 26 metres instead of 15 and does a tenth less. In Tarkov a plain slug does about half of a full shell.",
    "Two games let the slug hit as hard as the whole shell. In ARC Raiders that is the last level of a gun, bought dearly. And Helldivers 2 had to cut its slug gun, because people used it as their sniper rifle, and it was better at that job than the sniper rifles."
@@ -226,7 +226,7 @@
   "you": "Your rule stands: a slug loses the long duel. But look at the clock. Your rifle needs two hits with about 2.5 seconds between them, or 2 after a perfect reload. The SP-70 fires every 0.9 seconds, so three slugs take 1.8. Far away a slug must need four hits, or it wins.",
   "fig": {
    "k": "bars",
-   "cap": "Harm of one slug, a full shell of pellets = 1",
+   "cap": "Damage of one slug, a full shell of pellets = 1",
    "max": 1.2,
    "ref": 1,
    "rows": [
@@ -299,7 +299,7 @@
   "group": "The shotgun",
   "title": "Put a ceiling on one shell, a lower one on fast guns",
   "text": [
-   "Fortnite did not take pellets away. It decided how much one shell may take from a man, however well it hits. Fast guns get the low ceilings.",
+   "Fortnite did not take pellets away. It decided how much one shell may take from a soldier, however well it hits. Fast guns get the low ceilings.",
    "There is a floor as well: once the shell hits, at least three pellets count. That takes the bad luck out."
   ],
   "you": "Your SP-70 does 8 × 13 = 104 up close against 100 health, so one shell only kills when every pellet hits. That is a fine rule. More pellets would quietly make it easy. So a card with more pellets needs a ceiling just above 100, and a fast shotgun one well below.",
@@ -427,7 +427,7 @@
    "Mothergunship lets you bolt about thirty barrels on one gun. All of them must point forward, and every barrel drinks from one tank, so the big gun fires once and then waits. In Archero 2 each extra front arrow takes 15% off all of them.",
    "Barrels that point apart or back have no such price there. They are weak alone and wake up with a second card, such as a bounce off the wall."
   ],
-  "you": "Yes to four barrels side by side, with the harm shared between them. Side and rear barrels are open ground: side barrels turned up in two games, rear ones in nine. Each needs a partner card, and all pellets together stay near 8, for the frame rate too.",
+  "you": "Yes to four barrels side by side, with the damage shared between them. Side and rear barrels are open ground: side barrels turned up in two games, rear ones in nine. Each needs a partner card, and all pellets together stay near 8, for the frame rate too.",
   "fig": {
    "k": "pics",
    "cap": "Four ways to add barrels, and what holds them back",
@@ -519,7 +519,7 @@
    "Hidden pairs are only fun when you meet them. Enter the Gungeon has hundreds and quietly helps: once you hold one half, the other half turns up more often. After your first pair of the run it nearly stops helping.",
    "In Brotato most guns and items are made to work on their own. The pairs are there for those who look for them."
   ],
-  "you": "Every card has to be good alone. And when a soldier holds “bigger magazine”, let “faster reload” show up a bit more often, until he has one recipe. The same rule for everybody.",
+  "you": "Every card has to be good alone. And when a player holds “bigger magazine”, let “faster reload” show up a bit more often, until they have one recipe. The same rule for everybody.",
   "fig": {
    "k": "bars",
    "cap": "How much more often the missing half turns up",

@@ -1,6 +1,6 @@
 # Shamble Generator
 
-Last updated: 2026-12-27 00:50 (Amsterdam)
+Last updated: 2026-12-27 01:40 (Amsterdam)
 
 A weapon generator for Shamble Frontlines: guns that grow during a match the way a build grows in a roguelike. Mustafa's brief has four stages, with a stop after each, because his picks steer the next.
 
@@ -23,8 +23,8 @@ Each one is there as JSON and as CSV.
 
 | Table | Rows | One row is |
 |---|---:|---|
-| `mechanisms` | 332 | an idea, with gain, price, how it looks from above, fit, and what it takes to build |
-| `sightings` | 1,777 | one idea in one game, with its numbers and source |
+| `mechanisms` | 329 | an idea, with gain, price, how it looks from above, fit, and what it takes to build |
+| `sightings` | 1,755 | one idea in one game, with its numbers and source |
 | `guns` | 1,017 | a gun. `x_` is the ratio to that game's plain gun of the same family, `v_` to the gun it is a version of |
 | `combinations` | 244 | two things that make a third |
 | `pacing` | 78 | levels, choices, luck and loss in one game |
@@ -32,15 +32,15 @@ Each one is there as JSON and as CSV.
 | `conflicts` | 194 | a place where two sources disagree |
 | `closing_check` | 40 | a reading done only to see if a group still gave new ideas |
 
-An empty field means the number was not found. Of the ideas, 149 fit, 149 are a maybe and 34 don't fit. 40 of them bend one of Mustafa's rules, and `breaks` says which.
+An empty field means the number was not found. Of the ideas, 143 fit, 153 are a maybe and 33 don't fit. 63 of them bend one of Mustafa's rules, and `breaks` says which.
 
 | Group | Games or series | Guns | Ideas seen |
 |---|---:|---:|---:|
-| Gun generators | 11 | 199 | 164 |
-| Top-down and roguelike | 21 | 234 | 208 |
-| Guns that level or fork | 18 | 253 | 162 |
-| Player against player | 24 | 254 | 194 |
-| Factions and odd guns | 3 | 41 | 53 |
+| Gun generators | 11 | 199 | 163 |
+| Top-down and roguelike | 21 | 234 | 205 |
+| Guns that level or fork | 18 | 253 | 156 |
+| Player against player | 24 | 254 | 187 |
+| Factions and odd guns | 3 | 41 | 52 |
 | Real guns up to the mid 1980s | 1 | 36 | 28 |
 
 Every group met his stop rule: its last three games gave no new idea. 26 more games were read only for that check.
@@ -49,6 +49,7 @@ Every group met his stop rule: its last three games gave no new idea. 26 more ga
 
 - A random 5% (149 rows) was opened again at the source: 15 wrong, 24 imprecise. All fixed.
 - Then 2,345 rows got a second reading, which led to 140 corrections. A fresh random 120 rows: 8 wrong, 15 imprecise. Fixed too. So expect about 1 row in 15 to hold a mistake, and open the source before you build on one number.
+- After Mustafa's first look every idea card was read against his docs and its sources: all texts rewritten, about 315 wrong or half-true lines corrected, 3 double cards merged, 57 games filed under the wrong idea moved or taken out, and 102 pictures redrawn.
 - Player against player has the thinnest evidence. Several of those wikis turn scripts away, so patch notes, guides and interviews were used.
 - Seven everyday ideas, such as loading shell by shell, were missed by every reader and added by hand. More of that kind may be missing.
 - Late pages for Cyberpunk, Tarkov, Hades, Nuclear Throne, Roboquest and Gunfire Reborn were not read again.

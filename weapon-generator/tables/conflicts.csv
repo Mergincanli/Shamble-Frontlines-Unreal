@@ -32,7 +32,7 @@ Guns that level or fork,"Call of Duty Zombies (World at War to Black Ops 6, with
 Guns that level or fork,"Call of Duty Zombies (World at War to Black Ops 6, with the Modern Warfare 3 mode)",Fire Works: the file said the copy of the gun spins full circle; the wiki only says it shoots what it can see.
 Guns that level or fork,"Call of Duty Zombies (World at War to Black Ops 6, with the Modern Warfare 3 mode)",Ammo effects: the file said short cooldown; the wiki gives 1 to 40 seconds.
 Guns that level or fork,"Call of Duty Zombies (World at War to Black Ops 6, with the Modern Warfare 3 mode)",Blast Furnace: the file said the target bursts; the wiki says it dies at once and those near burn to death.
-Factions and odd guns,Command & Conquer: Red Alert 3 (with a few ideas from Red Alert 2),"Shrink beam: one page says a shrunken target gets faster but loses range, damage and armour; the Conscript page says shrunken conscripts that leave a sold outpost move as fast as usual and hit just as hard. The Allied strategy page only says they are easier to crush. Speed and damage of a shrunken man are left open."
+Factions and odd guns,Command & Conquer: Red Alert 3 (with a few ideas from Red Alert 2),"Shrink beam: one page says a shrunken target gets faster but loses range, damage and armour; the Conscript page says shrunken conscripts that leave a sold outpost move as fast as usual and hit just as hard. The Allied strategy page only says they are easier to crush. Speed and damage of a shrunken enemy are left open."
 Factions and odd guns,Command & Conquer: Red Alert 3 (with a few ideas from Red Alert 2),"The Red Alert 2 ideas (tesla tank chain, prism towers and prism tanks, the psychic army) come from the older game, not from Red Alert 3."
 Gun generators,Crab Champions,Why slow guns get better chances is not explained on the page. That it evens out the rate of fire is our reading of the table.
 Gun generators,Crab Champions,"Burst Pistol, Seagle and Flamethrower have damage per tick or per burst in the table, so they are left out."
@@ -41,7 +41,7 @@ Top-down and roguelike,Dead Cells,The affix page bars Super Pierce from the Expl
 Top-down and roguelike,Dead Cells,"Mobius String: the affix page says it raises the weapon damage, the bow page says it raises all damage the player deals, against the in game text."
 Top-down and roguelike,Dead Cells,"Back Damage is barred from ranged weapons on the affix page, but the electric whip, a ranged weapon, lists a stronger back damage effect as its legendary one."
 Player against player,Deadlock,"Extra souls for the side behind: one guide still writes 30 percent, another 28.5 percent since 2026-11-26. Both fit: the patch of 2026-11-26 cut all of it by about 5 percent."
-Player against player,Deadlock,"Harm of the shotguns: a table of hero numbers has 3.6 per pellet for Abrams and 4.8 for Shiv, the game data and a second table have 3.78 and 4.99. The game data are used."
+Player against player,Deadlock,"Damage of the shotguns: a table of hero numbers has 3.6 per pellet for Abrams and 4.8 for Shiv, the game data and a second table have 3.78 and 4.99. The game data are used."
 Player against player,Deadlock,"How much of the extra souls goes to the two poorest: one article says 70 percent, a guide says up to 80 percent. Left empty in the row."
 Player against player,Deadlock,"How the bonuses of levels, cards and the ladder add up was not found, so no total for a full gun is given."
 Guns that level or fork,Dead Space (remake and part 3),"Force Gun parts: Game8 says the Subsonic Oscillator adds damage and the Suspension Module adds time. Prima Games says it the other way round. Both agree on the three effects, so the row names the effects and not the parts."
@@ -65,12 +65,12 @@ Top-down and roguelike,Enter the Gungeon,"Rattler: pause 0.20 in the list, 0.60 
 Top-down and roguelike,Enter the Gungeon,"Helix: pause 0.25 in the list, 0.30 on its page."
 Player against player,Escape from Tarkov,"The game data has no magazine, reload or real reach for the shotguns; effectiveDistance is 70 for nearly all of them and 100 for the double barrels and says nothing about shot, so range stays empty."
 Player against player,Escape from Tarkov,The two event shells (explosive slug and elephant killer) are marked as historical on the wiki and are not in the live data.
-Player against player,Escape from Tarkov,The wiki table for 12/70 and the game data agree on harm and armour of every shell compared.
+Player against player,Escape from Tarkov,The wiki table for 12/70 and the game data agree on damage and armour of every shell compared.
 Player against player,Escape from Tarkov,Exactness of a shell is a modifier on the gun; the spread of the guns themselves is not in the data read.
 Player against player,Fortnite,Mods changed how guns played so much that players asked for the whole system to go (article of 2024-03-04): a shotgun with a scope hit at middle distance. No maker statement was found.
 Player against player,Fortnite,"Heavy Shotgun: the text in the game says slugs, the wiki says ten pellets in every shell. The row leaves the number of pellets empty."
-Player against player,Fortnite,"Pump Shotgun: another table gives 95 to 110 harm for the higher steps; the wiki page names its patch (42.10, 2026-09-03) and is used here."
-Player against player,Fortnite,EvoChrome Shotgun: the wiki table starts with a first step of 75 harm that the change note does not have; the change note is used.
+Player against player,Fortnite,"Pump Shotgun: another table gives 95 to 110 damage for the higher steps; the wiki page names its patch (42.10, 2026-09-03) and is used here."
+Player against player,Fortnite,EvoChrome Shotgun: the wiki table starts with a first step of 75 damage that the change note does not have; the change note is used.
 Player against player,Foxhole,The Pillory page says that it kills in two shots below 10 m and in two shots below 13 m in the same sentence; one of the two must be an older number (probably one shot). Not used.
 Player against player,Foxhole,"Dusk: the text gives 37 m as the last hit, the box 40 m. The box is used for the note."
 Player against player,Foxhole,The pages do not explain what stagger does to the body. It is filed under slowing down.
@@ -78,7 +78,7 @@ Player against player,Foxhole,The game gives no health number on the pages read;
 Gun generators,Gunfire Reborn,Argus: the wiki notes that the number of pellets shown inside the game is wrong and uses 13.
 Gun generators,Gunfire Reborn,"Cavalry: one page says three round bursts with a strong third shot, another says burst or full automatic. Both can be true, there is a switch."
 Gun generators,Gunfire Reborn,"One gemini mark was changed in 2022 from up to 10 shots without piling up to up to six shots that pile up. The two sources agree, but the size of the bonus was seen only once in quoted text, so it is left out."
-Gun generators,Gunfire Reborn,"Argus: the text on the gun says the extra harm needs a wall behind him, the wiki notes that it works without one. The pairing of push and wall was taken out; the wall-slam sighting stays as the written rule."
+Gun generators,Gunfire Reborn,"Argus: the text on the gun says the extra damage needs a wall behind them, the wiki notes that it works without one. The pairing of push and wall was taken out; the wall-slam sighting stays as the written rule."
 Gun generators,Gunfire Reborn,"Starter of the shotguns: the file had Hell; the wiki has Argus open from the start and Hell behind a kill task, so Argus is the yardstick now."
 Top-down and roguelike,Hades and Hades II,"Hades II hammer names and numbers differ between versions: a 2024 early access list calls the flame upgrades Spark and gives a skull upgrade +30 power, later lists differ. Only figures seen twice or twice read are used."
 Top-down and roguelike,Hades and Hades II,One Hades II guide dated 2026-10 still calls itself checked against early access; it was used only as a second source for figures that other pages give too.
@@ -104,10 +104,10 @@ Player against player,Hunt: Showdown,"Salveskin: 2 points since Update 2.4 (page
 Guns that level or fork,Killing Floor 2,"Salvo: the Steam guide quotes 30 percent more damage, a second guide (read in the tool's own words) says 35."
 Guns that level or fork,Killing Floor 2,"High Capacity Magazines: a Steam guide quotes 50 percent, a newer build guide says 75 percent for the final patch. The row keeps 50 as quoted text; the newer figure may be right."
 Guns that level or fork,Killing Floor 2,"HZ12 upgrade steps: the wiki page lists three steps with weight +1, +2, +3; whether these are totals or added one by one is not said."
-Gun generators,Loadout (2014),"Balance: PC Gamer (2014-02-20) calls the game well balanced and says every build can work. GameZone says the launchers rule and a jumping rocket man can hardly be answered. A guide lists beams as the answer to launchers. The patch of 2014-03-27 then weakened the lightning beams and made snipers and pulse guns stronger. So the makers saw a leader too, but another one than GameZone."
+Gun generators,Loadout (2014),"Balance: PC Gamer (2014-02-20) calls the game well balanced and says every build can work. GameZone says the launchers rule and a jumping rocket enemy can hardly be answered. A guide lists beams as the answer to launchers. The patch of 2014-03-27 then weakened the lightning beams and made snipers and pulse guns stronger. So the makers saw a leader too, but another one than GameZone."
 Gun generators,Loadout (2014),No numbers: the wikis of the game are gone or behind a bot check. No gun has a row for that reason.
 Gun generators,Loadout (2014),"The width of the shotgun fan: TV Tropes says it was far too wide for a long time. No patch note with the change was found, so it stands here and not in a row."
-Player against player,Marvel Rivals team-ups,"That a team-up now works without the friend and gets better with him comes from two articles, but in their own summary and not as a quote. The same goes for changing it after a death."
+Player against player,Marvel Rivals team-ups,"That a team-up now works without the friend and gets better with them comes from two articles, but in their own summary and not as a quote. The same goes for changing it after a death."
 Factions and odd guns,"Metro 2033, Metro: Last Light, Metro Exodus","The stat ratings of the third game are screen values; the first two games only say low, medium or high. Ratios across games are not worked out."
 Factions and odd guns,"Metro 2033, Metro: Last Light, Metro Exodus","The page of the heavy automatic shotgun calls it belt fed, the first game gives it a box of 20 and the second says it is semi automatic unless the autofire part is fitted."
 Gun generators,MOTHERGUNSHIP,Is energy a real brake? The makers and four reviews say more barrels empty the gun faster. One player on Steam (July 2018) says the energy is close to endless with normal guns and the price differences hardly matter. Both can be true: it only bites with very many barrels.
@@ -129,8 +129,8 @@ Player against player,Overwatch 2 (perks and Stadium),"Dragon Fury: 25% for 1 s 
 Player against player,Overwatch 2 (perks and Stadium),"Scatter Arrows: 3 pieces and two more bounces at the launch, 5 pieces and one more bounce since 2025-08-26. The newer one counts."
 Player against player,Overwatch 2 (perks and Stadium),Reasons for the perk prices of April 2026 are not on the page for most heroes.
 Player against player,Overwatch 2 (perks and Stadium),The Stadium list used for the exact power texts is a fan compilation and says itself it may hold errors. The game changes often.
-Gun generators,Path of Exile,"Order of the effects: players state it in 2022 and 2023 in the same way (split, pierce, fork, chain, return). A developer post confirms the part about jump and return and that the whole list is checked at every man. No official page with the full order was found."
-Gun generators,Path of Exile,"The developer post about returning shots shows only that it is from 2020 and the posts about several shots on one man are from November and December 2012, so their dates are rounded."
+Gun generators,Path of Exile,"Order of the effects: players state it in 2022 and 2023 in the same way (split, pierce, fork, chain, return). A developer post confirms the part about jump and return and that the whole list is checked at every enemy. No official page with the full order was found."
+Gun generators,Path of Exile,"The developer post about returning shots shows only that it is from 2020 and the posts about several shots on one enemy are from November and December 2012, so their dates are rounded."
 Player against player,PlanetSide 2,"Shotgun damage: the table of 2021 gives 125 per pellet up close for the pump guns, the patch of November 2022 brings it to 100. The rows keep the table and say so in the note."
 Player against player,PlanetSide 2,Rutherford is spelled Rutheford in the headline of the patch notes.
 Guns that level or fork,Ratchet & Clank,"Price of the Enforcer in Rift Apart: the fan wiki says 1250 bolts, the Vulkk gear guide says 4000."
@@ -171,11 +171,11 @@ Player against player,Supervive,"Level ceiling: one guide describes a ceiling pe
 Top-down and roguelike,SYNTHETIK: Legion Rising,"The stat boxes of the guns are from December 2020 to August 2025, the ammo page from August 2024. Damage is worked out from both."
 Top-down and roguelike,SYNTHETIK: Legion Rising,The T 8-00-Gauge was an 8 gauge gun once; here it is counted with plain buckshot of the shared 12 and 8 gauge row.
 Top-down and roguelike,SYNTHETIK: Legion Rising,Variants page is of July 2021. It lists more variants than the 23 the guns page counts.
-Player against player,Team Fortress 2,"Panic Attack: the official note of 2017-10-20 says 30 percent less harm per pellet, the game data read on 2026-12-26 say a factor of 0.8, so 20 percent less. The newer game data are used in the rows."
+Player against player,Team Fortress 2,"Panic Attack: the official note of 2017-10-20 says 30 percent less damage per pellet, the game data read on 2026-12-26 say a factor of 0.8, so 20 percent less. The newer game data are used in the rows."
 Player against player,Team Fortress 2,"Shortstop: the guide of 2014 gives 1.52 seconds for the reload, the game data of today hold an extra factor of 1.5 on it. The guide does not say if that factor is already in its number."
 Player against player,Team Fortress 2,Numbers of the plain shotgun and the plain minigun are missing on purpose: outside the wiki of the game only the magazine of the shotgun was found.
 Gun generators,The Division 2,"Chatterbox: the same list page gives both a talent that builds rate with every hit and refills on a kill, and a later one that refills 20 percent on a kill. The row uses the first."
-Gun generators,The Division 2,"Eagle Bearer: one page says 20 to 80 percent of harm is held back, a year one article (read in the tool's own words only) says 40 to 80 percent."
+Gun generators,The Division 2,"Eagle Bearer: one page says 20 to 80 percent of damage is held back, a year one article (read in the tool's own words only) says 40 to 80 percent."
 Gun generators,The Division 2,"Pestilence has been reworked: an older article speaks of stacks that jump to another enemy within 25 m on death, the newer list of a cloud after 20 hits."
 Player against player,THE FINALS,"SA1216: the text of the page calls it automatic, the quote on the gun in the game calls it semi-automatic. Automatic is used."
 Player against player,THE FINALS,"Cerberus: update 6.6.0 lists 11 pellets of 10, the page of today 13 pellets of 9. The page of today is used."

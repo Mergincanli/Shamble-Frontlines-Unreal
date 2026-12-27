@@ -22,7 +22,7 @@ One match in Overwatch 2:
 
 Sources: [Overwatch 2, makers on Xbox Wire, 2025](https://news.xbox.com/en-us/2025/02/12/deep-dive-overwatch-2-new-perks-system), [Overwatch 2, answers of the makers, 2025](https://overwatch.blizzard.com/en-us/news/24179365/director-s-take-catch-up-on-our-ama/), [Ratchet & Clank, Shock Blaster](https://ratchetandclank.fandom.com/wiki/Shock_Blaster).
 
-Ideas to mark: Fixed tiers, one pick in each (`one-pick-per-tier`), Power that everybody can see (`power-shows`), A rule card at fixed moments (`big-card-at-set-time`).
+Ideas to mark: Fixed tiers, one pick in each (`one-pick-per-tier`), Everybody can see how strong you are (`power-shows`), A big card at fixed minutes (`big-card-at-set-time`).
 
 ### The best gun stays close to the plain one
 
@@ -30,9 +30,9 @@ Where people fight people, the top step of a gun is only a little stronger. In F
 
 Against monsters the step may be huge, because the monsters grow too.
 
-**For Shamble Frontlines:** Let all levels together add at most about a third in harm and put the rest into new behaviour. Your TYPE-69 needs 8 hits for 100 health. With a fifth more harm it needs 7. That is a level people feel and can still fight.
+**For Shamble Frontlines:** Let all levels together add at most about a third in damage and put the rest into new behaviour. Your TYPE-69 needs 8 hits for 100 health. With a fifth more damage it needs 7. That is a level people feel and can still fight.
 
-Harm of the top step, plain gun = 1:
+Damage of the top step, plain gun = 1:
 
 | | |
 |---|---:|
@@ -45,7 +45,7 @@ Harm of the top step, plain gun = 1:
 
 Sources: [Fortnite, rifle](https://fortnite.weirdgloop.org/w/Assault_Rifle), [Fortnite, pump](https://fortnite.weirdgloop.org/w/Pump_Shotgun), [Fortnite, EvoChrome](https://fortnite.weirdgloop.org/w/EvoChrome_Shotgun), [Deadlock, game data](https://github.com/SteamDatabase/GameTracking-Deadlock/blob/master/game/citadel/pak01_dir/scripts/heroes.vdata), [Call of Duty, Olympia](https://callofduty.fandom.com/wiki/Olympia).
 
-Ideas to mark: Every pick of one kind also fills a ladder (`steps-for-loyalty`), The frame fixes the beat, parts only trim it (`frame-sets-the-beat`).
+Ideas to mark: Picks of one kind add up (`steps-for-loyalty`), Your first pick sets the fire rate (`frame-sets-the-beat`).
 
 ### Luck picks the card, never how strong it is
 
@@ -64,7 +64,7 @@ Extra steps from cards in one match of Skillshot City, before June 2025:
 
 Sources: [Skillshot City, patch note, 2025-06-16](https://steamdb.info/patchnotes/18883135), [SYNTHETIK, attachments](https://synthetik.fandom.com/wiki/Attachments).
 
-Ideas to mark: Luck adds a card, it never makes one stronger (`rare-extra-card`), Pick one of a few cards (`pick-one-of-few`), Keep a card for later (`lock-card`), Strike a card from your deck (`banish-card`).
+Ideas to mark: Luck gives a fourth card, not power (`rare-extra-card`), Pick one of a few cards (`pick-one-of-few`), Keep a card for later (`lock-card`), Remove a card from your offers (`banish-card`).
 
 ### A level that sticks to one thing makes people stick to it
 
@@ -81,11 +81,11 @@ Hero changes in a match, before = 100:
 
 Sources: [Overwatch 2, answers of the makers, 2025](https://overwatch.blizzard.com/en-us/news/24179365/director-s-take-catch-up-on-our-ama/), [Overwatch 2, patch note, 2025-02-18](https://overwatch.blizzard.com/en-us/news/patch-notes/live/2025/2).
 
-Ideas to mark: The gun grows because you use it (`grows-with-use`), Give a friend your good gun (`hand-it-over`), The whole side has one level (`one-level-for-all`).
+Ideas to mark: The gun grows because you use it (`grows-with-use`), Give a teammate your good gun (`hand-it-over`), The whole side has one level (`one-level-for-all`).
 
 ## The shotgun
 
-### A slug pays for its reach with harm
+### A slug pays for its reach with damage
 
 In Hunt a slug kills with one hit from 26 metres instead of 15 and does a tenth less. In Tarkov a plain slug does about half of a full shell.
 
@@ -93,7 +93,7 @@ Two games let the slug hit as hard as the whole shell. In ARC Raiders that is th
 
 **For Shamble Frontlines:** Your rule stands: a slug loses the long duel. But look at the clock. Your rifle needs two hits with about 2.5 seconds between them, or 2 after a perfect reload. The SP-70 fires every 0.9 seconds, so three slugs take 1.8. Far away a slug must need four hits, or it wins.
 
-Harm of one slug, a full shell of pellets = 1:
+Damage of one slug, a full shell of pellets = 1:
 
 | | |
 |---|---:|
@@ -105,11 +105,11 @@ Harm of one slug, a full shell of pellets = 1:
 
 Sources: [Hunt, Romero 77](https://huntshowdown.fandom.com/wiki/Romero_77), [Tarkov, ammunition data](https://tarkov.dev/ammo), [PlanetSide 2, patch note, 2022-03-30](https://www.planetside2.com/patch-notes/arsenal-update-patch-notes), [Helldivers 2, Slugger](https://helldivers.wiki.gg/wiki/SG-8S_Slugger), [Helldivers 2, maker on PC Gamer, 2024](https://www.pcgamer.com/games/third-person-shooter/helldivers-2-dev-nerfed-everyones-favorite-shotgun-because-it-was-hands-down-the-best-sniper-rifle-in-the-game), [ARC Raiders, Amplification](https://arcraiders.wiki/wiki/Amplification).
 
-Ideas to mark: All pellets become one slug (`one-slug`), Three big balls instead of a cloud (`three-balls`), No loss of damage over distance (`keeps-damage`).
+Ideas to mark: All pellets become one slug (`one-slug`), Three big balls instead of many pellets (`three-balls`), Full damage at any distance (`keeps-damage`).
 
 ### Put a ceiling on one shell, a lower one on fast guns
 
-Fortnite did not take pellets away. It decided how much one shell may take from a man, however well it hits. Fast guns get the low ceilings.
+Fortnite did not take pellets away. It decided how much one shell may take from a soldier, however well it hits. Fast guns get the low ceilings.
 
 There is a floor as well: once the shell hits, at least three pellets count. That takes the bad luck out.
 
@@ -126,7 +126,7 @@ The most one shell can take in Fortnite:
 
 Sources: [Fortnite, pump](https://fortnite.weirdgloop.org/w/Pump_Shotgun), [Fortnite, heavy](https://fortnite.weirdgloop.org/w/Heavy_Shotgun), [Fortnite, EvoChrome](https://fortnite.weirdgloop.org/w/EvoChrome_Shotgun), [Fortnite, drum](https://fortnite.weirdgloop.org/w/Drum_Shotgun).
 
-Ideas to mark: One shell never takes more than a set part of him (`one-shell-ceiling`), If the shell hits at all, a few pellets always count (`sure-pellets`), More damage, but never one hit fewer (`never-fewer-hits`), Bigger magazine, slower reload (`drum`).
+Ideas to mark: One shell has a damage cap (`one-shell-ceiling`), A hit always counts three pellets (`sure-pellets`), More damage, but never fewer hits needed (`never-fewer-hits`), Bigger magazine, slower reload (`drum`).
 
 ### The time between shots is the best knob
 
@@ -147,7 +147,7 @@ Shots a minute per shotgun frame in Destiny 2:
 
 Sources: [Halo 3, talk at GDC 2010](https://gdcvault.com/play/1012211), [The talk retold, in Russian](https://skillbox.ru/media/gamedev/balans-oruzhiya-v-halo-neobychnyy-podkhod-dizaynera-dzheymi-grizmera/), [Destiny 2, item data](https://www.light.gg/db/).
 
-Ideas to mark: The frame fixes the beat, parts only trim it (`frame-sets-the-beat`), Hits harder, fires slower (`slow-heavy-hit`), One shell at a time, a reload after every shot (`single-shell-rhythm`).
+Ideas to mark: Your first pick sets the fire rate (`frame-sets-the-beat`), Hits harder, fires slower (`slow-heavy-hit`), One shell, then a reload (`single-shell-rhythm`).
 
 ### More barrels need a brake
 
@@ -155,7 +155,7 @@ Mothergunship lets you bolt about thirty barrels on one gun. All of them must po
 
 Barrels that point apart or back have no such price there. They are weak alone and wake up with a second card, such as a bounce off the wall.
 
-**For Shamble Frontlines:** Yes to four barrels side by side, with the harm shared between them. Side and rear barrels are open ground: side barrels turned up in two games, rear ones in nine. Each needs a partner card, and all pellets together stay near 8, for the frame rate too.
+**For Shamble Frontlines:** Yes to four barrels side by side, with the damage shared between them. Side and rear barrels are open ground: side barrels turned up in two games, rear ones in nine. Each needs a partner card, and all pellets together stay near 8, for the frame rate too.
 
 Four ways to add barrels, and what holds them back:
 
@@ -168,7 +168,7 @@ Four ways to add barrels, and what holds them back:
 
 Sources: [Mothergunship, maker’s interview, 2017](https://gamewatcher.com/interviews/mothergunship-interview/12833), [Archero 2, skills](https://archero-2.game-vault.net/wiki/Skills), [Archero, best pairs](https://progameguides.com/archero/archero-best-abilities).
 
-Ideas to mark: Extra barrels, side by side (`more-barrels`), Barrels to both sides (`broadside`), A barrel that points backwards (`shoots-behind`), Barrels that point apart (`splayed-barrels`), Every barrel drinks from the same tank (`barrels-share-tank`), The second hit of the same shot counts less (`extra-hits-fade`).
+Ideas to mark: Extra barrels, side by side (`more-barrels`), Barrels to both sides (`broadside`), Every shot also goes backwards (`shoots-behind`), Barrels that point apart (`splayed-barrels`), Every extra barrel uses more shells (`barrels-share-tank`), Extra hits on one enemy do less (`extra-hits-fade`).
 
 ## Cards
 
@@ -186,7 +186,7 @@ Barrel, feed, trigger, load, stock.
 
 Sources: [Hades, Daedalus Hammer](https://hades.fandom.com/wiki/Daedalus_Hammer), [Borderlands 4, parts](https://borderlands.fandom.com/wiki/Borderlands_4_Parts_System), [Dead Cells, affixes](https://deadcells.wiki.gg/wiki/Affixes).
 
-Ideas to mark: Two parts that want the same place exclude each other (`same-slot-excludes`), The deck holds only cards that fit the gun (`only-what-fits`), Every tier opens one more place for a special part (`slots-by-rarity`), Shape and load are two separate picks (`body-and-load`).
+Ideas to mark: One place on the gun, one part (`same-slot-excludes`), You only see cards that fit (`only-what-fits`), Each tier allows one more special part (`slots-by-rarity`), Shape and load are two separate picks (`body-and-load`).
 
 ### Help the first recipe happen
 
@@ -194,7 +194,7 @@ Hidden pairs are only fun when you meet them. Enter the Gungeon has hundreds and
 
 In Brotato most guns and items are made to work on their own. The pairs are there for those who look for them.
 
-**For Shamble Frontlines:** Every card has to be good alone. And when a soldier holds “bigger magazine”, let “faster reload” show up a bit more often, until he has one recipe. The same rule for everybody.
+**For Shamble Frontlines:** Every card has to be good alone. And when a player holds “bigger magazine”, let “faster reload” show up a bit more often, until they have one recipe. The same rule for everybody.
 
 How much more often the missing half turns up:
 
@@ -206,7 +206,7 @@ How much more often the missing half turns up:
 
 Sources: [Enter the Gungeon, synergies](https://enterthegungeon.wiki.gg/wiki/Synergies), [Brotato, maker’s interview, in French, 2024](https://news.xbox.com/fr-fr/2024/02/09/entretien-exclusif-avec-thomas-gervraud-brotato-le-jeu-qui-a-de-la-patate/).
 
-Ideas to mark: Hidden recipes get offered on purpose (`recipe-pull`), The right parts together earn a name and a bonus (`earned-name`), Small tasks that show which cards belong together (`combo-tasks`).
+Ideas to mark: Hidden recipes get offered on purpose (`recipe-pull`), The right parts unlock a named bonus (`earned-name`), Small tasks that teach good combinations (`combo-tasks`).
 
 ## Three sides
 
@@ -228,7 +228,7 @@ The three traits:
 
 Sources: [PlanetSide 2, patch note, 2022-03-30](https://www.planetside2.com/patch-notes/arsenal-update-patch-notes), [PlanetSide 2, on starting corners, 2014](https://www.planetside2.com/news/wds-new-rules-new-scoring-new-rewards), [PlanetSide 2, on the traits, 2014](https://www.planetside2.com/news/josh-sanchez-on-planetside2-balance).
 
-Ideas to mark: One rule for every gun of a maker (`maker-rule`), Lightning jumps to people close by (`chain-lightning`), Cold builds up until they freeze (`freeze-build-up`), Shots bounce off walls (`bounce`).
+Ideas to mark: Every faction gun follows one rule (`maker-rule`), Lightning jumps to enemies close by (`chain-lightning`), Hits add cold until the enemy freezes (`freeze-build-up`), Shots bounce off walls (`bounce`).
 
 ### Help the side that is behind, slowly, and only for what it does
 
@@ -245,4 +245,4 @@ Gap in experience between two sides in Heroes of the Storm, before = 100:
 
 Sources: [Deadlock, patch note, 2026-09-16](https://store.steampowered.com/news/app/1422450/view/698776157349216434), [Heroes of the Storm, looking back, 2019](https://us.forums.blizzard.com/en/heroes/t/2019-gameplay-update-retrospective/17056).
 
-Ideas to mark: Beating somebody stronger gives you more (`underdog-bonus`), The side in front learns slower (`lead-worth-less`), The clock sets how high anybody can be (`level-ceiling`), What the leader earns too much goes to the weakest of his side (`poor-first`).
+Ideas to mark: Beating a stronger enemy pays more (`underdog-bonus`), The leading side levels up slower (`lead-worth-less`), The clock limits your level (`level-ceiling`), The leader's extra XP helps weaker teammates (`poor-first`).
