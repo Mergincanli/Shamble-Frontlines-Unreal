@@ -4158,12 +4158,51 @@
   "smg": {
    "soviets": "Every fifth hit on one enemy jumps to somebody within 4 m.",
    "allies": "Hits build up cold, to a fifth slower, and it fades within a second.",
-   "empire": "Rounds bounce off a wall once and keep 60%."
+   "empire": "Fires energy instead of bullets, in a narrower cone. It never bounces."
   },
   "rifle": {
    "soviets": "A hit jumps on twice, at half the damage each time.",
    "allies": "Prism: behind the first enemy the round splits into three rays.",
    "empire": "The arrow bounces off two walls, and you see its path while you aim."
   }
+ },
+ "energy": {
+  "id": "energy",
+  "kind": "faction",
+  "family": "smg",
+  "name": "Energy",
+  "shares": {
+   "Bullet": [
+    1,
+    0.5,
+    0
+   ],
+   "AntiTank": [
+    0.5,
+    1.5,
+    1.5
+   ],
+   "Energy": [
+    0.9,
+    0.75,
+    0
+   ]
+  },
+  "gain": "Half again as much damage to Tier 1 vehicles as bullets do, and a cone that is a fifth narrower",
+  "price": "A tenth less damage to soldiers, nothing to Tier 2 vehicles, and it never bounces",
+  "see": "A thick plum beam in short pulses, with rings on it, that ends in a round glow",
+  "hear": "VWOM, VWOM: a low hum that swells with every pulse",
+  "ops": [
+   [
+    "dmg",
+    "mul",
+    0.9
+   ],
+   [
+    "fan",
+    "mul",
+    0.8
+   ]
+  ]
  }
 }

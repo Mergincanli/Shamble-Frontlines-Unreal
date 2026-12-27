@@ -1141,8 +1141,18 @@ h3 + .list {
 .s .cold {
   stroke: var(--blue);
 }
-.s .psi {
+.s .psi,
+.s .nrg {
   stroke: var(--plum);
+}
+.s .ring {
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 2.2;
+}
+.s .glow {
+  fill: var(--plum);
+  opacity: 0.55;
 }
 .s .bolt {
   fill: none;
@@ -1252,4 +1262,15 @@ h3 + .list {
 .two + details {
   margin-top: 24px;
   border-bottom: 1px solid var(--rule);
+}
+
+#shares .mine td {
+  background: light-dark(#f7e4f3, #3a2437);
+}
+#energy h5 + p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.say h5:first-child {
+  margin-top: 0;
 }

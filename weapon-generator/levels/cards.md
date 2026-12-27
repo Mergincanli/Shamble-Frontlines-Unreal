@@ -172,7 +172,7 @@ On a variant some amps read differently:
 
 - **Soviets:** every fifth hit on one enemy jumps to somebody within 4 m.
 - **Allies:** hits build up cold, to a fifth slower, and it fades within a second.
-- **Empire:** rounds bounce off a wall once and keep 60%.
+- **Empire:** fires energy instead of bullets, in a narrower cone. It never bounces.
 
 ## Rifle (AMK-9), in outline
 
@@ -220,3 +220,13 @@ On a variant some amps read differently:
 - **Soviets:** a hit jumps on twice, at half the damage each time.
 - **Allies:** prism: behind the first enemy the round splits into three rays.
 - **Empire:** the arrow bounces off two walls, and you see its path while you aim.
+
+## Energy, the Empire's own damage type
+
+The Empire's SMG fires it from Tier 2 on. Gain: half again as much damage to Tier 1 vehicles as bullets do, and a cone that is a fifth narrower. Price: a tenth less damage to soldiers, nothing to Tier 2 vehicles, and it never bounces. The 90% is the tenth less damage, so the game counts it once, in the damage table.
+
+| Damage type | Soldier | Tier 1 vehicle | Tier 2 vehicle |
+|---|---|---|---|
+| Bullet | 100% | 50% | 0% |
+| AntiTank | 50% | 150% | 150% |
+| **Energy** (proposal) | 90% | 75% | 0% |

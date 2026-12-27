@@ -533,9 +533,56 @@
       `No gun with a variant kills a healthy enemy with one pull: ${X.checks.one} of ${X.n.toLocaleString('en')}.`,
       `From 18 m on the plain AMK-9 beats every finished shotgun: ${X.checks.far} exceptions.`,
       `The heaviest pull draws ${X.checks.maxLines} lines, to keep it cheap for 48 players.`,
-      'Damage stays bullet damage, so no card hurts a Tier 2 vehicle. Breaker shells work on buildings and turrets only.',
+      "No card changes the damage type, so none hurts a Tier 2 vehicle. The Empire's energy doesn't either. Breaker shells work on buildings and turrets only.",
       'No card freezes or stuns. Cold slows down by a quarter at most.',
       'Nothing hangs above an enemy. You hear and see the level in the shot itself.',
+    ]
+      .map((t) => `<li>${t}</li>`)
+      .join('');
+  }
+
+  // ---------- the Empire's energy
+  {
+    const E = C.ENERGY,
+      smg = C.BASE.TYPE69,
+      g = R.build(smg, [E]),
+      slug = F.variants.find((v) => v.id === 'slug-gun'),
+      art = (name, gun, stage, fx, text) =>
+        `<div><div class="pic">${W.shot(gun, stage, { fx, label: name })}</div><h5>${name}</h5><p>${text}</p></div>`,
+      even = Math.abs(R.strength(g, R.build(smg, [])).all - 1) < 0.02,
+      // vehicles have no health in the docs yet; 400 fits the three anti-tank hits of 100 proposed for the Hornet in Q111
+      rounds = (type) => Math.ceil(400 / (smg.dmg * E.shares[type][1])),
+      secs = (type) => {
+        const n = rounds(type);
+        return Math.round((n - 1) * smg.beat + Math.floor((n - 1) / smg.mag) * smg.swap);
+      };
+    $('energy-lead').textContent =
+      `The Empire's SMG fires energy from Tier 2 on. Its shotgun and rifle keep the arrows. An SMG that bounces would fill the street with lines, and every bounce costs the server one more check.`;
+    $('energy-pics').innerHTML =
+      art('Energy, Empire SMG', g, 'line', 'energy', 'Thick plum pulses with rings. It stops at the first thing it hits.') +
+      art('Arrows, Empire shotgun', R.build(C.BASE.T2SHOT, [C.FACTIONS.empire.effect]), 'wall', 'bounce', 'Thin plum lines that bounce off walls.') +
+      art(
+        'Prism, Allies',
+        R.build(C.BASE.T2SHOT, [slug, C.FACTIONS.allies.effect]),
+        'line',
+        'cold-prism',
+        'One straight blue line that always splits in three.',
+      ) +
+      `<div class="say"><h5>How it sounds</h5><p>${E.hear}.</p><h5>In Unreal</h5><p>One new name in your list of damage types, and one new row in the damage table. The Hornet's held beam could use it too.</p></div>`;
+    $('shares').innerHTML = `<thead><tr><th></th><th>Soldier</th><th>Tier 1 vehicle</th><th>Tier 2 vehicle</th></tr></thead><tbody>${Object.entries(
+      E.shares,
+    )
+      .map(
+        ([n, v]) =>
+          `<tr class="${n === 'Energy' ? 'mine' : ''}"><td><b>${n === 'AntiTank' ? 'Anti-tank' : n}</b></td>${v.map((x) => `<td>${pc(x)}%</td>`).join('')}</tr>`,
+      )
+      .join('')}</tbody>`;
+    $('energy-rules').innerHTML = [
+      `<b>Against soldiers it is ${even ? 'as strong as' : 'not even with'} bullets.</b> Every hit is a tenth weaker, but the cone is a fifth narrower.`,
+      `<b>Against a Tier 1 vehicle it helps, and the anti-tank rifle stays better.</b> One SMG needs about ${secs('Energy')} seconds with energy and ${secs('Bullet')} with bullets for 400 health, my guess for the Hornet. The anti-tank rifle needs about 6.`,
+      '<b>Nothing against Tier 2 vehicles.</b> Your rule stays: there you need anti-tank.',
+      '<b>Buildings take it like bullets.</b> Your repo has no damage numbers for buildings yet.',
+      '<b>It never bounces and never splits.</b> So nobody mistakes it for an arrow or for the prism, also without seeing the colour.',
     ]
       .map((t) => `<li>${t}</li>`)
       .join('');
@@ -814,12 +861,13 @@
         ],
         [
           'It is a third kind of damage',
-          'Energy beams next to the arrows.',
-          'More variety for the Empire.',
-          "It looks like the Allies' prism from above, and it needs its own rules against armour.",
+          "Energy beams next to the arrows. The Empire's SMG fires them from Tier 2 on.",
+          'More variety for the Empire, and an SMG that helps against Tier 1 vehicles.',
+          "It needs its own row in the damage table, and a look that differs from the Allies' prism. Both are worked out above, under the faction effects.",
         ],
       ],
-      0,
+      1,
+      1,
     ],
     [
       'When is a variant really another gun?',
@@ -832,10 +880,10 @@
           'A few wild ideas must wait and become a gun of their own.',
         ],
         [
-          'Everything goes',
-          'A shotgun may become a grenade launcher at level 5.',
+          'Only when it gets too strong',
+          'A shotgun may become a grenade launcher at level 5, as long as a fresh Tier 2 gun beats it.',
           'More wow.',
-          'From above you no longer know what is coming at you, and Tier 2 loses its reason.',
+          'From above you no longer always know what is coming at you.',
         ],
       ],
       0,

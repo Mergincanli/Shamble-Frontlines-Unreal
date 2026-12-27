@@ -1890,7 +1890,7 @@
     },
     empire: {
       name: 'Empire',
-      word: 'Arrows that bounce, glowing with psionic energy',
+      word: 'Arrows that bounce',
       color: '#993486',
       effect: {
         id: 'bounce',
@@ -1941,7 +1941,7 @@
     smg: {
       soviets: 'Every fifth hit on one enemy jumps to somebody within 4 m.',
       allies: 'Hits build up cold, to a fifth slower, and it fades within a second.',
-      empire: 'Rounds bounce off a wall once and keep 60%.',
+      empire: 'Fires energy instead of bullets, in a narrower cone. It never bounces.',
     },
     rifle: {
       soviets: 'A hit jumps on twice, at half the damage each time.',
@@ -1960,6 +1960,24 @@
       });
     fam.recipes.forEach((c) => (c.kind = 'recipe'));
   }
-  root.CARDS = { BASE, PLACES, FAMILY: F, FACTIONS, FACTION_OUTLINE };
+  // The Empire's own damage type (Mustafa, 27 December 2026). shares = part of the damage that reaches a soldier, a Tier 1 and a Tier 2 vehicle.
+  // Bullet and AntiTank are the shares of DT_Damage in docs/STATE.md, Energy is a proposal.
+  // The 0.9 in ops is the soldier share for the simulator. In the game it comes from the table alone, never from both.
+  const ENERGY = {
+    id: 'energy',
+    kind: 'faction',
+    family: 'smg',
+    name: 'Energy',
+    shares: { Bullet: [1, 0.5, 0], AntiTank: [0.5, 1.5, 1.5], Energy: [0.9, 0.75, 0] },
+    gain: 'Half again as much damage to Tier 1 vehicles as bullets do, and a cone that is a fifth narrower',
+    price: 'A tenth less damage to soldiers, nothing to Tier 2 vehicles, and it never bounces',
+    see: 'A thick plum beam in short pulses, with rings on it, that ends in a round glow',
+    hear: 'VWOM, VWOM: a low hum that swells with every pulse',
+    ops: [
+      ['dmg', 'mul', 0.9],
+      ['fan', 'mul', 0.8],
+    ],
+  };
+  root.CARDS = { BASE, PLACES, FAMILY: F, FACTIONS, FACTION_OUTLINE, ENERGY };
   if (typeof module !== 'undefined') module.exports = root.CARDS;
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -14,7 +14,7 @@ for (const [id, f] of Object.entries(C.FACTIONS))
   rows.push({ family: 'shotgun', variant: '', ...f.effect, kind: 'faction effect', faction: id, name: f.name });
 fs.writeFileSync(
   out + 'cards.json',
-  JSON.stringify({ base: C.BASE, places: C.PLACES, cards: rows, factionOutline: C.FACTION_OUTLINE }, null, 1) + '\n',
+  JSON.stringify({ base: C.BASE, places: C.PLACES, cards: rows, factionOutline: C.FACTION_OUTLINE, energy: C.ENERGY }, null, 1) + '\n',
 );
 // one line for each way a card can read: on the plain gun, and on every variant where it reads differently
 const cols = [
@@ -116,5 +116,11 @@ for (const [fam, title] of [
         .join('\n') +
       '\n';
 }
+const N = C.ENERGY;
+md += `\n## Energy, the Empire's own damage type\n\nThe Empire's SMG fires it from Tier 2 on. Gain: ${low(N.gain)}. Price: ${low(N.price)}. The 90% is the tenth less damage, so the game counts it once, in the damage table.\n`;
+md += table(
+  ['Damage type', 'Soldier', 'Tier 1 vehicle', 'Tier 2 vehicle'],
+  Object.entries(N.shares).map(([n, v]) => [n === 'Energy' ? '**Energy** (proposal)' : n, ...v.map((x) => Math.round(x * 100) + '%')]),
+);
 fs.writeFileSync(__dirname + '/../cards.md', md);
 console.log(rows.length, 'cards,', lines.length - 1, 'readings');

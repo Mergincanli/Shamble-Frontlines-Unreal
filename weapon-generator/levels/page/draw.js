@@ -3,7 +3,7 @@
   const R = root.RULES,
     M = 18,
     f = (n) => (+n).toFixed(1); // M = units for one metre
-  const FACTION = { lightning: 'zap', 'cold-prism': 'cold', bounce: 'psi' };
+  const FACTION = { lightning: 'zap', 'cold-prism': 'cold', bounce: 'psi', energy: 'nrg' };
   function soldier(x, y, cls, extra = '') {
     return `<circle class="${cls}" cx="${f(x)}" cy="${f(y)}" r="${f(0.38 * M)}"/>${extra}`;
   }
@@ -123,6 +123,14 @@
             extra += star(cx + bx * M, cy + wy * M, 5);
             continue;
           }
+        }
+        if (cls === 'nrg') {
+          // a pulsing beam: a wide glow, a bright core, and a ring every metre
+          rays += ray(cx, cy, r.x, r.y, ex, ey, 13, 0.3, cls) + ray(cx, cy, r.x, r.y, ex, ey, 5, op, cls);
+          for (let d = 1; d < len - 0.6; d += 1)
+            extra += `<ellipse class="ring" cx="${f(cx + (r.x + Math.cos(r.a) * d) * M)}" cy="${f(cy + (r.y + Math.sin(r.a) * d) * M)}" rx="2.6" ry="8"/>`;
+          extra += `<circle class="glow" cx="${f(cx + ex * M)}" cy="${f(cy + ey * M)}" r="8"/>`;
+          continue;
         }
         rays += ray(cx, cy, r.x, r.y, ex, ey, r.carry ? 1.8 : thick, op, cls);
       }

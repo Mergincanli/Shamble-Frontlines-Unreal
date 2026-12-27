@@ -1,8 +1,8 @@
 # How a gun levels
 
-Last updated: 2026-12-27 13:30 (Amsterdam)
+Last updated: 2026-12-27 15:35 (Amsterdam)
 
-Stage 2 of the Shamble Generator. Mustafa answered two of the four questions; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
+Stage 2 of the Shamble Generator. Mustafa answered three of the four questions; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
 
 ## The proposal in short
 
@@ -91,7 +91,11 @@ The two other ways are still in `levels/scripts/match_runs.js` and on the page, 
    - This changes Q82 in [`DECISIONS.md`](../docs/DECISIONS.md), where the level stays on the dropped gun. Proposal: keep that part too. Whoever takes your gun gets it with your level and cards, until they fall. It keeps the bounty and the comeback he wanted, and in the simulation it doesn't change who wins.
    - A Tier 2 shotgun goes on with the track of the Tier 1 shotgun. That is a reading of "progress belongs to the weapon type", not his word.
 2. **Do Tier 1 guns get faction ammo? No, only from Tier 2** (Mustafa, 27 December 2026).
-3. **What is the Empire's "energy"?** Open. Advice: it is how psionic shots look. A third kind of damage would look like the Allies' prism from above.
+3. **What is the Empire's "energy"? Its own kind of damage** (Mustafa, 27 December 2026). It comes next to the arrows that bounce, so the theme line in [`DECISIONS.md`](../docs/DECISIONS.md) ("psionics and arrows that bounce off walls") gets a third part. How it works is a proposal:
+   - **Which gun:** the Empire's SMG fires energy from Tier 2 on. The shotgun and the rifle keep the arrows. An SMG that bounces would fill the street with lines, and every bounce is one more check for the server.
+   - **What it does:** 90% of its damage reaches a soldier, 75% a Tier 1 vehicle and nothing a Tier 2 vehicle, so anti-tank stays a must there. Bullets do 100, 50 and 0. The cone is a fifth narrower, which makes it as strong as bullets against soldiers. Buildings have no damage numbers in the docs yet; there it would count as bullets.
+   - **How you know it from above:** a thick plum beam in short pulses with rings, that stops at the first thing it hits. The Allies' prism is one straight blue line that splits in three, and the arrows are thin lines that bounce. The shape differs too, not only the colour.
+   - **For Unreal:** one new name in `E_WeaponDamageType` and one new row in `DT_Damage`. The Hornet's held beam could use the same type.
 4. **When is a variant really another gun?** Open. Advice: three tests. Same distance, same hold and outline, same kind of damage. If one is false, it is a new gun with its own row and price.
 
 ## Good ideas that break a rule
