@@ -1,0 +1,352 @@
+// The firing range on the page: one of them, and it moves to the screen that is open. Left your gun, right the same gun at level 1, the same enemies on both.
+(function (root) {
+  const { $, esc, seg, n1 } = root.UI,
+    P = root.PARTS,
+    { World, SCENES } = root.RANGE,
+    { View, CAM } = root.VIEW,
+    STEP = 1 / 120;
+  const WORDS = {
+      shotgun: ['BLAM!', 'KA-BLAM!'],
+      smg: ['BRAT!', 'RAT-TAT!'],
+      rifle: ['KRAK!'],
+      'slug-gun': ['DOOM!'],
+      'four-barrel': ['KRA-BLAM!'],
+      'drum-automatic': ['BADUM!', 'BADAM!'],
+      'long-drum': ['DRRRT!'],
+      'burst-smg': ['TRA-TAT!'],
+      'twin-smg': ['BRA-KAK!'],
+      'piercing-rifle': ['KRA-ZING!'],
+      'two-round-rifle': ['KRAK!', 'KRAK-KRAK!'],
+      'charged-rifle': ['VRRM-KRAK!'],
+      soviets: ['KZZT!'],
+      allies: ['KRISH!'],
+      empire: ['FSSST!'],
+      energy: ['VMMM!'],
+    },
+    wordsOf = (g) => [
+      ...(WORDS[(P.pick(g, 'variant')[0] || {}).id] || WORDS[g.family]),
+      ...(g.side === 'none' ? [] : g.side === 'empire' && g.family === 'smg' ? WORDS.energy : WORDS[g.side]),
+    ];
+  const set = { scene: 'open', mode: 'stand', speed: 1, split: true, who: 'auto', words: true, numbers: true, aim: false };
+  let gun = null,
+    base = null,
+    seed = 7,
+    A = null,
+    B = null,
+    last = 0,
+    acc = 0,
+    paused = false,
+    still = matchMedia('(prefers-reduced-motion: reduce)').matches,
+    onKill = null,
+    onTick = null;
+  const input = { keys: new Set(), aim: null, down: false, hold: false };
+  const el = document.createElement('div');
+  el.className = 'range';
+  el.innerHTML = `<div class="rbar">
+      <div class="seg" id="v-scene"></div><div class="seg" id="v-mode"></div><div class="seg small" id="v-speed"></div>
+      <div class="acts"><button type="button" id="v-play"></button><button type="button" id="v-full">Full screen</button></div>
+      <details class="more"><summary>More</summary><div class="morebox">
+        <div class="field"><span>Who shoots</span><div class="seg" id="v-who"></div></div>
+        <label class="tick" for="v-split"><input type="checkbox" id="v-split" />Level 1 next to it</label>
+        <label class="tick" for="v-words"><input type="checkbox" id="v-words" />Comic words</label>
+        <label class="tick" for="v-numbers"><input type="checkbox" id="v-numbers" />Damage numbers</label>
+        <label class="tick" for="v-aim"><input type="checkbox" id="v-aim" />Line where it aims</label>
+        <button type="button" id="v-reset">Start the range again</button>
+      </div></details>
+    </div>
+    <div class="screens"><figure id="v-a"><canvas aria-label="Your gun on the firing range"></canvas><figcaption></figcaption></figure
+    ><figure id="v-b"><canvas aria-label="The same gun at level 1"></canvas><figcaption></figcaption></figure><div class="over" id="v-over" hidden></div></div>
+    <p class="say" id="v-say"></p>`;
+  const q = (s) => el.querySelector(s),
+    ca = q('#v-a canvas'),
+    cb = q('#v-b canvas'),
+    va = new View(ca),
+    vb = new View(cb);
+  const save = () => root.APP && root.APP.keep(),
+    keyOf = (g) => [g.family, g.side, ...g.ids].join();
+
+  const sideFor = (g) => (g.side === 'allies' ? 'soviets' : 'allies');
+  function dress(v, g) {
+    Object.assign(v.o, {
+      side: g.side,
+      level: P.level(g.ids),
+      ids: g.ids,
+      family: g.family,
+      words: wordsOf(g),
+      wordsOn: set.words,
+      numbers: set.numbers,
+      aim: set.aim,
+      energy: g.side === 'empire' && g.family === 'smg',
+    });
+  }
+  function world(g) {
+    const w = new World(P.build(g), { scene: set.scene, mode: set.mode, seed });
+    w.foeSide = sideFor(g);
+    return w;
+  }
+  // level 1 of the same gun; a plain Tier 2 gun is compared with the plain Tier 1 gun
+  const plainOf = (g) => (g.ids.length ? { family: g.family, side: g.side, ids: [] } : { family: g.family, side: 'none', ids: [] });
+  function start() {
+    if (!gun) return;
+    base = plainOf(gun);
+    A = world(gun);
+    B = world(base);
+    A.onKill = () => onKill && onKill(A);
+    dress(va, gun);
+    dress(vb, base);
+    last = 0;
+    if (still) for (let i = 0; i < 40; i++) both(1 / 60);
+    captions();
+    draw();
+  }
+  // a new gun in the same fight: the enemies stay, so a level up feels like a level up
+  function swap(g) {
+    gun = g;
+    if (!A) return start();
+    A.setGun(P.build(g));
+    A.foeSide = sideFor(g);
+    dress(va, g);
+    captions();
+  }
+  function both(dt) {
+    let o = {};
+    if (set.who === 'you') {
+      const k = input.keys,
+        mx = (k.has('d') || k.has('arrowright') ? 1 : 0) - (k.has('a') || k.has('arrowleft') ? 1 : 0),
+        my = (k.has('w') || k.has('arrowup') ? 1 : 0) - (k.has('s') || k.has('arrowdown') ? 1 : 0);
+      o = { move: [mx, my], fire: input.down, hold: input.hold };
+    }
+    for (const [w, v] of set.split
+      ? [
+          [A, va],
+          [B, vb],
+        ]
+      : [[A, va]]) {
+      if (set.who === 'you') {
+        // the pointer means the same spot on both screens
+        const p = input.at ? v.back(input.at[0], input.at[1]) : null;
+        o.aim = p ? Math.atan2(p[1] - w.me.y, p[0] - w.me.x) : w.me.aim;
+      } else if (w.last && w.last.hp > 0) o.hold = Math.hypot(w.last.x - w.me.x, w.last.y - w.me.y) > 7;
+      w.step(dt, { ...o });
+      for (const e of w.fx)
+        if (e.kind === 'shot' && !e.said) {
+          e.said = true;
+          v.say(w, e);
+        }
+    }
+  }
+  function draw() {
+    if (!A || !el.isConnected) return;
+    for (const [c, v, w] of set.split
+      ? [
+          [ca, va, A],
+          [cb, vb, B],
+        ]
+      : [[ca, va, A]]) {
+      const r = c.getBoundingClientRect();
+      if (r.width < 10) continue;
+      v.o.crop = r.width / r.height < 1.3 ? 0.5 : 1;
+      v.size(r.width, r.height);
+      v.draw(w);
+    }
+  }
+  let capT = 0;
+  function captions() {
+    const one = (f, g, w) => {
+      const s = w.sum,
+        m = Math.max(1, w.t) / 60;
+      f.querySelector('figcaption').innerHTML =
+        `<b>${esc(P.name(g))}</b><span>level ${P.level(g.ids)}</span><span class="num">${s.kills} down</span><span class="num">${w.t > 4 ? n1(s.kills / m) : '–'} a minute</span>`;
+    };
+    one(q('#v-a'), gun, A);
+    one(q('#v-b'), base, B);
+    const px = Math.round((169 * va.k) / (va.d || 1));
+    q('#v-say').textContent =
+      set.who === 'you'
+        ? 'Point to aim, hold to fire, W A S D to walk, Shift to hold the gun steady. Both guns do the same.'
+        : `The gun aims and fires by itself. A soldier is ${px || '…'} px tall here and 169 px in your game: full screen shows the real size.`;
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (!A || !el.isConnected || document.hidden) {
+      last = 0;
+      return;
+    }
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+    last = t;
+    if (!paused && !still && set.speed) {
+      acc += dt * set.speed;
+      let n = 0;
+      while (acc >= STEP && n++ < 8) {
+        both(STEP);
+        acc -= STEP;
+      }
+      if (acc > STEP) acc = 0;
+      if (onTick) onTick(A, dt * set.speed);
+    }
+    if (dt || t - capT > 500) draw();
+    if (t - capT > 250) {
+      capT = t;
+      captions();
+    }
+  }
+  function controls() {
+    seg(
+      q('#v-scene'),
+      Object.entries(SCENES).map(([k, s]) => [k, s.name]),
+      set.scene,
+      (v) => ((set.scene = v), start(), save()),
+      'Where',
+    );
+    seg(
+      q('#v-mode'),
+      [
+        ['stand', 'Stand'],
+        ['run', 'Run about'],
+        ['come', 'Come at you'],
+      ],
+      set.mode,
+      (v) => ((set.mode = v), start(), save()),
+      'What the enemies do',
+    );
+    seg(
+      q('#v-speed'),
+      [
+        [1, '1×'],
+        [0.5, '½'],
+        [0.125, '⅛'],
+      ],
+      set.speed,
+      (v) => (set.speed = +v),
+      'Speed',
+    );
+    seg(
+      q('#v-who'),
+      [
+        ['auto', 'By itself'],
+        ['you', 'You'],
+      ],
+      set.who,
+      (v) => ((set.who = v), el.classList.toggle('you', v === 'you'), captions()),
+      'Who shoots',
+    );
+    el.classList.toggle('you', set.who === 'you');
+    for (const [id, k] of [
+      ['v-split', 'split'],
+      ['v-words', 'words'],
+      ['v-numbers', 'numbers'],
+      ['v-aim', 'aim'],
+    ]) {
+      const c = q('#' + id);
+      c.checked = set[k];
+      c.onchange = () => {
+        set[k] = c.checked;
+        el.classList.toggle('one', !set.split);
+        dress(va, gun);
+        dress(vb, base);
+        if (k === 'split') start();
+        draw();
+        save();
+      };
+    }
+    el.classList.toggle('one', !set.split);
+    play();
+  }
+  const play = () => (q('#v-play').textContent = still ? 'Play' : 'Pause');
+  q('#v-play').onclick = () => {
+    still = !still;
+    last = 0;
+    play();
+  };
+  q('#v-reset').onclick = () => {
+    seed = (seed * 31 + 7) % 99991;
+    start();
+  };
+  // full screen, or the whole page where the browser says no
+  const full = () => document.fullscreenElement === el || el.classList.contains('full');
+  q('#v-full').onclick = async () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (el.classList.contains('full')) {
+      el.classList.remove('full');
+      q('#v-full').textContent = 'Full screen';
+      return;
+    }
+    try {
+      await el.requestFullscreen();
+    } catch {
+      el.classList.add('full');
+      q('#v-full').textContent = 'Back';
+    }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    q('#v-full').textContent = full() ? 'Back' : 'Full screen';
+    draw();
+  });
+  for (const c of [ca, cb]) {
+    const at = (e) => {
+      const r = c.getBoundingClientRect();
+      input.at = [e.clientX - r.left, e.clientY - r.top];
+    };
+    c.addEventListener('pointermove', at);
+    c.addEventListener('pointerdown', (e) => {
+      at(e);
+      if (set.who !== 'you') return;
+      input.down = true;
+      try {
+        c.setPointerCapture(e.pointerId);
+      } catch {}
+      e.preventDefault();
+    });
+    c.addEventListener('pointerup', () => (input.down = false));
+    c.addEventListener('pointercancel', () => (input.down = false));
+  }
+  const typing = (e) => /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'checkbox';
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && el.classList.contains('full')) q('#v-full').click();
+    if (set.who !== 'you' || typing(e) || !el.isConnected || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'shift') input.hold = true;
+    if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+      input.keys.add(k);
+      if (k.startsWith('arrow')) e.preventDefault();
+    }
+  });
+  addEventListener('keyup', (e) => {
+    input.keys.delete(e.key.toLowerCase());
+    if (e.key === 'Shift') input.hold = false;
+  });
+  addEventListener('blur', () => (input.keys.clear(), (input.down = false)));
+  new ResizeObserver(() => draw()).observe(el);
+  requestAnimationFrame(frame);
+  root.STAGE = {
+    el,
+    set,
+    into(slot, o = {}) {
+      if (el.parentNode !== slot) slot.append(el);
+      onKill = o.onKill || null;
+      onTick = o.onTick || null;
+      paused = false;
+      controls();
+    },
+    show(g, fresh = true) {
+      const same = gun && keyOf(gun) === keyOf(g) && base && (!fresh || keyOf(base) === keyOf(plainOf(g)));
+      gun = g;
+      if (fresh || !A) {
+        if (!same || !A) start();
+      } else swap(g);
+    },
+    restart: start,
+    pause: (v) => (paused = v),
+    over(html) {
+      const o = q('#v-over');
+      o.innerHTML = html || '';
+      o.hidden = !html;
+      return o;
+    },
+    get world() {
+      return A;
+    },
+    step: both,
+    draw,
+  };
+})(self);

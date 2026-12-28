@@ -180,6 +180,7 @@
       this.rand = R.rng(this.seed * 31 + 5);
       this.place = R.rng(this.seed * 17 + 3); // where enemies turn up has its own luck, so two guns meet the same enemies
       this.hp = o.hp || 100;
+      this.hurtAlready = !!o.hurt; // half of the enemies already took damage, like in the counting of rules.js
       this.max = o.max || (this.scene === SCENES.open ? 5 : 4);
       this.again = o.again !== false;
       this.fx = [];
@@ -197,7 +198,20 @@
     spawn(i, late) {
       const S = this.scene,
         n = S.posts.length,
-        f = { id: ++World.id, hp: this.hp, r: BODY, walk: 0, dir: -Math.PI / 2, cold: 0, coldT: 0, mark: 0, px: 0, py: 0, born: this.t, stop: 0 };
+        f = {
+          id: ++World.id,
+          hp: this.hurtAlready && this.place() < 0.5 ? 60 + 10 * Math.floor(this.place() * 4) : this.hp,
+          r: BODY,
+          walk: 0,
+          dir: -Math.PI / 2,
+          cold: 0,
+          coldT: 0,
+          mark: 0,
+          px: 0,
+          py: 0,
+          born: this.t,
+          stop: 0,
+        };
       if (this.mode === 'stand') [f.x, f.y] = S.posts[(i + (late ? Math.floor(this.place() * n) : 0)) % n];
       else if (this.mode === 'run') {
         const p = S.paths[i % S.paths.length],
@@ -384,7 +398,11 @@
         to = (x, y) => Math.atan2(y - me.y, x - me.x);
       for (const f of live) A.push([to(f.x, f.y), sees(this.walls, me, f) || g.wallPierce ? 1 : 0]);
       if (g.lines.length > 1 || g.fan > 5) for (let i = 0; i < live.length; i++) for (let j = 0; j < i; j++) A.push([(A[i][0] + A[j][0]) / 2, 1]);
-      for (const l of g.lines) if (Math.abs(l[0]) > 45) for (const f of live) A.push([to(f.x, f.y) - (l[0] * Math.PI) / 180, 1]);
+      // a gun with several barrels: put any one of them on somebody
+      if (g.lines.length > 1)
+        for (const l of g.lines)
+          for (const f of live)
+            A.push([to(f.x, f.y) - ((Math.abs(l[0]) < 45 ? l[0] * g.gap : l[0]) * Math.PI) / 180, sees(this.walls, me, f) ? 1 : 0]);
       if (g.bounce) {
         const sides = this.walls.flatMap((w) => [
             [0, w.x0],

@@ -1,8 +1,8 @@
 # How a gun levels
 
-Last updated: 2026-12-27 15:21 (Amsterdam)
+Last updated: 2026-12-28 01:30 (Amsterdam)
 
-Stage 2 of the Shamble Generator. Mustafa answered the four questions at the end; everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
+Stage 2 of the Shamble Generator. Mustafa answered the four questions at the end and chose the mix. Everything else here is a proposal. The page to play with is [here](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) (private to him). Every card is in [`levels/cards.md`](levels/cards.md).
 
 ## The proposal in short
 
@@ -26,7 +26,7 @@ Counted over 20,000 finished shotguns for each way, for a player who wants one c
 | You also get its sub-variant | 100% | 17% | 100% |
 | Finished guns that can happen | 81 | over 4,000 | 1,329 |
 
-**Advice: the mix.** You can plan the big choices and still get surprised by the small ones. The advisor's lean holds up.
+**Mustafa chose the mix** on 28 December 2026. You can plan the big choices and still get surprised by the small ones.
 
 ## What changed in the words, and why
 
@@ -44,7 +44,7 @@ Strength is a mix of six kinds of fights (room, doorway, street, group, a long r
 - An amp alone is worth about 6%. A variant is worth about nothing: it changes where you win, not how strong you are.
 - Of 1,329 finished Tier 1 shotguns the middle one is 18% stronger than the plain gun, and eight in ten lie between 8% and 28%.
 - A fresh Tier 2 shotgun with its faction effect starts at 30%. About 8 in 100 finished Tier 1 guns get past that.
-- No gun with a variant kills a healthy soldier with one pull. From 18 m on the plain AMK-9 beats every finished shotgun. A pull never draws more than 20 lines.
+- No gun with a variant kills a healthy soldier with one pull. From 18 m on the plain AMK-9 beats every finished shotgun, except six slug guns with a heavy load that you brace or hold steady (found by the self-test of stage 3, not tuned yet). A pull never draws more than 20 lines.
 - Damage stays `Bullet`, so no card hurts a Tier 2 vehicle. No card freezes or stuns.
 
 Worth knowing about today's numbers: against an enemy who stands still, the TYPE-69 is the fastest of the three plain guns only at 6 and 7 m. When half of the enemies are already hurt, it is only at 12 m. Hitting while both run is not in that count.

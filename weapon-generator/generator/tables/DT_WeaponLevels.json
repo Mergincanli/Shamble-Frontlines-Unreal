@@ -1,0 +1,30 @@
+[
+ {
+  "Name": "Level_02",
+  "Level": 2,
+  "XpNeeded": 150,
+  "PickKind": "Amp",
+  "CardCount": 3
+ },
+ {
+  "Name": "Level_03",
+  "Level": 3,
+  "XpNeeded": 450,
+  "PickKind": "Variant",
+  "CardCount": 3
+ },
+ {
+  "Name": "Level_04",
+  "Level": 4,
+  "XpNeeded": 1200,
+  "PickKind": "Amp",
+  "CardCount": 3
+ },
+ {
+  "Name": "Level_05",
+  "Level": 5,
+  "XpNeeded": 2200,
+  "PickKind": "SubVariant",
+  "CardCount": 3
+ }
+]

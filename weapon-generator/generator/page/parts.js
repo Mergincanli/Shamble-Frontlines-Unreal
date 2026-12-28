@@ -368,7 +368,7 @@
   };
   function name(gun) {
     const [p, y] = PREFIX[gun.side][gun.family],
-      amps = pick(gun, 'amp');
+      amps = pick(gun, 'amp').sort((a, b) => a.no - b.no); // the order you picked them in never changes the name
     // the year moves with the amps, so two builds of one variant have different numbers: SP-70 plain, SP-71 and up with parts
     const nth = (a) => list(gun.family, 'amp').findIndex((x) => x.id === a.id) + 1,
       add = amps.reduce((s, a, i) => s + nth(a) * (i ? 7 : 1), 0),

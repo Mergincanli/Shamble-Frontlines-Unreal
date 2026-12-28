@@ -1,22 +1,23 @@
 # Shamble Generator
 
-Last updated: 2026-12-27 13:30 (Amsterdam)
+Last updated: 2026-12-28 01:30 (Amsterdam)
 
 A weapon generator for Shamble Frontlines: guns that grow during a match the way a build grows in a roguelike. Mustafa's brief has four stages, with a stop after each, because his picks steer the next.
 
 | Stage | What | Where it stands |
 |---|---|---|
 | 1 | Research database and lessons | Done. No marks saved yet |
-| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | **Done, all four answers in** |
-| 3 | Generator page: roll, play a match, firing range from above, tree, library, export | Not started |
+| 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | Done, all four answers in |
+| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Done, waiting for his look.** Nothing tuned yet |
 | 4 | Two prompts: Unreal Assistant and Astra | On his go |
 
 ## Start here
 
-1. [`levels.md`](levels.md): the upgrade system of stage 2, with his four questions. Every card is in [`levels/cards.md`](levels/cards.md), and [this page](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) lets him play a match (private to Mustafa).
-2. [`lessons.md`](lessons.md): twelve lessons from the research, each with its evidence.
-3. [The idea page](https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS) (private to Mustafa): he marks every idea love, maybe or no, and can leave a note. The marks sit in the page's database, collection `marks`, one entry per idea id. Read them before Stage 3 and swap cards where he said no. Keep the ids as they are: `from` in the cards points to them.
-4. `tables/`: open a table only when you need it. They are big.
+1. [`generator.md`](generator.md): the generator of stage 3, what its self-test found and what is still a proposal. [The page](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) is private to Mustafa.
+2. [`levels.md`](levels.md): the upgrade system of stage 2, with his four questions. Every card is in [`levels/cards.md`](levels/cards.md), and [this page](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) lets him play a match (private to Mustafa).
+3. [`lessons.md`](lessons.md): twelve lessons from the research, each with its evidence.
+4. [The idea page](https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS) (private to Mustafa): he marks every idea love, maybe or no, and can leave a note. The marks sit in the page's database, collection `marks`, one entry per idea id. None were saved up to 28 December. Read them again before Stage 4 and swap cards where he said no. Keep the ids as they are: `from` in the cards points to them.
+5. `tables/`: open a table only when you need it. They are big.
 
 ## What is in the research tables
 
@@ -58,6 +59,10 @@ Every group met his stop rule: its last three games gave no new idea. 26 more ga
 ## What Mustafa decided
 
 For him to read; nothing here is in [`DECISIONS.md`](../docs/DECISIONS.md) yet.
+
+On 28 December 2026:
+
+- **Guns level the way of the mix:** an amp at level 2, always the same three variants at level 3, an amp at level 4, a sub-variant at level 5. Luck only picks which amps you see.
 
 On 27 December 2026:
 
