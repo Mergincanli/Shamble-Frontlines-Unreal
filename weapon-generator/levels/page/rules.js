@@ -88,10 +88,18 @@
     settle: 0,
     runLoad: 0,
     twoFree: 0,
+    // a rhythm inside the magazine: these four are counted here as well
+    climb: 0, // [the first round, every next one]: damage that grows round by round
+    tempo: 0, // [share, times]: every shot in a row comes this much sooner
+    hungry: 0, // the emptier the magazine, the faster, up to this share
+    stay: 0, // [share, times]: every pull in a row on the same enemy does this much more
+    gold: 0, // one round of every fill does this much more, and luck says which
+    mix: 0, // [[name, ops], ...]: every round is another kind, one after the other
   };
   // a card may read differently once the gun has forked, so no card is ever wasted
-  const opsOf = (p, vid) => {
-    const o = vid && p.on && p.on[vid];
+  // a card can do something else on one variant, or on one sub-variant
+  const opsOf = (p, vid, sid) => {
+    const o = p.on && (p.on[sid] || p.on[vid]);
     return o ? { ops: o.ops, alt: o.alt, alt2: o.alt2 } : { ops: p.ops, alt: p.alt, alt2: p.alt2 };
   };
   const ORDER = { set: 0, add: 1, mul: 2, min: 3, max: 4 };
@@ -117,7 +125,8 @@
     return g;
   };
   function build(base, parts) {
-    const vid = (parts.find((p) => p.kind === 'variant') || {}).id;
+    const vid = (parts.find((p) => p.kind === 'variant') || {}).id,
+      sid = (parts.find((p) => p.kind === 'sub') || {}).id;
     // one order for everybody, so it never matters when you picked a card: first what a card sets, then what it adds, then what it multiplies.
     // a fork comes before its ammo, ammo before the twist, the twist before faction and recipe
     const rank = { variant: 0, amp: 1, sub: 2, faction: 3, recipe: 4 },
@@ -125,11 +134,16 @@
     const ops = [],
       alts = [];
     for (const p of sorted) {
-      const o = opsOf(p, vid);
+      const o = opsOf(p, vid, sid);
       ops.push(...(o.ops || []));
       if (o.alt) alts.push([p.id, o.alt, o.alt2]);
     }
-    const make = (extra) => tidy(apply({ ...DEF, ...base }, [...ops, ...(extra || [])]));
+    const make = (extra) => {
+      const one = (more) => tidy(apply({ ...DEF, ...base }, [...ops, ...(extra || []), ...more]));
+      const g = one([]);
+      if (g.mix) g.loads = g.mix.map(([name, more]) => ({ ...one(more), mix: 0, load: name }));
+      return g;
+    };
     const g = make();
     g.parts = parts.map((p) => p.id);
     // every bundle keeps its place; `gap` moves all bundles closer or further apart
@@ -137,6 +151,10 @@
     return g;
   }
   const fall = (g, d) => (d > g.reach ? 0 : d <= g.full ? 1 : d >= g.end ? g.min : 1 - ((1 - g.min) * (d - g.full)) / (g.end - g.full));
+
+  // seconds to the next shot, with `left` rounds in the gun before this one and `run` shots in a row before it
+  const beatOf = (g, left, run) =>
+    g.beat * (g.tempo ? 1 - g.tempo[0] * Math.min(g.tempo[1], run) : 1) * (g.hungry ? 1 - g.hungry * (1 - Math.max(0, left) / g.mag) : 1);
 
   // ---- one pull of the trigger, seen from above. Enemies are circles of 35 cm.
   const BODY = 0.35;
@@ -150,6 +168,8 @@
     if (g.first && state.fresh && state.run < g.firstN) mult += g.first;
     if (g.last && state.left <= g.eat * g.lastN) mult += g.last;
     if (g.nthHit && (state.run + 1) % g.nthHit[0] === 0) mult += g.nthHit[1];
+    if (g.climb) mult += g.climb[0] + g.climb[1] * Math.max(0, g.mag - state.left);
+    if (g.gold) mult += state.gold === undefined ? (g.gold * g.eat) / g.mag : state.gold ? g.gold : 0;
     g.lines.forEach((ln, li) => {
       const turn = Math.abs(ln[0]) < 45 ? ln[0] * g.gap : ln[0],
         off0 = ln[1] * g.gap,
@@ -269,6 +289,12 @@
         from = best;
       }
     }
+    if (g.stay)
+      for (const f of foes) {
+        const d = got.get(f);
+        if (d) got.set(f, d * (1 + g.stay[0] * Math.min(g.stay[1], f.row || 0)));
+        f.row = d ? (f.row || 0) + 1 : 0;
+      }
     for (const [f, d] of got) f.hp -= Math.min(d, g.cap);
     return { rays: out, got };
   }
@@ -300,7 +326,7 @@
           break;
         }
         const sim = foes.map((f) => ({ ...f }));
-        pull(g, a, sim, { fresh, left, run, still }, rng(seed + guard));
+        pull(g.loads ? g.loads[shots % g.loads.length] : g, a, sim, { fresh, left, run, still }, rng(seed + guard));
         let v = 0;
         sim.forEach((f, i) => {
           v += Math.min(foes[i].hp, foes[i].hp - f.hp) * (foes[i].hp > 0 ? 1 : 0) + (foes[i].hp > 0 && f.hp <= 0 ? 30 : 0);
@@ -315,7 +341,8 @@
         if (w > 0.6) t += (w / (Math.PI / 2)) * TURN;
         look = bestA;
       }
-      pull(g, bestA, seen, { fresh, left, run, still }, rand);
+      pull(g.loads ? g.loads[shots % g.loads.length] : g, bestA, seen, { fresh, left, run, still }, rand);
+      const beat = beatOf(g, left, run);
       shots++;
       run++;
       if (run >= g.firstN) fresh = false;
@@ -329,7 +356,7 @@
           run = 0;
           continue;
         }
-        t += g.beat;
+        t += beat;
         continue;
       }
       if (left < g.eat) {
@@ -344,7 +371,7 @@
         t += shots % g.burst ? g.burstBeat : g.burstRest;
         continue;
       }
-      t += g.beat;
+      t += beat;
     }
     return { t: 60, shots };
   }
@@ -454,6 +481,6 @@
     for (let k = 0; k < 6; k++) s += clock(g, [[d, 0]], 1, hp, 5 + k * 13).t - g.raise;
     return s / 6;
   }
-  root.RULES = { DEF, rng, hash, build, pellets, pull, clock, times, strength, kill, fall, SITES, WEIGHTS, BODY, RAD };
+  root.RULES = { DEF, rng, hash, build, beatOf, pellets, pull, clock, times, strength, kill, fall, SITES, WEIGHTS, BODY, RAD };
   if (typeof module !== 'undefined') module.exports = root.RULES;
 })(typeof self !== 'undefined' ? self : globalThis);

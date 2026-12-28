@@ -101,6 +101,7 @@
       x.fillRect(0, 0, this.c.width, this.c.height);
       this.ground(W);
       for (const e of W.fx) this.onGround(W, e);
+      for (const o of W.things) this.low(W, o, T);
       // shadows, then everything that stands up from far to near
       const all = [];
       for (const w of W.walls) this.wall(w, all);
@@ -111,9 +112,14 @@
       const mine = this.body(me, W);
       this.shadow(mine);
       all.push([me.y, () => this.soldier(me, W, this.o.side, true)]);
+      for (const o of W.things) this.stand(W, o, T, all);
       all.sort((a, b) => b[0] - a[0]).forEach((q) => q[1]());
-      for (const e of W.fx) if (e.kind === 'shot') this.shot(W, e, T);
+      for (const o of W.things) this.high(W, o, T);
+      const INKED = { ...T, shot: '#2a211c', glow: '#8a7c6c' };
+      for (const e of W.fx) if (e.kind === 'shot') this.shot(W, e, e.ghost ? INKED : e.load ? { ...T, ...root.VIEW.LOAD[e.load] } : T);
+      this.jab(W);
       for (const e of W.fx) if (e.kind !== 'shot') this.effect(W, e, T);
+      for (const f of W.foes) this.onFoe(W, f);
       if (this.o.aim) this.aimLine(W);
       this.hud(W, T);
     }
@@ -273,10 +279,14 @@
         out = [],
         fam = o.family || 'shotgun',
         len =
-          { shotgun: 0.95, smg: 0.78, rifle: 1.2 }[fam] *
-          (ids.includes('short-barrel') || ids.includes('smg-short-barrel') ? 0.72 : ids.includes('long-barrel') ? 1.22 : 1),
+          { shotgun: 0.95, smg: 0.78, rifle: 1.2, semi: 1.08, assault: 0.92, pistol: 0.62 }[fam] *
+          (ids.includes('short-barrel') || ids.includes('smg-short-barrel')
+            ? 0.72
+            : ids.includes('long-barrel') || ids.includes('pistol-long-barrel')
+              ? 1.22
+              : 1),
         z = GUN - low;
-      out.push(['wood', P(-0.02 - back, -0.02, z - 0.02), P(0.36 - back, 0, z - 0.01), 0.1]);
+      out.push(['wood', P((fam === 'pistol' ? 0.22 : -0.02) - back, -0.02, z - 0.02), P((fam === 'semi' ? 0.62 : 0.36) - back, 0, z - 0.01), 0.1]);
       for (const l of g.lines) {
         const turn = (Math.abs(l[0]) < 45 ? l[0] * g.gap : l[0]) * (Math.PI / 180),
           q = l[1] * g.gap * 0.42,
@@ -294,6 +304,11 @@
         out.push(['drum', P(0.34 - back, 0, z - 0.17), P(0.36 - back, 0, z - 0.17), 0.27]);
       else if (fam === 'smg')
         out.push(['steel', P(0.32 - back, 0, z - 0.05), P(0.34 - back, 0, z - (ids.includes('smg-long-magazine') ? 0.36 : 0.26)), 0.07]);
+      if (fam === 'assault') out.push(['drum', P(0.36 - back, 0, z - 0.06), P(0.44 - back, 0, z - 0.3), 0.08]);
+      if (ids.includes('semi-bayonet')) out.push(['steel', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
+      if (ids.includes('firecracker')) out.push(['drum', P(0.55 - back, 0, z), P(0.78 - back, 0, z - low * 0.6), 0.2]);
+      if (ids.includes('swarm') || ids.includes('come-home'))
+        out.push(['red', P(len - 0.12 - back, 0, z - low), P(len - 0.06 - back, 0, z - low), 0.2]);
       if (ids.includes('rifle-spotter')) out.push(['steel', P(0.2 - back, 0, z + 0.09), P(0.42 - back, 0, z + 0.09), 0.07]);
       return out;
     }
@@ -319,6 +334,7 @@
         flash = foe && o.hit !== undefined && W.t - o.hit < 0.07,
         cold = foe && o.coldT > W.t;
       const C = {
+          red: '#e0301e',
           boot: '#2c2622',
           dark: T.dark,
           coat: T.coat,
@@ -508,12 +524,8 @@
     }
     effect(W, e, T) {
       const age = W.t - e.t;
-      if (e.kind === 'burst' && age < 0.22) {
-        const c = this.see(e.x, e.y, 1),
-          k = age / 0.22;
-        this.star(c[0], c[1], e.r * c[2] * (0.5 + 0.5 * k), 9, k < 0.5 ? '#ffd23f' : '#ff8a2a', INK, 1, 0.55);
-        this.star(c[0], c[1], e.r * c[2] * 0.5 * (1 - k), 7, '#fff', null, 2, 0.5);
-      }
+      if (e.kind === 'burst') this.burst(W, e);
+      this.trickFx(W, e, T);
       if (e.kind === 'pop' && age < 0.2) {
         const c = this.see(e.x, e.y, 1.1);
         this.star(c[0], c[1], 40 * this.k * (1 - age * 2), 7, '#fff', INK, e.t * 9, 0.4);
@@ -537,7 +549,7 @@
         this.x.globalAlpha = 1;
         void p;
       }
-      if (e.kind === 'word' && age < 0.47) {
+      if (e.kind === 'word' && age < 0.47 && (!e.own || this.o.wordsOn)) {
         const s =
           age < 0.04 ? (age / 0.04) * 1.27 : age < 0.11 ? 1.27 - ((age - 0.04) / 0.07) * 0.27 : age < 0.41 ? 1 : Math.max(0, 1 - (age - 0.41) / 0.06);
         if (s > 0.02) {
@@ -569,7 +581,7 @@
         z: r * 0.4,
         word: w[e.no % w.length],
         tilt: ((r - 0.5) * 20 * Math.PI) / 180,
-        size: { smg: 40, shotgun: 58, rifle: 66 }[this.o.family || 'shotgun'] * (0.86 + this.o.level * 0.05),
+        size: { smg: 40, shotgun: 58, rifle: 66, semi: 54, assault: 40, pistol: 46 }[this.o.family || 'shotgun'] * (0.86 + this.o.level * 0.05),
       });
     }
     aimLine(W) {
@@ -607,8 +619,15 @@
       } else {
         const n = Math.max(1, Math.round(g.mag / g.eat)),
           left = Math.round(u.left / g.eat),
-          s = w / n;
-        for (let i = 0; i < n; i++) box(px + i * s, py, Math.max(1, s - (n > 20 ? 1 : 2.4) * this.k), h, i < left ? T.shot : '#5a5148');
+          s = w / n,
+          wheel = g.loads && (W.trick.wheel || []),
+          gold = u.gold === undefined ? -1 : n - 1 - u.gold;
+        // the wild wheel shows which rounds are still in it, the golden shell where it sits
+        for (let i = 0; i < n; i++) {
+          const c =
+            wheel && wheel[left - 1 - i] !== undefined ? root.VIEW.LOAD[g.loads[wheel[left - 1 - i]].load].shot : i === gold ? '#fff3b8' : T.shot;
+          box(px + i * s, py, Math.max(1, s - (n > 20 ? 1 : 2.4) * this.k), h, i < left ? c : '#5a5148');
+        }
       }
     }
   }

@@ -18,7 +18,7 @@
    4
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.046,
+  "WorthShare": 0.035,
   "Tags": [
    "Far",
    "One"
@@ -45,7 +45,7 @@
    4
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.054,
+  "WorthShare": 0.031,
   "Tags": [
    "Close",
    "Group"
@@ -72,7 +72,7 @@
    4
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.049,
+  "WorthShare": -0.028,
   "Tags": [
    "Close",
    "Moving"
@@ -99,7 +99,7 @@
    3
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.092,
+  "WorthShare": 0.051,
   "Tags": [
    "Far"
   ],
@@ -120,10 +120,11 @@
   ],
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
-   6
+   6,
+   66
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.052,
+  "WorthShare": 0.039,
   "Tags": [
    "Magazine",
    "Hold"
@@ -145,10 +146,11 @@
   ],
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
-   5
+   5,
+   66
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.023,
+  "WorthShare": 0.026,
   "Tags": [
    "Magazine",
    "One"
@@ -170,10 +172,11 @@
   ],
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
-   8
+   8,
+   65
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.043,
+  "WorthShare": 0.048,
   "Tags": [
    "Reload"
   ],
@@ -194,10 +197,11 @@
   ],
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
-   7
+   7,
+   65
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.042,
+  "WorthShare": 0.038,
   "Tags": [
    "Reload",
    "Hold"
@@ -223,7 +227,7 @@
    11
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.036,
+  "WorthShare": 0.023,
   "Tags": [
    "First",
    "One"
@@ -249,7 +253,7 @@
    11
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.032,
+  "WorthShare": 0.022,
   "Tags": [
    "Magazine",
    "One"
@@ -275,7 +279,7 @@
    10
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.027,
+  "WorthShare": 0.01,
   "Tags": [
    "Far",
    "Still"
@@ -303,7 +307,7 @@
    16
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.056,
+  "WorthShare": 0.029,
   "Tags": [
    "Close",
    "Group"
@@ -331,7 +335,7 @@
    16
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.018,
+  "WorthShare": 0.024,
   "Tags": [
    "Close",
    "One"
@@ -359,7 +363,7 @@
    16
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.066,
+  "WorthShare": 0.083,
   "Tags": [
    "Far",
    "Group"
@@ -387,7 +391,7 @@
    16
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.003,
+  "WorthShare": 0.076,
   "Tags": [
    "Far",
    "One"
@@ -415,7 +419,7 @@
    15
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.027,
+  "WorthShare": 0.112,
   "Tags": [
    "Vehicles"
   ],
@@ -440,7 +444,7 @@
    19
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.055,
+  "WorthShare": 0.042,
   "Tags": [
    "Moving"
   ],
@@ -465,7 +469,7 @@
    19
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.045,
+  "WorthShare": 0.016,
   "Tags": [
    "Still",
    "Far"
@@ -491,13 +495,110 @@
    18
   ],
   "DrawWeight": 100,
-  "WorthShare": 0.028,
+  "WorthShare": 0.024,
   "Tags": [
    "Moving",
    "Close"
   ],
   "GainText": "Two more pellets within a second after a run",
   "PriceText": "Standing still the next shell comes later"
+ },
+ {
+  "Name": "HotShells",
+  "PartNumber": 64,
+  "DisplayName": "Hot shells",
+  "Family": "Shotgun",
+  "Kind": "Amp",
+  "Place": "Port",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.077,
+  "Tags": [
+   "Trap"
+  ],
+  "GainText": "Every empty shell hurts whoever steps on it: 9 damage, and he stumbles",
+  "PriceText": "You walk 2% slower, and they lie near you, not near him"
+ },
+ {
+  "Name": "LoadAndGo",
+  "PartNumber": 65,
+  "DisplayName": "Load and go",
+  "Family": "Shotgun",
+  "Kind": "Amp",
+  "Place": "Reload",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   7,
+   8
+  ],
+  "DrawWeight": 100,
+  "WorthShare": 0.061,
+  "Tags": [
+   "Moving",
+   "Reload"
+  ],
+  "GainText": "A third faster for 1.2 seconds after a reload",
+  "PriceText": "The reload itself takes 6% longer"
+ },
+ {
+  "Name": "GoldenShell",
+  "PartNumber": 66,
+  "DisplayName": "One golden shell",
+  "Family": "Shotgun",
+  "Kind": "Amp",
+  "Place": "Magazine",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   5,
+   6
+  ],
+  "DrawWeight": 100,
+  "WorthShare": 0.041,
+  "Tags": [
+   "Magazine",
+   "One"
+  ],
+  "GainText": "The golden shell does 90% more",
+  "PriceText": "Luck decides where it sits, and the others do 5% less"
+ },
+ {
+  "Name": "KnockKnock",
+  "PartNumber": 67,
+  "DisplayName": "Knock knock",
+  "Family": "Shotgun",
+  "Kind": "Amp",
+  "Place": "Sight",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.038,
+  "Tags": [
+   "Team",
+   "Walls"
+  ],
+  "GainText": "Where your shot meets a wall, enemies within 4 m show for 1.5 seconds",
+  "PriceText": "Every question costs a shell, and everybody hears it"
  },
  {
   "Name": "SlugGun",
@@ -513,10 +614,16 @@
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
    21,
-   22
+   22,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.046,
+  "WorthShare": 0.051,
   "Tags": [
    "Far",
    "One"
@@ -538,10 +645,16 @@
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
    20,
-   22
+   22,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.029,
+  "WorthShare": 0.047,
   "Tags": [
    "Group"
   ],
@@ -562,16 +675,208 @@
   "NeedsPartNumbers": [],
   "ForbidsPartNumbers": [
    20,
-   21
+   21,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.042,
+  "WorthShare": 0.045,
   "Tags": [
    "Hold",
    "Close"
   ],
   "GainText": "Three shells a second from a drum of 14",
   "PriceText": "Little more than half the damage a shell, a fan that opens while you fire, and a drum change of 3 seconds"
+ },
+ {
+  "Name": "ComeHome",
+  "PartNumber": 40,
+  "DisplayName": "Homecoming",
+  "Family": "Shotgun",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   20,
+   21,
+   22,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.037,
+  "Tags": [
+   "Reload",
+   "Group"
+  ],
+  "GainText": "Your misses hit on the way back: 14 damage a pellet, from behind",
+  "PriceText": "A tenth less damage on the way out, and you see where not to stand"
+ },
+ {
+  "Name": "Firecracker",
+  "PartNumber": 41,
+  "DisplayName": "Firecracker",
+  "Family": "Shotgun",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   20,
+   21,
+   22,
+   40,
+   42,
+   43,
+   44,
+   45
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.063,
+  "Tags": [
+   "Walls",
+   "Group"
+  ],
+  "GainText": "A ring of splinters 5 m wide, behind cover or in the middle of a group",
+  "PriceText": "It takes half a second to 10 m, so whoever moves is gone, and 17 m is the furthest"
+ },
+ {
+  "Name": "HangFire",
+  "PartNumber": 42,
+  "DisplayName": "Hang fire",
+  "Family": "Shotgun",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   20,
+   21,
+   22,
+   40,
+   41,
+   43,
+   44,
+   45
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.037,
+  "Tags": [
+   "Hold",
+   "Group"
+  ],
+  "GainText": "Up to three shells wait in the air and leave together",
+  "PriceText": "Each pellet does a fifth less, and everybody sees the cloud"
+ },
+ {
+  "Name": "PlantedBarrel",
+  "PartNumber": 43,
+  "DisplayName": "Planted barrel",
+  "Family": "Shotgun",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   20,
+   21,
+   22,
+   40,
+   41,
+   42,
+   44,
+   45
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.045,
+  "Tags": [
+   "Around",
+   "Trap"
+  ],
+  "GainText": "You are in two places: the planted barrel fires along for six shells",
+  "PriceText": "A fifth less in your hands, and the planted barrel never turns"
+ },
+ {
+  "Name": "Kicker",
+  "PartNumber": 44,
+  "DisplayName": "Kicker",
+  "Family": "Shotgun",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   20,
+   21,
+   22,
+   40,
+   41,
+   42,
+   43,
+   45
+  ],
+  "DrawWeight": 0,
+  "WorthShare": -0.017,
+  "Tags": [
+   "Moving",
+   "Close"
+  ],
+  "GainText": "Twice as many pellets, and every shot is a jump",
+  "PriceText": "You are never where you were, each pull eats two shells, and it reaches a fifth less far"
+ },
+ {
+  "Name": "Grapnel",
+  "PartNumber": 45,
+  "DisplayName": "Grapnel",
+  "Family": "Shotgun",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   20,
+   21,
+   22,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.016,
+  "Tags": [
+   "Control",
+   "One"
+  ],
+  "GainText": "Three pellets are enough to pull him 2.6 m closer, and each hits 6% harder",
+  "PriceText": "Now he stands next to you, and one pull alone never finishes him"
  },
  {
   "Name": "PiercingSlug",
@@ -592,7 +897,7 @@
    25
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.065,
+  "WorthShare": 0.066,
   "Tags": [
    "Group"
   ],
@@ -618,7 +923,7 @@
    25
   ],
   "DrawWeight": 0,
-  "WorthShare": -0.02,
+  "WorthShare": -0.021,
   "Tags": [
    "Group",
    "Walls"
@@ -645,7 +950,7 @@
    24
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.056,
+  "WorthShare": 0.054,
   "Tags": [
    "Group"
   ],
@@ -671,7 +976,7 @@
    28
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.03,
+  "WorthShare": 0.027,
   "Tags": [
    "Around",
    "Walls"
@@ -698,7 +1003,7 @@
    28
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.052,
+  "WorthShare": 0.049,
   "Tags": [
    "Around",
    "Moving"
@@ -725,7 +1030,7 @@
    27
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.075,
+  "WorthShare": 0.08,
   "Tags": [
    "Close",
    "Group"
@@ -752,7 +1057,7 @@
    31
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.049,
+  "WorthShare": 0.057,
   "Tags": [
    "Hold",
    "Far"
@@ -779,7 +1084,7 @@
    31
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.041,
+  "WorthShare": 0.045,
   "Tags": [
    "Hold",
    "Group"
@@ -815,6 +1120,490 @@
   "PriceText": "After every four you wait more than half a second"
  },
  {
+  "Name": "RippedOut",
+  "PartNumber": 46,
+  "DisplayName": "Ripped out",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   40
+  ],
+  "ForbidsPartNumbers": [
+   47,
+   48
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.085,
+  "Tags": [
+   "Reload",
+   "One"
+  ],
+  "GainText": "Every pellet in his body does 3 more when it leaves",
+  "PriceText": "Only when you reload, and on the way home a pellet does 10, not 14"
+ },
+ {
+  "Name": "WallToWall",
+  "PartNumber": 47,
+  "DisplayName": "Wall to wall",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   40
+  ],
+  "ForbidsPartNumbers": [
+   46,
+   48
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.012,
+  "Tags": [
+   "Walls",
+   "Reload"
+  ],
+  "GainText": "On the way home no wall counts, and each pellet does 17",
+  "PriceText": "Nothing extra on open ground"
+ },
+ {
+  "Name": "BringsAShell",
+  "PartNumber": 48,
+  "DisplayName": "Brings a shell",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   40
+  ],
+  "ForbidsPartNumbers": [
+   46,
+   47
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.064,
+  "Tags": [
+   "Magazine",
+   "Group"
+  ],
+  "GainText": "Everybody they hit on the way home puts one shell back at once",
+  "PriceText": "Nobody in between, no shell"
+ },
+ {
+  "Name": "ClosingRing",
+  "PartNumber": 49,
+  "DisplayName": "Closing ring",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   41
+  ],
+  "ForbidsPartNumbers": [
+   50,
+   51
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.012,
+  "Tags": [
+   "Control",
+   "Group"
+  ],
+  "GainText": "Pulls everybody in the ring up to 1.8 m together",
+  "PriceText": "A sixth less damage"
+ },
+ {
+  "Name": "SkippingStone",
+  "PartNumber": 50,
+  "DisplayName": "Skipping stone",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   41
+  ],
+  "ForbidsPartNumbers": [
+   49,
+   51
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.065,
+  "Tags": [
+   "Group",
+   "Far"
+  ],
+  "GainText": "Three rings in a row, 2.6 m apart",
+  "PriceText": "The first ring does a fifth less, and each next one half of the one before"
+ },
+ {
+  "Name": "Sleeper",
+  "PartNumber": 51,
+  "DisplayName": "Sleeper",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   41
+  ],
+  "ForbidsPartNumbers": [
+   49,
+   50
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.012,
+  "Tags": [
+   "Trap"
+  ],
+  "GainText": "Waits seven seconds for somebody to come close, then opens 45% harder. Three at a time",
+  "PriceText": "You see it lying there, and it needs a moment before it opens"
+ },
+ {
+  "Name": "RingAround",
+  "PartNumber": 52,
+  "DisplayName": "Ring around you",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   42
+  ],
+  "ForbidsPartNumbers": [
+   53,
+   54
+  ],
+  "DrawWeight": 0,
+  "WorthShare": -0.064,
+  "Tags": [
+   "Around",
+   "Close"
+  ],
+  "GainText": "The ring hurts whoever touches it, 11 a touch, and it still fires when you let go",
+  "PriceText": "It hangs close to you, not halfway"
+ },
+ {
+  "Name": "BarbedWire",
+  "PartNumber": 53,
+  "DisplayName": "Barbed wire",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   42
+  ],
+  "ForbidsPartNumbers": [
+   52,
+   54
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.167,
+  "Tags": [
+   "Trap",
+   "Control"
+  ],
+  "GainText": "A wire 3 m wide for four seconds: 7 damage and half speed for whoever crosses",
+  "PriceText": "Nothing waits in the air any more, and three wires is the most"
+ },
+ {
+  "Name": "FollowTheFinger",
+  "PartNumber": 54,
+  "DisplayName": "Follow the finger",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   42
+  ],
+  "ForbidsPartNumbers": [
+   52,
+   53
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.011,
+  "Tags": [
+   "Steer",
+   "Walls"
+  ],
+  "GainText": "They turn after your pointer while they fly, and hit a tenth harder",
+  "PriceText": "They fly half as fast"
+ },
+ {
+  "Name": "TurningMount",
+  "PartNumber": 55,
+  "DisplayName": "Turning mount",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   43
+  ],
+  "ForbidsPartNumbers": [
+   56,
+   57
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.041,
+  "Tags": [
+   "Steer",
+   "Around"
+  ],
+  "GainText": "It turns with your aim, so you make your own crossfire",
+  "PriceText": "The planted barrel hits a sixth less hard"
+ },
+ {
+  "Name": "Tripwire",
+  "PartNumber": 56,
+  "DisplayName": "Tripwire",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   43
+  ],
+  "ForbidsPartNumbers": [
+   55,
+   57
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.139,
+  "Tags": [
+   "Trap"
+  ],
+  "GainText": "Whoever crosses its line gets a shell, also when you are gone",
+  "PriceText": "It uses its own shells for that, and everybody sees the string"
+ },
+ {
+  "Name": "ThreeOfThem",
+  "PartNumber": 57,
+  "DisplayName": "Three of them",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   43
+  ],
+  "ForbidsPartNumbers": [
+   55,
+   56
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.062,
+  "Tags": [
+   "Around",
+   "Trap"
+  ],
+  "GainText": "Three planted barrels at a time, and every pull fires them all",
+  "PriceText": "Each does a third of your damage"
+ },
+ {
+  "Name": "PulledIn",
+  "PartNumber": 58,
+  "DisplayName": "Pulled in",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   44
+  ],
+  "ForbidsPartNumbers": [
+   59,
+   60
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.137,
+  "Tags": [
+   "Close",
+   "Moving"
+  ],
+  "GainText": "Every shot pulls you 3 m to him, and your shoulder does 22 more",
+  "PriceText": "It takes you where he and his friends are"
+ },
+ {
+  "Name": "BootsFirst",
+  "PartNumber": 59,
+  "DisplayName": "Boots first",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   44
+  ],
+  "ForbidsPartNumbers": [
+   58,
+   60
+  ],
+  "DrawWeight": 0,
+  "WorthShare": -0.031,
+  "Tags": [
+   "Around",
+   "Moving"
+  ],
+  "GainText": "Where you land everybody within 2.6 m takes 62 and stumbles back",
+  "PriceText": "Only where you land, so you have to turn your back first"
+ },
+ {
+  "Name": "LoadedInTheAir",
+  "PartNumber": 60,
+  "DisplayName": "Loaded in the air",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   44
+  ],
+  "ForbidsPartNumbers": [
+   58,
+   59
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.272,
+  "Tags": [
+   "Magazine",
+   "Moving"
+  ],
+  "GainText": "A pull that hits puts one of its two shells back",
+  "PriceText": "A seventh less damage, and a miss gives nothing back"
+ },
+ {
+  "Name": "Bowling",
+  "PartNumber": 61,
+  "DisplayName": "Bowling",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   45
+  ],
+  "ForbidsPartNumbers": [
+   62,
+   63
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.05,
+  "Tags": [
+   "Group",
+   "Control"
+  ],
+  "GainText": "He and whoever he bumps into take 45, and the other one stumbles",
+  "PriceText": "Nothing extra when he is alone"
+ },
+ {
+  "Name": "ShortLeash",
+  "PartNumber": 62,
+  "DisplayName": "Short leash",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   45
+  ],
+  "ForbidsPartNumbers": [
+   61,
+   63
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.093,
+  "Tags": [
+   "Control",
+   "Team"
+  ],
+  "GainText": "For three seconds he can only move 1.5 m from that spot",
+  "PriceText": "He can still shoot, and everybody sees the rope"
+ },
+ {
+  "Name": "ThrowHimBack",
+  "PartNumber": 63,
+  "DisplayName": "And back again",
+  "Family": "Shotgun",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   45
+  ],
+  "ForbidsPartNumbers": [
+   61,
+   62
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.029,
+  "Tags": [
+   "Control",
+   "Walls"
+  ],
+  "GainText": "The next hit throws him 4.5 m away, and a wall does 45 more",
+  "PriceText": "Miss the second shell and he just stands next to you"
+ },
+ {
   "Name": "BeltFed",
   "PartNumber": 32,
   "DisplayName": "Belt-fed",
@@ -834,10 +1623,13 @@
    36,
    37,
    38,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.001,
+  "WorthShare": 0.004,
   "Tags": [
    "Hold",
    "Magazine"
@@ -865,10 +1657,13 @@
    36,
    37,
    38,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": -0.07,
+  "WorthShare": -0.002,
   "Tags": [
    "Close",
    "Control"
@@ -896,10 +1691,13 @@
    36,
    37,
    38,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": -0.063,
+  "WorthShare": -0.038,
   "Tags": [
    "Control",
    "Group"
@@ -927,10 +1725,13 @@
    36,
    37,
    38,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": -0.003,
+  "WorthShare": -0.017,
   "Tags": [
    "One"
   ],
@@ -957,10 +1758,13 @@
    35,
    37,
    38,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.066,
+  "WorthShare": 0.059,
   "Tags": [
    "Control",
    "Walls"
@@ -988,10 +1792,13 @@
    35,
    36,
    38,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.002,
+  "WorthShare": 0.023,
   "Tags": [
    "Moving",
    "Reload"
@@ -1019,10 +1826,13 @@
    35,
    36,
    37,
-   39
+   39,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.019,
+  "WorthShare": 0.028,
   "Tags": [
    "Still",
    "First"
@@ -1050,16 +1860,121 @@
    35,
    36,
    37,
-   38
+   38,
+   68,
+   69,
+   70
   ],
   "DrawWeight": 0,
-  "WorthShare": 0.03,
+  "WorthShare": 0.045,
   "Tags": [
    "First",
    "Team"
   ],
   "GainText": "Marked for 4 seconds: everybody does 10% more to them",
   "PriceText": "Only the first slug, and only one mark at a time"
+ },
+ {
+  "Name": "RoundTrip",
+  "PartNumber": 68,
+  "DisplayName": "Round trip",
+  "Family": "Shotgun",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   4,
+   40
+  ],
+  "ForbidsPartNumbers": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   69,
+   70
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.128,
+  "Tags": [
+   "Reload",
+   "Group"
+  ],
+  "GainText": "The pellets fly home and then out once more",
+  "PriceText": "The second time they end where they started, so you have to shoot again to get them back"
+ },
+ {
+  "Name": "Jackpot",
+  "PartNumber": 69,
+  "DisplayName": "Jackpot",
+  "Family": "Shotgun",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   66,
+   42
+  ],
+  "ForbidsPartNumbers": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   68,
+   70
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.003,
+  "Tags": [
+   "Hold",
+   "Magazine"
+  ],
+  "GainText": "With the golden shell in the air every pellet of the cloud does 45% more",
+  "PriceText": "You wait for it, and everybody sees gold hanging in the street"
+ },
+ {
+  "Name": "ShellCarpet",
+  "PartNumber": 70,
+  "DisplayName": "Shell carpet",
+  "Family": "Shotgun",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   64,
+   22
+  ],
+  "ForbidsPartNumbers": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   68,
+   69
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.064,
+  "Tags": [
+   "Trap",
+   "Hold"
+  ],
+  "GainText": "The shells stay hot for 12 seconds and do 13",
+  "PriceText": "You can hardly get back through it yourself"
  },
  {
   "Name": "Lightning",
@@ -2163,5 +3078,2242 @@
   ],
   "GainText": "The arrow bounces off two walls and keeps 80% each time",
   "PriceText": "Ready 5% later"
+ },
+ {
+  "Name": "SemiBayonet",
+  "PartNumber": 160,
+  "DisplayName": "Bayonet",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Barrel",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.095,
+  "Tags": [
+   "Close"
+  ],
+  "GainText": "Stabs by itself at arm length: 45 damage, once in 0.8 seconds",
+  "PriceText": "The gun comes up a little slower"
+ },
+ {
+  "Name": "SemiCountdown",
+  "PartNumber": 161,
+  "DisplayName": "Countdown",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Magazine",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.065,
+  "Tags": [
+   "Magazine",
+   "One"
+  ],
+  "GainText": "The eighth round does a third more",
+  "PriceText": "The first one does an eighth less, and a new clip starts again"
+ },
+ {
+  "Name": "SemiThumbFirst",
+  "PartNumber": 162,
+  "DisplayName": "Thumb first",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Reload",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.018,
+  "Tags": [
+   "Reload"
+  ],
+  "GainText": "A new clip takes 30% less time",
+  "PriceText": "The gun stays up a little less steady: 3% less damage"
+ },
+ {
+  "Name": "SemiOnTheBeat",
+  "PartNumber": 163,
+  "DisplayName": "On the beat",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Trigger",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.03,
+  "Tags": [
+   "Hold",
+   "One"
+  ],
+  "GainText": "Each shot on the beat comes 9% sooner, up to 45%",
+  "PriceText": "You have to keep the rhythm, and the first shots are 8% slower"
+ },
+ {
+  "Name": "SemiHeavyBall",
+  "PartNumber": 164,
+  "DisplayName": "Heavy ball",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Load",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   165
+  ],
+  "DrawWeight": 100,
+  "WorthShare": 0.1,
+  "Tags": [
+   "Control"
+  ],
+  "GainText": "Pushes him 0.9 m, and hits 9% harder",
+  "PriceText": "The next shot comes 7% later"
+ },
+ {
+  "Name": "SemiTracerFirst",
+  "PartNumber": 165,
+  "DisplayName": "Tracer first",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Load",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   164
+  ],
+  "DrawWeight": 100,
+  "WorthShare": 0.04,
+  "Tags": [
+   "One",
+   "Far"
+  ],
+  "GainText": "After it the next rounds bend up to 6 degrees to the same man",
+  "PriceText": "Only that man, and only this clip. The tracer itself shows where you stand"
+ },
+ {
+  "Name": "SemiSecondWind",
+  "PartNumber": 166,
+  "DisplayName": "Second wind",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Stock",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.072,
+  "Tags": [
+   "Moving"
+  ],
+  "GainText": "30% faster for two seconds after a kill, and always 2% faster",
+  "PriceText": "A lighter stock: the gun comes up slower"
+ },
+ {
+  "Name": "SemiKnock",
+  "PartNumber": 167,
+  "DisplayName": "Knock on the wall",
+  "Family": "SemiAuto",
+  "Kind": "Amp",
+  "Place": "Sight",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.058,
+  "Tags": [
+   "Team",
+   "Walls"
+  ],
+  "GainText": "Where a round meets a wall, enemies within 4 m show for 1.5 seconds",
+  "PriceText": "Every question costs a round, and everybody hears it"
+ },
+ {
+  "Name": "LoudPing",
+  "PartNumber": 168,
+  "DisplayName": "Loud ping",
+  "Family": "SemiAuto",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   169,
+   170,
+   171
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.1,
+  "Tags": [
+   "Reload",
+   "Group"
+  ],
+  "GainText": "The clip does 45 to everybody in 14 m, and it doesn’t stop",
+  "PriceText": "Each round does a tenth less, and the ping tells the street that you are empty"
+ },
+ {
+  "Name": "Mole",
+  "PartNumber": 169,
+  "DisplayName": "Mole",
+  "Family": "SemiAuto",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   168,
+   170,
+   171
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.044,
+  "Tags": [
+   "Walls"
+  ],
+  "GainText": "No cover helps: it comes up under him for 39, 1.3 m around",
+  "PriceText": "It digs 20 m a second, half as many shots, and everybody sees the ground move"
+ },
+ {
+  "Name": "SpiderWire",
+  "PartNumber": 170,
+  "DisplayName": "Spider wire",
+  "Family": "SemiAuto",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   168,
+   169,
+   171
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.072,
+  "Tags": [
+   "Trap",
+   "Group"
+  ],
+  "GainText": "Whoever crosses a wire takes 8 and stumbles. Up to 9 m, for four seconds",
+  "PriceText": "Each round does a quarter less"
+ },
+ {
+  "Name": "LongFuse",
+  "PartNumber": 171,
+  "DisplayName": "Long fuse",
+  "Family": "SemiAuto",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   168,
+   169,
+   170
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.016,
+  "Tags": [
+   "Reload",
+   "One"
+  ],
+  "GainText": "Together they do 40% more: three rounds kill. And a new clip is in a third sooner",
+  "PriceText": "Until you reload nobody is hurt, and he sees the pins in his coat"
+ },
+ {
+  "Name": "FakePing",
+  "PartNumber": 172,
+  "DisplayName": "Fake ping",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   168
+  ],
+  "ForbidsPartNumbers": [
+   173,
+   174
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.008,
+  "Tags": [
+   "Reload",
+   "One"
+  ],
+  "GainText": "After the fake ping your next round does 80% more",
+  "PriceText": "It costs a moment, and it works once a clip"
+ },
+ {
+  "Name": "SnapTrap",
+  "PartNumber": 173,
+  "DisplayName": "Snap trap",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   168
+  ],
+  "ForbidsPartNumbers": [
+   172,
+   174
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.028,
+  "Tags": [
+   "Trap",
+   "Control"
+  ],
+  "GainText": "Holds the first one who steps on it for 1.2 seconds, and does 48",
+  "PriceText": "It no longer cuts through a line, and he can walk around it"
+ },
+ {
+  "Name": "EightForEight",
+  "PartNumber": 174,
+  "DisplayName": "Eight for eight",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   168
+  ],
+  "ForbidsPartNumbers": [
+   172,
+   173
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.049,
+  "Tags": [
+   "Reload",
+   "Magazine"
+  ],
+  "GainText": "After eight hits the new clip takes a fifth less time",
+  "PriceText": "One miss and it is gone for this clip. Each round does an eighth less"
+ },
+ {
+  "Name": "TwiceUp",
+  "PartNumber": 175,
+  "DisplayName": "Comes up twice",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   169
+  ],
+  "ForbidsPartNumbers": [
+   176,
+   177
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.056,
+  "Tags": [
+   "Group",
+   "Walls"
+  ],
+  "GainText": "A second time, 3.2 m further, for 70% of the damage",
+  "PriceText": "Only straight on"
+ },
+ {
+  "Name": "LooseGround",
+  "PartNumber": 176,
+  "DisplayName": "Loose ground",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   169
+  ],
+  "ForbidsPartNumbers": [
+   175,
+   177
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.118,
+  "Tags": [
+   "Control",
+   "Trap"
+  ],
+  "GainText": "Whoever walks over the crack is 45% slower, for four seconds",
+  "PriceText": "Your own team stumbles as well"
+ },
+ {
+  "Name": "HearsFootsteps",
+  "PartNumber": 177,
+  "DisplayName": "Hears footsteps",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   169
+  ],
+  "ForbidsPartNumbers": [
+   175,
+   176
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.045,
+  "Tags": [
+   "Walls",
+   "Control"
+  ],
+  "GainText": "It follows running feet within 7 m",
+  "PriceText": "He who knows it stops walking"
+ },
+ {
+  "Name": "PullItTight",
+  "PartNumber": 178,
+  "DisplayName": "Pull it tight",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   170
+  ],
+  "ForbidsPartNumbers": [
+   179,
+   180
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.018,
+  "Tags": [
+   "Reload",
+   "Group"
+  ],
+  "GainText": "A reload pulls all wires tight: 38 to everybody within a metre of one",
+  "PriceText": "After that they are gone"
+ },
+ {
+  "Name": "CloseTheShape",
+  "PartNumber": 179,
+  "DisplayName": "Close the shape",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   170
+  ],
+  "ForbidsPartNumbers": [
+   178,
+   180
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.018,
+  "Tags": [
+   "Group",
+   "Trap"
+  ],
+  "GainText": "A closed shape does 45 to everybody in it",
+  "PriceText": "It takes three or four shots that hit nobody"
+ },
+ {
+  "Name": "LittleBells",
+  "PartNumber": 180,
+  "DisplayName": "Little bells",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   170
+  ],
+  "ForbidsPartNumbers": [
+   178,
+   179
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.081,
+  "Tags": [
+   "Team",
+   "Trap"
+  ],
+  "GainText": "Whoever touches a wire takes 10% more from everybody for three seconds, and shows through walls",
+  "PriceText": "Nothing extra for somebody who sees the wire"
+ },
+ {
+  "Name": "AllOnTheLast",
+  "PartNumber": 181,
+  "DisplayName": "All on the last man",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   171
+  ],
+  "ForbidsPartNumbers": [
+   182,
+   183
+  ],
+  "DrawWeight": 0,
+  "WorthShare": -0.013,
+  "Tags": [
+   "One",
+   "Reload"
+  ],
+  "GainText": "At the reload the last man you hit gets everybody’s pins on top of his own",
+  "PriceText": "The pins do less together, so one man alone needs a round more"
+ },
+ {
+  "Name": "WallsToo",
+  "PartNumber": 182,
+  "DisplayName": "Walls too",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   171
+  ],
+  "ForbidsPartNumbers": [
+   181,
+   183
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.007,
+  "Tags": [
+   "Walls",
+   "Trap"
+  ],
+  "GainText": "Rounds in a wall go off as well, 1.6 m around",
+  "PriceText": "They are only worth something when somebody is there"
+ },
+ {
+  "Name": "PassedOn",
+  "PartNumber": 183,
+  "DisplayName": "Passed on",
+  "Family": "SemiAuto",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   171
+  ],
+  "ForbidsPartNumbers": [
+   181,
+   182
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.124,
+  "Tags": [
+   "Group",
+   "Reload"
+  ],
+  "GainText": "What is left over jumps to the next one within 6 m",
+  "PriceText": "You need rounds to spare"
+ },
+ {
+  "Name": "ChurchBell",
+  "PartNumber": 184,
+  "DisplayName": "Church bell",
+  "Family": "SemiAuto",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   161,
+   168
+  ],
+  "ForbidsPartNumbers": [
+   185,
+   186
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.272,
+  "Tags": [
+   "Group",
+   "Reload"
+  ],
+  "GainText": "The clip comes back and cuts a second time",
+  "PriceText": "It comes back to you, so stand where that helps"
+ },
+ {
+  "Name": "PinAndPush",
+  "PartNumber": 185,
+  "DisplayName": "Pin and push",
+  "Family": "SemiAuto",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   160,
+   171
+  ],
+  "ForbidsPartNumbers": [
+   184,
+   186
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.077,
+  "Tags": [
+   "Close",
+   "One"
+  ],
+  "GainText": "A stab sets off every pin at once, without a reload",
+  "PriceText": "You have to get that close"
+ },
+ {
+  "Name": "HarpString",
+  "PartNumber": 186,
+  "DisplayName": "Harp string",
+  "Family": "SemiAuto",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   163,
+   170
+  ],
+  "ForbidsPartNumbers": [
+   184,
+   185
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.17,
+  "Tags": [
+   "Trap",
+   "Hold"
+  ],
+  "GainText": "The wires hang seven seconds and do 12",
+  "PriceText": "Lose the beat and you hang them slowly"
+ },
+ {
+  "Name": "SemiLightning",
+  "PartNumber": 200,
+  "DisplayName": "Lightning",
+  "Family": "SemiAuto",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Soviets",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": 0.051,
+  "Tags": [
+   "Group"
+  ],
+  "GainText": "Every fourth round that hits jumps on twice, for 22 and then 13",
+  "PriceText": "Each round does 3% less"
+ },
+ {
+  "Name": "SemiPrism",
+  "PartNumber": 201,
+  "DisplayName": "Prism",
+  "Family": "SemiAuto",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Allies",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": 0.051,
+  "Tags": [
+   "Group"
+  ],
+  "GainText": "Behind the first enemy the round splits into three rays of 13",
+  "PriceText": "Each round does 3% less, and nothing extra against one man alone"
+ },
+ {
+  "Name": "SemiBounce",
+  "PartNumber": 202,
+  "DisplayName": "Bouncing arrow",
+  "Family": "SemiAuto",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Empire",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": 0.076,
+  "Tags": [
+   "Walls"
+  ],
+  "GainText": "The arrow bounces off one wall and keeps 85%",
+  "PriceText": "Each arrow does 4% less"
+ },
+ {
+  "Name": "ArUnder",
+  "PartNumber": 209,
+  "DisplayName": "Shell under the barrel",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Barrel",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.081,
+  "Tags": [
+   "Close",
+   "First"
+  ],
+  "GainText": "The first round brings 8 pellets of 6 along",
+  "PriceText": "Up close only, once a magazine, and you walk 2% slower"
+ },
+ {
+  "Name": "ArHungry",
+  "PartNumber": 210,
+  "DisplayName": "Hungry gun",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Trigger",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.048,
+  "Tags": [
+   "Hold",
+   "Magazine"
+  ],
+  "GainText": "Fires up to 45% faster towards the end of the magazine",
+  "PriceText": "It is empty sooner, and a reload takes 6% longer"
+ },
+ {
+  "Name": "ArBigCurve",
+  "PartNumber": 211,
+  "DisplayName": "Big curve",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Magazine",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.104,
+  "Tags": [
+   "Hold",
+   "Magazine"
+  ],
+  "GainText": "Half as many rounds again: 36 instead of 24",
+  "PriceText": "You walk 3% slower, and a reload takes 30% longer"
+ },
+ {
+  "Name": "ArLoadOnTheRun",
+  "PartNumber": 212,
+  "DisplayName": "Load on the run",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Reload",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.05,
+  "Tags": [
+   "Moving",
+   "Reload"
+  ],
+  "GainText": "Running makes a reload 40% shorter",
+  "PriceText": "Standing still it takes 6% longer"
+ },
+ {
+  "Name": "ArStayOnHim",
+  "PartNumber": 213,
+  "DisplayName": "Stay on him",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Sight",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.039,
+  "Tags": [
+   "One",
+   "Hold"
+  ],
+  "GainText": "Every hit in a row on the same man does 6% more, up to 48%",
+  "PriceText": "Another man or a miss and you start again. The first hits do 5% less"
+ },
+ {
+  "Name": "ArFatFifth",
+  "PartNumber": 214,
+  "DisplayName": "Every fifth is fat",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Load",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": -0.001,
+  "Tags": [
+   "One"
+  ],
+  "GainText": "Every fifth round does 90% more",
+  "PriceText": "The other four do 12% less"
+ },
+ {
+  "Name": "ArLegs",
+  "PartNumber": 215,
+  "DisplayName": "Fold-out legs",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Stock",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": -0.007,
+  "Tags": [
+   "Still",
+   "Far"
+  ],
+  "GainText": "Standing still the fan is 45% narrower",
+  "PriceText": "Walking it is 30% wider"
+ },
+ {
+  "Name": "ArHotBrass",
+  "PartNumber": 216,
+  "DisplayName": "Hot brass",
+  "Family": "AssaultRifle",
+  "Kind": "Amp",
+  "Place": "Port",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.05,
+  "Tags": [
+   "Trap"
+  ],
+  "GainText": "Every empty case hurts whoever steps on it: 5 damage, for four seconds",
+  "PriceText": "You walk 2% slower, and they lie near you, not near him"
+ },
+ {
+  "Name": "Snake",
+  "PartNumber": 217,
+  "DisplayName": "Snake",
+  "Family": "AssaultRifle",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   218,
+   219,
+   220
+  ],
+  "DrawWeight": 0,
+  "WorthShare": -0.007,
+  "Tags": [
+   "Steer",
+   "Walls"
+  ],
+  "GainText": "You steer the whole row while it flies",
+  "PriceText": "It crawls: 15 m a second, and it gets tired a quarter sooner"
+ },
+ {
+  "Name": "Swarm",
+  "PartNumber": 218,
+  "DisplayName": "Swarm",
+  "Family": "AssaultRifle",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   217,
+   219,
+   220
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.056,
+  "Tags": [
+   "Group",
+   "Hold"
+  ],
+  "GainText": "After 2.2 seconds the swarm bursts: 7 for every round in it, 3 m around",
+  "PriceText": "The rounds themselves do 45% less, and he has two seconds to run"
+ },
+ {
+  "Name": "Leftovers",
+  "PartNumber": 219,
+  "DisplayName": "Leftovers",
+  "Family": "AssaultRifle",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   217,
+   218,
+   220
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.049,
+  "Tags": [
+   "Trap",
+   "Reload"
+  ],
+  "GainText": "16 damage and 4 more for every round left, 2.4 m around. Three can lie at a time",
+  "PriceText": "Early reloads cost you the rounds, and he sees it lie there"
+ },
+ {
+  "Name": "InkShadow",
+  "PartNumber": 220,
+  "DisplayName": "Ink shadow",
+  "Family": "AssaultRifle",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   217,
+   218,
+   219
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.038,
+  "Tags": [
+   "Around",
+   "Moving"
+  ],
+  "GainText": "Every round comes a second time after 0.9 seconds, at 62%",
+  "PriceText": "A quarter less damage from your own hands, and the shadow aims where you aimed"
+ },
+ {
+  "Name": "TwoHeads",
+  "PartNumber": 221,
+  "DisplayName": "Two heads",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   217
+  ],
+  "ForbidsPartNumbers": [
+   222,
+   223
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.124,
+  "Tags": [
+   "Group",
+   "Steer"
+  ],
+  "GainText": "A round that hits jumps on to the next one within 9 m, for a sixth",
+  "PriceText": "Nothing extra against one man alone"
+ },
+ {
+  "Name": "TailFirst",
+  "PartNumber": 222,
+  "DisplayName": "Bites again",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   217
+  ],
+  "ForbidsPartNumbers": [
+   221,
+   223
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.098,
+  "Tags": [
+   "One",
+   "Steer"
+  ],
+  "GainText": "Every round can bite twice",
+  "PriceText": "Each bite does a quarter less"
+ },
+ {
+  "Name": "CoilsUp",
+  "PartNumber": 223,
+  "DisplayName": "Coils up",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   217
+  ],
+  "ForbidsPartNumbers": [
+   221,
+   222
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.058,
+  "Tags": [
+   "Trap",
+   "Steer"
+  ],
+  "GainText": "It turns there for 2.5 seconds and hurts whoever touches it",
+  "PriceText": "You steer no further, and he can walk around it"
+ },
+ {
+  "Name": "OnHisBack",
+  "PartNumber": 224,
+  "DisplayName": "On his back",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   218
+  ],
+  "ForbidsPartNumbers": [
+   225,
+   226
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.036,
+  "Tags": [
+   "Group",
+   "Control"
+  ],
+  "GainText": "The swarm walks along with him, so he can’t run from it",
+  "PriceText": "No man, no magnet: then it lies in the street like before"
+ },
+ {
+  "Name": "WalkingSwarm",
+  "PartNumber": 225,
+  "DisplayName": "Walks along",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   218
+  ],
+  "ForbidsPartNumbers": [
+   224,
+   226
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.057,
+  "Tags": [
+   "Steer",
+   "Group"
+  ],
+  "GainText": "It moves 3 m a second to where you point",
+  "PriceText": "It keeps your eyes busy"
+ },
+ {
+  "Name": "NeverLetsGo",
+  "PartNumber": 226,
+  "DisplayName": "Never lets go",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   218
+  ],
+  "ForbidsPartNumbers": [
+   224,
+   225
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.026,
+  "Tags": [
+   "Trap",
+   "Hold"
+  ],
+  "GainText": "Hurts everybody within 1.9 m, four times a second, more with every round in it",
+  "PriceText": "Stop feeding and it dies within two seconds"
+ },
+ {
+  "Name": "LittleTurret",
+  "PartNumber": 227,
+  "DisplayName": "Little turret",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   219
+  ],
+  "ForbidsPartNumbers": [
+   228,
+   229
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.108,
+  "Tags": [
+   "Around",
+   "Trap"
+  ],
+  "GainText": "It shoots what you left in it at whoever comes within 13 m, 7 a round",
+  "PriceText": "It doesn’t burst any more"
+ },
+ {
+  "Name": "DaisyChain",
+  "PartNumber": 228,
+  "DisplayName": "Daisy chain",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   219
+  ],
+  "ForbidsPartNumbers": [
+   227,
+   229
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.023,
+  "Tags": [
+   "Trap",
+   "Group"
+  ],
+  "GainText": "One sets off the next within 7 m, and each one hits 15% harder",
+  "PriceText": "One brave foot and all three are gone"
+ },
+ {
+  "Name": "ShootIt",
+  "PartNumber": 229,
+  "DisplayName": "Shoot it yourself",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   219
+  ],
+  "ForbidsPartNumbers": [
+   227,
+   228
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.075,
+  "Tags": [
+   "Group",
+   "One"
+  ],
+  "GainText": "Shoot your own magazine and it goes off at once, a sixth bigger",
+  "PriceText": "It costs you an aimed shot"
+ },
+ {
+  "Name": "ShadowLooksAlong",
+  "PartNumber": 230,
+  "DisplayName": "It looks along",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   220
+  ],
+  "ForbidsPartNumbers": [
+   231,
+   232
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.138,
+  "Tags": [
+   "One",
+   "Steer"
+  ],
+  "GainText": "Two of you on the same man, from two places",
+  "PriceText": "It hits a fifth less hard"
+ },
+ {
+  "Name": "ThreeShadows",
+  "PartNumber": 231,
+  "DisplayName": "Three shadows",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   220
+  ],
+  "ForbidsPartNumbers": [
+   230,
+   232
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.061,
+  "Tags": [
+   "Moving",
+   "Group"
+  ],
+  "GainText": "Every round comes back three times, each at 30%",
+  "PriceText": "The last one is almost three seconds late"
+ },
+ {
+  "Name": "CrossedFire",
+  "PartNumber": 232,
+  "DisplayName": "Crossed fire",
+  "Family": "AssaultRifle",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   220
+  ],
+  "ForbidsPartNumbers": [
+   230,
+   231
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.115,
+  "Tags": [
+   "Moving",
+   "Group"
+  ],
+  "GainText": "26 damage and 1.7 m around, every time your line crosses a shadow’s line",
+  "PriceText": "You have to move, and think where the lines meet"
+ },
+ {
+  "Name": "LongSnake",
+  "PartNumber": 233,
+  "DisplayName": "Long snake",
+  "Family": "AssaultRifle",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   211,
+   217
+  ],
+  "ForbidsPartNumbers": [
+   234,
+   235
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.153,
+  "Tags": [
+   "Steer",
+   "Group"
+  ],
+  "GainText": "A round that hits keeps going, at a third",
+  "PriceText": "You are busy steering for four seconds"
+ },
+ {
+  "Name": "AngrySwarm",
+  "PartNumber": 234,
+  "DisplayName": "Angry swarm",
+  "Family": "AssaultRifle",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   210,
+   218
+  ],
+  "ForbidsPartNumbers": [
+   233,
+   235
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.179,
+  "Tags": [
+   "Group",
+   "Hold"
+  ],
+  "GainText": "Bursts after 1.6 seconds, 3.6 m around",
+  "PriceText": "The magnet is loud: he hears it start"
+ },
+ {
+  "Name": "BrassBomb",
+  "PartNumber": 235,
+  "DisplayName": "Brass bomb",
+  "Family": "AssaultRifle",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   216,
+   219
+  ],
+  "ForbidsPartNumbers": [
+   233,
+   234
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.089,
+  "Tags": [
+   "Trap",
+   "Group"
+  ],
+  "GainText": "The magazine throws twelve hot cases around when it goes off",
+  "PriceText": "Nobody can stand there now, and neither can you"
+ },
+ {
+  "Name": "ArLightning",
+  "PartNumber": 203,
+  "DisplayName": "Lightning",
+  "Family": "AssaultRifle",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Soviets",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": -0.014,
+  "Tags": [
+   "Group"
+  ],
+  "GainText": "Every sixth round that hits jumps to an enemy within 4 m, for 26",
+  "PriceText": "Each round does 4% less"
+ },
+ {
+  "Name": "ArCold",
+  "PartNumber": 204,
+  "DisplayName": "Cold",
+  "Family": "AssaultRifle",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Allies",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": 0.077,
+  "Tags": [
+   "Control"
+  ],
+  "GainText": "Hits build up cold, to a fifth slower after five hits",
+  "PriceText": "It fades within a second, and the damage starts to drop 3 m sooner"
+ },
+ {
+  "Name": "ArMind",
+  "PartNumber": 205,
+  "DisplayName": "Loose finger",
+  "Family": "AssaultRifle",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Empire",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": -0.016,
+  "Tags": [
+   "Group"
+  ],
+  "GainText": "Every seventh hit his gun fires at the nearest man of his own team, for 18",
+  "PriceText": "Each round does 4% less, and nothing extra against one man alone"
+ },
+ {
+  "Name": "PistolLongBarrel",
+  "PartNumber": 100,
+  "DisplayName": "Hunting barrel",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Barrel",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.066,
+  "Tags": [
+   "Far"
+  ],
+  "GainText": "Full damage 4 m further, and a quarter less spread",
+  "PriceText": "It comes up a quarter slower"
+ },
+ {
+  "Name": "PistolLastWord",
+  "PartNumber": 101,
+  "DisplayName": "The last word",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Magazine",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.015,
+  "Tags": [
+   "Magazine",
+   "One"
+  ],
+  "GainText": "The last round finishes anybody who has 40 health or less left",
+  "PriceText": "The others do 5% less, and after it you are empty"
+ },
+ {
+  "Name": "PistolLoadOnTheRun",
+  "PartNumber": 102,
+  "DisplayName": "Load on the run",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Reload",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.069,
+  "Tags": [
+   "Moving",
+   "Reload"
+  ],
+  "GainText": "Running makes a reload 40% shorter",
+  "PriceText": "Standing still it takes 6% longer"
+ },
+ {
+  "Name": "PistolAllAtOnce",
+  "PartNumber": 103,
+  "DisplayName": "All at once",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Trigger",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.059,
+  "Tags": [
+   "Close",
+   "Hold"
+  ],
+  "GainText": "Hold the trigger: more than twice as fast",
+  "PriceText": "And six degrees wider, so only from close by"
+ },
+ {
+  "Name": "PistolQuickDraw",
+  "PartNumber": 104,
+  "DisplayName": "Quick draw",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Grip",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.027,
+  "Tags": [
+   "First",
+   "One"
+  ],
+  "GainText": "Up in less than half the time, and the first round of a full gun does a quarter more",
+  "PriceText": "The rounds after it do 6% less"
+ },
+ {
+  "Name": "PistolPaint",
+  "PartNumber": 105,
+  "DisplayName": "Paint round",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Load",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 100,
+  "WorthShare": 0.019,
+  "Tags": [
+   "First",
+   "Team"
+  ],
+  "GainText": "Whoever your first round hits takes 15% more from your whole team, for five seconds",
+  "PriceText": "You do 5% less yourself"
+ },
+ {
+  "Name": "PistolEmptyHand",
+  "PartNumber": 106,
+  "DisplayName": "The empty hand",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Hand",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   107
+  ],
+  "DrawWeight": 100,
+  "WorthShare": 0.145,
+  "Tags": [
+   "Close",
+   "Control"
+  ],
+  "GainText": "Punches by itself: 30 damage and two steps back, once a second",
+  "PriceText": "With the hand up you walk 2% slower"
+ },
+ {
+  "Name": "PistolFinders",
+  "PartNumber": 107,
+  "DisplayName": "Finders keepers",
+  "Family": "Pistol",
+  "Kind": "Amp",
+  "Place": "Hand",
+  "Faction": "None",
+  "PickLevels": [
+   2,
+   4
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   106
+  ],
+  "DrawWeight": 100,
+  "WorthShare": 0.081,
+  "Tags": [
+   "One",
+   "Team"
+  ],
+  "GainText": "Kill with the pistol and his gun jumps into your free hand, at his level",
+  "PriceText": "Nothing against somebody who also has only a pistol"
+ },
+ {
+  "Name": "CoinToss",
+  "PartNumber": 108,
+  "DisplayName": "Coin toss",
+  "Family": "Pistol",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   109,
+   110,
+   111
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.039,
+  "Tags": [
+   "Walls",
+   "One"
+  ],
+  "GainText": "Off the coin a round does half as much again, and it goes around the corner",
+  "PriceText": "A coin costs a moment and takes two rounds. Without a coin each round does two fifths less"
+ },
+ {
+  "Name": "Pocketful",
+  "PartNumber": 109,
+  "DisplayName": "Pocketful",
+  "Family": "Pistol",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   108,
+   110,
+   111
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.072,
+  "Tags": [
+   "Reload",
+   "Control"
+  ],
+  "GainText": "The next pistol is up in half a second, and the thrown one does 30 and makes him stagger",
+  "PriceText": "After four pistols your coat is empty for five seconds"
+ },
+ {
+  "Name": "WildWheel",
+  "PartNumber": 110,
+  "DisplayName": "Wild wheel",
+  "Family": "Pistol",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   108,
+   109,
+   111
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.07,
+  "Tags": [
+   "Magazine"
+  ],
+  "GainText": "Six different rounds, shuffled at every reload",
+  "PriceText": "It is never the one you need"
+ },
+ {
+  "Name": "RollCall",
+  "PartNumber": 111,
+  "DisplayName": "Roll call",
+  "Family": "Pistol",
+  "Kind": "Variant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   3
+  ],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [
+   108,
+   109,
+   110
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.093,
+  "Tags": [
+   "Hold",
+   "Group"
+  ],
+  "GainText": "Five names, five hits, in less than half a second",
+  "PriceText": "A name takes 0.3 seconds, only once each, and only while you see him. Each round does 3% less"
+ },
+ {
+  "Name": "TwoCoins",
+  "PartNumber": 112,
+  "DisplayName": "Two coins",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   108
+  ],
+  "ForbidsPartNumbers": [
+   113,
+   114
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.015,
+  "Tags": [
+   "One",
+   "Walls"
+  ],
+  "GainText": "Over two coins it does another 40% more",
+  "PriceText": "Two coins at once take half as long again to flick"
+ },
+ {
+  "Name": "SmallChange",
+  "PartNumber": 113,
+  "DisplayName": "Small change",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   108
+  ],
+  "ForbidsPartNumbers": [
+   112,
+   114
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.046,
+  "Tags": [
+   "Group"
+  ],
+  "GainText": "Every round off the coin hits the two nearest enemies",
+  "PriceText": "Each gets half of it, and nothing extra against one man alone"
+ },
+ {
+  "Name": "HeadsOrTails",
+  "PartNumber": 114,
+  "DisplayName": "Heads or tails",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   108
+  ],
+  "ForbidsPartNumbers": [
+   112,
+   113
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.144,
+  "Tags": [
+   "One"
+  ],
+  "GainText": "On heads the coin does another 15% more",
+  "PriceText": "On tails nothing extra"
+ },
+ {
+  "Name": "ComesBackLoaded",
+  "PartNumber": 115,
+  "DisplayName": "Comes back loaded",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   109
+  ],
+  "ForbidsPartNumbers": [
+   116,
+   117
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.016,
+  "Tags": [
+   "Reload",
+   "Control"
+  ],
+  "GainText": "A throw that hits costs you no pistol",
+  "PriceText": "Miss and it is gone. Each round does 7% less"
+ },
+ {
+  "Name": "KeepsFiring",
+  "PartNumber": 116,
+  "DisplayName": "Keeps firing",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   109
+  ],
+  "ForbidsPartNumbers": [
+   115,
+   117
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.107,
+  "Tags": [
+   "Around",
+   "Trap"
+  ],
+  "GainText": "It still fires two rounds at whoever is near it",
+  "PriceText": "It doesn’t care much where it aims, and each round does 6% less"
+ },
+ {
+  "Name": "LeftAndRight",
+  "PartNumber": 117,
+  "DisplayName": "Left and right",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   109
+  ],
+  "ForbidsPartNumbers": [
+   115,
+   116
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.113,
+  "Tags": [
+   "Close",
+   "One"
+  ],
+  "GainText": "Two lines with every pull",
+  "PriceText": "Each does 40% less, and your coat lasts half as long"
+ },
+ {
+  "Name": "TurnTheWheel",
+  "PartNumber": 118,
+  "DisplayName": "Turn the wheel",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   110
+  ],
+  "ForbidsPartNumbers": [
+   119,
+   120
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.062,
+  "Tags": [
+   "Magazine"
+  ],
+  "GainText": "You choose between two rounds, every time, and they hit 3% harder",
+  "PriceText": "The other one goes to the back"
+ },
+ {
+  "Name": "SameAgain",
+  "PartNumber": 119,
+  "DisplayName": "Same again",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   110
+  ],
+  "ForbidsPartNumbers": [
+   118,
+   120
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.062,
+  "Tags": [
+   "Magazine",
+   "Group"
+  ],
+  "GainText": "A kill gives you the same round again, for free",
+  "PriceText": "Only a kill counts"
+ },
+ {
+  "Name": "OneIsGold",
+  "PartNumber": 120,
+  "DisplayName": "One is gold",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   110
+  ],
+  "ForbidsPartNumbers": [
+   118,
+   119
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.055,
+  "Tags": [
+   "Magazine",
+   "Group"
+  ],
+  "GainText": "The golden round goes through everybody and does 2.6 times as much",
+  "PriceText": "The other five are plain"
+ },
+ {
+  "Name": "TwiceTheName",
+  "PartNumber": 121,
+  "DisplayName": "Say it again",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   111
+  ],
+  "ForbidsPartNumbers": [
+   122,
+   123
+  ],
+  "DrawWeight": 0,
+  "WorthShare": -0.027,
+  "Tags": [
+   "Hold",
+   "One"
+  ],
+  "GainText": "One man can be on the list three times",
+  "PriceText": "That leaves fewer rounds for the others, and each does 8% less"
+ },
+ {
+  "Name": "AroundTheCorner",
+  "PartNumber": 122,
+  "DisplayName": "It knows the way",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   111
+  ],
+  "ForbidsPartNumbers": [
+   121,
+   123
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.039,
+  "Tags": [
+   "Walls",
+   "Hold"
+  ],
+  "GainText": "A name stays for three seconds, and the round finds its way",
+  "PriceText": "He sees the cross and has those three seconds"
+ },
+ {
+  "Name": "LastOnTheList",
+  "PartNumber": 123,
+  "DisplayName": "Last on the list",
+  "Family": "Pistol",
+  "Kind": "SubVariant",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [
+   5
+  ],
+  "NeedsPartNumbers": [
+   111
+  ],
+  "ForbidsPartNumbers": [
+   121,
+   122
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.125,
+  "Tags": [
+   "Hold",
+   "Group"
+  ],
+  "GainText": "Every next name takes a seventh more",
+  "PriceText": "Nothing extra for the first"
+ },
+ {
+  "Name": "NoonSharp",
+  "PartNumber": 124,
+  "DisplayName": "Noon sharp",
+  "Family": "Pistol",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   104,
+   111
+  ],
+  "ForbidsPartNumbers": [
+   125,
+   126
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.085,
+  "Tags": [
+   "Still",
+   "First"
+  ],
+  "GainText": "After a second of silence the first two names are free",
+  "PriceText": "You have to wait for it"
+ },
+ {
+  "Name": "BankJob",
+  "PartNumber": 125,
+  "DisplayName": "Bank job",
+  "Family": "Pistol",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   101,
+   108
+  ],
+  "ForbidsPartNumbers": [
+   124,
+   126
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.332,
+  "Tags": [
+   "Group",
+   "Magazine"
+  ],
+  "GainText": "Off the coin the last round hits everybody the coin can see",
+  "PriceText": "One round in six"
+ },
+ {
+  "Name": "Juggler",
+  "PartNumber": 126,
+  "DisplayName": "Juggler",
+  "Family": "Pistol",
+  "Kind": "Recipe",
+  "Place": "None",
+  "Faction": "None",
+  "PickLevels": [],
+  "NeedsPartNumbers": [
+   106,
+   109
+  ],
+  "ForbidsPartNumbers": [
+   124,
+   125
+  ],
+  "DrawWeight": 0,
+  "WorthShare": 0.028,
+  "Tags": [
+   "Close",
+   "Reload"
+  ],
+  "GainText": "Every punch puts a pistol back in your coat",
+  "PriceText": "You have to stand next to him"
+ },
+ {
+  "Name": "PistolSpark",
+  "PartNumber": 206,
+  "DisplayName": "Spark",
+  "Family": "Pistol",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Soviets",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": 0.041,
+  "Tags": [
+   "Group"
+  ],
+  "GainText": "Every eighth hit jumps on three times, for 18 each",
+  "PriceText": "Nothing extra against one man alone"
+ },
+ {
+  "Name": "PistolCold",
+  "PartNumber": 207,
+  "DisplayName": "Cold",
+  "Family": "Pistol",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Allies",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": 0.062,
+  "Tags": [
+   "Control"
+  ],
+  "GainText": "Two hits make him a quarter slower for a second",
+  "PriceText": "It fades within a second"
+ },
+ {
+  "Name": "PistolBounce",
+  "PartNumber": 208,
+  "DisplayName": "Bouncing arrow",
+  "Family": "Pistol",
+  "Kind": "FactionEffect",
+  "Place": "None",
+  "Faction": "Empire",
+  "PickLevels": [],
+  "NeedsPartNumbers": [],
+  "ForbidsPartNumbers": [],
+  "DrawWeight": 0,
+  "WorthShare": -0.014,
+  "Tags": [
+   "Walls"
+  ],
+  "GainText": "The arrow bounces off two walls and loses nothing",
+  "PriceText": "It comes out 5% weaker"
  }
 ]

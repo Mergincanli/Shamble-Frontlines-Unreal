@@ -103,7 +103,7 @@
     ['gap', (b) => (b.gap > 1 ? 'Barrels further apart' : b.gap < 1 ? 'Barrels closer' : '')],
     ['pierce', (b) => (b.pierce > 1 ? `Second enemy takes ${p0(b.pierce - 1)} more` : `Goes through, keeps ${p0(b.pierce)}`)],
     ['splash', (b) => `Bursts ${f1(b.splashR)} m wide`],
-    ['carry', (b) => (b.carry[0] === 3 ? 'Splits into 3 behind' : `${b.carry[0]} pellets fly on`)],
+    ['carry', (b) => (b.carry[0] < 9 ? `Splits into ${b.carry[0]} behind` : `${b.carry[0]} pellets fly on`)],
     ['chain', (b) => `Jumps to ${b.chainN > 1 ? b.chainN + ' more' : 'one more'}, ${Math.round(b.chain)} damage`],
     [
       'bounce',
@@ -117,7 +117,7 @@
     ['pelletGrow', (b) => `Grows to ${b.pelletMax} pellets`],
     ['spool', () => 'Speeds up as you hold'],
     ['heat', (b) => `Hot after ${Math.round(1 / b.heat)} shots`],
-    ['nthHit', (b) => `${b.nthHit[0] === 2 ? 'Second' : 'Every third'} round +${p0(b.nthHit[1])}`],
+    ['nthHit', (b) => `${{ 2: 'Second', 3: 'Every third', 5: 'Every fifth' }[b.nthHit[0]]} round +${p0(b.nthHit[1])}`],
     ['third', (b) => `Every ${b.nth === 2 ? 'second' : 'third'} hit +${b.third}`],
     ['blast', (b) => `Blast up to ${b.blast[1]} m`],
     ['wallHit', (b) => `Wall behind them: +${b.wallHit}`],
@@ -153,7 +153,122 @@
     'smg-quick-change': '',
     'rifle-still': '',
   };
-  const MODE = { 'hold-tight': 'Hold', braced: 'Standing', 'running-shot': 'After a run', 'rifle-still': 'Standing' };
+  // round 2: what the trick does, in the words of whoever holds the gun. The numbers come from the finished gun
+  const TRICK = {
+    'hot-shells': (b) => `Empty shells burn: ${b.brass[0]} damage`,
+    'load-and-go': (b) => `Reload, then run +${p0(b.loadDash[0])}`,
+    'golden-shell': (b) => `One shell is gold: +${p0(b.gold)}`,
+    'knock-knock': (b) => `Hit a wall: see behind it, ${b.scout[0]} m`,
+    'come-home': (b) => `Misses fly back, ${b.home[0]} each`,
+    firecracker: (b) => `Bursts where you point, ${f1(b.splashR * 2)} m wide`,
+    'hang-fire': (b) => `${b.hang[1]} shells wait, then go at once`,
+    'planted-barrel': () => 'A second you, on legs',
+    kicker: (b) => `Every shot throws you ${f1(b.kick)} m back`,
+    grapnel: (b) => `Pulls them ${f1(b.hook[0])} m to you`,
+    'ripped-out': (b) => `Also out of bodies: +${b.homeStick} each`,
+    'wall-to-wall': (b) => `Home through walls, ${b.home[0]} each`,
+    'brings-a-shell': () => 'Hits on the way back load a shell',
+    'closing-ring': (b) => `Drags them ${f1(b.implode)} m together`,
+    'skipping-stone': (b) => `Skips: ${b.skips[0] + 1} bursts in a row`,
+    sleeper: () => 'Lies still until they come close',
+    'ring-around': (b) => `Circles you, ${b.hangOrbit[1]} a touch`,
+    'barbed-wire': (b) => `Hangs a wire: ${b.hangWire[1]} and half speed`,
+    'follow-the-finger': () => 'They turn after your pointer',
+    'turning-mount': () => 'It aims where you aim',
+    tripwire: () => 'Fires by itself at who crosses',
+    'three-of-them': (b) => `${b.plant[2]} barrels at a time`,
+    'pulled-in': (b) => `Every shot pulls you in, ${f1(-b.kick)} m`,
+    'boots-first': (b) => `Landing on them: ${b.stomp[0]} damage`,
+    'loaded-in-the-air': () => 'A hit puts a shell back',
+    bowling: (b) => `Bump two together: ${b.bowl} each`,
+    'short-leash': (b) => `Tied to that spot, ${b.leash[1]} s`,
+    'throw-him-back': (b) => `Next hit throws them ${f1(b.hookThrow)} m`,
+    'round-trip': () => 'Home, and out once more',
+    jackpot: (b) => `Gold shell: whole cloud +${p0(b.goldAll)}`,
+    'shell-carpet': (b) => `Shells burn ${b.brass[1]} s, ${b.brass[0]} damage`,
+    'semi-bayonet': (b) => `Stabs by itself: ${b.stab[0]}`,
+    'semi-countdown': (b) => `Every round hits harder, last +${p0(b.climb[0] + b.climb[1] * (b.mag - 1))}`,
+    'semi-on-the-beat': (b) => `Tap in rhythm: up to ${p0(b.tempo[0] * b.tempo[1])} sooner`,
+    'semi-tracer-first': () => 'The next rounds bend to that man',
+    'semi-second-wind': (b) => `Kill, then run +${p0(b.killRun[0])}`,
+    'semi-knock': (b) => `Hit a wall: see behind it, ${b.scout[0]} m`,
+    'loud-ping': (b) => `The empty clip flies out: ${b.clip[0]}`,
+    mole: () => 'Digs, and comes up under them',
+    'spider-wire': (b) => `Wires from hit to hit: ${b.web[1]} to cross`,
+    'long-fuse': (b) => `Rounds stick. Reload: boom, +${p0(b.fuse - 1)}`,
+    'fake-ping': (b) => `Fake it: next round +${p0(b.fakePing)}`,
+    'snap-trap': (b) => `The clip is a trap: ${b.clip[0]}`,
+    'eight-for-eight': () => 'Eight hits: quick clip',
+    'twice-up': (b) => `Comes up twice, second ${p0(b.burrowTwice)}`,
+    'loose-ground': (b) => `Leaves a crack: ${p0(b.furrow[0])} slower`,
+    'hears-footsteps': () => 'Follows running feet',
+    'pull-it-tight': (b) => `Reload pulls them tight: ${b.webPull}`,
+    'close-the-shape': (b) => `Close a shape: ${b.webLoop} to all inside`,
+    'little-bells': (b) => `Who touches it takes +${p0(b.webMark[0])}`,
+    'all-on-the-last': () => 'All the pins jump to the last man',
+    'walls-too': () => 'Works in walls and floors',
+    'passed-on': (b) => `What is left over jumps ${b.fusePass} m`,
+    'church-bell': () => 'The clip comes back',
+    'pin-and-push': () => 'A stab sets off every pin',
+    'harp-string': (b) => `Wires hang ${b.web[0]} s, ${b.web[1]} to cross`,
+    'ar-under': (b) => (b.under ? `First round brings ${b.under[0]} pellets` : `First ${b.firstN} bite twice as hard`),
+    'ar-hungry': (b) => `Faster and faster, up to +${p0(1 / (1 - b.hungry) - 1)}`,
+    'ar-big-curve': () => '',
+    'ar-load-on-the-run': () => 'Reload faster while you run',
+    'ar-stay-on-him': (b) => `Same man: +${p0(b.stay[0])} a hit, up to ${p0(b.stay[0] * b.stay[1])}`,
+    'ar-hot-brass': (b) => `Empty cases burn: ${b.brass[0]} damage`,
+    snake: () => 'You steer the whole row',
+    swarm: (b) => `Rounds circle, then burst: ${b.swarm[1]} each`,
+    leftovers: () => 'Your old magazine is a bomb',
+    'ink-shadow': (b) => `Your shadow does it again, ${p0(b.echo[1])}`,
+    'two-heads': () => 'Every bite sends one on',
+    'tail-first': () => 'Every round bites twice',
+    'coils-up': (b) => `Let go: it curls up for ${f1(b.snakeCoil)} s`,
+    'on-his-back': () => 'Sticks to a man and walks along',
+    'walking-swarm': () => 'It walks to where you point',
+    'never-lets-go': () => 'Never bursts, keeps sawing',
+    'little-turret': (b) => `It stands up and fires, ${b.leftTurret} a round`,
+    'daisy-chain': (b) => `One sets off the next, ${b.leftChain} m`,
+    'shoot-it': () => 'Shoot it, and it goes off',
+    'shadow-looks-along': () => 'The shadow aims with you',
+    'three-shadows': (b) => `${b.echo[2]} shadows, ${p0(b.echo[1])} each`,
+    'crossed-fire': (b) => `Cross its line: ${b.echoCross} burst`,
+    'long-snake': () => 'Bites and keeps going',
+    'angry-swarm': (b) => `Bursts sooner, ${f1(b.swarm[3])} m around`,
+    'brass-bomb': () => 'Throws hot cases around',
+    'ar-mind': (b) => `Hit ${b.turncoat[2]}: he shoots his own man`,
+    'pistol-last-word': (b) => `Last round finishes under ${b.finish}`,
+    'pistol-load-on-the-run': () => 'Reload faster while you run',
+    'pistol-empty-hand': (b) => `Punches by itself: ${b.stab[0]}`,
+    'pistol-finders': () => 'Kill, and grab their gun',
+    'coin-toss': (b) => `Shoot the coin: +${p0(b.coin[0])}, any angle`,
+    pocketful: (b) => `Empty? Throw it: ${b.toss[0]}. Next pistol`,
+    'wild-wheel': () => 'Six rounds, six surprises',
+    'roll-call': (b) => `Point at ${b.call[1]}, let go, ${b.call[1]} hits`,
+    'two-coins': (b) => `Coin to coin: +${p0(b.coinTwo)} more`,
+    'small-change': (b) => `The coin splits it to ${b.coinSplit}`,
+    'heads-or-tails': (b) => `Heads: +${p0(b.coinFlip)} more`,
+    'comes-back-loaded': () => 'Hit, and it flies back',
+    'keeps-firing': (b) => `It spins and fires ${b.tossSpin} more`,
+    'left-and-right': () => 'A pistol in each hand',
+    'turn-the-wheel': () => 'Turn to the round you want',
+    'same-again': () => 'A kill gives the same round again',
+    'one-is-gold': () => 'One gold round goes through all',
+    'twice-the-name': (b) => `One man, up to ${b.callTwice} times`,
+    'around-the-corner': () => 'Finds them behind the corner',
+    'last-on-the-list': (b) => `Every next name +${p0(b.callLast)}`,
+    'noon-sharp': (b) => `One second of rest: ${b.callFirst} names free`,
+    'bank-job': () => 'Last round off the coin hits all',
+    juggler: () => 'A punch gives a pistol back',
+  };
+  const MODE = {
+    'ar-legs': 'Standing',
+    'pistol-all-at-once': 'Hold',
+    'hold-tight': 'Hold',
+    braced: 'Standing',
+    'running-shot': 'After a run',
+    'rifle-still': 'Standing',
+  };
   const memo = new Map();
   // {rule, nums}: one short rule or nothing, then the numbers. gun = the gun the card lands on
   function card(id, gun) {
@@ -186,6 +301,7 @@
     }
     if (!rule && ahead(b) > ahead(a) && p.kind === 'amp') rule = `${ahead(b)} lines side by side`;
     if (id in OWN && (OWN[id] || !rule)) rule = OWN[id];
+    if (id in TRICK) rule = TRICK[id](b);
     // cards that only work while you hold, stand or run
     if (id in MODE) {
       const m = b.modes.find((q) => q.id === id);
@@ -209,6 +325,17 @@
           : [];
       }
     }
+    if (id === 'pistol-all-at-once' && ids.includes('roll-call')) rule = 'Calls the names 40% faster';
+    else if (id === 'pistol-all-at-once')
+      nums = [
+        { k: 'rate', name: 'Fire rate', text: '+' + p0(b.beat / b.modes[0].a.beat - 1), good: 1 },
+        { k: 'spread', name: 'Spread', text: '+' + f1(b.modes[0].a.fan - b.fan) + '°', good: -1 },
+      ];
+    if (id === 'ar-legs' && ids.includes('snake')) {
+      rule = 'Standing: a faster, sharper snake';
+      nums = [];
+    }
+    if (id === 'hold-tight' && ids.includes('hang-fire')) rule = `Hold: ${b.hang[1]} shells hang`;
     if (id === 'hold-tight' && ids.includes('drum-automatic')) {
       rule = 'Tap for single shells:';
       nums = [{ k: 'spread', name: 'Spread', text: '−40%', good: 1 }];

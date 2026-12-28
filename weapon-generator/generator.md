@@ -1,8 +1,25 @@
 # The generator
 
-Last updated: 2026-12-28 01:42 (Amsterdam)
+Last updated: 2026-12-28 03:45 (Amsterdam)
 
-Stage 3 of the Shamble Generator. The page is [here](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) (private to Mustafa). It works from rules, data and a seed, with no AI inside: the same seed always gives the same gun. It is built on the mix, which he confirmed on 28 December. Nothing was tuned after the measurements below, because he wants to see them first.
+Stage 3 of the Shamble Generator. The page is [here](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) (private to Mustafa). It works from rules, data and a seed, with no AI inside: the same seed always gives the same gun. It is built on the mix, which he confirmed on 28 December.
+
+## Round 2: six families, 121 new cards
+
+On 28 December Mustafa asked for more shotgun options, for semi-autos, assault rifles and pistols, and for "MORE and better creativity, out of the box" than cards like "add spread bullets". So 92 games and real guns were read for guns that do something odd (`tables/ideas_round2`, 221 rows), and every new variant changes how you play, not how high a number is. Every card in words: [`generator/cards.md`](generator/cards.md).
+
+| Family | Plain gun | New variants |
+|---|---|---|
+| Shotgun | SP-70 | Homecoming, Firecracker, Hang fire, Planted barrel, Kicker, Grapnel, next to the three older ones |
+| Semi-automatic | M1 Garand | Loud ping, Mole, Spider wire, Long fuse |
+| Assault rifle | VAR-72 | Snake, Swarm, Leftovers, Ink shadow |
+| Pistol | SW M29, and the pistol of your side from Tier 2 | Coin toss, Pocketful, Wild wheel, Roll call |
+| SMG and bolt rifle | TYPE-69, AMK-9 | Nothing new this round |
+
+- **No new keys.** A trick hangs on something you already do: pull, let go, reload, run or stand still. The pointer is a spot on the street. The range got one extra key, R to reload.
+- **A trick is a thing in the street**, drawn in one yellow or black shape: a snake, a magnet, a wire, a coin. Whoever is hit can see it coming.
+- **Level 3 changed for four families.** He decided that a variant is always a choice from the same three. The shotgun now has nine and the new families four, so the page deals three of them by luck. That contradicts his line, and he has been asked. The SMG and the bolt rifle still show the same three.
+- **Four older cards did nothing and now work:** Loaded slug and Walking wall on an Allies gun, where the cold took their place, and Spotter glass and Let it go early, which had words but no number in the tables.
 
 ## What is on the page
 
@@ -20,7 +37,7 @@ His choices sit in the page's database, collection `guns`, one entry per gun cod
 
 ## How it looks, and why
 
-On 28 December Mustafa asked for a visual and art check and a UX/UI pass: "there is too much text and its hard to read". The old page had 2,850 words on its seven screens and no picture of a gun. Now it has 917.
+On 28 December Mustafa asked for a visual and art check and a UX/UI pass: "there is too much text and its hard to read". The old page had 2,850 words on its seven screens and no picture of a gun. After that pass it had 917. With six families instead of three it has 1,124.
 
 | Screen | Words before | Words now |
 |---|---:|---:|
@@ -41,34 +58,38 @@ The other tools were read about, not opened: this session cannot reach most of t
 5. **An icon always has its word next to it**, because [few icons are understood on their own](https://www.nngroup.com/articles/icon-usability/).
 6. **Every gun as a dot** instead of long tables in the self-test. You see at a glance which guns fall outside the fair zone.
 
-The drawings follow `docs/ART_DIRECTION.md`: warm ink instead of black, one thick outline with thin inner lines, two or three flat bands of colour. They are made by code (`generator/page/art.js`), so a new part needs a few lines there and no picture file. The muzzle points left, because the magazine of the TYPE-69 and the shells of the SP-70 sit on that side of the real models. The drawings are sketches for this page, not models for the game. Astra's parts in stage 4 can start from them.
+The drawings follow `docs/ART_DIRECTION.md`: warm ink instead of black, one thick outline with thin inner lines, two or three flat bands of colour. They are made by code (`generator/page/art.js`, and `art-more-a.js` and `art-more-b.js` for round 2), so a new part needs a few lines there and no picture file. The muzzle points left, because the magazine of the TYPE-69 and the shells of the SP-70 sit on that side of the real models. The drawings are sketches for this page, not models for the game. Astra's parts in stage 4 can start from them.
 
 `generator/page/short.js` reads the short numbers from the gun before and after the card, so they are right on every variant. Damage there means one pull on the enemy right in front of you: the outer lines of an open fan do not count.
 
 ## What the self-test found
 
-All 9,496 legal guns were counted, and 356 of them also fired on the range as a second opinion. Strength 1.00 is the plain gun of the same tier.
+All 41,228 legal guns were counted, and 1,058 of them also fired on the range as a second opinion. Strength 1.00 is the plain gun of the same tier.
 
-**These rules hold for every gun:** its parts fit together and its code leads back to the same gun; no variant kills a healthy soldier with one pull; a pull draws at most 20 lines; no SMG gets more range; no part changes the damage type.
+Counting can't see a trick such as a snake or a planted barrel. So the range played six fights with each new card and six without it, and that difference is its strength (`generator/page/soft.js`, made by `scripts/tune.js`). The new cards were adjusted until a variant landed between 0.94 and 1.20 there. The older cards were left as they were.
+
+**These rules hold for every gun:** its parts fit together and its code leads back to the same gun; no variant kills a healthy soldier with one pull; no SMG gets more range; no part changes the damage type; every card changes something.
 
 **These don't:**
 
 | What | How many | Where |
 |---|---:|---|
-| Breaks at least one rule about distance | 3,957 | 2,914 of them only give up more than 2 m of their own best distance, mostly Tier 2 slug guns and four-barrels |
-| Beats the plain rifle of its tier from 18 m on | 119 | On Tier 1 only 10: six slug guns with a heavy load, braced or held steady, and four SMGs |
-| More than 15% above the middle gun of its level | 372 | Mostly drum shotguns, and every one of the 117 rifles is a two-round rifle. The strongest shotguns have Growing fan with Three balls |
-| More than 15% below it | 248 | Mostly slug guns and four-barrels, often with Three balls |
-| A card that is always better than another | 38 cases | In every kind of fight only twice: Keeps its charge over Let it go early, and on Tier 2 the rifle's Hit pays over Heavy round |
-| A card almost nobody takes | 21 cases | Bursting slug, Breaker shells, Charged rifle and its two sub-variants |
-| A pair that is too strong together | 30 | Growing fan with Three balls adds 17 to 22%, on every side |
+| Breaks at least one rule about distance | 15,272 | 12,657 give up more than 2 m of their own best distance, mostly Tier 2 shotguns. 84% of the Firecrackers take ground from the SMG or the rifle |
+| Beats the plain rifle of its tier from 18 m on | 1,253 | On Tier 1: 47% of the assault rifles and 30% of the pistols with a variant, 23 shotguns, 4 SMGs |
+| Draws more than 20 lines in one pull | 48 | Kicker with a wide barrel and small shot |
+| More than 15% above the middle gun of its level | 3,411 | On Tier 1 the furthest: Kicker with Loaded in the air (1.81), Loud ping with Church bell (1.80), Coin toss with Bank job (1.84) |
+| More than 15% below it | 2,507 | Mostly slug guns and four-barrels |
+| A pair that is too strong together | 195 | Heavy round with Three in a row on the bolt rifle (19%), Heavy load with Closing ring (16%), Growing fan with Three balls (15%) |
+| A card almost nobody takes | 136 cases | Among the variants of Tier 1: Slug gun, Four-barrel, Homecoming, Hang fire, Planted barrel, Grapnel, Spider wire, Ink shadow and Coin toss |
 
-**Four things to look at first:**
+**Six things to look at first:**
 
-1. **A shotgun variant costs you the close fight.** When enemies come at you, the plain SP-70 takes down 32.5 a minute, the Slug gun 16 and the Four-barrel 18.8. The rule "no variant kills with one pull" does that. Only the Drum automatic keeps up, with 36.8.
-2. **Lightning and prism on the Tier 2 rifle are stronger than they count.** On paper 1.26 times the AMK-9, on the range 1.79 and 1.74, because one shot hits three soldiers.
-3. **Most shotgun recipes add too little.** Seven of eight add less than 5% by counting, and Pocket cannon costs 3%. The rifle's Two in one line is the opposite: 86% more on the range.
-4. **The plain TYPE-69 leads only around 12 m** with half of the enemies already hurt. That comes from the numbers in `DT_Weapons`, not from the cards.
+1. **The bolt rifle falls behind the semi-automatic.** With the numbers in `docs/STATE.md` the M1 Garand kills in 1.1 seconds at any distance, the AMK-9 in 2.7. From 8 m on nothing is quicker than the Garand. It has no spread in the notes, so the page gives it none.
+2. **A few builds run away**, up to 1.8 times the plain gun where a fair level 5 gun is about 1.2.
+3. **Nine variants lose on strength alone.** They live from their trick, and only playing shows if that is enough.
+4. **A shotgun variant can cost you the close fight.** When enemies come at you, the plain SP-70 takes down 32.5 a minute, the Slug gun 16, the Four-barrel 18.8, the Kicker 23.5 and the Grapnel 25.8.
+5. **The three side pistols are weaker than the revolver on paper** (0.87 to 0.90) and stronger on the range (1.50 to 1.77), because they fire four times as fast and their faction effect comes with every round.
+6. **The plain TYPE-69 leads only around 12 m** with half of the enemies already hurt, and 9 of the 24 recipes add less than 5%. Both were there before.
 
 ## What it would cost
 
@@ -76,12 +97,14 @@ Estimated from his two measurements (0.060 ms for a shot with one pellet, 0.176 
 
 | | Milliseconds a frame |
 |---|---:|
-| Plain guns | 0.02 to 0.48 |
-| Dearest finished Tier 1 gun | 1.05 |
-| Dearest of all: the Empire's drum with a wide barrel and small shot | 2.26 |
+| Plain guns | 0.02 to 1.01 |
+| Dearest finished Tier 1 gun | 1.71 |
+| Dearest of all: the Soviet pistol that empties itself, with lightning on every round | 2.98 |
 | Proposed limit for all combat, effects and vehicles together | 2.00 |
 
-Three guns go over the limit on their own, all Empire shotguns. It is an estimate: bounces and lightning were never measured in the editor.
+On their own 118 guns go over the limit: 28 Empire and 2 Soviet shotguns, and 88 Soviet pistols with All at once.
+
+**The tricks of round 2 were never measured.** The estimate counts the lines they add, not the things they leave behind: with Homecoming and Hot shells one player can have 80 pellets and shells in the street, an Ink shadow 61 rounds waiting. Measure one of those in the editor before any of them goes into the game.
 
 ## The export
 
@@ -89,19 +112,23 @@ Three guns go over the limit on their own, all Empire shotguns. It is an estimat
 
 | Table | Rows | One row is |
 |---|---:|---|
-| `DT_WeaponParts` | 86 | a part, with tags, what it needs and forbids, how often it appears and what it is worth |
-| `DT_WeaponPartChanges` | 371 | one number a part changes |
-| `DT_WeaponPartBarrels` | 28 | one barrel, with its direction |
+| `DT_WeaponParts` | 207 | a part, with tags, what it needs and forbids, how often it appears and what it is worth |
+| `DT_WeaponPartChanges` | 843 | one number a part changes. `OnVariantNumber` says on which variant or sub-variant, `ChamberIndex` for which round of the Wild wheel |
+| `DT_WeaponPartBarrels` | 32 | one barrel, with its direction |
 | `DT_WeaponLevels` | 4 | a level, with its experience and kind of pick |
-| `WeaponTier2Rows` | 3 | a base row for Tier 2 (proposal, see below) |
-| `WeaponBuildChecks` | 60 | a finished gun with the numbers it must come out with |
+| `WeaponTier1Rows` | 1 | the plain VAR-72 (proposal, see below) |
+| `WeaponTier2Rows` | 8 | a base row for Tier 2 (proposal, see below), and the three side pistols |
+| `WeaponBuildChecks` | 120 | a finished gun with the numbers it must come out with. A number that is not listed is 0 |
 | `WeaponStreamChecks` | 5 | seeds with the numbers Unreal's random stream should give |
 
-A finished gun is its base row plus at most six part numbers, 7 bytes in all. All 9,496 guns and 88 rolled ones were built again from the tables alone, and none came out different. **Not tried in Unreal yet.** The random stream follows Unreal's `FRandomStream` from memory, so compare `WeaponStreamChecks` in the editor before anything else.
+A finished gun is its base row plus at most six part numbers, 7 bytes in all. All 41,228 guns, with every hold, stand and wheel form, were built again from the tables alone, and none came out different. **Not tried in Unreal yet.** The random stream follows Unreal's `FRandomStream` from memory, so compare `WeaponStreamChecks` in the editor before anything else.
 
 ## What is mine, not his
 
-- The base numbers of the Tier 2 SMG and rifle, and the display names of all Tier 2 guns.
+- The base numbers of the VAR-72, and of the Tier 2 SMG, rifle, semi-automatic and assault rifle, with the display names of all Tier 2 guns.
+- For the pistols and the revolver: the time between shots, the spread and the falloff. Damage, rounds, reload and range come from `docs/STATE.md`.
+- Every name and number of the 121 new cards.
+- Three variants by luck at level 3 where a family has more than three.
 - The gun names the page makes (such as SP-76 SwellDrum) and the comic words on the range.
 - The limits: 15% from the middle of a level, 2 m of distance, 5% for a recipe.
 - How the soldiers on the range move and shoot. Its numbers differ by about 5% from seed to seed.
@@ -111,11 +138,12 @@ A finished gun is its base row plus at most six part numbers, 7 bytes in all. Al
 From this folder, with Node only:
 
 ```
-node generator/scripts/check.js /tmp/rows                      # counts every gun, half a minute
-node generator/scripts/play.js /tmp/play.json 2 /tmp/rows      # fires on the range, a minute
+node generator/scripts/check.js /tmp/rows                      # counts every gun, a minute and a half
+node generator/scripts/play.js /tmp/play.json 2 /tmp/rows      # fires on the range, two and a half minutes
 node generator/scripts/collect.js /tmp/rows /tmp/play.json     # writes generator/page/results.js
 node generator/scripts/export.js                               # writes and checks the tables
+node generator/scripts/cards.js                                # writes cards.md
 node generator/scripts/pack.js /tmp/page                       # one flat folder, ready to put online
 ```
 
-To see the page, run `python3 -m http.server` in this folder and open `/generator/page/`. Outside Claude the library lasts only as long as the visit; export it to keep it. The cards themselves live in `levels/page/cards.js`, so edit them there.
+To see the page, run `python3 -m http.server` in this folder and open `/generator/page/`. Outside Claude the library lasts only as long as the visit; export it to keep it. The older cards live in `levels/page/cards.js` and those of round 2 in `generator/page/more-cards.js`, so edit them there. After a change to a new card, run `node generator/scripts/tune.js 6` first (20 seconds): it measures again what the trick is worth.

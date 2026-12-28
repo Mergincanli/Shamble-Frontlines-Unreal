@@ -1,6 +1,6 @@
 # Shamble Generator
 
-Last updated: 2026-12-28 01:42 (Amsterdam)
+Last updated: 2026-12-28 03:45 (Amsterdam)
 
 A weapon generator for Shamble Frontlines: guns that grow during a match the way a build grows in a roguelike. Mustafa's brief has four stages, with a stop after each, because his picks steer the next.
 
@@ -8,12 +8,12 @@ A weapon generator for Shamble Frontlines: guns that grow during a match the way
 |---|---|---|
 | 1 | Research database and lessons | Done. No marks saved yet |
 | 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | Done, all four answers in |
-| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Done, waiting for his look.** Redrawn on 28 December: a third of the words, every gun and part drawn. Nothing tuned yet |
+| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Round 2 done, waiting for his look.** Six families now: shotgun, SMG, bolt rifle, semi-automatic, assault rifle and pistol, with 121 new cards that change how you play |
 | 4 | Two prompts: Unreal Assistant and Astra | On his go |
 
 ## Start here
 
-1. [`generator.md`](generator.md): the generator of stage 3, what its self-test found and what is still a proposal. [The page](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) is private to Mustafa.
+1. [`generator.md`](generator.md): the generator of stage 3, what its self-test found and what is still a proposal. The new cards are in [`generator/cards.md`](generator/cards.md). [The page](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) is private to Mustafa.
 2. [`levels.md`](levels.md): the upgrade system of stage 2, with his four questions. Every card is in [`levels/cards.md`](levels/cards.md), and [this page](https://claude.ai/artifact/4waEfPPiefu8jGDwyyUycz) lets him play a match (private to Mustafa).
 3. [`lessons.md`](lessons.md): twelve lessons from the research, each with its evidence.
 4. [The idea page](https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS) (private to Mustafa): he marks every idea love, maybe or no, and can leave a note. The marks sit in the page's database, collection `marks`, one entry per idea id. None were saved up to 28 December. Read them again before Stage 4 and swap cards where he said no. Keep the ids as they are: `from` in the cards points to them.
@@ -32,6 +32,7 @@ Each one is there as JSON and as CSV.
 | `pacing` | 78 | levels, choices, luck and loss in one game |
 | `makers` | 85 | what a designer said about it, in our words |
 | `conflicts` | 194 | a place where two sources disagree |
+| `ideas_round2` | 221 | an odd gun or trick from round 2, with its source, how it would play here and how it looks from above. `wild` and `fit` go from 1 to 5 |
 | `closing_check` | 40 | a reading done only to see if a group still gave new ideas |
 
 An empty field means the number was not found. Of the ideas, 143 fit, 153 are a maybe and 33 don't fit. 63 of them bend one of Mustafa's rules, and `breaks` says which.
@@ -54,6 +55,7 @@ Every group met his stop rule: its last three games gave no new idea. 26 more ga
 - After Mustafa's first look every idea card was read against his docs and its sources: all texts rewritten, about 315 wrong or half-true lines corrected, 3 double cards merged, 50 sightings under the wrong idea moved or taken out, and 102 pictures redrawn.
 - Player against player has the thinnest evidence. Several of those wikis turn scripts away, so patch notes, guides and interviews were used.
 - Seven everyday ideas, such as loading shell by shell, were missed by every reader and added by hand. More of that kind may be missing.
+- `ideas_round2` (92 games and real guns, read on 28 December) was read through web search and page summaries. Of the ideas behind the cards, 8 were opened again and all were right; the rest were not. 164 rows found no version, so their date is the day of reading.
 - Late pages for Cyberpunk, Tarkov, Hades, Nuclear Throne, Roboquest and Gunfire Reborn were not read again.
 
 ## What Mustafa decided
@@ -62,7 +64,9 @@ For him to read; nothing here is in [`DECISIONS.md`](../docs/DECISIONS.md) yet.
 
 On 28 December 2026:
 
-- **Guns level the way of the mix:** an amp at level 2, always the same three variants at level 3, an amp at level 4, a sub-variant at level 5. Luck only picks which amps you see.
+- **Semi-automatic rifles, assault rifles and pistols go into the game** and into the generator. The semi-automatic and the pistols are already in.
+- **Upgrades have to be more creative:** odd tricks from roguelikes with guns, not "add spread bullets".
+- **Guns level the way of the mix:** an amp at level 2, always the same three variants at level 3, an amp at level 4, a sub-variant at level 5. Luck only picks which amps you see. (With nine shotgun variants "the same three" no longer works; how level 3 goes from here is an open question to him.)
 
 On 27 December 2026:
 

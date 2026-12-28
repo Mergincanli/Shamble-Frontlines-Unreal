@@ -4,6 +4,7 @@
   "PartNumber": 1,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.86
@@ -13,6 +14,7 @@
   "PartNumber": 1,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.07
@@ -22,6 +24,7 @@
   "PartNumber": 1,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": 300
@@ -31,6 +34,7 @@
   "PartNumber": 1,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": 100
@@ -40,6 +44,7 @@
   "PartNumber": 1,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.02
@@ -49,6 +54,7 @@
   "PartNumber": 1,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BarrelGapShare",
   "How": "Multiply",
   "Amount": 0.785
@@ -58,15 +64,57 @@
   "PartNumber": 1,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.1
+ },
+ {
+  "Name": "TightBarrel_08",
+  "PartNumber": 1,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.16
+ },
+ {
+  "Name": "TightBarrel_09",
+  "PartNumber": 1,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 1.16
+ },
+ {
+  "Name": "TightBarrel_10",
+  "PartNumber": 1,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashRadiusCm",
+  "How": "Multiply",
+  "Amount": 0.85
+ },
+ {
+  "Name": "TightBarrel_11",
+  "PartNumber": 1,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Add",
+  "Amount": 0.05
  },
  {
   "Name": "WideBarrel_01",
   "PartNumber": 2,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.3
@@ -76,6 +124,7 @@
   "PartNumber": 2,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 1.25
@@ -85,6 +134,7 @@
   "PartNumber": 2,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.5
@@ -94,6 +144,7 @@
   "PartNumber": 2,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.05
@@ -103,6 +154,7 @@
   "PartNumber": 2,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BarrelGapShare",
   "How": "Multiply",
   "Amount": 1.43
@@ -112,6 +164,7 @@
   "PartNumber": 2,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.25
@@ -121,6 +174,7 @@
   "PartNumber": 2,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.35
@@ -130,7 +184,38 @@
   "PartNumber": 2,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
+  "How": "Multiply",
+  "Amount": 1.25
+ },
+ {
+  "Name": "WideBarrel_09",
+  "PartNumber": 2,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.91
+ },
+ {
+  "Name": "WideBarrel_10",
+  "PartNumber": 2,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.91
+ },
+ {
+  "Name": "WideBarrel_11",
+  "PartNumber": 2,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashRadiusCm",
   "How": "Multiply",
   "Amount": 1.25
  },
@@ -139,6 +224,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Multiply",
   "Amount": 0.4
@@ -148,6 +234,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.1
@@ -157,6 +244,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.05
@@ -166,6 +254,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.85
@@ -175,6 +264,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Multiply",
   "Amount": 0.55
@@ -184,6 +274,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.07
@@ -193,6 +284,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.85
@@ -202,6 +294,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Multiply",
   "Amount": 0.4
@@ -211,6 +304,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.1
@@ -220,6 +314,7 @@
   "PartNumber": 3,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.25
@@ -229,15 +324,47 @@
   "PartNumber": 3,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.85
+ },
+ {
+  "Name": "ShortBarrel_12",
+  "PartNumber": 3,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Multiply",
+  "Amount": 0.4
+ },
+ {
+  "Name": "ShortBarrel_13",
+  "PartNumber": 3,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 1.1
+ },
+ {
+  "Name": "ShortBarrel_14",
+  "PartNumber": 3,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RangeCm",
+  "How": "Multiply",
+  "Amount": 0.65
  },
  {
   "Name": "LongBarrel_01",
   "PartNumber": 4,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": 200
@@ -247,6 +374,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": 200
@@ -256,6 +384,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.08
@@ -265,6 +394,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.97
@@ -274,6 +404,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.93
@@ -283,6 +414,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": 200
@@ -292,6 +424,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": 200
@@ -301,6 +434,7 @@
   "PartNumber": 4,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.05
@@ -310,6 +444,47 @@
   "PartNumber": 4,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "LongBarrel_10",
+  "PartNumber": 4,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LobSpeedCmS",
+  "How": "Set",
+  "Amount": 2700
+ },
+ {
+  "Name": "LongBarrel_11",
+  "PartNumber": 4,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LobMinCm",
+  "How": "Set",
+  "Amount": 240
+ },
+ {
+  "Name": "LongBarrel_12",
+  "PartNumber": 4,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Add",
+  "Amount": 0.08
+ },
+ {
+  "Name": "LongBarrel_13",
+  "PartNumber": 4,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.97
@@ -319,6 +494,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 1.5
@@ -328,6 +504,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.97
@@ -337,6 +514,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 1.5
@@ -346,6 +524,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.985
@@ -355,6 +534,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 1.5
@@ -364,6 +544,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.97
@@ -373,6 +554,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Add",
   "Amount": 5
@@ -382,6 +564,7 @@
   "PartNumber": 5,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.97
@@ -391,6 +574,7 @@
   "PartNumber": 6,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 0.5
@@ -400,6 +584,7 @@
   "PartNumber": 6,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.23
@@ -409,6 +594,7 @@
   "PartNumber": 6,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 0.75
@@ -418,15 +604,47 @@
   "PartNumber": 6,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.06
+ },
+ {
+  "Name": "HardShells_05",
+  "PartNumber": 6,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MagazineSize",
+  "How": "Multiply",
+  "Amount": 0.5
+ },
+ {
+  "Name": "HardShells_06",
+  "PartNumber": 6,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.23
+ },
+ {
+  "Name": "HardShells_07",
+  "PartNumber": 6,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 1.23
  },
  {
   "Name": "TwoAtATime_01",
   "PartNumber": 7,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadShellCount",
   "How": "Set",
   "Amount": 2
@@ -436,6 +654,7 @@
   "PartNumber": 7,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadShellS",
   "How": "Multiply",
   "Amount": 0.75
@@ -445,6 +664,7 @@
   "PartNumber": 7,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadStartS",
   "How": "Multiply",
   "Amount": 0.7
@@ -454,6 +674,7 @@
   "PartNumber": 7,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadShellCount",
   "How": "Set",
   "Amount": 2
@@ -463,6 +684,7 @@
   "PartNumber": 7,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadShellS",
   "How": "Multiply",
   "Amount": 1.15
@@ -472,6 +694,7 @@
   "PartNumber": 7,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.63
@@ -481,6 +704,7 @@
   "PartNumber": 8,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadShellS",
   "How": "Multiply",
   "Amount": 0.33
@@ -490,6 +714,7 @@
   "PartNumber": 8,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadShellS",
   "How": "Multiply",
   "Amount": 0.56
@@ -499,6 +724,7 @@
   "PartNumber": 8,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.6
@@ -508,6 +734,7 @@
   "PartNumber": 9,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FirstShotBonusShare",
   "How": "Set",
   "Amount": 0.5
@@ -517,6 +744,7 @@
   "PartNumber": 9,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.975
@@ -526,6 +754,7 @@
   "PartNumber": 9,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FirstShotBonusShare",
   "How": "Set",
   "Amount": 0.45
@@ -535,6 +764,7 @@
   "PartNumber": 9,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.975
@@ -544,6 +774,7 @@
   "PartNumber": 9,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FirstShotBonusShare",
   "How": "Set",
   "Amount": 0.6
@@ -553,6 +784,7 @@
   "PartNumber": 9,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.975
@@ -562,6 +794,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "LastShotBonusShare",
   "How": "Set",
   "Amount": 0.5
@@ -571,6 +804,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.98
@@ -580,6 +814,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "LastShotBonusShare",
   "How": "Set",
   "Amount": 0.38
@@ -589,6 +824,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Add",
   "Amount": 1
@@ -598,6 +834,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "LastShotBonusShare",
   "How": "Set",
   "Amount": 0.2
@@ -607,6 +844,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.98
@@ -616,6 +854,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "LastShotBonusShare",
   "How": "Set",
   "Amount": 0.45
@@ -625,6 +864,7 @@
   "PartNumber": 10,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Add",
   "Amount": 1
@@ -634,6 +874,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 0,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.6
@@ -643,6 +884,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 0,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.35
@@ -652,6 +894,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 0,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Add",
   "Amount": 0.55
@@ -661,6 +904,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 20,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.35
@@ -670,6 +914,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 20,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.35
@@ -679,6 +924,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 20,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Add",
   "Amount": 0.1
@@ -688,6 +934,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 21,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.25
@@ -697,6 +944,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 21,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.3
@@ -706,6 +954,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 21,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Add",
   "Amount": 0.1
@@ -715,6 +964,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 22,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.6
@@ -724,6 +974,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 22,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadGrowthDeg",
   "How": "Set",
   "Amount": 0
@@ -733,6 +984,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 22,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstCount",
   "How": "Set",
   "Amount": 1
@@ -742,6 +994,7 @@
   "PartNumber": 11,
   "OnVariantNumber": 22,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletGrowth",
   "How": "Set",
   "Amount": 0
@@ -751,15 +1004,87 @@
   "PartNumber": 11,
   "OnVariantNumber": 22,
   "When": "Holding",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Set",
   "Amount": 0.66
+ },
+ {
+  "Name": "HoldTight_15",
+  "PartNumber": 11,
+  "OnVariantNumber": 41,
+  "When": "Holding",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.4
+ },
+ {
+  "Name": "HoldTight_16",
+  "PartNumber": 11,
+  "OnVariantNumber": 41,
+  "When": "Holding",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 1.4
+ },
+ {
+  "Name": "HoldTight_17",
+  "PartNumber": 11,
+  "OnVariantNumber": 41,
+  "When": "Holding",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Add",
+  "Amount": 0.35
+ },
+ {
+  "Name": "HoldTight_18",
+  "PartNumber": 11,
+  "OnVariantNumber": 41,
+  "When": "Holding",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Add",
+  "Amount": 0.3
+ },
+ {
+  "Name": "HoldTight_19",
+  "PartNumber": 11,
+  "OnVariantNumber": 42,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangShare",
+  "How": "Set",
+  "Amount": 0.5
+ },
+ {
+  "Name": "HoldTight_20",
+  "PartNumber": 11,
+  "OnVariantNumber": 42,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangShotCount",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "HoldTight_21",
+  "PartNumber": 11,
+  "OnVariantNumber": 42,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangSpeedCmS",
+  "How": "Set",
+  "Amount": 4000
  },
  {
   "Name": "SmallShot_01",
   "PartNumber": 12,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 1.375
@@ -769,6 +1094,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.82
@@ -778,6 +1104,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.95
@@ -787,6 +1114,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.8
@@ -796,6 +1124,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.95
@@ -805,6 +1134,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 1.25
@@ -814,6 +1144,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.83
@@ -823,6 +1154,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.95
@@ -832,6 +1164,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 1.375
@@ -841,6 +1174,7 @@
   "PartNumber": 12,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.79
@@ -850,15 +1184,87 @@
   "PartNumber": 12,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.95
+ },
+ {
+  "Name": "SmallShot_12",
+  "PartNumber": 12,
+  "OnVariantNumber": 44,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletCount",
+  "How": "Add",
+  "Amount": 2
+ },
+ {
+  "Name": "SmallShot_13",
+  "PartNumber": 12,
+  "OnVariantNumber": 44,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.84
+ },
+ {
+  "Name": "SmallShot_14",
+  "PartNumber": 12,
+  "OnVariantNumber": 44,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Add",
+  "Amount": -100
+ },
+ {
+  "Name": "SmallShot_15",
+  "PartNumber": 12,
+  "OnVariantNumber": 44,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Add",
+  "Amount": -200
+ },
+ {
+  "Name": "SmallShot_16",
+  "PartNumber": 12,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 0.8
+ },
+ {
+  "Name": "SmallShot_17",
+  "PartNumber": 12,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.92
+ },
+ {
+  "Name": "SmallShot_18",
+  "PartNumber": 12,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.92
  },
  {
   "Name": "HeavyLoad_01",
   "PartNumber": 13,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.3
@@ -868,6 +1274,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -877,6 +1284,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": -400
@@ -886,6 +1294,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.24
@@ -895,6 +1304,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -904,6 +1314,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": -300
@@ -913,6 +1324,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.32
@@ -922,6 +1334,7 @@
   "PartNumber": 13,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -931,15 +1344,57 @@
   "PartNumber": 13,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": -300
+ },
+ {
+  "Name": "HeavyLoad_10",
+  "PartNumber": 13,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.25
+ },
+ {
+  "Name": "HeavyLoad_11",
+  "PartNumber": 13,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 1.25
+ },
+ {
+  "Name": "HeavyLoad_12",
+  "PartNumber": 13,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LobSpeedCmS",
+  "How": "Set",
+  "Amount": 1500
+ },
+ {
+  "Name": "HeavyLoad_13",
+  "PartNumber": 13,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LobMinCm",
+  "How": "Set",
+  "Amount": 240
  },
  {
   "Name": "Darts_01",
   "PartNumber": 14,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.8
@@ -949,6 +1404,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.62
@@ -958,6 +1414,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "Set",
   "Amount": 0.6
@@ -967,6 +1424,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": 200
@@ -976,6 +1434,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "AtLeast",
   "Amount": 0.5
@@ -985,6 +1444,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.98
@@ -994,6 +1454,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.87
@@ -1003,6 +1464,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.75
@@ -1012,6 +1474,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "Set",
   "Amount": 0.6
@@ -1021,6 +1484,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.77
@@ -1030,6 +1494,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.62
@@ -1039,6 +1504,7 @@
   "PartNumber": 14,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "Set",
   "Amount": 0.6
@@ -1048,15 +1514,47 @@
   "PartNumber": 14,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": 200
+ },
+ {
+  "Name": "Darts_14",
+  "PartNumber": 14,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.86
+ },
+ {
+  "Name": "Darts_15",
+  "PartNumber": 14,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.86
+ },
+ {
+  "Name": "Darts_16",
+  "PartNumber": 14,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashRadiusCm",
+  "How": "Multiply",
+  "Amount": 1.4
  },
  {
   "Name": "ThreeBalls_01",
   "PartNumber": 15,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Set",
   "Amount": 3
@@ -1066,6 +1564,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 32
@@ -1075,6 +1574,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.72
@@ -1084,6 +1584,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Add",
   "Amount": 100
@@ -1093,6 +1594,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.1
@@ -1102,6 +1604,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Set",
   "Amount": 1
@@ -1111,6 +1614,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 33
@@ -1120,6 +1624,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Set",
   "Amount": 2
@@ -1129,6 +1634,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Set",
   "Amount": 3
@@ -1138,6 +1644,7 @@
   "PartNumber": 15,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 17
@@ -1147,15 +1654,187 @@
   "PartNumber": 15,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.77
+ },
+ {
+  "Name": "ThreeBalls_12",
+  "PartNumber": 15,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "ThreeBalls_13",
+  "PartNumber": 15,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.5
+ },
+ {
+  "Name": "ThreeBalls_14",
+  "PartNumber": 15,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.5
+ },
+ {
+  "Name": "ThreeBalls_15",
+  "PartNumber": 15,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashRadiusCm",
+  "How": "Multiply",
+  "Amount": 0.8
+ },
+ {
+  "Name": "ThreeBalls_16",
+  "PartNumber": 15,
+  "OnVariantNumber": 45,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "ThreeBalls_17",
+  "PartNumber": 15,
+  "OnVariantNumber": 45,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Set",
+  "Amount": 32
+ },
+ {
+  "Name": "ThreeBalls_18",
+  "PartNumber": 15,
+  "OnVariantNumber": 45,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Multiply",
+  "Amount": 0.72
+ },
+ {
+  "Name": "ThreeBalls_19",
+  "PartNumber": 15,
+  "OnVariantNumber": 45,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Add",
+  "Amount": 100
+ },
+ {
+  "Name": "ThreeBalls_20",
+  "PartNumber": 15,
+  "OnVariantNumber": 45,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HookCm",
+  "How": "Set",
+  "Amount": 260
+ },
+ {
+  "Name": "ThreeBalls_21",
+  "PartNumber": 15,
+  "OnVariantNumber": 45,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HookPelletCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "ThreeBalls_22",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "ThreeBalls_23",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Set",
+  "Amount": 32
+ },
+ {
+  "Name": "ThreeBalls_24",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Multiply",
+  "Amount": 0.72
+ },
+ {
+  "Name": "ThreeBalls_25",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Add",
+  "Amount": 100
+ },
+ {
+  "Name": "ThreeBalls_26",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallDamage",
+  "How": "Set",
+  "Amount": 24
+ },
+ {
+  "Name": "ThreeBalls_27",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallSpeedCmS",
+  "How": "Set",
+  "Amount": 2600
+ },
+ {
+  "Name": "ThreeBalls_28",
+  "PartNumber": 15,
+  "OnVariantNumber": 40,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallMax",
+  "How": "Set",
+  "Amount": 16
  },
  {
   "Name": "Breaker_01",
   "PartNumber": 16,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.85
@@ -1165,6 +1844,7 @@
   "PartNumber": 16,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.85
@@ -1174,6 +1854,7 @@
   "PartNumber": 16,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.85
@@ -1183,7 +1864,28 @@
   "PartNumber": 16,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.85
+ },
+ {
+  "Name": "Breaker_05",
+  "PartNumber": 16,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.85
+ },
+ {
+  "Name": "Breaker_06",
+  "PartNumber": 16,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
   "How": "Multiply",
   "Amount": 0.85
  },
@@ -1192,6 +1894,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.05
@@ -1201,6 +1904,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.1
@@ -1210,6 +1914,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.04
@@ -1219,6 +1924,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.05
@@ -1228,6 +1934,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.1
@@ -1237,6 +1944,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.04
@@ -1246,6 +1954,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.05
@@ -1255,6 +1964,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.1
@@ -1264,6 +1974,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.03
@@ -1273,6 +1984,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.05
@@ -1282,6 +1994,7 @@
   "PartNumber": 17,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.1
@@ -1291,15 +2004,47 @@
   "PartNumber": 17,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.02
+ },
+ {
+  "Name": "LightStock_13",
+  "PartNumber": 17,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 1.05
+ },
+ {
+  "Name": "LightStock_14",
+  "PartNumber": 17,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Add",
+  "Amount": -0.1
+ },
+ {
+  "Name": "LightStock_15",
+  "PartNumber": 17,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 1.04
  },
  {
   "Name": "Braced_01",
   "PartNumber": 18,
   "OnVariantNumber": 0,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.6
@@ -1309,6 +2054,7 @@
   "PartNumber": 18,
   "OnVariantNumber": 0,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.25
@@ -1318,6 +2064,7 @@
   "PartNumber": 18,
   "OnVariantNumber": 20,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.75
@@ -1327,6 +2074,7 @@
   "PartNumber": 18,
   "OnVariantNumber": 20,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.08
@@ -1336,6 +2084,7 @@
   "PartNumber": 18,
   "OnVariantNumber": 21,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.7
@@ -1345,15 +2094,57 @@
   "PartNumber": 18,
   "OnVariantNumber": 21,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.08
+ },
+ {
+  "Name": "Braced_07",
+  "PartNumber": 18,
+  "OnVariantNumber": 41,
+  "When": "Standing",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 0.75
+ },
+ {
+  "Name": "Braced_08",
+  "PartNumber": 18,
+  "OnVariantNumber": 41,
+  "When": "Moving",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 1.08
+ },
+ {
+  "Name": "Braced_09",
+  "PartNumber": 18,
+  "OnVariantNumber": 44,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "KickCm",
+  "How": "Set",
+  "Amount": 150
+ },
+ {
+  "Name": "Braced_10",
+  "PartNumber": 18,
+  "OnVariantNumber": 44,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Multiply",
+  "Amount": 0.84
  },
  {
   "Name": "RunningShot_01",
   "PartNumber": 19,
   "OnVariantNumber": 0,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 1.25
@@ -1363,6 +2154,7 @@
   "PartNumber": 19,
   "OnVariantNumber": 0,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.15
@@ -1372,6 +2164,7 @@
   "PartNumber": 19,
   "OnVariantNumber": 20,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.2
@@ -1381,6 +2174,7 @@
   "PartNumber": 19,
   "OnVariantNumber": 20,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.01
@@ -1390,6 +2184,7 @@
   "PartNumber": 19,
   "OnVariantNumber": 21,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.08
@@ -1399,6 +2194,7 @@
   "PartNumber": 19,
   "OnVariantNumber": 21,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.06
@@ -1408,6 +2204,7 @@
   "PartNumber": 19,
   "OnVariantNumber": 22,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 1.125
@@ -1417,15 +2214,197 @@
   "PartNumber": 19,
   "OnVariantNumber": 22,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.05
+ },
+ {
+  "Name": "RunningShot_09",
+  "PartNumber": 19,
+  "OnVariantNumber": 41,
+  "When": "Moving",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.2
+ },
+ {
+  "Name": "RunningShot_10",
+  "PartNumber": 19,
+  "OnVariantNumber": 41,
+  "When": "Moving",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 1.2
+ },
+ {
+  "Name": "RunningShot_11",
+  "PartNumber": 19,
+  "OnVariantNumber": 41,
+  "When": "Standing",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 1.05
+ },
+ {
+  "Name": "HotShells_01",
+  "PartNumber": 64,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseDamage",
+  "How": "Set",
+  "Amount": 9
+ },
+ {
+  "Name": "HotShells_02",
+  "PartNumber": 64,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseS",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "HotShells_03",
+  "PartNumber": 64,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.98
+ },
+ {
+  "Name": "LoadAndGo_01",
+  "PartNumber": 65,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadDashShare",
+  "How": "Set",
+  "Amount": 0.34
+ },
+ {
+  "Name": "LoadAndGo_02",
+  "PartNumber": 65,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadDashS",
+  "How": "Set",
+  "Amount": 1.2
+ },
+ {
+  "Name": "LoadAndGo_03",
+  "PartNumber": 65,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadShellS",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "LoadAndGo_04",
+  "PartNumber": 65,
+  "OnVariantNumber": 22,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadDashShare",
+  "How": "Set",
+  "Amount": 0.34
+ },
+ {
+  "Name": "LoadAndGo_05",
+  "PartNumber": 65,
+  "OnVariantNumber": 22,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadDashS",
+  "How": "Set",
+  "Amount": 1.2
+ },
+ {
+  "Name": "LoadAndGo_06",
+  "PartNumber": 65,
+  "OnVariantNumber": 22,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "GoldenShell_01",
+  "PartNumber": 66,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "GoldRoundBonusShare",
+  "How": "Set",
+  "Amount": 0.9
+ },
+ {
+  "Name": "GoldenShell_02",
+  "PartNumber": 66,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.95
+ },
+ {
+  "Name": "KnockKnock_01",
+  "PartNumber": 67,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallRevealCm",
+  "How": "Set",
+  "Amount": 400
+ },
+ {
+  "Name": "KnockKnock_02",
+  "PartNumber": 67,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallRevealS",
+  "How": "Set",
+  "Amount": 1.5
+ },
+ {
+  "Name": "KnockKnock_03",
+  "PartNumber": 67,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallRevealCm",
+  "How": "Set",
+  "Amount": 500
+ },
+ {
+  "Name": "KnockKnock_04",
+  "PartNumber": 67,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallRevealS",
+  "How": "Set",
+  "Amount": 1.5
  },
  {
   "Name": "SlugGun_01",
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Set",
   "Amount": 1
@@ -1435,6 +2414,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 72
@@ -1444,6 +2424,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Set",
   "Amount": 0
@@ -1453,6 +2434,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.05
@@ -1462,6 +2444,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Set",
   "Amount": 900
@@ -1471,6 +2454,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Set",
   "Amount": 1600
@@ -1480,6 +2464,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffMinShare",
   "How": "Set",
   "Amount": 0.3
@@ -1489,6 +2474,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RangeCm",
   "How": "Set",
   "Amount": 4000
@@ -1498,6 +2484,7 @@
   "PartNumber": 20,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PullDamageMax",
   "How": "Set",
   "Amount": 99
@@ -1507,6 +2494,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Set",
   "Amount": 4
@@ -1516,6 +2504,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 9.25
@@ -1525,6 +2514,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Set",
   "Amount": 2.75
@@ -1534,6 +2524,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "AmmoPerPull",
   "How": "Set",
   "Amount": 2
@@ -1543,6 +2534,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Add",
   "Amount": 2
@@ -1552,6 +2544,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.08
@@ -1561,6 +2554,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Set",
   "Amount": 1700
@@ -1570,6 +2564,7 @@
   "PartNumber": 21,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PullDamageMax",
   "How": "Set",
   "Amount": 99
@@ -1579,6 +2574,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Set",
   "Amount": 0.3
@@ -1588,6 +2584,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 7.4
@@ -1597,6 +2594,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Set",
   "Amount": 14
@@ -1606,6 +2604,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Set",
   "Amount": 3
@@ -1615,6 +2614,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadGrowthDeg",
   "How": "Set",
   "Amount": 0.3
@@ -1624,6 +2624,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadMaxDeg",
   "How": "Set",
   "Amount": 9
@@ -1633,6 +2634,7 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.95
@@ -1642,6 +2644,407 @@
   "PartNumber": 22,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PullDamageMax",
+  "How": "Set",
+  "Amount": 99
+ },
+ {
+  "Name": "ComeHome_01",
+  "PartNumber": 40,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallDamage",
+  "How": "Set",
+  "Amount": 14
+ },
+ {
+  "Name": "ComeHome_02",
+  "PartNumber": 40,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallSpeedCmS",
+  "How": "Set",
+  "Amount": 2600
+ },
+ {
+  "Name": "ComeHome_03",
+  "PartNumber": 40,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallMax",
+  "How": "Set",
+  "Amount": 40
+ },
+ {
+  "Name": "ComeHome_04",
+  "PartNumber": 40,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.9
+ },
+ {
+  "Name": "ComeHome_05",
+  "PartNumber": 40,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PullDamageMax",
+  "How": "Set",
+  "Amount": 99
+ },
+ {
+  "Name": "Firecracker_01",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "Firecracker_02",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Set",
+  "Amount": 24
+ },
+ {
+  "Name": "Firecracker_03",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Set",
+  "Amount": 0
+ },
+ {
+  "Name": "Firecracker_04",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Set",
+  "Amount": 38
+ },
+ {
+  "Name": "Firecracker_05",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashRadiusCm",
+  "How": "Set",
+  "Amount": 250
+ },
+ {
+  "Name": "Firecracker_06",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LobSpeedCmS",
+  "How": "Set",
+  "Amount": 2000
+ },
+ {
+  "Name": "Firecracker_07",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LobMinCm",
+  "How": "Set",
+  "Amount": 240
+ },
+ {
+  "Name": "Firecracker_08",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Set",
+  "Amount": 1700
+ },
+ {
+  "Name": "Firecracker_09",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Set",
+  "Amount": 1800
+ },
+ {
+  "Name": "Firecracker_10",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffMinShare",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "Firecracker_11",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RangeCm",
+  "How": "Set",
+  "Amount": 1700
+ },
+ {
+  "Name": "Firecracker_12",
+  "PartNumber": 41,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PullDamageMax",
+  "How": "Set",
+  "Amount": 99
+ },
+ {
+  "Name": "HangFire_01",
+  "PartNumber": 42,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangShare",
+  "How": "Set",
+  "Amount": 0.5
+ },
+ {
+  "Name": "HangFire_02",
+  "PartNumber": 42,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangShotCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "HangFire_03",
+  "PartNumber": 42,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangSpeedCmS",
+  "How": "Set",
+  "Amount": 4000
+ },
+ {
+  "Name": "HangFire_04",
+  "PartNumber": 42,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PullDamageMax",
+  "How": "Set",
+  "Amount": 99
+ },
+ {
+  "Name": "HangFire_05",
+  "PartNumber": 42,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.82
+ },
+ {
+  "Name": "HangFire_06",
+  "PartNumber": 42,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 0.58
+ },
+ {
+  "Name": "PlantedBarrel_01",
+  "PartNumber": 43,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantDamageShare",
+  "How": "Set",
+  "Amount": 0.58
+ },
+ {
+  "Name": "PlantedBarrel_02",
+  "PartNumber": 43,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantShotCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "PlantedBarrel_03",
+  "PartNumber": 43,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantMax",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PlantedBarrel_04",
+  "PartNumber": 43,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PullDamageMax",
+  "How": "Set",
+  "Amount": 99
+ },
+ {
+  "Name": "PlantedBarrel_05",
+  "PartNumber": 43,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.8
+ },
+ {
+  "Name": "Kicker_01",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletCount",
+  "How": "Multiply",
+  "Amount": 2
+ },
+ {
+  "Name": "Kicker_02",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "KickCm",
+  "How": "Set",
+  "Amount": 300
+ },
+ {
+  "Name": "Kicker_03",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "AmmoPerPull",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "Kicker_04",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MagazineSize",
+  "How": "Add",
+  "Amount": 4
+ },
+ {
+  "Name": "Kicker_05",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 0.85
+ },
+ {
+  "Name": "Kicker_06",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Multiply",
+  "Amount": 0.8
+ },
+ {
+  "Name": "Kicker_07",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Multiply",
+  "Amount": 0.8
+ },
+ {
+  "Name": "Kicker_08",
+  "PartNumber": 44,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PullDamageMax",
+  "How": "Set",
+  "Amount": 99
+ },
+ {
+  "Name": "Grapnel_01",
+  "PartNumber": 45,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HookCm",
+  "How": "Set",
+  "Amount": 260
+ },
+ {
+  "Name": "Grapnel_02",
+  "PartNumber": 45,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HookPelletCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "Grapnel_03",
+  "PartNumber": 45,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "Grapnel_04",
+  "PartNumber": 45,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PullDamageMax",
   "How": "Set",
   "Amount": 99
@@ -1651,6 +3054,7 @@
   "PartNumber": 23,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "Set",
   "Amount": 0.55
@@ -1660,6 +3064,7 @@
   "PartNumber": 24,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplashDamage",
   "How": "Set",
   "Amount": 15
@@ -1669,6 +3074,7 @@
   "PartNumber": 24,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplashRadiusCm",
   "How": "Set",
   "Amount": 140
@@ -1678,6 +3084,7 @@
   "PartNumber": 24,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.75
@@ -1687,6 +3094,7 @@
   "PartNumber": 25,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitCount",
   "How": "Set",
   "Amount": 10
@@ -1696,6 +3104,7 @@
   "PartNumber": 25,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitDamage",
   "How": "Set",
   "Amount": 12
@@ -1705,6 +3114,7 @@
   "PartNumber": 25,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitHalfAngleDeg",
   "How": "Set",
   "Amount": 16
@@ -1714,6 +3124,7 @@
   "PartNumber": 28,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 2.8
@@ -1723,6 +3134,7 @@
   "PartNumber": 29,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.45
@@ -1732,6 +3144,7 @@
   "PartNumber": 29,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadGrowthDeg",
   "How": "Set",
   "Amount": -0.35
@@ -1741,6 +3154,7 @@
   "PartNumber": 29,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadMinDeg",
   "How": "Set",
   "Amount": 3
@@ -1750,6 +3164,7 @@
   "PartNumber": 30,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletGrowth",
   "How": "Set",
   "Amount": 0.5
@@ -1759,6 +3174,7 @@
   "PartNumber": 30,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletMax",
   "How": "Set",
   "Amount": 12
@@ -1768,6 +3184,7 @@
   "PartNumber": 30,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.89
@@ -1777,6 +3194,7 @@
   "PartNumber": 31,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstCount",
   "How": "Set",
   "Amount": 4
@@ -1786,6 +3204,7 @@
   "PartNumber": 31,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstIntervalS",
   "How": "Set",
   "Amount": 0.2
@@ -1795,15 +3214,517 @@
   "PartNumber": 31,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstRestS",
   "How": "Set",
   "Amount": 0.65
+ },
+ {
+  "Name": "RippedOut_01",
+  "PartNumber": 46,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallTearDamage",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "RippedOut_02",
+  "PartNumber": 46,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallDamage",
+  "How": "Set",
+  "Amount": 10
+ },
+ {
+  "Name": "RippedOut_03",
+  "PartNumber": 46,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallSpeedCmS",
+  "How": "Set",
+  "Amount": 2600
+ },
+ {
+  "Name": "RippedOut_04",
+  "PartNumber": 46,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallMax",
+  "How": "Set",
+  "Amount": 40
+ },
+ {
+  "Name": "WallToWall_01",
+  "PartNumber": 47,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallThroughWalls",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "WallToWall_02",
+  "PartNumber": 47,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallDamage",
+  "How": "Set",
+  "Amount": 17
+ },
+ {
+  "Name": "WallToWall_03",
+  "PartNumber": 47,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallSpeedCmS",
+  "How": "Set",
+  "Amount": 2600
+ },
+ {
+  "Name": "WallToWall_04",
+  "PartNumber": 47,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallMax",
+  "How": "Set",
+  "Amount": 40
+ },
+ {
+  "Name": "BringsAShell_01",
+  "PartNumber": 48,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallHitLoadsShell",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "BringsAShell_02",
+  "PartNumber": 48,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallDamage",
+  "How": "Set",
+  "Amount": 13
+ },
+ {
+  "Name": "BringsAShell_03",
+  "PartNumber": 48,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallSpeedCmS",
+  "How": "Set",
+  "Amount": 3000
+ },
+ {
+  "Name": "BringsAShell_04",
+  "PartNumber": 48,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallMax",
+  "How": "Set",
+  "Amount": 40
+ },
+ {
+  "Name": "ClosingRing_01",
+  "PartNumber": 49,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurstPullCm",
+  "How": "Set",
+  "Amount": 180
+ },
+ {
+  "Name": "ClosingRing_02",
+  "PartNumber": 49,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.76
+ },
+ {
+  "Name": "ClosingRing_03",
+  "PartNumber": 49,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashRadiusCm",
+  "How": "Multiply",
+  "Amount": 1.12
+ },
+ {
+  "Name": "SkippingStone_01",
+  "PartNumber": 50,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SkipCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "SkippingStone_02",
+  "PartNumber": 50,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SkipCm",
+  "How": "Set",
+  "Amount": 260
+ },
+ {
+  "Name": "SkippingStone_03",
+  "PartNumber": 50,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SkipKeepShare",
+  "How": "Set",
+  "Amount": 0.5
+ },
+ {
+  "Name": "SkippingStone_04",
+  "PartNumber": 50,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.7
+ },
+ {
+  "Name": "Sleeper_01",
+  "PartNumber": 51,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MineS",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "Sleeper_02",
+  "PartNumber": 51,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MineTriggerCm",
+  "How": "Set",
+  "Amount": 140
+ },
+ {
+  "Name": "Sleeper_03",
+  "PartNumber": 51,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MineBonusShare",
+  "How": "Set",
+  "Amount": 1.45
+ },
+ {
+  "Name": "RingAround_01",
+  "PartNumber": 52,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "OrbitRadiusCm",
+  "How": "Set",
+  "Amount": 150
+ },
+ {
+  "Name": "RingAround_02",
+  "PartNumber": 52,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "OrbitDamage",
+  "How": "Set",
+  "Amount": 11
+ },
+ {
+  "Name": "BarbedWire_01",
+  "PartNumber": 53,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BarbS",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "BarbedWire_02",
+  "PartNumber": 53,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BarbDamage",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "BarbedWire_03",
+  "PartNumber": 53,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BarbWidthCm",
+  "How": "Set",
+  "Amount": 300
+ },
+ {
+  "Name": "FollowTheFinger_01",
+  "PartNumber": 54,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HangTurnDegS",
+  "How": "Set",
+  "Amount": 420
+ },
+ {
+  "Name": "FollowTheFinger_02",
+  "PartNumber": 54,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.1
+ },
+ {
+  "Name": "TurningMount_01",
+  "PartNumber": 55,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantTurns",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "TurningMount_02",
+  "PartNumber": 55,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantDamageShare",
+  "How": "Set",
+  "Amount": 0.54
+ },
+ {
+  "Name": "TurningMount_03",
+  "PartNumber": 55,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantShotCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "TurningMount_04",
+  "PartNumber": 55,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantMax",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "Tripwire_01",
+  "PartNumber": 56,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantTripwireS",
+  "How": "Set",
+  "Amount": 0.9
+ },
+ {
+  "Name": "Tripwire_02",
+  "PartNumber": 56,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantDamageShare",
+  "How": "Set",
+  "Amount": 0.48
+ },
+ {
+  "Name": "Tripwire_03",
+  "PartNumber": 56,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantShotCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "Tripwire_04",
+  "PartNumber": 56,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantMax",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "ThreeOfThem_01",
+  "PartNumber": 57,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantDamageShare",
+  "How": "Set",
+  "Amount": 0.33
+ },
+ {
+  "Name": "ThreeOfThem_02",
+  "PartNumber": 57,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantShotCount",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "ThreeOfThem_03",
+  "PartNumber": 57,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PlantMax",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "PulledIn_01",
+  "PartNumber": 58,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "KickCm",
+  "How": "Set",
+  "Amount": -320
+ },
+ {
+  "Name": "BootsFirst_01",
+  "PartNumber": 59,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LandDamage",
+  "How": "Set",
+  "Amount": 62
+ },
+ {
+  "Name": "BootsFirst_02",
+  "PartNumber": 59,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LandRadiusCm",
+  "How": "Set",
+  "Amount": 260
+ },
+ {
+  "Name": "LoadedInTheAir_01",
+  "PartNumber": 60,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "KickHitShells",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "LoadedInTheAir_02",
+  "PartNumber": 60,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.86
+ },
+ {
+  "Name": "Bowling_01",
+  "PartNumber": 61,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HookBumpDamage",
+  "How": "Set",
+  "Amount": 45
+ },
+ {
+  "Name": "ShortLeash_01",
+  "PartNumber": 62,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LeashCm",
+  "How": "Set",
+  "Amount": 150
+ },
+ {
+  "Name": "ShortLeash_02",
+  "PartNumber": 62,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LeashS",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "ThrowHimBack_01",
+  "PartNumber": 63,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HookThrowCm",
+  "How": "Set",
+  "Amount": 450
+ },
+ {
+  "Name": "ThrowHimBack_02",
+  "PartNumber": 63,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallHitDamage",
+  "How": "Set",
+  "Amount": 45
  },
  {
   "Name": "BeltFed_01",
   "PartNumber": 32,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "HeatPerShot",
   "How": "Set",
   "Amount": 0.1
@@ -1813,6 +3734,7 @@
   "PartNumber": 32,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "CoolDownS",
   "How": "Set",
   "Amount": 3
@@ -1822,6 +3744,7 @@
   "PartNumber": 33,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BlastDamage",
   "How": "Set",
   "Amount": 26
@@ -1831,6 +3754,7 @@
   "PartNumber": 33,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BlastRadiusCm",
   "How": "Set",
   "Amount": 300
@@ -1840,6 +3764,7 @@
   "PartNumber": 33,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Multiply",
   "Amount": 0.85
@@ -1849,6 +3774,7 @@
   "PartNumber": 33,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PushCm",
   "How": "Set",
   "Amount": 120
@@ -1858,6 +3784,7 @@
   "PartNumber": 34,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PushCm",
   "How": "Set",
   "Amount": 70
@@ -1867,6 +3794,7 @@
   "PartNumber": 35,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "HitStreakDamage",
   "How": "Set",
   "Amount": 14
@@ -1876,6 +3804,7 @@
   "PartNumber": 35,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "HitStreakCount",
   "How": "Set",
   "Amount": 2
@@ -1885,6 +3814,7 @@
   "PartNumber": 35,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.94
@@ -1894,6 +3824,7 @@
   "PartNumber": 36,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PushCm",
   "How": "Set",
   "Amount": 50
@@ -1903,6 +3834,7 @@
   "PartNumber": 36,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "WallHitDamage",
   "How": "Set",
   "Amount": 10
@@ -1912,6 +3844,7 @@
   "PartNumber": 37,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RunReloadPerS",
   "How": "Set",
   "Amount": 1
@@ -1921,6 +3854,7 @@
   "PartNumber": 38,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SettleBonusShare",
   "How": "Set",
   "Amount": 0.25
@@ -1930,6 +3864,7 @@
   "PartNumber": 38,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SettleS",
   "How": "Set",
   "Amount": 1
@@ -1939,6 +3874,7 @@
   "PartNumber": 39,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MarkBonusShare",
   "How": "Set",
   "Amount": 0.1
@@ -1948,15 +3884,57 @@
   "PartNumber": 39,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MarkS",
   "How": "Set",
   "Amount": 4
+ },
+ {
+  "Name": "RoundTrip_01",
+  "PartNumber": 68,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RecallTwice",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "Jackpot_01",
+  "PartNumber": 69,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "GoldCloudBonusShare",
+  "How": "Set",
+  "Amount": 0.45
+ },
+ {
+  "Name": "ShellCarpet_01",
+  "PartNumber": 70,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseDamage",
+  "How": "Set",
+  "Amount": 13
+ },
+ {
+  "Name": "ShellCarpet_02",
+  "PartNumber": 70,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseS",
+  "How": "Set",
+  "Amount": 12
  },
  {
   "Name": "Lightning_01",
   "PartNumber": 191,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainDamage",
   "How": "Set",
   "Amount": 20
@@ -1966,6 +3944,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Add",
   "Amount": -1
@@ -1975,6 +3954,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainDamage",
   "How": "Set",
   "Amount": 14
@@ -1984,6 +3964,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainJumpCount",
   "How": "Set",
   "Amount": 2
@@ -1993,6 +3974,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Add",
   "Amount": -1
@@ -2002,6 +3984,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainDamage",
   "How": "Set",
   "Amount": 18
@@ -2011,6 +3994,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainJumpCount",
   "How": "Set",
   "Amount": 2
@@ -2020,6 +4004,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainHitsAgain",
   "How": "Set",
   "Amount": 1
@@ -2029,6 +4014,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.94
@@ -2038,6 +4024,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainDamage",
   "How": "Set",
   "Amount": 34
@@ -2047,6 +4034,7 @@
   "PartNumber": 191,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainEveryShotCount",
   "How": "Set",
   "Amount": 4
@@ -2056,15 +4044,37 @@
   "PartNumber": 191,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 0.9
+ },
+ {
+  "Name": "Lightning_13",
+  "PartNumber": 191,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainDamage",
+  "How": "Set",
+  "Amount": 22
+ },
+ {
+  "Name": "Lightning_14",
+  "PartNumber": 191,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MagazineSize",
+  "How": "Add",
+  "Amount": -1
  },
  {
   "Name": "ColdPrism_01",
   "PartNumber": 192,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -2074,6 +4084,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowShare",
   "How": "Set",
   "Amount": 0.25
@@ -2083,6 +4094,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowS",
   "How": "Set",
   "Amount": 0.8
@@ -2092,6 +4104,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowHitCount",
   "How": "Set",
   "Amount": 1
@@ -2101,6 +4114,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitCount",
   "How": "Set",
   "Amount": 3
@@ -2110,6 +4124,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitDamage",
   "How": "Set",
   "Amount": 22
@@ -2119,6 +4134,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitHalfAngleDeg",
   "How": "Set",
   "Amount": 16
@@ -2128,6 +4144,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -2137,6 +4154,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -2146,6 +4164,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowShare",
   "How": "Set",
   "Amount": 0.25
@@ -2155,6 +4174,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowS",
   "How": "Set",
   "Amount": 0.8
@@ -2164,6 +4184,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowHitCount",
   "How": "Set",
   "Amount": 4
@@ -2173,6 +4194,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -2182,6 +4204,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowShare",
   "How": "Set",
   "Amount": 0.25
@@ -2191,6 +4214,7 @@
   "PartNumber": 192,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowS",
   "How": "Set",
   "Amount": 0.8
@@ -2200,15 +4224,107 @@
   "PartNumber": 192,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowHitCount",
   "How": "Set",
   "Amount": 4
+ },
+ {
+  "Name": "ColdPrism_17",
+  "PartNumber": 192,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.94
+ },
+ {
+  "Name": "ColdPrism_18",
+  "PartNumber": 192,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.94
+ },
+ {
+  "Name": "ColdPrism_19",
+  "PartNumber": 192,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowShare",
+  "How": "Set",
+  "Amount": 0.25
+ },
+ {
+  "Name": "ColdPrism_20",
+  "PartNumber": 192,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowS",
+  "How": "Set",
+  "Amount": 0.8
+ },
+ {
+  "Name": "ColdPrism_21",
+  "PartNumber": 192,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowHitCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "ColdPrism_22",
+  "PartNumber": 192,
+  "OnVariantNumber": 25,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "ColdPrism_23",
+  "PartNumber": 192,
+  "OnVariantNumber": 25,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitDamage",
+  "How": "Set",
+  "Amount": 22
+ },
+ {
+  "Name": "ColdPrism_24",
+  "PartNumber": 192,
+  "OnVariantNumber": 25,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitHalfAngleDeg",
+  "How": "Set",
+  "Amount": 16
+ },
+ {
+  "Name": "ColdPrism_25",
+  "PartNumber": 192,
+  "OnVariantNumber": 25,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Add",
+  "Amount": -200
  },
  {
   "Name": "Bounce_01",
   "PartNumber": 193,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletCount",
   "How": "Multiply",
   "Amount": 0.875
@@ -2218,6 +4334,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.04
@@ -2227,6 +4344,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceCount",
   "How": "Set",
   "Amount": 1
@@ -2236,6 +4354,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceKeepShare",
   "How": "Set",
   "Amount": 0.6
@@ -2245,6 +4364,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.95
@@ -2254,6 +4374,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceCount",
   "How": "Set",
   "Amount": 1
@@ -2263,6 +4384,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 20,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceKeepShare",
   "How": "Set",
   "Amount": 1.2
@@ -2272,6 +4394,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.92
@@ -2281,6 +4404,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceCount",
   "How": "Set",
   "Amount": 1
@@ -2290,6 +4414,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 21,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceKeepShare",
   "How": "Set",
   "Amount": 0.6
@@ -2299,6 +4424,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.92
@@ -2308,6 +4434,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceCount",
   "How": "Set",
   "Amount": 1
@@ -2317,6 +4444,7 @@
   "PartNumber": 193,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceKeepShare",
   "How": "Set",
   "Amount": 0.6
@@ -2326,15 +4454,57 @@
   "PartNumber": 193,
   "OnVariantNumber": 22,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceBendDeg",
   "How": "Set",
   "Amount": 10
+ },
+ {
+  "Name": "Bounce_15",
+  "PartNumber": 193,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.94
+ },
+ {
+  "Name": "Bounce_16",
+  "PartNumber": 193,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplashDamage",
+  "How": "Multiply",
+  "Amount": 0.94
+ },
+ {
+  "Name": "Bounce_17",
+  "PartNumber": 193,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BounceCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "Bounce_18",
+  "PartNumber": 193,
+  "OnVariantNumber": 41,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BounceKeepShare",
+  "How": "Set",
+  "Amount": 1
  },
  {
   "Name": "SmgLongMagazine_01",
   "PartNumber": 71,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 1.22
@@ -2344,6 +4514,7 @@
   "PartNumber": 71,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.96
@@ -2353,6 +4524,7 @@
   "PartNumber": 71,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 1.12
@@ -2362,6 +4534,7 @@
   "PartNumber": 72,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Multiply",
   "Amount": 0.77
@@ -2371,6 +4544,7 @@
   "PartNumber": 72,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.15
@@ -2380,6 +4554,7 @@
   "PartNumber": 72,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.85
@@ -2389,6 +4564,7 @@
   "PartNumber": 73,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.82
@@ -2398,6 +4574,7 @@
   "PartNumber": 74,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FirstShotBonusShare",
   "How": "Set",
   "Amount": 0.4
@@ -2407,6 +4584,7 @@
   "PartNumber": 74,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FirstShotCount",
   "How": "Set",
   "Amount": 4
@@ -2416,6 +4594,7 @@
   "PartNumber": 74,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.97
@@ -2425,6 +4604,7 @@
   "PartNumber": 75,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.84
@@ -2434,6 +4614,7 @@
   "PartNumber": 75,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.06
@@ -2443,6 +4624,7 @@
   "PartNumber": 76,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.09
@@ -2452,6 +4634,7 @@
   "PartNumber": 76,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Set",
   "Amount": 1000
@@ -2461,6 +4644,7 @@
   "PartNumber": 76,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FalloffEndCm",
   "How": "Set",
   "Amount": 2600
@@ -2470,6 +4654,7 @@
   "PartNumber": 77,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Multiply",
   "Amount": 0.33
@@ -2479,6 +4664,7 @@
   "PartNumber": 77,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.05
@@ -2488,6 +4674,7 @@
   "PartNumber": 78,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.07
@@ -2497,6 +4684,7 @@
   "PartNumber": 78,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.05
@@ -2506,6 +4694,7 @@
   "PartNumber": 79,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Set",
   "Amount": 34
@@ -2515,6 +4704,7 @@
   "PartNumber": 79,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Set",
   "Amount": 3.4
@@ -2524,6 +4714,7 @@
   "PartNumber": 79,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 0.9
@@ -2533,6 +4724,7 @@
   "PartNumber": 79,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.2
@@ -2542,6 +4734,7 @@
   "PartNumber": 79,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 1.4
@@ -2551,6 +4744,7 @@
   "PartNumber": 80,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstCount",
   "How": "Set",
   "Amount": 3
@@ -2560,6 +4754,7 @@
   "PartNumber": 80,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstIntervalS",
   "How": "Set",
   "Amount": 0.05
@@ -2569,6 +4764,7 @@
   "PartNumber": 80,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstRestS",
   "How": "Set",
   "Amount": 0.3
@@ -2578,6 +4774,7 @@
   "PartNumber": 80,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.13
@@ -2587,6 +4784,7 @@
   "PartNumber": 80,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Set",
   "Amount": 12
@@ -2596,6 +4794,7 @@
   "PartNumber": 81,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "AmmoPerPull",
   "How": "Set",
   "Amount": 2
@@ -2605,6 +4804,7 @@
   "PartNumber": 81,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Set",
   "Amount": 26
@@ -2614,6 +4814,7 @@
   "PartNumber": 81,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.62
@@ -2623,6 +4824,7 @@
   "PartNumber": 81,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.08
@@ -2632,6 +4834,7 @@
   "PartNumber": 81,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 1.1
@@ -2641,6 +4844,7 @@
   "PartNumber": 82,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpinUpS",
   "How": "Set",
   "Amount": 0.12
@@ -2650,6 +4854,7 @@
   "PartNumber": 82,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.85
@@ -2659,6 +4864,7 @@
   "PartNumber": 83,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowShare",
   "How": "Set",
   "Amount": 0.15
@@ -2668,6 +4874,7 @@
   "PartNumber": 83,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowS",
   "How": "Set",
   "Amount": 0.5
@@ -2677,6 +4884,7 @@
   "PartNumber": 83,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowHitCount",
   "How": "Set",
   "Amount": 5
@@ -2686,6 +4894,7 @@
   "PartNumber": 84,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstCount",
   "How": "Set",
   "Amount": 5
@@ -2695,6 +4904,7 @@
   "PartNumber": 84,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BurstRestS",
   "How": "Set",
   "Amount": 0.42
@@ -2704,6 +4914,7 @@
   "PartNumber": 85,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.94
@@ -2713,6 +4924,7 @@
   "PartNumber": 85,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "NthShotCount",
   "How": "Set",
   "Amount": 3
@@ -2722,6 +4934,7 @@
   "PartNumber": 85,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "NthShotBonusShare",
   "How": "Set",
   "Amount": 0.45
@@ -2731,6 +4944,7 @@
   "PartNumber": 87,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.95
@@ -2740,6 +4954,7 @@
   "PartNumber": 88,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.68
@@ -2749,6 +4964,7 @@
   "PartNumber": 89,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "HeatPerShot",
   "How": "Set",
   "Amount": 0.025
@@ -2758,6 +4974,7 @@
   "PartNumber": 89,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "CoolDownS",
   "How": "Set",
   "Amount": 3
@@ -2767,6 +4984,7 @@
   "PartNumber": 194,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainDamage",
   "How": "Set",
   "Amount": 26
@@ -2776,6 +4994,7 @@
   "PartNumber": 194,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainEveryShotCount",
   "How": "Set",
   "Amount": 5
@@ -2785,6 +5004,7 @@
   "PartNumber": 194,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.96
@@ -2794,6 +5014,7 @@
   "PartNumber": 195,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "FullDamageRangeCm",
   "How": "Add",
   "Amount": -200
@@ -2803,6 +5024,7 @@
   "PartNumber": 195,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowShare",
   "How": "Set",
   "Amount": 0.2
@@ -2812,6 +5034,7 @@
   "PartNumber": 195,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowS",
   "How": "Set",
   "Amount": 0.8
@@ -2821,15 +5044,57 @@
   "PartNumber": 195,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SlowHitCount",
   "How": "Set",
   "Amount": 5
+ },
+ {
+  "Name": "SmgCold_05",
+  "PartNumber": 195,
+  "OnVariantNumber": 83,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowShare",
+  "How": "Set",
+  "Amount": 0.25
+ },
+ {
+  "Name": "SmgCold_06",
+  "PartNumber": 195,
+  "OnVariantNumber": 83,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowS",
+  "How": "Set",
+  "Amount": 0.8
+ },
+ {
+  "Name": "SmgCold_07",
+  "PartNumber": 195,
+  "OnVariantNumber": 83,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowHitCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "SmgCold_08",
+  "PartNumber": 195,
+  "OnVariantNumber": 83,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Add",
+  "Amount": -200
  },
  {
   "Name": "Energy_01",
   "PartNumber": 196,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 0.9
@@ -2839,6 +5104,7 @@
   "PartNumber": 196,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SpreadHalfAngleDeg",
   "How": "Multiply",
   "Amount": 0.8
@@ -2848,6 +5114,7 @@
   "PartNumber": 131,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.92
@@ -2857,6 +5124,7 @@
   "PartNumber": 131,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.05
@@ -2866,6 +5134,7 @@
   "PartNumber": 131,
   "OnVariantNumber": 140,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.88
@@ -2875,6 +5144,7 @@
   "PartNumber": 131,
   "OnVariantNumber": 140,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.05
@@ -2884,6 +5154,7 @@
   "PartNumber": 132,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.94
@@ -2893,6 +5164,7 @@
   "PartNumber": 132,
   "OnVariantNumber": 140,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.9
@@ -2902,6 +5174,7 @@
   "PartNumber": 133,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.2
@@ -2911,6 +5184,7 @@
   "PartNumber": 133,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.05
@@ -2920,6 +5194,7 @@
   "PartNumber": 133,
   "OnVariantNumber": 140,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.1
@@ -2929,6 +5204,7 @@
   "PartNumber": 133,
   "OnVariantNumber": 140,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.05
@@ -2938,6 +5214,7 @@
   "PartNumber": 133,
   "OnVariantNumber": 141,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Multiply",
   "Amount": 1.07
@@ -2947,6 +5224,7 @@
   "PartNumber": 133,
   "OnVariantNumber": 141,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.1
@@ -2956,6 +5234,7 @@
   "PartNumber": 134,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 0.05
@@ -2965,6 +5244,7 @@
   "PartNumber": 134,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PushCm",
   "How": "Set",
   "Amount": 140
@@ -2974,6 +5254,7 @@
   "PartNumber": 135,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MoveSpeedShare",
   "How": "Multiply",
   "Amount": 1.08
@@ -2983,6 +5264,7 @@
   "PartNumber": 135,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.08
@@ -2992,6 +5274,7 @@
   "PartNumber": 135,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.02
@@ -3001,6 +5284,7 @@
   "PartNumber": 136,
   "OnVariantNumber": 0,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.84
@@ -3010,6 +5294,7 @@
   "PartNumber": 136,
   "OnVariantNumber": 0,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.04
@@ -3019,6 +5304,7 @@
   "PartNumber": 136,
   "OnVariantNumber": 140,
   "When": "Standing",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.78
@@ -3028,6 +5314,7 @@
   "PartNumber": 136,
   "OnVariantNumber": 140,
   "When": "Moving",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 1.04
@@ -3037,6 +5324,7 @@
   "PartNumber": 137,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 0.9
@@ -3046,15 +5334,27 @@
   "PartNumber": 137,
   "OnVariantNumber": 140,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Multiply",
   "Amount": 0.82
+ },
+ {
+  "Name": "RifleSpotter_01",
+  "PartNumber": 138,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SeenByTeamSeconds",
+  "How": "Set",
+  "Amount": 3
  },
  {
   "Name": "PiercingRifle_01",
   "PartNumber": 139,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "Set",
   "Amount": 0.8
@@ -3064,6 +5364,7 @@
   "PartNumber": 139,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.04
@@ -3073,6 +5374,7 @@
   "PartNumber": 140,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Set",
   "Amount": 2
@@ -3082,6 +5384,7 @@
   "PartNumber": 140,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Set",
   "Amount": 2.6
@@ -3091,6 +5394,7 @@
   "PartNumber": 140,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Set",
   "Amount": 0.5
@@ -3100,6 +5404,7 @@
   "PartNumber": 140,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 42
@@ -3109,6 +5414,7 @@
   "PartNumber": 141,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 90
@@ -3118,6 +5424,7 @@
   "PartNumber": 141,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": 1
@@ -3127,6 +5434,7 @@
   "PartNumber": 141,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.3
@@ -3136,6 +5444,7 @@
   "PartNumber": 141,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PullDamageMax",
   "How": "Set",
   "Amount": 99
@@ -3145,6 +5454,7 @@
   "PartNumber": 142,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "WallKeepShare",
   "How": "Set",
   "Amount": 0.5
@@ -3154,6 +5464,7 @@
   "PartNumber": 143,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.02
@@ -3163,6 +5474,7 @@
   "PartNumber": 143,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PierceKeepShare",
   "How": "Set",
   "Amount": 1.2
@@ -3172,6 +5484,7 @@
   "PartNumber": 144,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "NthShotCount",
   "How": "Set",
   "Amount": 2
@@ -3181,6 +5494,7 @@
   "PartNumber": 144,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "NthShotBonusShare",
   "How": "Set",
   "Amount": 0.22
@@ -3190,6 +5504,7 @@
   "PartNumber": 145,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "MagazineSize",
   "How": "Set",
   "Amount": 3
@@ -3199,6 +5514,7 @@
   "PartNumber": 145,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "PelletDamage",
   "How": "Set",
   "Amount": 33
@@ -3208,15 +5524,27 @@
   "PartNumber": 145,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ReloadSwapS",
   "How": "Set",
   "Amount": 2.6
+ },
+ {
+  "Name": "LetItGo_01",
+  "PartNumber": 146,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "LeastChargeShare",
+  "How": "Set",
+  "Amount": 0.5
  },
  {
   "Name": "KeepsItsCharge_01",
   "PartNumber": 147,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.35
@@ -3226,6 +5554,7 @@
   "PartNumber": 148,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "TwoHitsNoReload",
   "How": "Set",
   "Amount": 1
@@ -3235,6 +5564,7 @@
   "PartNumber": 149,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "RaiseS",
   "How": "Add",
   "Amount": -0.3
@@ -3244,6 +5574,7 @@
   "PartNumber": 197,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainDamage",
   "How": "Set",
   "Amount": 27
@@ -3253,6 +5584,7 @@
   "PartNumber": 197,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainJumpCount",
   "How": "Set",
   "Amount": 2
@@ -3262,6 +5594,7 @@
   "PartNumber": 197,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ChainKeepShare",
   "How": "Set",
   "Amount": 0.5
@@ -3271,6 +5604,7 @@
   "PartNumber": 197,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.02
@@ -3280,6 +5614,7 @@
   "PartNumber": 198,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitCount",
   "How": "Set",
   "Amount": 3
@@ -3289,6 +5624,7 @@
   "PartNumber": 198,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitDamage",
   "How": "Set",
   "Amount": 27
@@ -3298,6 +5634,7 @@
   "PartNumber": 198,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "SplitHalfAngleDeg",
   "How": "Set",
   "Amount": 16
@@ -3307,6 +5644,7 @@
   "PartNumber": 198,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.02
@@ -3316,6 +5654,7 @@
   "PartNumber": 199,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "ShotIntervalS",
   "How": "Multiply",
   "Amount": 1.05
@@ -3325,6 +5664,7 @@
   "PartNumber": 199,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceCount",
   "How": "Set",
   "Amount": 2
@@ -3334,8 +5674,2759 @@
   "PartNumber": 199,
   "OnVariantNumber": 0,
   "When": "Always",
+  "ChamberIndex": 0,
   "WeaponNumber": "BounceKeepShare",
   "How": "Set",
   "Amount": 0.8
+ },
+ {
+  "Name": "SemiBayonet_01",
+  "PartNumber": 160,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabDamage",
+  "How": "Set",
+  "Amount": 45
+ },
+ {
+  "Name": "SemiBayonet_02",
+  "PartNumber": 160,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabRangeCm",
+  "How": "Set",
+  "Amount": 150
+ },
+ {
+  "Name": "SemiBayonet_03",
+  "PartNumber": 160,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabIntervalS",
+  "How": "Set",
+  "Amount": 0.8
+ },
+ {
+  "Name": "SemiBayonet_04",
+  "PartNumber": 160,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabPushCm",
+  "How": "Set",
+  "Amount": 0
+ },
+ {
+  "Name": "SemiBayonet_05",
+  "PartNumber": 160,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Add",
+  "Amount": 0.06
+ },
+ {
+  "Name": "SemiCountdown_01",
+  "PartNumber": 161,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClimbStartShare",
+  "How": "Set",
+  "Amount": -0.12
+ },
+ {
+  "Name": "SemiCountdown_02",
+  "PartNumber": 161,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClimbPerRoundShare",
+  "How": "Set",
+  "Amount": 0.065
+ },
+ {
+  "Name": "SemiThumbFirst_01",
+  "PartNumber": 162,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 0.7
+ },
+ {
+  "Name": "SemiThumbFirst_02",
+  "PartNumber": 162,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "SemiOnTheBeat_01",
+  "PartNumber": 163,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "TempoShare",
+  "How": "Set",
+  "Amount": 0.09
+ },
+ {
+  "Name": "SemiOnTheBeat_02",
+  "PartNumber": 163,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "TempoCount",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "SemiOnTheBeat_03",
+  "PartNumber": 163,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 1.08
+ },
+ {
+  "Name": "SemiHeavyBall_01",
+  "PartNumber": 164,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PushCm",
+  "How": "Set",
+  "Amount": 90
+ },
+ {
+  "Name": "SemiHeavyBall_02",
+  "PartNumber": 164,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.09
+ },
+ {
+  "Name": "SemiHeavyBall_03",
+  "PartNumber": 164,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 1.07
+ },
+ {
+  "Name": "SemiTracerFirst_01",
+  "PartNumber": 165,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BendToFirstDeg",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "SemiTracerFirst_02",
+  "PartNumber": 165,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurrowSpeedCmS",
+  "How": "Set",
+  "Amount": 2700
+ },
+ {
+  "Name": "SemiTracerFirst_03",
+  "PartNumber": 165,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurrowRadiusCm",
+  "How": "Set",
+  "Amount": 130
+ },
+ {
+  "Name": "SemiSecondWind_01",
+  "PartNumber": 166,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "KillDashShare",
+  "How": "Set",
+  "Amount": 0.3
+ },
+ {
+  "Name": "SemiSecondWind_02",
+  "PartNumber": 166,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "KillDashS",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "SemiSecondWind_03",
+  "PartNumber": 166,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 1.02
+ },
+ {
+  "Name": "SemiSecondWind_04",
+  "PartNumber": 166,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Add",
+  "Amount": 0.04
+ },
+ {
+  "Name": "SemiKnock_01",
+  "PartNumber": 167,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallRevealCm",
+  "How": "Set",
+  "Amount": 400
+ },
+ {
+  "Name": "SemiKnock_02",
+  "PartNumber": 167,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WallRevealS",
+  "How": "Set",
+  "Amount": 1.5
+ },
+ {
+  "Name": "LoudPing_01",
+  "PartNumber": 168,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipDamage",
+  "How": "Set",
+  "Amount": 45
+ },
+ {
+  "Name": "LoudPing_02",
+  "PartNumber": 168,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipRangeCm",
+  "How": "Set",
+  "Amount": 1400
+ },
+ {
+  "Name": "LoudPing_03",
+  "PartNumber": 168,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.9
+ },
+ {
+  "Name": "Mole_01",
+  "PartNumber": 169,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurrowSpeedCmS",
+  "How": "Set",
+  "Amount": 2000
+ },
+ {
+  "Name": "Mole_02",
+  "PartNumber": 169,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurrowRadiusCm",
+  "How": "Set",
+  "Amount": 130
+ },
+ {
+  "Name": "Mole_03",
+  "PartNumber": 169,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.5
+ },
+ {
+  "Name": "Mole_04",
+  "PartNumber": 169,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 1.9
+ },
+ {
+  "Name": "Mole_05",
+  "PartNumber": 169,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RangeCm",
+  "How": "Set",
+  "Amount": 6000
+ },
+ {
+  "Name": "SpiderWire_01",
+  "PartNumber": 170,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireS",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "SpiderWire_02",
+  "PartNumber": 170,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireDamage",
+  "How": "Set",
+  "Amount": 8
+ },
+ {
+  "Name": "SpiderWire_03",
+  "PartNumber": 170,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireMaxCm",
+  "How": "Set",
+  "Amount": 900
+ },
+ {
+  "Name": "SpiderWire_04",
+  "PartNumber": 170,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.72
+ },
+ {
+  "Name": "LongFuse_01",
+  "PartNumber": 171,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FuseShare",
+  "How": "Set",
+  "Amount": 1.4
+ },
+ {
+  "Name": "LongFuse_02",
+  "PartNumber": 171,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 0.66
+ },
+ {
+  "Name": "FakePing_01",
+  "PartNumber": 172,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FakePingBonusShare",
+  "How": "Set",
+  "Amount": 0.8
+ },
+ {
+  "Name": "SnapTrap_01",
+  "PartNumber": 173,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipTrapHoldS",
+  "How": "Set",
+  "Amount": 1.2
+ },
+ {
+  "Name": "SnapTrap_02",
+  "PartNumber": 173,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipTrapS",
+  "How": "Set",
+  "Amount": 12
+ },
+ {
+  "Name": "SnapTrap_03",
+  "PartNumber": 173,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipDamage",
+  "How": "Set",
+  "Amount": 48
+ },
+ {
+  "Name": "SnapTrap_04",
+  "PartNumber": 173,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipRangeCm",
+  "How": "Set",
+  "Amount": 1400
+ },
+ {
+  "Name": "EightForEight_01",
+  "PartNumber": 174,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PerfectReloadS",
+  "How": "Set",
+  "Amount": 1.44
+ },
+ {
+  "Name": "EightForEight_02",
+  "PartNumber": 174,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.88
+ },
+ {
+  "Name": "TwiceUp_01",
+  "PartNumber": 175,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurrowAgainShare",
+  "How": "Set",
+  "Amount": 0.7
+ },
+ {
+  "Name": "LooseGround_01",
+  "PartNumber": 176,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CrackSlowShare",
+  "How": "Set",
+  "Amount": 0.45
+ },
+ {
+  "Name": "LooseGround_02",
+  "PartNumber": 176,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CrackS",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "LooseGround_03",
+  "PartNumber": 176,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "HearsFootsteps_01",
+  "PartNumber": 177,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BurrowFollowsRunners",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PullItTight_01",
+  "PartNumber": 178,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireSnapDamage",
+  "How": "Set",
+  "Amount": 38
+ },
+ {
+  "Name": "CloseTheShape_01",
+  "PartNumber": 179,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireShapeDamage",
+  "How": "Set",
+  "Amount": 45
+ },
+ {
+  "Name": "LittleBells_01",
+  "PartNumber": 180,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireMarkBonusShare",
+  "How": "Set",
+  "Amount": 0.1
+ },
+ {
+  "Name": "LittleBells_02",
+  "PartNumber": 180,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireMarkS",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "AllOnTheLast_01",
+  "PartNumber": 181,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FuseToLastEnemy",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "AllOnTheLast_02",
+  "PartNumber": 181,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FuseShare",
+  "How": "Set",
+  "Amount": 1.2
+ },
+ {
+  "Name": "WallsToo_01",
+  "PartNumber": 182,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FuseWallRadiusCm",
+  "How": "Set",
+  "Amount": 160
+ },
+ {
+  "Name": "PassedOn_01",
+  "PartNumber": 183,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FusePassCm",
+  "How": "Set",
+  "Amount": 600
+ },
+ {
+  "Name": "PassedOn_02",
+  "PartNumber": 183,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FuseShare",
+  "How": "Set",
+  "Amount": 1.4
+ },
+ {
+  "Name": "ChurchBell_01",
+  "PartNumber": 184,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ClipReturns",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PinAndPush_01",
+  "PartNumber": 185,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabSetsOffFuse",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "HarpString_01",
+  "PartNumber": 186,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireS",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "HarpString_02",
+  "PartNumber": 186,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireDamage",
+  "How": "Set",
+  "Amount": 12
+ },
+ {
+  "Name": "HarpString_03",
+  "PartNumber": 186,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "WireMaxCm",
+  "How": "Set",
+  "Amount": 900
+ },
+ {
+  "Name": "SemiLightning_01",
+  "PartNumber": 200,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainDamage",
+  "How": "Set",
+  "Amount": 22
+ },
+ {
+  "Name": "SemiLightning_02",
+  "PartNumber": 200,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainJumpCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "SemiLightning_03",
+  "PartNumber": 200,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainKeepShare",
+  "How": "Set",
+  "Amount": 0.6
+ },
+ {
+  "Name": "SemiLightning_04",
+  "PartNumber": 200,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainEveryShotCount",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "SemiLightning_05",
+  "PartNumber": 200,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "SemiLightning_06",
+  "PartNumber": 200,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainDamage",
+  "How": "Set",
+  "Amount": 22
+ },
+ {
+  "Name": "SemiLightning_07",
+  "PartNumber": 200,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "SemiPrism_01",
+  "PartNumber": 201,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "SemiPrism_02",
+  "PartNumber": 201,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitDamage",
+  "How": "Set",
+  "Amount": 13
+ },
+ {
+  "Name": "SemiPrism_03",
+  "PartNumber": 201,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitHalfAngleDeg",
+  "How": "Set",
+  "Amount": 16
+ },
+ {
+  "Name": "SemiPrism_04",
+  "PartNumber": 201,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "SemiBounce_01",
+  "PartNumber": 202,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BounceCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "SemiBounce_02",
+  "PartNumber": 202,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BounceKeepShare",
+  "How": "Set",
+  "Amount": 0.85
+ },
+ {
+  "Name": "SemiBounce_03",
+  "PartNumber": 202,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.96
+ },
+ {
+  "Name": "SemiBounce_04",
+  "PartNumber": 202,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "SemiBounce_05",
+  "PartNumber": 202,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitDamage",
+  "How": "Set",
+  "Amount": 16
+ },
+ {
+  "Name": "SemiBounce_06",
+  "PartNumber": 202,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitHalfAngleDeg",
+  "How": "Set",
+  "Amount": 180
+ },
+ {
+  "Name": "SemiBounce_07",
+  "PartNumber": 202,
+  "OnVariantNumber": 169,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.96
+ },
+ {
+  "Name": "ArUnder_01",
+  "PartNumber": 209,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "UnderPelletCount",
+  "How": "Set",
+  "Amount": 8
+ },
+ {
+  "Name": "ArUnder_02",
+  "PartNumber": 209,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "UnderPelletDamage",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "ArUnder_03",
+  "PartNumber": 209,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "UnderHalfAngleDeg",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "ArUnder_04",
+  "PartNumber": 209,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.98
+ },
+ {
+  "Name": "ArUnder_05",
+  "PartNumber": 209,
+  "OnVariantNumber": 217,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FirstShotBonusShare",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "ArUnder_06",
+  "PartNumber": 209,
+  "OnVariantNumber": 217,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FirstShotCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "ArUnder_07",
+  "PartNumber": 209,
+  "OnVariantNumber": 217,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.98
+ },
+ {
+  "Name": "ArHungry_01",
+  "PartNumber": 210,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "HungryShare",
+  "How": "Set",
+  "Amount": 0.31
+ },
+ {
+  "Name": "ArHungry_02",
+  "PartNumber": 210,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "ArBigCurve_01",
+  "PartNumber": 211,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MagazineSize",
+  "How": "Multiply",
+  "Amount": 1.5
+ },
+ {
+  "Name": "ArBigCurve_02",
+  "PartNumber": 211,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "ArBigCurve_03",
+  "PartNumber": 211,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 1.3
+ },
+ {
+  "Name": "ArLoadOnTheRun_01",
+  "PartNumber": 212,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RunReloadShare",
+  "How": "Set",
+  "Amount": 0.57
+ },
+ {
+  "Name": "ArLoadOnTheRun_02",
+  "PartNumber": 212,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "ArStayOnHim_01",
+  "PartNumber": 213,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StayBonusShare",
+  "How": "Set",
+  "Amount": 0.06
+ },
+ {
+  "Name": "ArStayOnHim_02",
+  "PartNumber": 213,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StayCount",
+  "How": "Set",
+  "Amount": 8
+ },
+ {
+  "Name": "ArStayOnHim_03",
+  "PartNumber": 213,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.95
+ },
+ {
+  "Name": "ArFatFifth_01",
+  "PartNumber": 214,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NthShotCount",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "ArFatFifth_02",
+  "PartNumber": 214,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NthShotBonusShare",
+  "How": "Set",
+  "Amount": 0.9
+ },
+ {
+  "Name": "ArFatFifth_03",
+  "PartNumber": 214,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.88
+ },
+ {
+  "Name": "ArLegs_01",
+  "PartNumber": 215,
+  "OnVariantNumber": 0,
+  "When": "Standing",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Multiply",
+  "Amount": 0.55
+ },
+ {
+  "Name": "ArLegs_02",
+  "PartNumber": 215,
+  "OnVariantNumber": 0,
+  "When": "Moving",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Multiply",
+  "Amount": 1.3
+ },
+ {
+  "Name": "ArLegs_03",
+  "PartNumber": 215,
+  "OnVariantNumber": 217,
+  "When": "Standing",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeSpeedCmS",
+  "How": "Set",
+  "Amount": 1900
+ },
+ {
+  "Name": "ArLegs_04",
+  "PartNumber": 215,
+  "OnVariantNumber": 217,
+  "When": "Standing",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeTurnDegS",
+  "How": "Set",
+  "Amount": 330
+ },
+ {
+  "Name": "ArLegs_05",
+  "PartNumber": 215,
+  "OnVariantNumber": 217,
+  "When": "Moving",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeSpeedCmS",
+  "How": "Set",
+  "Amount": 1200
+ },
+ {
+  "Name": "ArLegs_06",
+  "PartNumber": 215,
+  "OnVariantNumber": 217,
+  "When": "Moving",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeTurnDegS",
+  "How": "Set",
+  "Amount": 230
+ },
+ {
+  "Name": "ArHotBrass_01",
+  "PartNumber": 216,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseDamage",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "ArHotBrass_02",
+  "PartNumber": 216,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseS",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "ArHotBrass_03",
+  "PartNumber": 216,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.98
+ },
+ {
+  "Name": "Snake_01",
+  "PartNumber": 217,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeSpeedCmS",
+  "How": "Set",
+  "Amount": 1500
+ },
+ {
+  "Name": "Snake_02",
+  "PartNumber": 217,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeTurnDegS",
+  "How": "Set",
+  "Amount": 270
+ },
+ {
+  "Name": "Snake_03",
+  "PartNumber": 217,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Set",
+  "Amount": 0
+ },
+ {
+  "Name": "Snake_04",
+  "PartNumber": 217,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Multiply",
+  "Amount": 0.7
+ },
+ {
+  "Name": "Snake_05",
+  "PartNumber": 217,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Multiply",
+  "Amount": 0.75
+ },
+ {
+  "Name": "Swarm_01",
+  "PartNumber": 218,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmS",
+  "How": "Set",
+  "Amount": 2.2
+ },
+ {
+  "Name": "Swarm_02",
+  "PartNumber": 218,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmDamagePerRound",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "Swarm_03",
+  "PartNumber": 218,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmCatchCm",
+  "How": "Set",
+  "Amount": 400
+ },
+ {
+  "Name": "Swarm_04",
+  "PartNumber": 218,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmRadiusCm",
+  "How": "Set",
+  "Amount": 300
+ },
+ {
+  "Name": "Swarm_05",
+  "PartNumber": 218,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.56
+ },
+ {
+  "Name": "Leftovers_01",
+  "PartNumber": 219,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropDamage",
+  "How": "Set",
+  "Amount": 16
+ },
+ {
+  "Name": "Leftovers_02",
+  "PartNumber": 219,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropDamagePerRound",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "Leftovers_03",
+  "PartNumber": 219,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropRadiusCm",
+  "How": "Set",
+  "Amount": 240
+ },
+ {
+  "Name": "InkShadow_01",
+  "PartNumber": 220,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowDelayS",
+  "How": "Set",
+  "Amount": 0.9
+ },
+ {
+  "Name": "InkShadow_02",
+  "PartNumber": 220,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowDamageShare",
+  "How": "Set",
+  "Amount": 0.62
+ },
+ {
+  "Name": "InkShadow_03",
+  "PartNumber": 220,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "InkShadow_04",
+  "PartNumber": 220,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.8
+ },
+ {
+  "Name": "TwoHeads_01",
+  "PartNumber": 221,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeSplitShare",
+  "How": "Set",
+  "Amount": 0.17
+ },
+ {
+  "Name": "TailFirst_01",
+  "PartNumber": 222,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeRejoinCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "TailFirst_02",
+  "PartNumber": 222,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.75
+ },
+ {
+  "Name": "CoilsUp_01",
+  "PartNumber": 223,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SnakeCoilS",
+  "How": "Set",
+  "Amount": 2.5
+ },
+ {
+  "Name": "OnHisBack_01",
+  "PartNumber": 224,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmOnEnemy",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "WalkingSwarm_01",
+  "PartNumber": 225,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmSpeedCmS",
+  "How": "Set",
+  "Amount": 300
+ },
+ {
+  "Name": "WalkingSwarm_02",
+  "PartNumber": 225,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmS",
+  "How": "Set",
+  "Amount": 2.4
+ },
+ {
+  "Name": "WalkingSwarm_03",
+  "PartNumber": 225,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmDamagePerRound",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "WalkingSwarm_04",
+  "PartNumber": 225,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmCatchCm",
+  "How": "Set",
+  "Amount": 500
+ },
+ {
+  "Name": "WalkingSwarm_05",
+  "PartNumber": 225,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmRadiusCm",
+  "How": "Set",
+  "Amount": 300
+ },
+ {
+  "Name": "NeverLetsGo_01",
+  "PartNumber": 226,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmSawShare",
+  "How": "Set",
+  "Amount": 0.15
+ },
+ {
+  "Name": "LittleTurret_01",
+  "PartNumber": 227,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropTurretDamage",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "DaisyChain_01",
+  "PartNumber": 228,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropChainCm",
+  "How": "Set",
+  "Amount": 700
+ },
+ {
+  "Name": "DaisyChain_02",
+  "PartNumber": 228,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropDamage",
+  "How": "Set",
+  "Amount": 18
+ },
+ {
+  "Name": "DaisyChain_03",
+  "PartNumber": 228,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropDamagePerRound",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "DaisyChain_04",
+  "PartNumber": 228,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropRadiusCm",
+  "How": "Set",
+  "Amount": 260
+ },
+ {
+  "Name": "ShootIt_01",
+  "PartNumber": 229,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "DropShotShare",
+  "How": "Set",
+  "Amount": 1.16
+ },
+ {
+  "Name": "ShadowLooksAlong_01",
+  "PartNumber": 230,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowFollowsAim",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "ShadowLooksAlong_02",
+  "PartNumber": 230,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowDelayS",
+  "How": "Set",
+  "Amount": 0.9
+ },
+ {
+  "Name": "ShadowLooksAlong_03",
+  "PartNumber": 230,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowDamageShare",
+  "How": "Set",
+  "Amount": 0.5
+ },
+ {
+  "Name": "ShadowLooksAlong_04",
+  "PartNumber": 230,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowCount",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "ThreeShadows_01",
+  "PartNumber": 231,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowDelayS",
+  "How": "Set",
+  "Amount": 0.9
+ },
+ {
+  "Name": "ThreeShadows_02",
+  "PartNumber": 231,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowDamageShare",
+  "How": "Set",
+  "Amount": 0.3
+ },
+ {
+  "Name": "ThreeShadows_03",
+  "PartNumber": 231,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "CrossedFire_01",
+  "PartNumber": 232,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShadowCrossDamage",
+  "How": "Set",
+  "Amount": 26
+ },
+ {
+  "Name": "LongSnake_01",
+  "PartNumber": 233,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PierceKeepShare",
+  "How": "Set",
+  "Amount": 0.33
+ },
+ {
+  "Name": "AngrySwarm_01",
+  "PartNumber": 234,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmS",
+  "How": "Set",
+  "Amount": 1.6
+ },
+ {
+  "Name": "AngrySwarm_02",
+  "PartNumber": 234,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmDamagePerRound",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "AngrySwarm_03",
+  "PartNumber": 234,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmCatchCm",
+  "How": "Set",
+  "Amount": 500
+ },
+ {
+  "Name": "AngrySwarm_04",
+  "PartNumber": 234,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SwarmRadiusCm",
+  "How": "Set",
+  "Amount": 360
+ },
+ {
+  "Name": "BrassBomb_01",
+  "PartNumber": 235,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseFromDrop",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "BrassBomb_02",
+  "PartNumber": 235,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseDamage",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "BrassBomb_03",
+  "PartNumber": 235,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CaseS",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "ArLightning_01",
+  "PartNumber": 203,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainDamage",
+  "How": "Set",
+  "Amount": 26
+ },
+ {
+  "Name": "ArLightning_02",
+  "PartNumber": 203,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainEveryShotCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "ArLightning_03",
+  "PartNumber": 203,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.96
+ },
+ {
+  "Name": "ArCold_01",
+  "PartNumber": 204,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowShare",
+  "How": "Set",
+  "Amount": 0.2
+ },
+ {
+  "Name": "ArCold_02",
+  "PartNumber": 204,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowS",
+  "How": "Set",
+  "Amount": 0.8
+ },
+ {
+  "Name": "ArCold_03",
+  "PartNumber": 204,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowHitCount",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "ArCold_04",
+  "PartNumber": 204,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Add",
+  "Amount": -300
+ },
+ {
+  "Name": "ArMind_01",
+  "PartNumber": 205,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "TurncoatDamage",
+  "How": "Set",
+  "Amount": 18
+ },
+ {
+  "Name": "ArMind_02",
+  "PartNumber": 205,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "TurncoatRangeCm",
+  "How": "Set",
+  "Amount": 800
+ },
+ {
+  "Name": "ArMind_03",
+  "PartNumber": 205,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "TurncoatHitCount",
+  "How": "Set",
+  "Amount": 7
+ },
+ {
+  "Name": "ArMind_04",
+  "PartNumber": 205,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.96
+ },
+ {
+  "Name": "PistolLongBarrel_01",
+  "PartNumber": 100,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Add",
+  "Amount": 400
+ },
+ {
+  "Name": "PistolLongBarrel_02",
+  "PartNumber": 100,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Add",
+  "Amount": 600
+ },
+ {
+  "Name": "PistolLongBarrel_03",
+  "PartNumber": 100,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Multiply",
+  "Amount": 0.75
+ },
+ {
+  "Name": "PistolLongBarrel_04",
+  "PartNumber": 100,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Multiply",
+  "Amount": 1.25
+ },
+ {
+  "Name": "PistolLongBarrel_05",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameS",
+  "How": "Set",
+  "Amount": 0.3
+ },
+ {
+  "Name": "PistolLongBarrel_06",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameMax",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "PistolLongBarrel_07",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameRangeCm",
+  "How": "Set",
+  "Amount": 3000
+ },
+ {
+  "Name": "PistolLongBarrel_08",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameShotIntervalS",
+  "How": "Set",
+  "Amount": 0.07
+ },
+ {
+  "Name": "PistolLongBarrel_09",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FullDamageRangeCm",
+  "How": "Add",
+  "Amount": 500
+ },
+ {
+  "Name": "PistolLongBarrel_10",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FalloffEndCm",
+  "How": "Add",
+  "Amount": 700
+ },
+ {
+  "Name": "PistolLongBarrel_11",
+  "PartNumber": 100,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Multiply",
+  "Amount": 1.33
+ },
+ {
+  "Name": "PistolLastWord_01",
+  "PartNumber": 101,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FinishHealth",
+  "How": "Set",
+  "Amount": 40
+ },
+ {
+  "Name": "PistolLastWord_02",
+  "PartNumber": 101,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.95
+ },
+ {
+  "Name": "PistolLoadOnTheRun_01",
+  "PartNumber": 102,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RunReloadShare",
+  "How": "Set",
+  "Amount": 0.57
+ },
+ {
+  "Name": "PistolLoadOnTheRun_02",
+  "PartNumber": 102,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 1.06
+ },
+ {
+  "Name": "PistolAllAtOnce_01",
+  "PartNumber": 103,
+  "OnVariantNumber": 0,
+  "When": "Holding",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ShotIntervalS",
+  "How": "Multiply",
+  "Amount": 0.42
+ },
+ {
+  "Name": "PistolAllAtOnce_02",
+  "PartNumber": 103,
+  "OnVariantNumber": 0,
+  "When": "Holding",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SpreadHalfAngleDeg",
+  "How": "Add",
+  "Amount": 6
+ },
+ {
+  "Name": "PistolAllAtOnce_03",
+  "PartNumber": 103,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameS",
+  "How": "Set",
+  "Amount": 0.18
+ },
+ {
+  "Name": "PistolAllAtOnce_04",
+  "PartNumber": 103,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameMax",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "PistolAllAtOnce_05",
+  "PartNumber": 103,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameRangeCm",
+  "How": "Set",
+  "Amount": 2200
+ },
+ {
+  "Name": "PistolAllAtOnce_06",
+  "PartNumber": 103,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameShotIntervalS",
+  "How": "Set",
+  "Amount": 0.06
+ },
+ {
+  "Name": "PistolAllAtOnce_07",
+  "PartNumber": 103,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.92
+ },
+ {
+  "Name": "PistolQuickDraw_01",
+  "PartNumber": 104,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "RaiseS",
+  "How": "Multiply",
+  "Amount": 0.45
+ },
+ {
+  "Name": "PistolQuickDraw_02",
+  "PartNumber": 104,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "FirstShotBonusShare",
+  "How": "Set",
+  "Amount": 0.32
+ },
+ {
+  "Name": "PistolQuickDraw_03",
+  "PartNumber": 104,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.94
+ },
+ {
+  "Name": "PistolPaint_01",
+  "PartNumber": 105,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MarkBonusShare",
+  "How": "Set",
+  "Amount": 0.15
+ },
+ {
+  "Name": "PistolPaint_02",
+  "PartNumber": 105,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MarkS",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "PistolPaint_03",
+  "PartNumber": 105,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.95
+ },
+ {
+  "Name": "PistolEmptyHand_01",
+  "PartNumber": 106,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabDamage",
+  "How": "Set",
+  "Amount": 30
+ },
+ {
+  "Name": "PistolEmptyHand_02",
+  "PartNumber": 106,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabRangeCm",
+  "How": "Set",
+  "Amount": 135
+ },
+ {
+  "Name": "PistolEmptyHand_03",
+  "PartNumber": 106,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabIntervalS",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PistolEmptyHand_04",
+  "PartNumber": 106,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabPushCm",
+  "How": "Set",
+  "Amount": 200
+ },
+ {
+  "Name": "PistolEmptyHand_05",
+  "PartNumber": 106,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "MoveSpeedShare",
+  "How": "Multiply",
+  "Amount": 0.98
+ },
+ {
+  "Name": "PistolFinders_01",
+  "PartNumber": 107,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "TakesTheirGun",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "CoinToss_01",
+  "PartNumber": 108,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinBonusShare",
+  "How": "Set",
+  "Amount": 0.5
+ },
+ {
+  "Name": "CoinToss_02",
+  "PartNumber": 108,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinRangeCm",
+  "How": "Set",
+  "Amount": 1100
+ },
+ {
+  "Name": "CoinToss_03",
+  "PartNumber": 108,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinShotCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "CoinToss_04",
+  "PartNumber": 108,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.58
+ },
+ {
+  "Name": "Pocketful_01",
+  "PartNumber": 109,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowDamage",
+  "How": "Set",
+  "Amount": 30
+ },
+ {
+  "Name": "Pocketful_02",
+  "PartNumber": 109,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowStunS",
+  "How": "Set",
+  "Amount": 0.45
+ },
+ {
+  "Name": "Pocketful_03",
+  "PartNumber": 109,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowCount",
+  "How": "Set",
+  "Amount": 4
+ },
+ {
+  "Name": "Pocketful_04",
+  "PartNumber": 109,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowRefillS",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "Pocketful_05",
+  "PartNumber": 109,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ReloadSwapS",
+  "How": "Multiply",
+  "Amount": 0.3
+ },
+ {
+  "Name": "Pocketful_06",
+  "PartNumber": 109,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.79
+ },
+ {
+  "Name": "WildWheel_01",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChamberCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "WildWheel_02",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.74
+ },
+ {
+  "Name": "WildWheel_03",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 2,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.9
+ },
+ {
+  "Name": "WildWheel_04",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 4,
+  "WeaponNumber": "PushCm",
+  "How": "Set",
+  "Amount": 220
+ },
+ {
+  "Name": "WildWheel_05",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 4,
+  "WeaponNumber": "WallHitDamage",
+  "How": "Set",
+  "Amount": 25
+ },
+ {
+  "Name": "WildWheel_06",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 5,
+  "WeaponNumber": "PierceKeepShare",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "WildWheel_07",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 5,
+  "WeaponNumber": "WallKeepShare",
+  "How": "Set",
+  "Amount": 0.8
+ },
+ {
+  "Name": "WildWheel_08",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 6,
+  "WeaponNumber": "SplashDamage",
+  "How": "Set",
+  "Amount": 30
+ },
+ {
+  "Name": "WildWheel_09",
+  "PartNumber": 110,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 6,
+  "WeaponNumber": "SplashRadiusCm",
+  "How": "Set",
+  "Amount": 200
+ },
+ {
+  "Name": "RollCall_01",
+  "PartNumber": 111,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameS",
+  "How": "Set",
+  "Amount": 0.3
+ },
+ {
+  "Name": "RollCall_02",
+  "PartNumber": 111,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameMax",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "RollCall_03",
+  "PartNumber": 111,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameRangeCm",
+  "How": "Set",
+  "Amount": 2200
+ },
+ {
+  "Name": "RollCall_04",
+  "PartNumber": 111,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameShotIntervalS",
+  "How": "Set",
+  "Amount": 0.07
+ },
+ {
+  "Name": "RollCall_05",
+  "PartNumber": 111,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.97
+ },
+ {
+  "Name": "TwoCoins_01",
+  "PartNumber": 112,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinSecondBonusShare",
+  "How": "Set",
+  "Amount": 0.4
+ },
+ {
+  "Name": "SmallChange_01",
+  "PartNumber": 113,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinTargetCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "HeadsOrTails_01",
+  "PartNumber": 114,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinHeadsBonusShare",
+  "How": "Set",
+  "Amount": 0.15
+ },
+ {
+  "Name": "ComesBackLoaded_01",
+  "PartNumber": 115,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowReturns",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "ComesBackLoaded_02",
+  "PartNumber": 115,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.93
+ },
+ {
+  "Name": "KeepsFiring_01",
+  "PartNumber": 116,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowSpinShotCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "KeepsFiring_02",
+  "PartNumber": 116,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.94
+ },
+ {
+  "Name": "LeftAndRight_01",
+  "PartNumber": 117,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.62
+ },
+ {
+  "Name": "LeftAndRight_02",
+  "PartNumber": 117,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowDamage",
+  "How": "Set",
+  "Amount": 44
+ },
+ {
+  "Name": "LeftAndRight_03",
+  "PartNumber": 117,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowStunS",
+  "How": "Set",
+  "Amount": 0.45
+ },
+ {
+  "Name": "LeftAndRight_04",
+  "PartNumber": 117,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "LeftAndRight_05",
+  "PartNumber": 117,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ThrowRefillS",
+  "How": "Set",
+  "Amount": 5
+ },
+ {
+  "Name": "TurnTheWheel_01",
+  "PartNumber": 118,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChamberTurn",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "TurnTheWheel_02",
+  "PartNumber": 118,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.03
+ },
+ {
+  "Name": "SameAgain_01",
+  "PartNumber": 119,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChamberAgainOnKill",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "SameAgain_02",
+  "PartNumber": 119,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.03
+ },
+ {
+  "Name": "OneIsGold_01",
+  "PartNumber": 120,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChamberCount",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "OneIsGold_02",
+  "PartNumber": 120,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 1.13
+ },
+ {
+  "Name": "OneIsGold_03",
+  "PartNumber": 120,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 6,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 2.6
+ },
+ {
+  "Name": "OneIsGold_04",
+  "PartNumber": 120,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 6,
+  "WeaponNumber": "PierceKeepShare",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "TwiceTheName_01",
+  "PartNumber": 121,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameRepeatCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "TwiceTheName_02",
+  "PartNumber": 121,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.92
+ },
+ {
+  "Name": "TwiceTheName_03",
+  "PartNumber": 121,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameS",
+  "How": "Set",
+  "Amount": 0.28
+ },
+ {
+  "Name": "TwiceTheName_04",
+  "PartNumber": 121,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameMax",
+  "How": "Set",
+  "Amount": 6
+ },
+ {
+  "Name": "TwiceTheName_05",
+  "PartNumber": 121,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameRangeCm",
+  "How": "Set",
+  "Amount": 2200
+ },
+ {
+  "Name": "TwiceTheName_06",
+  "PartNumber": 121,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameShotIntervalS",
+  "How": "Set",
+  "Amount": 0.07
+ },
+ {
+  "Name": "AroundTheCorner_01",
+  "PartNumber": 122,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameKeepS",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "LastOnTheList_01",
+  "PartNumber": 123,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameNextBonusShare",
+  "How": "Set",
+  "Amount": 0.15
+ },
+ {
+  "Name": "NoonSharp_01",
+  "PartNumber": 124,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "NameFreeCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "BankJob_01",
+  "PartNumber": 125,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "CoinLastHitsAll",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "Juggler_01",
+  "PartNumber": 126,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "StabReturnsPistol",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PistolSpark_01",
+  "PartNumber": 206,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainDamage",
+  "How": "Set",
+  "Amount": 18
+ },
+ {
+  "Name": "PistolSpark_02",
+  "PartNumber": 206,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainJumpCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "PistolSpark_03",
+  "PartNumber": 206,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainEveryShotCount",
+  "How": "Set",
+  "Amount": 8
+ },
+ {
+  "Name": "PistolSpark_04",
+  "PartNumber": 206,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainDamage",
+  "How": "Set",
+  "Amount": 18
+ },
+ {
+  "Name": "PistolSpark_05",
+  "PartNumber": 206,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "ChainEveryShotCount",
+  "How": "Set",
+  "Amount": 3
+ },
+ {
+  "Name": "PistolCold_01",
+  "PartNumber": 207,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowShare",
+  "How": "Set",
+  "Amount": 0.25
+ },
+ {
+  "Name": "PistolCold_02",
+  "PartNumber": 207,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowS",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PistolCold_03",
+  "PartNumber": 207,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SlowHitCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "PistolBounce_01",
+  "PartNumber": 208,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BounceCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "PistolBounce_02",
+  "PartNumber": 208,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "BounceKeepShare",
+  "How": "Set",
+  "Amount": 1
+ },
+ {
+  "Name": "PistolBounce_03",
+  "PartNumber": 208,
+  "OnVariantNumber": 0,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "PelletDamage",
+  "How": "Multiply",
+  "Amount": 0.95
+ },
+ {
+  "Name": "PistolBounce_04",
+  "PartNumber": 208,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitCount",
+  "How": "Set",
+  "Amount": 2
+ },
+ {
+  "Name": "PistolBounce_05",
+  "PartNumber": 208,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitDamage",
+  "How": "Set",
+  "Amount": 9
+ },
+ {
+  "Name": "PistolBounce_06",
+  "PartNumber": 208,
+  "OnVariantNumber": 111,
+  "When": "Always",
+  "ChamberIndex": 0,
+  "WeaponNumber": "SplitHalfAngleDeg",
+  "How": "Set",
+  "Amount": 60
  }
 ]

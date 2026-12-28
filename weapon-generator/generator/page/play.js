@@ -3,13 +3,14 @@
 (function (root) {
   const node = typeof require !== 'undefined' && typeof module !== 'undefined',
     W = root.RANGE || (node && require('./range.js')),
-    P = root.PARTS || (node && require('./parts.js'));
+    P = root.PARTS || (node && require('./parts.js')),
+    T = root.TRICKS || (node && require('./tricks.js'));
   const PLAN = { scenes: ['open', 'door', 'alley'], modes: ['stand', 'run', 'come'], seeds: 4, time: 40, dt: 1 / 60, hurt: true };
   // half of the time you stand, half of the time you step left and right
   function play(gun, o = {}) {
     const S = { ...PLAN, ...o },
       g = P.build(gun),
-      out = { kills: 0, damage: 0, shots: 0, hits: 0, extra: 0, reached: 0, time: 0, by: {} };
+      out = { kills: 0, damage: 0, shots: 0, hits: 0, extra: 0, trick: 0, reached: 0, time: 0, by: {} };
     for (const scene of S.scenes)
       for (const mode of S.modes) {
         let k = 0;
@@ -17,12 +18,11 @@
           const w = new W.World(g, { scene, mode, seed: 11 + s * 7, hurt: S.hurt }),
             walk = s % 2;
           for (let t = 0; t < S.time; t += S.dt) {
-            const near = w.last && w.last.hp > 0 ? Math.hypot(w.last.x - w.me.x, w.last.y - w.me.y) : 9,
-              move = walk ? [Math.floor(t / 0.35) % 2 ? 1 : -1, 0] : [0, 0];
-            w.step(S.dt, { move, hold: near > 7 });
+            const move = walk ? [Math.floor(t / 0.35) % 2 ? 1 : -1, 0] : [0, 0];
+            w.step(S.dt, { move, hold: T.hold(w) });
           }
           k += w.sum.kills;
-          for (const q of ['kills', 'damage', 'shots', 'hits', 'extra']) out[q] += w.sum[q];
+          for (const q of ['kills', 'damage', 'shots', 'hits', 'extra', 'trick']) out[q] += w.sum[q] || 0;
           if (mode === 'come') out.reached += w.sum.reached || 0;
           out.time += S.time;
         }
@@ -36,6 +36,7 @@
       health: out.damage * m,
       reached: out.reached * m * 3,
       extra: out.extra / out.shots,
+      trick: out.trick / out.damage, // the share of the damage that did not come straight out of the barrel
       hit: out.hits / out.shots,
       by: out.by,
     };

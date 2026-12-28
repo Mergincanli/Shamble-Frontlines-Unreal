@@ -188,7 +188,7 @@
       css = getComputedStyle(c),
       col = (n) => ((c.style.color = `var(${n})`), css.color);
     const lo = 0.6,
-      hi = 1.6,
+      hi = 1.9,
       L0 = 64,
       R0 = 14,
       size = W < 600 ? 4 : 6,
@@ -264,7 +264,7 @@
     x.setLineDash([]);
     x.fillStyle = txt;
     x.textAlign = 'center';
-    for (const v of W < 600 ? [0.8, 1.2, 1.4] : [0.7, 0.8, 0.9, 1.1, 1.2, 1.3, 1.4, 1.5]) x.fillText(v.toFixed(1) + '×', X(v), H - 5);
+    for (const v of W < 600 ? [0.7, 1.3, 1.6] : [0.7, 0.8, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8]) x.fillText(v.toFixed(1) + '×', X(v), H - 5);
     x.fillStyle = col('--ink');
     x.fillText('plain gun', X(1), H - 5);
     x.textAlign = 'left';
@@ -311,66 +311,80 @@
   });
   // the few things that matter, as pictures with the numbers of the test
   function findings() {
-    const q = (k, id) => (T.play[k + ':' + id] || [])[0],
-      gf = Object.keys(T.sets)
+    const gf = Object.keys(T.sets)
         .filter((k) => k.startsWith('shotgun'))
         .map((k) => T.sets[k].strong.find((p) => [p.a, p.b].includes('growing-fan') && [p.a, p.b].includes('three-balls')))
         .filter(Boolean),
-      B = T.base,
-      come = (id) => (T.play['shotgun-none:' + id] || [])[3],
-      low = P.list('shotgun', 'recipe').filter((p) => T.recipes[p.id][0] < 0.0475),
-      own = root.CHECK.homes('none').own,
-      mini = (family, ids = []) => A.gun({ family, side: 'none', ids });
-    const one = (h, body, cls = '') => `<li class="${cls}"><h3>${h}</h3>${body}</li>`;
+      H = K.homes('none'),
+      fams = Object.keys(P.FAMILY),
+      gun = (family, ids = []) => ({ family, side: 'none', ids }),
+      mini = (family, ids) => A.gun(gun(family, ids)),
+      variant = (code) => (P.partsOf(gunOf(code)).find((p) => p.kind === 'variant') || {}).id;
+    // the plain guns at 18 m, the quickest first
+    const at18 = fams.map((f) => [f === 'rifle' ? 'Bolt rifle' : P.FAMILY[f], H.t[f][16], f === 'semi' ? 'bad' : '']).sort((x, y) => x[1] - y[1]),
+      far = (f) => pct(T.sets[f + '-none'].bad.far.length / K.every(f).filter((ids) => P.level(ids) > 2).length);
+    const top = ['shotgun', 'semi', 'pistol'].map((f) => T.sets[f + '-none'].above[0]);
+    const fire = T.sets['shotgun-none'].bad.home.filter((r) => variant(r[0]) === 'firecracker').length,
+      fires = K.every('shotgun').filter((ids) => ids.includes('firecracker')).length;
+    const skip = fams.flatMap((f) => never(T.sets[f + '-none']).map(([id]) => P.get(id))).filter((p) => p.kind === 'variant');
+    const come = (id) => (T.play['shotgun-none:' + id] || [])[3],
+      close = P.list('shotgun', 'variant')
+        .map((v) => [v.name, come(v.id), 'bad'])
+        .filter((v) => v[1] < come('') * 0.8)
+        .sort((x, y) => x[1] - y[1]);
+    const rec = fams.flatMap((f) => P.list(f, 'recipe')),
+      low = rec.filter((p) => T.recipes[p.id][0] < 0.0475),
+      most = K.things(P.build(gun('shotgun', ['hot-shells', 'come-home']))),
+      word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+    const one = (h, body) => `<li><h3>${h}</h3>${body}</li>`;
     return `<h2 class="first">Look at these first</h2><ul class="finds">
+      ${one(
+        'The bolt rifle falls behind the semi-auto',
+        bars(at18.slice(0, 5), at18[4][1], (v) => n1(v) + ' s') +
+          '<small>Seconds to kill at 18 m, plain guns. With a variant, ' +
+          far('assault') +
+          ' of the assault rifles and ' +
+          far('pistol') +
+          ' of the pistols beat the bolt rifle there too.</small>',
+      )}
+      ${one(
+        'The strongest builds run away',
+        `<div class="three">${top.map((r) => tile(r[0], n2(r[1]) + '×')).join('')}</div><small>1× is the plain gun, a fair level 5 gun is about ${n1(T.sets['shotgun-none'].levels[5].mid)}×</small>`,
+      )}
+      ${one(
+        'Firecracker works too far out',
+        `<div class="pair one">${part('firecracker')}<strong>${pct(fire / fires)}</strong><small>of its guns take ground from the SMG or the rifle</small></div>`,
+      )}
+      ${one(
+        `${word[skip.length] || skip.length} variants lose on strength alone`,
+        `<div class="row6 five">${skip.map((p) => part(p.id)).join('')}</div><small>They live from their trick, so try them yourself.</small>`,
+      )}
+      ${one(
+        `${word[close.length]} shotgun variants lose up close`,
+        bars([['Plain', come('')], ...close], 40, n1) + '<small>Rushing enemies taken down a minute</small>',
+      )}
       ${one('Growing fan with Three balls is too strong', `<div class="pair">${part('growing-fan')}<em>+</em>${part('three-balls')}<strong>${more(Math.min(...gf.map((p) => p.more)))} to ${more(Math.max(...gf.map((p) => p.more)))}</strong></div>`)}
       ${one(
-        'Two shotgun variants lose up close',
-        bars(
-          [
-            ['SP-70', come('')],
-            ['Slug gun', come('slug-gun'), 'bad'],
-            ['Four-barrel', come('four-barrel'), 'bad'],
-            ['Drum', come('drum-automatic')],
-          ],
-          40,
-          n1,
-        ) + '<small>Rushing enemies taken down a minute</small>',
-      )}
-      ${one(
-        'Lightning and prism hit harder than counted',
-        bars(
-          [
-            ['Lightning, counted', B['rifle-soviets'][0]],
-            ['Lightning, fired', B['rifle-soviets'][1], 'bad'],
-            ['Prism, counted', B['rifle-allies'][0]],
-            ['Prism, fired', B['rifle-allies'][1], 'bad'],
-          ],
-          2,
-          (v) => n2(v) + '×',
-        ) + '<small>Tier 2 rifle next to the AMK-9</small>',
-      )}
-      ${one(
-        `The TYPE-69 only leads around ${own.smg.join(', ') || 'no'} m`,
-        `<div class="lead3">${[
-          ['shotgun', own.shotgun],
-          ['smg', own.smg],
-          ['rifle', own.rifle],
-        ]
+        `The TYPE-69 only leads around ${H.own.smg.join(', ') || 'no'} m`,
+        `<div class="lead3">${['shotgun', 'smg', 'rifle']
+          .map((f) => [f, H.own[f]])
           .map(
             ([f, o]) =>
               `<div style="flex:${Math.max(2.4, o.length)}">${mini(f)}<span>${o.length > 1 ? o[0] + ' to ' + (f === 'rifle' ? '30' : o[o.length - 1]) : (o[0] ?? '')} m</span></div>`,
           )
-          .join('')}</div><small>Quickest plain gun by distance, half of the enemies already hurt</small>`,
+          .join('')}</div><small>Shotgun, SMG and bolt rifle: the quickest by distance</small>`,
       )}
       ${one(
-        `${low.length} of 8 shotgun recipes add less than 5%`,
+        `${low.length} of ${rec.length} recipes add less than 5%`,
         `<div class="row6">${low
-          .slice(0, 7)
+          .slice(0, 8)
           .map((p) => A.pic(p.id))
           .join('')}</div>`,
       )}
-      ${one('Let it go early is never the better pick', `<div class="pair">${part('keeps-its-charge')}<em>&gt;</em>${part('let-it-go')}</div>`)}
+      ${one(
+        `${P.get('come-home').name} fills the street`,
+        `<div class="pair one">${part('come-home')}<strong>${most}</strong><small>pellets of one player can wait in the street. Measure this one in the editor first.</small></div>`,
+      )}
     </ul>`;
   }
   function run() {
@@ -441,12 +455,18 @@
       ['DT_WeaponLevels', X.levels(), 'SWeaponLevel', 'Points for each level and what you pick there.'],
       ['DT_WeaponBuilds', X.builds(guns), 'SWeaponBuild', 'Your approved and favourite guns: a base row plus part numbers.'],
       [
-        'WeaponTier2Rows',
-        X.tier2(),
+        'WeaponTier1Rows',
+        X.tier1(),
         '',
-        'Three new guns for DT_Weapons, as proposals. Copy the numbers over by hand, because DT_Weapons has its own column names.',
+        'The plain assault rifle for DT_Weapons, as a proposal. Copy the numbers over by hand, because DT_Weapons has its own column names.',
       ],
-      ['WeaponBuildChecks', X.checks(guns.length ? guns : ok ? [g] : []), '', 'What every number of a finished gun has to be, to check the import.'],
+      ['WeaponTier2Rows', X.tier2(), '', 'The Tier 2 guns that are not in your game yet, as proposals. Copy these over by hand too.'],
+      [
+        'WeaponBuildChecks',
+        X.checks(guns.length ? guns : ok ? [g] : []),
+        '',
+        'What every number of a finished gun has to be, to check the import. A number that is not listed is 0.',
+      ],
       ['WeaponStreamChecks', X.streams(), '', "The first numbers of five seeds, to check that Unreal's own random stream gives the same."],
     ];
     const num = ok ? X.numbers(P.build(g)) : {};
@@ -462,9 +482,9 @@
         <details><summary>Every number of this gun</summary><div class="scroll"><table><thead><tr><th>Number</th><th>Value</th><th>What it is</th></tr></thead><tbody>${Object.entries(
           num,
         )
-          .filter(([k]) => k !== 'Barrels')
+          .filter(([k, v]) => k !== 'Barrels' && v !== 0)
           .map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="num">${esc(v)}</td><td>${esc(meaning(k))}</td></tr>`)
-          .join('')}</tbody></table></div></details>`
+          .join('')}</tbody></table></div><p class="say">Every other number is 0.</p></details>`
         : ''
     }
       <h2>Tables to import</h2>
@@ -476,7 +496,7 @@
         .join('')}</ul>
       <details><summary>How Unreal puts a gun together</summary><ol class="how">
         <li>Read the base row from DT_Weapons once. Its struct stays as it is.</li>
-        <li>Take the rows of its parts. If a part has rows for the variant on the gun (<code>OnVariantNumber</code>), use only those, else the rows with 0.</li>
+        <li>Take the rows of its parts. If a part has rows for the sub-variant on the gun (<code>OnVariantNumber</code>), use only those. Else the rows for its variant, else the rows with 0.</li>
         <li>Sort by kind: variant, amp, sub-variant, faction effect, recipe. Inside a kind by name.</li>
         <li>Do all Set first, then Add, Multiply, AtMost and AtLeast, so the order of picking never matters. On a Tier 2 gun a Set is multiplied by that gun's <code>SetScale</code>.</li>
         <li>Round the pellets and the magazine. What rounding takes from the pellets goes back into the damage.</li>

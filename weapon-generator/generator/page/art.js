@@ -87,6 +87,9 @@
     S.mark(by, x - 78, y + 14);
   };
 
+  // art-more-a.js and art-more-b.js add the guns and pictures of round 2 to these lists
+  const MORE = {},
+    STAR = { shotgun: [102, 72], smg: [104, 66], rifle: [118, 70] }; // where the star of a recipe sits
   const DRAW = {
     shotgun(S, has, side, F) {
       const slug = has('slug-gun'),
@@ -312,7 +315,9 @@
         faction(S, side, F, 124, 48, 96, 9);
         crown(S, side, F, end - (has('tight-barrel') || has('wide-barrel') || slug ? 28 : 12), topY, h);
       }
-      return { x: end };
+      // the variants of round 2 are drawn on top, in art-more-a.js
+      const more = MORE.shotgun && MORE.shotgun(S, has, { x0, end, topY, h, L, cut, long });
+      return { x: (more && more.x) || end };
     },
 
     smg(S, has, side, F) {
@@ -547,7 +552,7 @@
       F = g.side === 'none' ? '' : root.CARDS.FACTION_PARTS[g.family][g.side].id;
     const o = DRAW[g.family](S, (id) => g.ids.includes(id), g.side, F);
     const rec = g.ids.find((i) => P.get(i).kind === 'recipe'),
-      at = { shotgun: [102, 72], smg: [104, 66], rifle: [118, 70] }[g.family];
+      at = STAR[g.family];
     if (rec) S.put(rec, star(at[0], at[1], 11, 4.8, 5), 'brass').mark(rec, at[0], at[1]);
     S.end = o.x;
     memo.set(key, S);
@@ -977,6 +982,8 @@
   };
   const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 20 20" aria-hidden="true">${I[n] || I.rule}</svg>`;
 
-  root.ART = { gun, sheet, pic, icon, C, DRAWN };
+  const KIT = { C, Y, INK, PALE, PALE2, r1, box, disc, poly, star, bolt, guard, strap, faction, crown, wire };
+  Object.assign(KIT, { ln, fill, me, foe, fan, wall, zig, dots, pause, chev, hull, row, man, cone, clock, cut, bullet, rnd });
+  root.ART = { gun, sheet, pic, icon, C, DRAW, DRAWN, STILL, ZOOM, STAR, MORE, KIT };
   if (typeof module !== 'undefined') module.exports = root.ART;
 })(typeof self !== 'undefined' ? self : globalThis);

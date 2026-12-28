@@ -399,7 +399,7 @@
     $('m-ladder').innerHTML = `<ol class="ladder" aria-label="Level ${have}">${[1, 2, 3, 4, 5]
       .map(
         (l) =>
-          `<li class="${l <= have ? 'got' : ''}" style="--w:${l === have + 1 ? full : l <= have ? 100 : 0}%"${l > 1 ? ` title="Average player: minute ${AT[l]}"` : ''}><b>${l}</b>${{ 1: 'Plain', 2: 'Amp', 3: 'Variant', 4: 'Amp', 5: 'Sub' }[l]}</li>`,
+          `<li class="${l <= have ? 'got' : l === have + 1 && full > 60 ? 'near' : ''}" style="--w:${l === have + 1 ? full : l <= have ? 100 : 0}%"${l > 1 ? ` title="Average player: minute ${AT[l]}"` : ''}><b>${l}</b>${{ 1: 'Plain', 2: 'Amp', 3: 'Variant', 4: 'Amp', 5: 'Sub' }[l]}</li>`,
       )
       .join('')}</ol>`;
   }
@@ -453,6 +453,10 @@
         .map((p) => `<span>${esc(p.name)}</span>`)
         .join('') || 'Level 1, no parts yet'
     }</p></div>${U.marksOf(g, saved)}</div>`;
+    // the counting only sees direct hits, the rest comes from the firing range
+    const own = g.ids.some((i) => root.SOFT[i]);
+    $('c-ttk-say').textContent = own ? 'With what its trick added on the range' : '';
+    $('c-dmg-say').textContent = own ? 'Direct hits only, without the trick' : '';
     marks();
     G.show(g);
     charts();
@@ -551,6 +555,8 @@
     S.tree.at = keepAt;
     tree();
   }
+  // the shotgun parts of round 2 carry a mark, so you find them between the older ones
+  const isNew = (p) => p.family === 'shotgun' && p.no >= 40 && p.no <= 70;
   function tree() {
     const t = S.tree,
       Z = U.set(t),
@@ -561,21 +567,25 @@
     for (const r of P.list(t.family, 'recipe')) if (t.at === r.id || t.ids.includes(r.id)) r.needs.forEach((n) => half.add(n));
     const node = (p, attr = '') => {
       const on = p.kind === 'faction' ? t.side === p.side : t.ids.includes(p.id);
-      return `<button type="button" class="node k-${p.kind}${half.has(p.id) ? ' need' : ''}${t.at === p.id ? ' at' : ''}" data-part="${esc(p.id)}" ${attr || `data-node="${esc(p.id)}"`} aria-pressed="${on}">${root.ART.pic(p.id)}<b>${esc(p.name)}</b></button>`;
+      return `<button type="button" class="node k-${p.kind}${half.has(p.id) ? ' need' : ''}${t.at === p.id ? ' at' : ''}${isNew(p) ? ' fresh' : ''}" data-part="${esc(p.id)}" ${attr || `data-node="${esc(p.id)}"`} aria-pressed="${on}">${root.ART.pic(p.id)}<b>${esc(p.name)}</b></button>`;
     };
-    const places = [...new Set(P.list(t.family, 'amp').map((a) => a.place))];
+    const places = [...new Set(P.list(t.family, 'amp').map((a) => a.place))],
+      vars = P.list(t.family, 'variant');
     $('tree').innerHTML = `<div class="tier"><h3><b>2</b><b>4</b>Amps</h3>
       <div class="places">${places
         .map(
           (q) =>
-            `<div><h4>${esc(C.PLACES[q])}</h4><div>${P.list(t.family, 'amp')
+            `<div${P.list(t.family, 'amp').filter((a) => a.place === q).length < 2 ? ' class="single"' : ''}><h4>${esc(C.PLACES[q])}</h4><div>${P.list(
+              t.family,
+              'amp',
+            )
               .filter((a) => a.place === q)
               .map((p) => node(p))
               .join('')}</div></div>`,
         )
         .join('')}</div></div>
       <div class="tier"><h3><b>3</b>Variants<b>5</b>Sub-variants</h3>
-      <div class="branches">${P.list(t.family, 'variant')
+      <div class="branches n${vars.length}">${vars
         .map(
           (v) =>
             `<div class="branch">${node(v)}<div class="subs">${P.list(t.family, 'sub')

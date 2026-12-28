@@ -61,5 +61,109 @@
    "ShotIntervalS": 0.78313,
    "ReloadSwapS": 0.78313
   }
+ },
+ {
+  "Name": "T2SEMI",
+  "DisplayName": "Tier 2 semi-automatic",
+  "Family": "SemiAuto",
+  "PelletCount": 1,
+  "PelletDamage": 28,
+  "SpreadHalfAngleDeg": 0,
+  "ShotIntervalS": 0.28,
+  "MagazineSize": 9,
+  "ReloadSwapS": 1.75,
+  "FullDamageRangeCm": 3200,
+  "FalloffEndCm": 7500,
+  "FalloffMinShare": 0.6,
+  "RangeCm": 13000,
+  "RaiseS": 0.3,
+  "SetScale": {
+   "PelletDamage": 1.07692,
+   "MagazineSize": 1.125,
+   "ReloadSwapS": 0.95109,
+   "ShotIntervalS": 0.93333
+  }
+ },
+ {
+  "Name": "T2ASSAULT",
+  "DisplayName": "Tier 2 assault rifle",
+  "Family": "AssaultRifle",
+  "PelletCount": 1,
+  "PelletDamage": 13,
+  "SpreadHalfAngleDeg": 2.8,
+  "ShotIntervalS": 0.135,
+  "MagazineSize": 27,
+  "ReloadSwapS": 2.2,
+  "FullDamageRangeCm": 1900,
+  "FalloffEndCm": 4000,
+  "FalloffMinShare": 0.4,
+  "RangeCm": 9500,
+  "RaiseS": 0.42,
+  "SetScale": {
+   "PelletDamage": 1.08333,
+   "MagazineSize": 1.125,
+   "ReloadSwapS": 0.95652,
+   "ShotIntervalS": 0.96429
+  }
+ },
+ {
+  "Name": "MAKAROVPM",
+  "DisplayName": "MAKAROV PM",
+  "Family": "Pistol",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 13,
+  "ReloadSwapS": 1.5,
+  "RangeCm": 4000,
+  "SpreadHalfAngleDeg": 2,
+  "ShotIntervalS": 0.17,
+  "MagazineSize": 8,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2800,
+  "SetScale": {
+   "PelletDamage": 1,
+   "MagazineSize": 1
+  }
+ },
+ {
+  "Name": "BERETTA92F",
+  "DisplayName": "BERETTA 92F",
+  "Family": "Pistol",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 13,
+  "ReloadSwapS": 1.6,
+  "RangeCm": 4500,
+  "SpreadHalfAngleDeg": 2,
+  "ShotIntervalS": 0.17,
+  "MagazineSize": 8,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2800,
+  "SetScale": {
+   "PelletDamage": 1,
+   "MagazineSize": 1
+  }
+ },
+ {
+  "Name": "NAMBU14",
+  "DisplayName": "NAMBU 14",
+  "Family": "Pistol",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 16,
+  "ReloadSwapS": 1.8,
+  "RangeCm": 4500,
+  "SpreadHalfAngleDeg": 2,
+  "ShotIntervalS": 0.2,
+  "MagazineSize": 8,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2800,
+  "SetScale": {
+   "PelletDamage": 1,
+   "MagazineSize": 1
+  }
  }
 ]

@@ -5,7 +5,8 @@
     P = root.PARTS || (node && require('./parts.js')),
     R = root.RULES || (node && require('../../levels/page/rules.js')),
     Q = root.ROLL || (node && require('./roll.js')),
-    M = root.MATCH || (node && require('../../levels/page/match.js'));
+    M = root.MATCH || (node && require('../../levels/page/match.js')),
+    HOLD = (root.TRICKS || (node && require('./tricks.js'))).HOLD;
   // our short name -> the name in Unreal, and what one of ours is in Unreal's units
   const NUM = {
     pellets: ['PelletCount', 1, 'Pellets a barrel fires in one pull'],
@@ -75,11 +76,209 @@
     settle: [['SettleBonusShare', 'SettleS'], 1, ['Extra damage after standing still', 'for this long']],
     runLoad: ['RunReloadPerS', 1, 'Shells a second that go in while you run'],
     twoFree: ['TwoHitsNoReload', 1, '1: a pull that hits two enemies needs no reload'],
+    // round 2: a rhythm inside the magazine
+    climb: [
+      ['ClimbStartShare', 'ClimbPerRoundShare'],
+      1,
+      ['Extra damage of the first round, below 0 is less', 'and this much on top for every next one'],
+    ],
+    tempo: [['TempoShare', 'TempoCount'], 1, ['Every shot in a row comes this share sooner', 'and it stops growing after so many']],
+    hungry: ['HungryShare', 1, 'The emptier the magazine the shorter the wait, up to this share'],
+    stay: [['StayBonusShare', 'StayCount'], 1, ['Every pull in a row on the same enemy does this much more', 'and it stops growing after so many']],
+    gold: ['GoldRoundBonusShare', 1, 'One round of every fill does this much more, and luck says which'],
+    // pellets that come home
+    home: [
+      ['RecallDamage', 'RecallSpeedCmS', 'RecallMax'],
+      [1, 100, 1],
+      ['At a reload every pellet that lies outside flies back and does this', 'how fast', 'the most that can lie outside'],
+    ],
+    homeStick: ['RecallTearDamage', 1, 'Pellets stay in whoever they hit, and do this each when they leave'],
+    homeWalls: ['RecallThroughWalls', 1, '1: no wall stops them on the way back'],
+    homeLoad: ['RecallHitLoadsShell', 1, '1: everybody they hit on the way back puts a shell in'],
+    homeAgain: ['RecallTwice', 1, '1: they fly home and then out once more'],
+    // a ball that opens where you point
+    lob: [['LobSpeedCmS', 'LobMinCm'], 100, ['It flies over everybody and opens where you point, this fast', 'and never closer than this']],
+    implode: ['BurstPullCm', 100, 'The burst drags everybody this far to its middle'],
+    skips: [
+      ['SkipCount', 'SkipCm', 'SkipKeepShare'],
+      [1, 100, 1],
+      ['It opens so many times more', 'this far apart', 'and keeps this share of the damage each time'],
+    ],
+    sleep: [
+      ['MineS', 'MineTriggerCm', 'MineBonusShare'],
+      [1, 100, 1],
+      ['It lies and waits so long', 'until somebody comes this close', 'and then does this times the damage'],
+    ],
+    // pellets that wait in the air
+    hang: [
+      ['HangShare', 'HangShotCount', 'HangSpeedCmS'],
+      [1, 1, 100],
+      ['Pellets stop at this share of the way to your pointer', 'so many shots can wait', 'and when you let go they fly this fast'],
+    ],
+    hangOrbit: [
+      ['OrbitRadiusCm', 'OrbitDamage'],
+      [100, 1],
+      ['They circle around you at this distance', 'and a touch does this'],
+    ],
+    hangWire: [
+      ['BarbS', 'BarbDamage', 'BarbWidthCm'],
+      [1, 1, 100],
+      ['They hang a wire across your aim for so long', 'whoever crosses takes this', 'how wide it is'],
+    ],
+    hangSteer: ['HangTurnDegS', 1, 'After you let go they turn this fast to your pointer'],
+    goldAll: ['GoldCloudBonusShare', 1, 'With the golden round in the air everything that hangs does this much more'],
+    // a barrel you leave behind
+    plant: [
+      ['PlantDamageShare', 'PlantShotCount', 'PlantMax'],
+      1,
+      ['The planted barrel fires along with every pull, for this share', 'so many pulls long', 'the most that stand at a time'],
+    ],
+    plantTurn: ['PlantTurns', 1, '1: it turns to your pointer'],
+    plantTrip: ['PlantTripwireS', 1, 'It also fires by itself at whoever crosses its line, once in so many seconds'],
+    // a gun that moves people
+    kick: ['KickCm', 100, 'Every pull throws you this far back; below 0 it pulls you forward'],
+    kickLoad: ['KickHitShells', 1, 'A pull that hits puts so many shells back'],
+    stomp: [
+      ['LandDamage', 'LandRadiusCm'],
+      [1, 100],
+      ['Where you land everybody takes this', 'within this distance'],
+    ],
+    hook: [
+      ['HookCm', 'HookPelletCount'],
+      [100, 1],
+      ['A hit drags the enemy this far to you', 'when at least so many pellets hit'],
+    ],
+    bowl: ['HookBumpDamage', 1, 'When he bumps into somebody on the way both take this'],
+    leash: [
+      ['LeashCm', 'LeashS'],
+      [100, 1],
+      ['He can only walk this far from where you dropped him', 'for so long'],
+    ],
+    hookThrow: ['HookThrowCm', 100, 'The next hit throws him this far away'],
+    // what a semi-automatic does with its clip, its rounds and its wires
+    clip: [
+      ['ClipDamage', 'ClipRangeCm'],
+      [1, 100],
+      ['The empty clip flies out and does this', 'and flies this far'],
+    ],
+    clipBack: ['ClipReturns', 1, '1: it comes back'],
+    clipTrap: [['ClipTrapHoldS', 'ClipTrapS'], 1, ['It lies down as a trap and holds somebody this long', 'and lies there this long']],
+    fakePing: ['FakePingBonusShare', 1, 'Press reload early: the next round does this much more, once a clip'],
+    perfect: ['PerfectReloadS', 1, 'When every round of the clip hit, the reload takes only this long'],
+    burrow: [['BurrowSpeedCmS', 'BurrowRadiusCm'], 100, ['The round digs to your pointer, this fast', 'and comes up this wide']],
+    burrowTwice: ['BurrowAgainShare', 1, 'It comes up a second time further on, for this share'],
+    burrowHears: ['BurrowFollowsRunners', 1, '1: it follows running feet close to it'],
+    furrow: [['CrackSlowShare', 'CrackS'], 1, ['Its crack slows whoever walks over it', 'and stays this long']],
+    web: [
+      ['WireS', 'WireDamage', 'WireMaxCm'],
+      [1, 1, 100],
+      ['A wire hangs between two hits in a row for so long', 'whoever crosses takes this', 'the longest it can be'],
+    ],
+    webPull: ['WireSnapDamage', 1, 'A reload pulls all wires tight, and everybody within a metre takes this'],
+    webLoop: ['WireShapeDamage', 1, 'When the wires close a shape everybody in it takes this'],
+    webMark: [['WireMarkBonusShare', 'WireMarkS'], 1, ['Whoever touches a wire takes this much more from everybody', 'for so long']],
+    fuse: ['FuseShare', 1, 'Rounds stay in the enemy and do nothing until you reload, then all together this times their damage'],
+    fuseJump: ['FuseToLastEnemy', 1, '1: the last enemy you hit gets the rounds of all the others on top'],
+    fuseWall: ['FuseWallRadiusCm', 100, 'Rounds in a wall go off as well, this wide'],
+    fusePass: ['FusePassCm', 100, 'Damage that is left over jumps to the next one within this distance'],
+    // an assault rifle with a row that lives
+    snake: [
+      ['SnakeSpeedCmS', 'SnakeTurnDegS'],
+      [100, 1],
+      ['The rounds follow each other like a snake, this fast', 'and the first one turns this fast to your pointer'],
+    ],
+    snakeHeads: ['SnakeSplitShare', 1, 'A round that hits sends one on to the next enemy, for this share'],
+    snakeGrow: ['SnakeRejoinCount', 1, 'A round that hits joins the tail again, so many times'],
+    snakeCoil: ['SnakeCoilS', 1, 'When you let go it curls up there for so long'],
+    swarm: [
+      ['SwarmS', 'SwarmDamagePerRound', 'SwarmCatchCm', 'SwarmRadiusCm'],
+      [1, 1, 100, 100],
+      ['A magnet catches your rounds for so long, then it bursts', 'for every round in it', 'how close a round has to pass', 'how wide it bursts'],
+    ],
+    swarmMan: ['SwarmOnEnemy', 1, '1: it sits on the enemy you hit and walks along'],
+    swarmWalk: ['SwarmSpeedCmS', 100, 'It moves this fast to your pointer'],
+    swarmSaw: ['SwarmSawShare', 1, 'It never bursts and does this share four times a second'],
+    leftover: [
+      ['DropDamage', 'DropDamagePerRound', 'DropRadiusCm'],
+      [1, 1, 100],
+      ['The old magazine flies to your pointer and is a mine that does this', 'and this for every round left in it', 'how wide'],
+    ],
+    leftTurret: ['DropTurretDamage', 1, 'It stands up and fires the rounds left in it by itself, this much each'],
+    leftChain: ['DropChainCm', 100, 'One sets off the next within this distance'],
+    leftShot: ['DropShotShare', 1, 'You can shoot it yourself, and then it does this times the damage'],
+    echo: [
+      ['ShadowDelayS', 'ShadowDamageShare', 'ShadowCount'],
+      1,
+      ['A shadow stays where you fired and fires again so much later', 'for this share', 'so many times'],
+    ],
+    echoAim: ['ShadowFollowsAim', 1, '1: the shadow aims at your pointer'],
+    echoCross: ['ShadowCrossDamage', 1, 'Where your line crosses his a burst does this'],
+    // a pistol and the other hand
+    coin: [
+      ['CoinBonusShare', 'CoinRangeCm', 'CoinShotCount'],
+      [1, 100, 1],
+      ['A shot off the coin does this much more', 'reaches this far', 'and a coin takes so many shots'],
+    ],
+    coinTwo: ['CoinSecondBonusShare', 1, 'Two coins: over both it does this much more on top'],
+    coinSplit: ['CoinTargetCount', 1, 'Off the coin it hits so many enemies'],
+    coinFlip: ['CoinHeadsBonusShare', 1, 'On heads this much more, on tails nothing'],
+    coinAll: ['CoinLastHitsAll', 1, '1: the last round off a coin hits everybody the coin can see'],
+    toss: [
+      ['ThrowDamage', 'ThrowStunS', 'ThrowCount', 'ThrowRefillS'],
+      1,
+      ['You throw the empty pistol and it does this', 'and stops him for so long', 'so many pistols in your coat', 'seconds to fill the coat'],
+    ],
+    tossBack: ['ThrowReturns', 1, '1: a throw that hits comes back'],
+    tossSpin: ['ThrowSpinShotCount', 1, 'It spins on the ground and fires so many rounds'],
+    wheelPick: ['ChamberTurn', 1, '1: you can send the next chamber to the back'],
+    wheelSame: ['ChamberAgainOnKill', 1, '1: a kill gives the same chamber again'],
+    call: [
+      ['NameS', 'NameMax', 'NameRangeCm', 'NameShotIntervalS'],
+      [1, 1, 100, 1],
+      ['Hold the trigger: a name takes so long', 'the most names', 'how far', 'let go: seconds between the shots'],
+    ],
+    callTwice: ['NameRepeatCount', 1, 'One enemy can be named so many times; 0 is once'],
+    callCorner: ['NameKeepS', 1, 'A name stays so long after he hides, and the round goes around the corner'],
+    callLast: ['NameNextBonusShare', 1, 'Every next name takes this much more'],
+    callFirst: ['NameFreeCount', 1, 'After a second of rest so many names cost no time'],
+    // small parts
+    brass: [['CaseDamage', 'CaseS'], 1, ['Empty cases are hot and do this to whoever steps on one', 'for so long']],
+    brassMine: ['CaseFromDrop', 1, '1: the magazine throws hot cases around when it goes off'],
+    loadDash: [['ReloadDashShare', 'ReloadDashS'], 1, ['After a reload you run this much faster', 'for so long']],
+    killRun: [['KillDashShare', 'KillDashS'], 1, ['After a kill you run this much faster', 'for so long']],
+    scout: [
+      ['WallRevealCm', 'WallRevealS'],
+      [100, 1],
+      ['Where a shot meets a wall enemies this close show', 'for so long'],
+    ],
+    stab: [
+      ['StabDamage', 'StabRangeCm', 'StabIntervalS', 'StabPushCm'],
+      [1, 100, 1, 100],
+      ['Without a trigger you hit whoever stands next to you for this', 'how close', 'seconds between them', 'how far it pushes him'],
+    ],
+    stabFuse: ['StabSetsOffFuse', 1, '1: a stab sets off every round that is stuck in somebody'],
+    stabPistol: ['StabReturnsPistol', 1, '1: a punch puts a pistol back in your coat'],
+    runSwap: ['RunReloadShare', 1, 'While you run a reload takes this share of the time'],
+    under: [
+      ['UnderPelletCount', 'UnderPelletDamage', 'UnderHalfAngleDeg'],
+      1,
+      ['The first round of a magazine brings so many pellets along', 'each does this', 'half the angle of their fan'],
+    ],
+    finish: ['FinishHealth', 1, 'The last round finishes anybody with this much health or less'],
+    spot: ['SeenByTeamSeconds', 1, 'Whoever you hit stays visible to your team for so long'],
+    chargeLeast: ['LeastChargeShare', 1, 'From this share of the charge on you may let go, for the same share of the damage'],
+    take: ['TakesTheirGun', 1, '1: a kill puts his gun in your free hand'],
+    bendTo: ['BendToFirstDeg', 1, 'The next rounds bend this far to the first enemy you hit'],
+    turncoat: [
+      ['TurncoatDamage', 'TurncoatRangeCm', 'TurncoatHitCount'],
+      [1, 100, 1],
+      ['He fires at his nearest friend for this', 'when one stands this close', 'at every so many hits'],
+    ],
   };
-  const SKIP = new Set(['soft', 'lines']); // `soft` is only for the counting, `lines` has a table of its own
+  const SKIP = new Set(['soft', 'lines', 'mix']); // `soft` is only for the counting, `lines` has a table of its own, `mix` is ChamberCount and ChamberIndex
   const HOW = { set: 'Set', add: 'Add', mul: 'Multiply', min: 'AtMost', max: 'AtLeast' };
   const KIND = { amp: 'Amp', variant: 'Variant', sub: 'SubVariant', recipe: 'Recipe', faction: 'FactionEffect' };
-  const FAM = { shotgun: 'Shotgun', smg: 'Smg', rifle: 'Rifle' };
+  const FAM = { shotgun: 'Shotgun', smg: 'Smg', rifle: 'Rifle', semi: 'SemiAuto', assault: 'AssaultRifle', pistol: 'Pistol' };
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const pascal = (id) => id.split('-').map(cap).join('');
   const round = (x) => (typeof x === 'number' ? Math.round(x * 1e5) / 1e5 : x);
@@ -126,7 +325,7 @@
       for (const [on, o] of reads) {
         // which of the two forms: standing or moving, holding or not
         const forms = [['Always', o.ops]],
-          first = p.id === 'running-shot' ? ['Moving', 'Standing'] : p.id === 'hold-tight' ? ['Holding', 'NotHolding'] : ['Standing', 'Moving'];
+          first = p.id === 'running-shot' ? ['Moving', 'Standing'] : HOLD.has(p.id) ? ['Holding', 'NotHolding'] : ['Standing', 'Moving'];
         if (o.alt) forms.push([first[0], o.alt]);
         if (o.alt2) forms.push([first[1], o.alt2]);
         if (on && !(o.ops || []).length && !o.alt) {
@@ -136,20 +335,38 @@
             PartNumber: p.no,
             OnVariantNumber: on,
             When: 'Always',
+            ChamberIndex: 0,
             WeaponNumber: 'None',
             How: 'Add',
             Amount: 0,
           });
         }
-        for (const [when, ops] of forms)
+        // a wheel: every chamber changes the round that is in it
+        const chambers = [];
+        for (const [k, , v] of o.ops || [])
+          if (k === 'mix') {
+            out.push({
+              Name: row(p) + '_' + String(++n).padStart(2, '0'),
+              PartNumber: p.no,
+              OnVariantNumber: on,
+              When: 'Always',
+              ChamberIndex: 0,
+              WeaponNumber: 'ChamberCount',
+              How: 'Set',
+              Amount: v.length,
+            });
+            v.forEach(([, ops], i) => chambers.push(['Always', ops, i + 1]));
+          }
+        for (const [when, ops, chamber = 0] of [...forms, ...chambers])
           for (const [k, how, v] of ops || []) {
-            if (k === 'soft') continue;
+            if (k === 'soft' || k === 'mix') continue;
             if (k === 'lines') {
               v.forEach((l, i) =>
                 barrels.push({
                   Name: row(p) + '_' + String(++b).padStart(2, '0'),
                   PartNumber: p.no,
                   OnVariantNumber: on,
+                  ChamberIndex: chamber,
                   BarrelIndex: i,
                   TurnDeg: l[0],
                   OffsetCm: round(l[1] * 100),
@@ -166,6 +383,7 @@
                 PartNumber: p.no,
                 OnVariantNumber: on,
                 When: when,
+                ChamberIndex: chamber,
                 WeaponNumber: name,
                 How: HOW[how],
                 Amount: amount,
@@ -179,20 +397,37 @@
     const o = {};
     for (const k in NUM)
       if (k in g) for (const [n, v] of units(k, Array.isArray(NUM[k][0]) && !Array.isArray(g[k]) ? NUM[k][0].map(() => 0) : g[k], 'set')) o[n] = v;
+    o.ChamberCount = g.mix ? g.mix.length : 0; // so many rounds in the wheel, each its own kind
     o.Barrels = g.lines.map((l) => ({ TurnDeg: l[0], OffsetCm: round(l[1] * 100), PelletShare: l[2] ?? 1, DamageShare: l[3] ?? 1 }));
     return o;
   }
-  // the three Tier 2 guns, as proposals. SetScale: a part that sets a number sets it for the Tier 1 gun, and Tier 2 multiplies that by its own scale.
+  // the Tier 2 guns, as proposals; the pistols of the sides are the rows of STATE.md. SetScale: a part that sets a number sets it for the Tier 1 gun, and Tier 2 multiplies that by its own scale.
   function tier2() {
-    return ['shotgun', 'smg', 'rifle'].map((f) => {
-      const b = P.BASES[f][2],
-        n = {};
-      for (const k in b) if (NUM[k]) for (const [name, v] of units(k, b[k], 'set')) n[name] = v;
-      const s = {};
-      for (const k in b.scale) s[NUM[k][0]] = round(b.scale[k]);
-      return { Name: b.id, DisplayName: b.name, Family: FAM[f], ...n, SetScale: s };
-    });
+    return Object.keys(P.FAMILY)
+      .flatMap((f) => (P.BASES[f][2] ? [[f, P.BASES[f][2]]] : ['soviets', 'allies', 'empire'].map((s) => [f, P.BASES[f][s]])))
+      .map(([f, b]) => {
+        const n = {};
+        for (const k in b) if (NUM[k]) for (const [name, v] of units(k, b[k], 'set')) n[name] = v;
+        const s = {};
+        for (const k in b.scale) s[NUM[k][0]] = round(b.scale[k]);
+        return { Name: b.id, DisplayName: b.name, Family: FAM[f], ...n, SetScale: s };
+      });
   }
+  // the one Tier 1 gun that is not in DT_Weapons yet, with my numbers
+  const tier1 = () =>
+    ['assault'].map((f) => {
+      const b = P.BASES[f][1];
+      return {
+        Name: b.id,
+        DisplayName: b.name,
+        Family: FAM[f],
+        ...Object.fromEntries(
+          Object.keys(b)
+            .filter((k) => NUM[k])
+            .flatMap((k) => units(k, b[k], 'set')),
+        ),
+      };
+    });
   const levels = () =>
     [2, 3, 4, 5].map((l) => ({
       Name: 'Level_0' + l,
@@ -218,7 +453,8 @@
       };
     });
   }
-  // finished guns with the numbers that have to come out, so the import can be checked against something
+  // finished guns with the numbers that have to come out, so the import can be checked against something. A number that is not listed has to be 0
+  const listed = (g) => Object.fromEntries(Object.entries(numbers(g)).filter(([, v]) => v !== 0));
   function checks(guns) {
     return guns.map((g) => {
       const b = P.build(g),
@@ -227,11 +463,12 @@
         BaseRow: code[0],
         PartNumbers: code.slice(1).map(Number),
         DisplayName: P.name(g),
-        Always: numbers(b),
+        Always: listed(b),
+        ...(b.loads ? { Chambers: b.loads.map(listed) } : {}),
         ...Object.fromEntries(
           (b.modes || []).flatMap((m) => {
-            const two = m.id === 'running-shot' ? ['Moving', 'Standing'] : m.id === 'hold-tight' ? ['Holding', 'NotHolding'] : ['Standing', 'Moving'];
-            return [[two[0], numbers(m.a)], ...(m.b ? [[two[1], numbers(m.b)]] : [])];
+            const two = m.id === 'running-shot' ? ['Moving', 'Standing'] : HOLD.has(m.id) ? ['Holding', 'NotHolding'] : ['Standing', 'Moving'];
+            return [[two[0], listed(m.a)], ...(m.b ? [[two[1], listed(m.b)]] : [])];
           }),
         ),
       };
@@ -257,6 +494,6 @@
       };
     return [c.join(','), ...rows.map((r) => c.map((k) => cell(r[k])).join(','))].join('\r\n') + '\r\n';
   };
-  root.EXPORT = { NUM, SKIP, parts, changes, tier2, levels, builds, checks, streams, csv, numbers, pascal };
+  root.EXPORT = { NUM, SKIP, parts, changes, tier1, tier2, levels, builds, checks, streams, csv, numbers, pascal };
   if (node) module.exports = root.EXPORT;
 })(typeof self !== 'undefined' ? self : globalThis);

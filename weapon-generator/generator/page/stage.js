@@ -3,12 +3,27 @@
   const { $, esc, seg, n1 } = root.UI,
     P = root.PARTS,
     { World, SCENES } = root.RANGE,
-    { View, CAM } = root.VIEW,
+    { View } = root.VIEW,
+    TRICK = root.TRICKS,
     STEP = 1 / 120;
   const WORDS = {
       shotgun: ['BLAM!', 'KA-BLAM!'],
       smg: ['BRAT!', 'RAT-TAT!'],
       rifle: ['KRAK!'],
+      semi: ['KLAK!', 'KRAK!'],
+      assault: ['TAK-TAK!', 'TATATA!'],
+      pistol: ['BANG!'],
+      firecracker: ['PHOOMP!'],
+      'hang-fire': ['FSHH!'],
+      'planted-barrel': ['BLA-BLAM!'],
+      kicker: ['BA-DOOM!'],
+      grapnel: ['THWANG!'],
+      mole: ['THUP!'],
+      'spider-wire': ['TWANG!'],
+      'long-fuse': ['TIK!'],
+      snake: ['SSSST!'],
+      swarm: ['VWIP!'],
+      'left-and-right': ['BA-BANG!'],
       'slug-gun': ['DOOM!'],
       'four-barrel': ['KRA-BLAM!'],
       'drum-automatic': ['BADUM!', 'BADAM!'],
@@ -40,7 +55,7 @@
     onKill = null,
     onTick = null,
     solo = false; // one screen, on Roll and in a match
-  const input = { keys: new Set(), aim: null, down: false, hold: false };
+  const input = { keys: new Set(), down: false, hold: false, reload: 0 };
   const el = document.createElement('div');
   el.className = 'range';
   const I = root.ART.icon;
@@ -58,7 +73,7 @@
     </div>
     <div class="screens"><figure id="v-a"><canvas aria-label="Your gun on the firing range"></canvas><figcaption></figcaption></figure
     ><figure id="v-b"><canvas aria-label="The same gun at level 1"></canvas><figcaption></figcaption></figure>
-    <p class="keys" id="v-say"><kbd>Mouse</kbd> aim and fire <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> hold steady</p>
+    <p class="keys" id="v-say"><kbd>Mouse</kbd> aim and fire <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> hold steady <kbd>R</kbd> reload</p>
     <div class="over" id="v-over" hidden></div></div>`;
   const q = (s) => el.querySelector(s),
     ca = q('#v-a canvas'),
@@ -93,6 +108,7 @@
   function start() {
     if (!gun) return;
     base = plainOf(gun);
+    el.classList.toggle('one', !two());
     A = world(gun);
     B = world(base);
     A.onKill = () => onKill && onKill(A);
@@ -118,7 +134,8 @@
       const k = input.keys,
         mx = (k.has('d') || k.has('arrowright') ? 1 : 0) - (k.has('a') || k.has('arrowleft') ? 1 : 0),
         my = (k.has('w') || k.has('arrowup') ? 1 : 0) - (k.has('s') || k.has('arrowdown') ? 1 : 0);
-      o = { move: [mx, my], fire: input.down, hold: input.hold };
+      o = { move: [mx, my], fire: input.down, hold: input.hold, reload: input.reload > 0 };
+      input.reload = Math.max(0, input.reload - dt);
     }
     for (const [w, v] of two()
       ? [
@@ -130,7 +147,8 @@
         // the pointer means the same spot on both screens
         const p = input.at ? v.back(input.at[0], input.at[1]) : null;
         o.aim = p ? Math.atan2(p[1] - w.me.y, p[0] - w.me.x) : w.me.aim;
-      } else if (w.last && w.last.hp > 0) o.hold = Math.hypot(w.last.x - w.me.x, w.last.y - w.me.y) > 7;
+        o.point = p || w.point;
+      } else o.hold = TRICK.hold(w);
       w.step(dt, { ...o });
       for (const e of w.fx)
         if (e.kind === 'shot' && !e.said) {
@@ -307,6 +325,7 @@
     if (set.who !== 'you' || typing(e) || !el.isConnected || e.ctrlKey || e.metaKey) return;
     const k = e.key.toLowerCase();
     if (k === 'shift') input.hold = true;
+    if (k === 'r' && !e.repeat) input.reload = 0.12;
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
       input.keys.add(k);
       if (k.startsWith('arrow')) e.preventDefault();

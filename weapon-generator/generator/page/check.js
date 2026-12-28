@@ -2,7 +2,8 @@
 (function (root) {
   const node = typeof require !== 'undefined' && typeof module !== 'undefined',
     R = root.RULES || (node && require('../../levels/page/rules.js')),
-    P = root.PARTS || (node && require('./parts.js'));
+    P = root.PARTS || (node && require('./parts.js')),
+    SOFT = root.SOFT || (node && require('./soft.js'));
   const LIMIT = {
     lines: 20, // more lines in one pull and nobody can read the street
     far: 18, // from here on the rifle wins
@@ -17,6 +18,8 @@
     players: 48,
     fps: 60,
   };
+  // the three kinds of the project's own rules, each with its own best distance. The kinds of round 2 stand between them
+  const MAIN = ['shotgun', 'smg', 'rifle'];
   // every legal list of parts of a family, level 1 to 5
   function every(family) {
     const A = P.list(family, 'amp'),
@@ -40,7 +43,7 @@
     }
     return out;
   }
-  const forms = (g) => [g, ...(g.modes || []).flatMap((m) => [m.a, m.b].filter(Boolean))];
+  const forms = (g) => [g, ...(g.modes || []).flatMap((m) => [m.a, m.b].filter(Boolean).map((q) => ({ ...q, parts: g.parts })))];
   const lines = (g) =>
     g.lines.reduce((s, l) => s + Math.max(1, Math.round(g.pellets * (l[2] || 1))) + (g.pelletMax ? Math.max(0, g.pelletMax - g.pellets) : 0), 0);
   // checks a pull can make on top of its own lines
@@ -50,7 +53,52 @@
     (g.carry ? g.carry[0] : 0) +
     (g.splash ? 1 : 0) +
     (g.blast ? 1 : 0) +
-    (g.wallPierce ? 1 : 0);
+    (g.wallPierce ? 1 : 0) +
+    tricks(g);
+  // the tricks of round 2, as lines a pull adds. My own count, not measured: whatever only happens once in a magazine is spread over its shots.
+  // Things that lie still are checked by plain distance, so they are in `things` and not in here
+  const tricks = (g) => {
+    const n = lines(g),
+      shots = Math.max(1, Math.floor(g.mag / g.eat));
+    return (
+      (g.home ? n * (g.homeAgain ? 2 : 1) : 0) + // every pellet flies home once
+      (g.lob ? 2 + (g.skips ? g.skips[0] * 2 : 0) : 0) + // the arc and the ring
+      (g.hang ? (g.hangWire ? 1 : n * (g.hangSteer ? 2 : 1)) : 0) +
+      (g.plant ? n * g.plant[2] : 0) +
+      (g.stomp ? 1 : 0) +
+      (g.bowl ? 1 : 0) +
+      (g.clip ? 2 / shots : 0) +
+      (g.burrow ? (g.burrowTwice ? 2 : 1) : 0) +
+      (g.web ? 1 : 0) +
+      (g.fusePass ? 1 : 0) +
+      (g.snake ? Math.ceil(20 * g.beat) + (g.snakeHeads ? 1 : 0) : 0) + // one trail: twenty looks a second for its head
+      (g.swarm ? 1 : 0) +
+      (g.leftTurret ? 0.5 : 0) +
+      (g.echo ? n * g.echo[2] : 0) +
+      (g.coin ? (g.coinAll ? 1 + 4 / shots : g.coinTwo || g.coinSplit ? 2 : 1) : 0) +
+      (g.toss ? (1 + g.tossSpin) / shots : 0) +
+      (g.call ? (g.callCorner ? 2 : 1) : 0) +
+      (g.under ? g.under[0] / shots : 0) +
+      (g.scout ? 1 : 0)
+    );
+  };
+  // the most things of one player that lie, hang or fly in the street at the same time
+  const things = (g) =>
+    (g.home ? g.home[2] : 0) +
+    (g.lob ? 1 + (g.skips ? 1 : 0) + (g.sleep ? 3 : 0) : 0) +
+    (g.hang ? (g.hangWire ? 3 : lines(g) * g.hang[1]) : 0) +
+    (g.plant ? g.plant[2] : 0) +
+    (g.clip ? 1 : 0) +
+    (g.burrow ? 2 : 0) +
+    (g.web ? 5 : 0) +
+    (g.fuseWall ? g.mag : 0) +
+    (g.snake ? Math.min(g.mag, Math.ceil(34 / g.snake[0] / g.beat)) : 0) +
+    (g.swarm ? 1 : 0) +
+    (g.leftover ? 3 : 0) +
+    (g.echo ? Math.ceil(g.echo[0] / g.beat) * g.echo[2] : 0) +
+    (g.coin ? (g.coinTwo ? 2 : 1) : 0) +
+    (g.toss ? 2 : 0) +
+    (g.brass ? 40 : 0);
   // pulls a second when you keep firing, reload included, and without the reload
   function pace(g) {
     if (g.heat) {
@@ -72,7 +120,17 @@
         r = pace(q),
         frame = (LIMIT.players * r.peak * ms) / LIMIT.fps;
       if (!worst || frame > worst.frame)
-        worst = { lines: n, extra: x, low, ms, keep: r.keep, peak: r.peak, frame, frameKeep: (LIMIT.players * r.keep * ms) / LIMIT.fps };
+        worst = {
+          lines: n,
+          extra: Math.round(x * 10) / 10,
+          things: things(q),
+          low,
+          ms,
+          keep: r.keep,
+          peak: r.peak,
+          frame,
+          frameKeep: (LIMIT.players * r.keep * ms) / LIMIT.fps,
+        };
     }
     return worst;
   }
@@ -82,16 +140,30 @@
     if (d > g.reach) return 99;
     let s = 0;
     for (const hp of HP) for (let k = 0; k < 2; k++) s += R.clock(g, [[d, 0]], 1, hp, 11 + k * 7, true, false, k ? 0.5 : 1).t;
-    return s / HP.length / 2;
+    return trick(g, d, s / HP.length / 2);
   }
-  // the three plain guns of a side by distance: who is quickest where
+  // the tricks of round 2: what flies slowly arrives later, and for the rest the clock runs as much faster as the firing range measured
+  function trick(g, d, s) {
+    const slow = g.lob ? g.lob[0] : g.burrow ? g.burrow[0] : g.snake ? g.snake[0] : 0;
+    let own = 0,
+      more = 0;
+    for (const id of g.parts || [])
+      if (SOFT[id]) {
+        if (P.get(id).kind === 'variant') own = SOFT[id];
+        else more += SOFT[id];
+      }
+    if (!own && !more && !slow) return s;
+    const t = Math.max(0, s - g.raise) * Math.exp(-more);
+    return g.raise + (slow ? Math.max(t + d / slow, t * Math.exp(-own)) : t * Math.exp(-own));
+  }
+  // the plain guns of a side by distance, and which of the three main kinds is quickest where
   const plain = new Map();
   function homes(side) {
     if (plain.has(side)) return plain.get(side);
     const t = {},
       own = {};
     for (const f in P.FAMILY) t[f] = DIST.map((d) => quick(P.build({ family: f, side, ids: [] }), d));
-    for (const f in P.FAMILY) own[f] = DIST.filter((_, i) => Object.keys(t).every((o) => t[f][i] <= t[o][i]));
+    for (const f of MAIN) own[f] = DIST.filter((_, i) => MAIN.every((o) => t[f][i] <= t[o][i]));
     const r = { t, own };
     plain.set(side, r);
     return r;
@@ -143,28 +215,32 @@
     if (lv >= 3) {
       const H = homes(side),
         best = (d) => Math.min(...forms(g).map((q) => quick(q, d)));
-      if (family !== 'rifle') {
+      if (family !== 'rifle' && family !== 'semi') {
+        // (the plain semi-automatic already wins there with the numbers of the project, so the rule says nothing about its parts)
         const far = [18, 20, 24].filter((d) => best(d) < H.t.rifle[d - 2]);
         if (far.length) bad.far = far[0];
       }
       // against plain guns of the other kinds, made as strong as the middle gun of this level, because you meet guns of your own level
       const same = (o, d) => (H.t[o][d - 2] + 0.4) / LIMIT.level[lv] - 0.4,
-        others = Object.keys(P.FAMILY).filter((o) => o !== family),
+        others = MAIN.filter((o) => o !== family),
         mine = DIST.map((d) => quick(g, d)),
-        taken = {};
+        taken = {},
+        takes = (t, o, l) => H.own[o].filter((d) => others.every((q) => t[d - 2] * 1.03 < (l ? same(q, d) : H.t[q][d - 2]))).length;
       for (const o of others) {
-        const n = H.own[o].filter((d) => others.every((q) => mine[d - 2] * 1.03 < same(q, d))).length;
+        // the kinds in between may take as much as their plain gun does
+        const n = takes(mine, o, 1) - (MAIN.includes(family) ? 0 : takes(H.t[family], o, 0));
         if (n > LIMIT.border) taken[o] = n;
       }
-      const lost = H.own[family].filter((d) => others.some((o) => mine[d - 2] > same(o, d) * 1.03)).length;
+      const lost = MAIN.includes(family) ? H.own[family].filter((d) => others.some((o) => mine[d - 2] > same(o, d) * 1.03)).length : 0;
       if (lost > LIMIT.border) bad.lost = lost;
       if (Object.keys(taken).length) bad.home = taken;
     }
     if (Object.keys(bad).length) row.bad = bad;
     return row;
   }
-  function run(family, side, tell) {
-    const list = every(family),
+  // from, to: only a piece of the list, so the script can share the work out
+  function run(family, side, tell, from = 0, to = Infinity) {
+    const list = every(family).slice(from, to),
       rows = [];
     list.forEach((ids, i) => {
       rows.push(one(family, side, ids));
@@ -374,6 +450,6 @@
       strong: pairs.filter((p) => p.more > LIMIT.pair && p.over > 0.05),
     };
   }
-  root.CHECK = { LIMIT, RULE, every, one, run, sum, cost, lines, extras, pace, forms, mid, homes, quick, DIST };
+  root.CHECK = { LIMIT, RULE, every, one, run, sum, cost, lines, extras, things, pace, forms, mid, homes, quick, trick, DIST };
   if (node) module.exports = root.CHECK;
 })(typeof self !== 'undefined' ? self : globalThis);

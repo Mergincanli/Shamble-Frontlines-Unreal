@@ -41,7 +41,12 @@
   }
   // the cards on the table at a level. `reserve` is an amp that is locked for level 4, so its place stays free at level 2.
   function offer(r, family, ids, lv, reserve) {
-    if (lv === 3) return P.list(family, 'variant').map((v) => v.id);
+    if (lv === 3) {
+      // a family with more than three variants puts three of them on the table, by luck
+      const all = P.list(family, 'variant').map((v) => v.id);
+      while (all.length > 3) all.splice(r.below(all.length), 1);
+      return all;
+    }
     if (lv === 5)
       return P.list(family, 'sub')
         .filter((s) => ids.includes(s.needs[0]))

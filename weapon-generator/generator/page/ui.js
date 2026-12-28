@@ -43,7 +43,8 @@
   const set = (g) => T.sets[g.family + '-' + g.side];
 
   // how strong the counting says a gun is, from the finished self-test
-  const index = {};
+  const index = {},
+    same = {};
   function strength(g) {
     const f = g.family;
     index[f] = index[f] || new Map(K.every(f).map((ids, i) => [ids.slice().sort().join('+'), i]));
@@ -55,14 +56,10 @@
     const s = strength(g),
       lv = P.level(g.ids);
     if (s === null || lv < 2) return null;
-    let n = 0,
-      w = 0;
-    K.every(g.family).forEach((ids, i) => {
-      if (P.level(ids) !== lv) return;
-      n++;
-      if (set(g).all[i] / 1000 < s) w++;
-    });
-    return { s, of: Math.round((w / n) * 100), mid: set(g).levels[lv].mid };
+    const key = g.family + g.side + lv;
+    same[key] = same[key] || K.every(g.family).flatMap((ids, i) => (P.level(ids) === lv ? [set(g).all[i] / 1000] : []));
+    const w = same[key].filter((x) => x < s).length;
+    return { s, of: Math.round((w / same[key].length) * 100), mid: set(g).levels[lv].mid };
   }
   const flagged = new Map();
   function flags(g) {
@@ -83,7 +80,7 @@
   function brokeText(k, v) {
     if (k === 'home')
       return Object.entries(v)
-        .map(([f, m]) => `takes ${m} m from the ${f === 'smg' ? 'SMG' : f}`)
+        .map(([f, m]) => `takes ${m} m from the ${f === 'smg' ? 'SMG' : P.FAMILY[f].toLowerCase()}`)
         .join(', ');
     if (k === 'lost') return `loses ${v} m of its own best range`;
     if (k === 'far') return `beats the plain rifle at ${v} m`;
@@ -95,8 +92,8 @@
   // the full sentences of a card, for whoever asks
   function long(id, g) {
     const p = P.get(id),
-      v = P.pick(g, 'variant')[0],
-      o = v && p.on && p.on[v.id];
+      v = p.on && [...P.pick(g, 'sub'), ...P.pick(g, 'variant')].find((q) => p.on[q.id]),
+      o = v && p.on[v.id];
     return { gain: (o && o.gain) || p.gain, price: (o && o.price) || p.price };
   }
   const chip = (n) =>
@@ -224,14 +221,14 @@
     const key = g.family + g.side + g.ids.join();
     if (memo.has(key)) return memo.get(key);
     const b = P.build(g),
-      end = g.family === 'rifle' ? 40 : 30,
+      end = ['rifle', 'semi', 'assault'].includes(g.family) ? 40 : 30,
       out = { d: [], ttk: [], dmg: [], end };
     for (let d = 2; d <= end; d++) {
       const forms = [b, ...(b.modes || []).map((m) => m.a)];
       let t = Infinity,
         m = 0;
       for (const q of forms) {
-        if (d <= q.reach) t = Math.min(t, R.kill(q, d));
+        if (d <= q.reach) t = Math.min(t, K.trick(q, d, R.kill(q, d)));
         const rand = R.rng(9);
         let s = 0;
         for (let i = 0; i < 24; i++) {

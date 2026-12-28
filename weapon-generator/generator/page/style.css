@@ -1069,7 +1069,8 @@ kbd + kbd {
   background: var(--black);
   color: #fff;
 }
-.ladder .got {
+.ladder .got,
+.ladder .near {
   color: var(--black);
 }
 #m-gun {
@@ -1326,6 +1327,30 @@ td {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
+.branches.n4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fresh {
+  position: relative;
+}
+.fresh::before {
+  content: 'New';
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  left: -6px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--black);
+  color: var(--sun);
+  font:
+    400 15px/1.25 Bangers,
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.subs .fresh::before {
+  display: none;
+}
 .branch {
   display: grid;
   align-content: start;
@@ -1529,6 +1554,18 @@ textarea {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
+}
+.row6.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 6px;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.three .gt {
+  background: var(--bg);
 }
 .lead3 {
   display: flex;
@@ -1787,6 +1824,9 @@ button.pair:hover {
 }
 
 @media (max-width: 1240px) {
+  .branches.n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .hands {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1961,11 +2001,42 @@ button.pair:hover {
   .tall .chip {
     font-size: 15px;
   }
-  .branches {
+  .branches,
+  .branches.n4 {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .places {
+    gap: 10px 6px;
   }
   .places > div {
     width: 100%;
+  }
+  .places > .single {
+    width: calc(33.33% - 4px);
+  }
+  .single .node {
+    width: 100%;
+  }
+  #r-family,
+  #m-family,
+  #t-family,
+  #x-family {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  #r-family button,
+  #m-family button,
+  #t-family button,
+  #x-family button {
+    justify-content: center;
+    padding: 0 4px;
+  }
+  #t-go {
+    flex: 1 0 100%;
+  }
+  .row6.five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .node {
     width: calc(33.33% - 4px);
