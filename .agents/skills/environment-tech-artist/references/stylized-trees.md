@@ -2,7 +2,7 @@
 
 For species trials, seeded variations or a branch scaffold, start with [TreeGen](treegen.md). Apply the following construction and proof checks to the shaped tree.
 
-Use this for new street, square and courtyard trees, and for a replacement Mustafa asks for. The installed urban flora keeps its approved look. The numbers are starting points for this game, and those marked * are estimates to replace with measurements. The project `AGENTS.md` and the latest brief win.
+Use this for new street, square and courtyard trees, and for a replacement Mustafa asks for. The installed urban flora keeps its approved look, except the old blossom tree and hedges, which Mustafa had replaced on 26 December 2026 (V3). The numbers are starting points for this game, and those marked * are estimates to replace with measurements. The project `AGENTS.md` and the latest brief win.
 
 The tree has to hold up in a close-up and at the game camera. That camera stands 34.7 m behind the soldier along the ground, about 42 m away in a straight line, where 1 px covers about 1 cm.
 
