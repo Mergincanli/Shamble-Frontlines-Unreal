@@ -66,7 +66,8 @@ On 28 December 2026:
 
 - **Semi-automatic rifles, assault rifles and pistols go into the game** and into the generator. The semi-automatic and the pistols are already in.
 - **Upgrades have to be more creative:** odd tricks from roguelikes with guns, not "add spread bullets".
-- **Guns level the way of the mix:** an amp at level 2, always the same three variants at level 3, an amp at level 4, a sub-variant at level 5. Luck only picks which amps you see. (With nine shotgun variants "the same three" no longer works; how level 3 goes from here is an open question to him.)
+- **Guns level the way of the mix:** an amp at level 2, always the same three variants at level 3, an amp at level 4, a sub-variant at level 5. Luck only picks which amps you see.
+- **You pack three variants before the match.** A kind of gun can have more than three, such as the nine for the shotgun. You choose three in the menu, and those three always come at level 3, so you can still plan. This settles what "the same three" means in the line above.
 
 On 27 December 2026:
 

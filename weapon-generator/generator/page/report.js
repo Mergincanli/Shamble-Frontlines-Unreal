@@ -452,7 +452,7 @@
       ],
       ['DT_WeaponPartChanges', changes, 'SWeaponPartChange', 'One row for each number a part changes, in centimetres, seconds and degrees.'],
       ['DT_WeaponPartBarrels', barrels, 'SWeaponPartBarrel', 'Where every barrel sits and points, for the parts that add barrels.'],
-      ['DT_WeaponLevels', X.levels(), 'SWeaponLevel', 'Points for each level and what you pick there.'],
+      ['DT_WeaponLevels', X.levels(), 'SWeaponLevel', 'Points for each level, what you pick there and where the cards come from.'],
       ['DT_WeaponBuilds', X.builds(guns), 'SWeaponBuild', 'Your approved and favourite guns: a base row plus part numbers.'],
       [
         'WeaponTier1Rows',

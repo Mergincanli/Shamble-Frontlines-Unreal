@@ -1010,7 +1010,56 @@ kbd + kbd {
 .tall .chip {
   font-size: 16px;
 }
-.dealt > button:last-child:not(.card) {
+.kit {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.kit.n4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.packs {
+  width: min(100%, 1080px);
+}
+.kit .node {
+  width: 100%;
+  padding-bottom: 8px;
+}
+.kit .node b {
+  font:
+    700 19px/1.1 'Barlow Condensed',
+    sans-serif;
+}
+.kit .node i {
+  padding: 0 4px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.packs .big:disabled {
+  background: #cfc9bd;
+  color: #1b1512;
+  opacity: 1;
+}
+.packed button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 0 12px 0 5px;
+  border: 0;
+  border-radius: 8px;
+  background: light-dark(#e4e0d7, #333a3e);
+  font-weight: 600;
+}
+.packed svg {
+  width: 52px;
+  height: auto;
+  border-radius: 5px;
+  background: var(--paper);
+}
+.dealt > button:last-child:not(.card):not(.big) {
   min-height: 44px;
   padding: 0 20px;
   border: 0;
@@ -1989,6 +2038,15 @@ button.pair:hover {
   .hand {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+  }
+  .kit,
+  .kit.n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .packs .big {
+    position: sticky;
+    bottom: 12px;
   }
   .card.tall {
     grid-template-columns: 116px minmax(0, 1fr);

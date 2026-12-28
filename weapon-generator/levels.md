@@ -10,7 +10,7 @@ Stage 2 of the Shamble Generator. Mustafa answered the four questions at the end
 |---|---|---|
 | 1 | The plain gun | The same for everybody |
 | 2 | An amp, a small step | Luck shows three, you pick one |
-| 3 | A variant, the big split | Always the same three |
+| 3 | A variant, the big split | Always the same three: the ones you packed before the match |
 | 4 | A second amp | Luck shows three, you pick one |
 | 5 | A sub-variant, a twist inside your variant | Always the three of your variant |
 

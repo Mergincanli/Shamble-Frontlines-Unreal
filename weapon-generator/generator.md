@@ -18,7 +18,7 @@ On 28 December Mustafa asked for more shotgun options, for semi-autos, assault r
 
 - **No new keys.** A trick hangs on something you already do: pull, let go, reload, run or stand still. The pointer is a spot on the street. The range got one extra key, R to reload.
 - **A trick is a thing in the street**, drawn in one yellow or black shape: a snake, a magnet, a wire, a coin. Whoever is hit can see it coming.
-- **Level 3 changed for four families.** He decided that a variant is always a choice from the same three. The shotgun now has nine and the new families four, so the page deals three of them by luck. That contradicts his line, and he has been asked. The SMG and the bolt rifle still show the same three.
+- **Level 3 changed for four families.** The shotgun now has nine variants and the new families four, so he decided that you pack three before the match and only those come at level 3. The SMG and the bolt rifle have three each, so there is nothing to pack.
 - **Four older cards did nothing and now work:** Loaded slug and Walking wall on an Allies gun, where the cold took their place, and Spotter glass and Let it go early, which had words but no number in the tables.
 
 ## What is on the page
@@ -26,7 +26,7 @@ On 28 December Mustafa asked for more shotgun options, for semi-autos, assault r
 | Screen | What you do there |
 |---|---|
 | Roll | Pick family, faction and level, roll, lock what you like, reroll the rest. Tap another card to take it instead |
-| Play a match | Fire, level up, pick your cards, unlock a recipe |
+| Play a match | Pack three variants, fire, level up, pick your cards, unlock a recipe. A new pack starts the match over |
 | Firing range | The gun at your game camera's scale, in a street, a doorway and an alley, next to the same gun at level 1. Damage and time to kill by distance |
 | Tree | A whole family on one screen |
 | Library | Approve, reject or favourite with a note. Export and import as a file |
@@ -115,20 +115,20 @@ On their own 118 guns go over the limit: 28 Empire and 2 Soviet shotguns, and 88
 | `DT_WeaponParts` | 207 | a part, with tags, what it needs and forbids, how often it appears and what it is worth |
 | `DT_WeaponPartChanges` | 843 | one number a part changes. `OnVariantNumber` says on which variant or sub-variant, `ChamberIndex` for which round of the Wild wheel |
 | `DT_WeaponPartBarrels` | 32 | one barrel, with its direction |
-| `DT_WeaponLevels` | 4 | a level, with its experience and kind of pick |
+| `DT_WeaponLevels` | 4 | a level, with its experience, its kind of pick and where the cards come from: luck, the pack or your variant |
 | `WeaponTier1Rows` | 1 | the plain VAR-72 (proposal, see below) |
 | `WeaponTier2Rows` | 8 | a base row for Tier 2 (proposal, see below), and the three side pistols |
 | `WeaponBuildChecks` | 120 | a finished gun with the numbers it must come out with. A number that is not listed is 0 |
 | `WeaponStreamChecks` | 5 | seeds with the numbers Unreal's random stream should give |
 
-A finished gun is its base row plus at most six part numbers, 7 bytes in all. All 41,228 guns, with every hold, stand and wheel form, were built again from the tables alone, and none came out different. **Not tried in Unreal yet.** The random stream follows Unreal's `FRandomStream` from memory, so compare `WeaponStreamChecks` in the editor before anything else.
+A finished gun is its base row plus at most six part numbers, 7 bytes in all. A pack is three part numbers for each kind of gun, sent once before the match. All 41,228 guns, with every hold, stand and wheel form, were built again from the tables alone, and none came out different. **Not tried in Unreal yet.** The random stream follows Unreal's `FRandomStream` from memory, so compare `WeaponStreamChecks` in the editor before anything else.
 
 ## What is mine, not his
 
 - The base numbers of the VAR-72, and of the Tier 2 SMG, rifle, semi-automatic and assault rifle, with the display names of all Tier 2 guns.
 - For the pistols and the revolver: the time between shots, the spread and the falloff. Damage, rounds, reload and range come from `docs/STATE.md`.
 - Every name and number of the 121 new cards.
-- Three variants by luck at level 3 where a family has more than three.
+- The Roll screen still draws from all variants, because it is there to explore. Only a match uses your pack.
 - The gun names the page makes (such as SP-76 SwellDrum) and the comic words on the range.
 - The limits: 15% from the middle of a level, 2 m of distance, 5% for a recipe.
 - How the soldiers on the range move and shoot. Its numbers differ by about 5% from seed to seed.

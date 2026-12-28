@@ -1,5 +1,5 @@
-Name,Level,XpNeeded,PickKind,CardCount
-"Level_02","2","150","Amp","3"
-"Level_03","3","450","Variant","3"
-"Level_04","4","1200","Amp","3"
-"Level_05","5","2200","SubVariant","3"
+Name,Level,XpNeeded,PickKind,CardCount,CardsComeFrom
+"Level_02","2","150","Amp","3","Luck"
+"Level_03","3","450","Variant","3","Pack"
+"Level_04","4","1200","Amp","3","Luck"
+"Level_05","5","2200","SubVariant","3","Variant"

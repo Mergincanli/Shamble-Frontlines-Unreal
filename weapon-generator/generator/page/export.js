@@ -435,6 +435,7 @@
       XpNeeded: M.MODES.player.need[l],
       PickKind: { 2: 'Amp', 3: 'Variant', 4: 'Amp', 5: 'SubVariant' }[l],
       CardCount: 3,
+      CardsComeFrom: { 2: 'Luck', 3: 'Pack', 4: 'Luck', 5: 'Variant' }[l], // the pack: three variants a player picks before the match
     }));
   function builds(guns) {
     const seen = {};

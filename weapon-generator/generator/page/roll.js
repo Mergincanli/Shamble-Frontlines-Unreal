@@ -40,9 +40,11 @@
     return out;
   }
   // the cards on the table at a level. `reserve` is an amp that is locked for level 4, so its place stays free at level 2.
-  function offer(r, family, ids, lv, reserve) {
+  // `pack` holds the three variants a player packed before the match
+  function offer(r, family, ids, lv, reserve, pack) {
     if (lv === 3) {
-      // a family with more than three variants puts three of them on the table, by luck
+      if (pack && pack.length === 3) return pack.slice();
+      // without a pack (the Roll screen) luck picks three, so you see all of them pass by
       const all = P.list(family, 'variant').map((v) => v.id);
       while (all.length > 3) all.splice(r.below(all.length), 1);
       return all;

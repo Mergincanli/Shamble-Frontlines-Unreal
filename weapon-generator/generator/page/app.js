@@ -13,6 +13,7 @@
     roll: { family: 'shotgun', side: 'none', level: 5, seed: 1986, locks: {}, steps: null },
     match: { family: 'shotgun', side: 'none', ids: [], xp: 0, seed: 41, steps: [], kills: 0, done: false },
     tree: { family: 'shotgun', side: 'none', ids: [], at: null },
+    pack: {}, // the three variants you take into a match, for each family
     filter: 'all',
   };
   const KEY = 'shamble-generator-1';
@@ -29,6 +30,7 @@
     for (const k of ['gun', 'match', 'tree']) if (ok(d[k])) Object.assign(S[k], d[k]);
     if (d.roll && P.FAMILY[d.roll.family] && P.SIDES[d.roll.side]) Object.assign(S.roll, d.roll);
     for (const k in S.roll.locks) if (!P.get(S.roll.locks[k])) delete S.roll.locks[k];
+    for (const f in d.pack || {}) if (P.FAMILY[f] && Array.isArray(d.pack[f]) && fits(f, d.pack[f])) S.pack[f] = d.pack[f];
     if (d.filter) S.filter = d.filter;
     for (const k in d.range || {}) if (k in G.set && k !== 'who') G.set[k] = d.range[k];
     if (!root.RANGE.SCENES[G.set.scene]) G.set.scene = 'open';
@@ -302,6 +304,51 @@
     read,
   );
 
+  // ---- the pack: three variants you choose before the match, because a family can have more than three
+  const variants = (f) => P.list(f, 'variant').map((v) => v.id),
+    fits = (f, ids) => ids.length === 3 && new Set(ids).size === 3 && ids.every((i) => variants(f).includes(i)),
+    packOf = (f) => (variants(f).length > 3 ? S.pack[f] : variants(f));
+  function packing() {
+    const f = S.match.family;
+    pending = { pack: (packOf(f) || []).slice() };
+    G.pause(true);
+    G.over(
+      `<div class="dealt packs"><h2>Pack three variants</h2><div class="kit n${variants(f).length}">${variants(f)
+        .map(
+          (id) =>
+            `<button type="button" class="node" data-into="${esc(id)}" title="${esc(P.get(id).gain)}">${root.ART.pic(id)}<b>${esc(P.get(id).name)}</b><i>${esc(root.SHORT.card(id, { family: f, side: 'none', ids: [] }).rule || '')}</i></button>`,
+        )
+        .join('')}</div><button type="button" class="big" data-packed></button></div>`,
+    );
+    packed();
+    const b = G.el.querySelector('[data-into]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  function packed() {
+    for (const b of G.el.querySelectorAll('[data-into]')) b.setAttribute('aria-pressed', pending.pack.includes(b.dataset.into));
+    const go = G.el.querySelector('[data-packed]'),
+      n = pending.pack.length;
+    go.disabled = n < 3;
+    go.textContent = n < 3 ? `${n} of 3` : 'Start';
+  }
+  // what you packed, next to the ladder, until you have picked your variant
+  function packRow() {
+    const m = S.match,
+      e = $('m-pack');
+    e.hidden = variants(m.family).length <= 3 || !packOf(m.family) || P.level(m.ids) > 2;
+    e.innerHTML = e.hidden
+      ? ''
+      : `<button type="button" title="Change your three variants"${pending ? ' disabled' : ''}>${packOf(m.family)
+          .map((id) => root.ART.pic(id))
+          .join('')}Pack</button>`;
+  }
+  $('m-pack').onclick = (e) => {
+    if (!e.target.closest('button')) return;
+    packing();
+    packRow();
+    if (G.el.getBoundingClientRect().top < 0) G.el.scrollIntoView({ block: 'start' });
+  };
+
   // ---- Play a match
   const NEED = M.MODES.player.need;
   let pending = null;
@@ -314,11 +361,12 @@
     const m = S.match,
       have = P.level(m.ids);
     if (S.tab !== 'match') return;
+    if (have < 3 && !packOf(m.family)) return packing();
     if (have < levelNow() && have < 5) {
       const lv = have + 1;
       // the cards depend on the seed, the level and what is on the gun, so the same match can be played again
       const r = Q.stream((m.seed * 7919 + lv * 104729 + root.RULES.hash(m.ids.join())) | 0);
-      pending = { lv, cards: Q.offer(r, m.family, m.ids, lv) };
+      pending = { lv, cards: Q.offer(r, m.family, m.ids, lv, 0, packOf(m.family)) };
       G.pause(true);
       G.over(
         `<div class="dealt"><h2>Level ${lv}: ${{ 2: 'pick an amp', 3: 'pick your variant', 4: 'pick another amp', 5: 'pick a sub-variant' }[lv]}</h2><div class="hand">${pending.cards
@@ -345,8 +393,25 @@
   }
   G.el.addEventListener('click', (e) => {
     const m = S.match,
-      b = e.target.closest('[data-pick],[data-side],[data-stay]');
+      b = e.target.closest('[data-pick],[data-side],[data-stay],[data-into],[data-packed]');
     if (!b || !pending) return;
+    if (b.dataset.into) {
+      // a fourth takes the place of the first
+      const p = pending.pack,
+        id = b.dataset.into;
+      if (p.includes(id)) p.splice(p.indexOf(id), 1);
+      else p.push(id);
+      if (p.length > 3) p.shift();
+      return packed();
+    }
+    if ('packed' in b.dataset) {
+      S.pack[m.family] = variants(m.family).filter((id) => pending.pack.includes(id));
+      pending = null;
+      keep();
+      if (m.ids.length) return again(m.seed); // a pack is chosen before a match, so a new one starts it over
+      deal();
+      return match();
+    }
     if (b.dataset.pick) {
       m.ids = [...m.ids, b.dataset.pick];
       m.steps.push({ level: pending.lv, cards: pending.cards, pick: b.dataset.pick });
@@ -416,8 +481,9 @@
       'Your gun',
     );
     ladder();
+    packRow();
     $('m-up').disabled = P.level(m.ids) >= 5;
-    const at = P.level(m.ids) + '|' + m.ids.join() + m.side;
+    const at = m.family + '|' + m.ids.join() + '|' + m.side;
     if ($('m-gun').dataset.at === at) return marks();
     $('m-gun').dataset.at = at;
     $('m-gun').innerHTML = `<div class="deck">${U.hero(m, { saved })}<div class="stats">${U.statRows(m)}</div></div>`;
@@ -431,6 +497,7 @@
     lastDmg = 0;
     G.show(S.gun);
     G.restart();
+    deal();
     match();
   }
   $('m-up').onclick = () => {
