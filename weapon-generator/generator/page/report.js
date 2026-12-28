@@ -9,49 +9,31 @@
     L = K.LIMIT,
     S = root.APP.S;
   const at = { family: 'shotgun', side: 'none' };
+  const A = root.ART,
+    I = A.icon;
   const gunOf = (code) => P.decode(code),
     nameOf = (id) => esc(P.get(id).name),
-    see = (code) => `<button type="button" class="see" data-go="${esc(code)}">See it fire</button>`,
     keyOf = (ids) => `${at.family}-${at.side}:${ids.join('+')}`;
-  const gunCell = (code) => {
+  // a gun as a small picture that you can tap to see it fire
+  const tile = (code, note = '', cls = '') => {
     const g = gunOf(code);
-    return `<b>${esc(P.name(g))}</b><small>${P.partsOf(g)
-      .map((p) => esc(p.name))
-      .join(', ')}</small>`;
+    return `<button type="button" class="gt ${cls}" data-go="${esc(code)}" title="${esc(
+      P.partsOf(g)
+        .map((p) => p.name)
+        .join(', '),
+    )}">${A.gun(g)}<b>${esc(P.name(g))}</b><small>${note}</small></button>`;
   };
-  const table = (head, rows, empty) =>
-    rows.length
-      ? `<div class="scroll"><table class="tbl"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i])}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-      : `<p class="none">${empty}</p>`;
-  const rest = (n, shown, what) => (n > shown ? `<p class="say">The first ${shown} of ${n} ${what}.</p>` : '');
+  const part = (id, note = '') => `<span class="pt">${A.pic(id)}<b>${nameOf(id)}</b>${note ? `<small>${note}</small>` : ''}</span>`;
+  // bars with a word in front and a number behind. max = the full width
+  const bars = (list, max, say) =>
+    `<div class="bars">${list.map(([n, v, c]) => `<div><span>${n}</span><i class="${c || ''}" style="--w:${Math.max(1, Math.min(100, (v / max) * 100))}%"></i><b>${say(v)}</b></div>`).join('')}</div>`;
   // the short code of a pair on its own, with what it needs
-  const pairGun = (a, b) => {
-    const ids = [...new Set([a, b].flatMap((i) => [...P.get(i).needs, i]))];
-    return { ids, play: (T.play[keyOf(ids)] || [])[0] };
-  };
   // a legal gun with both parts on it, to look at
   const withBoth = (a, b) => {
     const i = K.every(at.family).findIndex((ids) => ids.includes(a) && ids.includes(b));
     return i < 0 ? '' : P.code({ ...at, ids: K.every(at.family)[i] });
   };
   let job = null;
-  function totals() {
-    const t = { bad: 0, lost: 0, above: 0, below: 0, better: 0, never: 0, strong: 0, over: 0 };
-    for (const k in T.sets) {
-      const z = T.sets[k];
-      t.bad += new Set(Object.values(z.bad).flatMap((a) => a.map((x) => x[0]))).size;
-      const lost = new Set((z.bad.lost || []).map((x) => x[0]));
-      for (const q in z.bad) if (q !== 'lost') for (const x of z.bad[q]) lost.delete(x[0]);
-      t.lost += lost.size;
-      t.above += z.above.length;
-      t.below += z.below.length;
-      t.better += z.better.length;
-      t.never += never(z).length;
-      t.strong += z.strong.length;
-      t.over += z.cost.over;
-    }
-    return t;
-  }
   const never = (z) => Object.entries(z.picks).filter(([, p]) => p[0] < L.never);
   // the second opinion on a card: the best score it reached on the range next to its rivals
   function opinion(id) {
@@ -76,88 +58,42 @@
         ? `On the range it beats ${w} of its ${rivals.length} rivals`
         : 'The range agrees: last there too';
   }
+  const SHORT_RULE = {
+    home: 'Works too far into the range of another kind of gun',
+    lost: 'Gives up too much of its own range',
+    far: 'Beats the plain rifle from 18 m on',
+    pull: 'Kills a healthy soldier in one pull',
+    lines: 'Draws too many lines in one pull',
+    range: 'More range on an SMG',
+  };
+  let open = 'above';
   function test() {
     const z = T.sets[at.family + '-' + at.side],
-      t = totals(),
-      c = z.cost;
-    const badRows = Object.entries(z.bad).flatMap(([k, a]) => [[k, a]]),
-      nv = never(z);
-    $('s-test').innerHTML = `<div class="lead"><h2>${T.guns.toLocaleString('en')} guns built and checked. Nothing was tuned afterwards.</h2>
-      <p>Every legal gun is counted against the plain gun. ${Object.keys(T.play).length} guns also played on the firing range for a second opinion, because the counting sees one fight at a time and no walls.</p></div>
-      <ul class="tally">${[
-        [t.bad, `break a rule. ${t.lost.toLocaleString('en')} of them only give up more than ${L.border} m of their own best distance`],
-        [t.above, 'far above their level'],
-        [t.below, 'far below their level'],
-        [t.better, 'times a card is always better than another'],
-        [t.never, 'times a card nobody would take'],
-        [t.strong, 'pairs too strong together'],
-      ]
-        .map(([n, s]) => `<li><b>${n.toLocaleString('en')}</b>${s}</li>`)
-        .join('')}</ul>
-      ${findings()}
-      <div class="treebar sticky"><div class="seg" id="x-family"></div><div class="seg" id="x-side"></div></div>
-      <section class="block"><h2>Strength by level</h2><p>1.00 is the plain gun of the same tier. The bar holds 8 of 10 guns, the thin line all of them, the dot the middle one.</p><div id="x-levels"></div></section>
-      <section class="block"><h2>Guns that break a rule</h2>
-        ${table(
-          ['Rule', 'Guns', 'Example', ''],
-          badRows.map(([k, a]) => [esc(K.RULE[k]), a.length, gunCell(a[0][0]) + `<small>${esc(U.brokeText(k, a[0][1]))}</small>`, see(a[0][0])]),
-          'None of these guns breaks a rule.',
-        )}
-        <p class="say">Held by all of them: ${
-          Object.keys(K.RULE)
-            .filter((k) => !z.bad[k])
-            .map((k) => esc(K.RULE[k]))
-            .join('. ') || 'none'
-        }.</p></section>
-      <section class="block two"><div><h2>Far above their level</h2>${table(
-        ['Gun', 'Strength', ''],
-        z.above.slice(0, 6).map((r) => [gunCell(r[0]), n2(r[1]), see(r[0])]),
-        'None.',
-      )}${rest(z.above.length, 6, 'guns')}</div>
-        <div><h2>Far below their level</h2>${table(
-          ['Gun', 'Strength', ''],
-          z.below.slice(0, 6).map((r) => [gunCell(r[0]), n2(r[1]), see(r[0])]),
-          'None.',
-        )}${rest(z.below.length, 6, 'guns')}</div></section>
-      <p class="say">Far means ${pct(L.away)} away from the middle gun of the same level. That line is my number.</p>
-      <section class="block"><h2>Always better than another card</h2>${table(
-        ['This card', 'beats', 'Stronger by', 'Also in every kind of fight'],
-        z.better.map((b) => [nameOf(b.a), nameOf(b.b), more(b.by), b.every > 0.95 ? '<b>yes</b>' : `in ${pct(b.every)} of the guns`]),
-        'No card beats another one on every gun.',
-      )}<p class="say">"Beats" means stronger all round on 97 of 100 guns. A yes in the last column is the real problem: that card is never the wrong choice.</p></section>
-      <section class="block"><h2>Cards nobody would take</h2>${table(
-        ['Card', 'Taken when offered', 'Second opinion'],
-        nv.map(([id, p]) => [nameOf(id) + `<small>${esc(P.KIND[P.get(id).kind])}</small>`, pct(p[0]), esc(opinion(id))]),
-        'Every card gets taken by somebody.',
-      )}<p class="say">Seven kinds of players choose: one for the best gun all round, one for every kind of fight. A fair card would be taken 33 of 100 times.</p></section>
-      <section class="block"><h2>Pairs too strong together</h2>${table(
-        ['Pair', 'More than the two alone', 'On the range', ''],
-        z.strong.map((p) => {
-          const q = pairGun(p.a, p.b);
-          return [`${nameOf(p.a)} + ${nameOf(p.b)}`, more(p.more), q.play ? `${n2(q.play)} times the plain gun` : '', see(withBoth(p.a, p.b))];
-        }),
-        'No pair stands out.',
-      )}</section>
-      <section class="block"><h2>What a recipe adds</h2>${table(
-        ['Recipe', 'Needs', 'Counted', 'On the range'],
-        P.list(at.family, 'recipe').map((p) => [nameOf(p.id), p.needs.map(nameOf).join(' + '), more(T.recipes[p.id][0]), more(T.recipes[p.id][1])]),
-      )}<p class="say">On top of its two parts, on Tier 1. The range numbers move by about 5% from one run to the next.</p></section>
-      <section class="block"><h2>What it costs the computer</h2>
-        <p>Estimated from your two measurements in the editor: 0.060 ms for one pellet, up to 0.240 ms for eight. The last column is the worst case: all 48 players fire this gun without a break at 60 frames a second. The proposal for all combat, effects and vehicles together is ${L.budget} ms.</p>
-        ${table(
-          ['Gun', 'Lines', 'One shot', '48 players, a frame'],
-          [[esc(P.name({ ...at, ids: [] })) + ', plain', c.plain], ...c.top.filter((x, i) => i < 5).map((x) => [gunCell(x[0]), x[1]])].map(
-            ([n, q]) => [
-              n,
-              q.lines + (q.extra ? ` + ${q.extra}` : ''),
-              q.ms.toFixed(3) + ' ms',
-              `<span class="bar" style="--w:${Math.min(100, (q.frame / L.budget) * 100)}%"${q.frame > L.budget ? ' data-over' : ''}><b>${q.frame.toFixed(2)} ms</b></span>`,
-            ],
-          ),
-        )}
-        <p class="say">The number after the plus is bounces, lightning jumps and splinters, which I count as extra lines. ${c.over ? `${c.over} guns of this set go over ${L.budget} ms.` : `No gun of this set goes over ${L.budget} ms.`} Real matches have far fewer players firing at once.</p></section>
-      <section class="block"><h2>Run it again here</h2><p>Your browser builds and checks this set again and compares it with the numbers on this page.</p>
-        <div class="acts"><button type="button" class="big" id="x-run">Test ${z.n.toLocaleString('en')} guns</button></div><div class="meter" id="x-bar" hidden><i></i></div><p class="say" id="x-say" role="status"></p></section>`;
+      nv = never(z),
+      broke = new Set(Object.values(z.bad).flatMap((a) => a.map((x) => x[0])));
+    const TABS = [
+      ['above', 'Too strong', z.above.length],
+      ['below', 'Too weak', z.below.length],
+      ['bad', 'Break a rule', broke.size],
+      ['strong', 'Pairs too good', z.strong.length],
+      ['better', 'Always better', z.better.length],
+      ['never', 'Nobody takes', nv.length],
+      ['recipes', 'Recipes', P.list(at.family, 'recipe').length],
+      ['cost', 'Cost', z.cost.over],
+    ];
+    $('s-test').innerHTML = `${findings()}
+      <div class="bar"><div class="seg" id="x-family"></div><div class="seg" id="x-side"></div></div>
+      <div class="plotbox"><h2>${z.n.toLocaleString('en')} guns, one dot each</h2><p class="legend"><span><i class="fair"></i>fair</span><span>further right is stronger</span></p><div id="x-plot"><canvas aria-label="Strength of every gun by level"></canvas><div class="tip" hidden></div></div></div>
+      <div class="ptabs" role="group" aria-label="What to look at">${TABS.map(([k, n, c]) => `<button type="button" data-tab="${k}" aria-pressed="${open === k}"><b>${c.toLocaleString('en')}</b>${n}</button>`).join('')}</div>
+      <div id="x-list"></div>
+      <details class="how"><summary>How this was counted</summary>
+        <p>Every legal gun is built and counted against the plain gun of its tier, in six kinds of fights. ${Object.keys(T.play).length} guns also fired on the range, as a second opinion. Nothing was tuned afterwards.</p>
+        <p>Too strong or too weak means ${pct(L.away)} away from the middle gun of the same level. Those limits are mine.</p>
+        <p>These rules hold for every gun: ${Object.keys(K.RULE)
+          .filter((k) => !Object.values(T.sets).some((q) => q.bad[k]))
+          .map((k) => esc(K.RULE[k]))
+          .join('. ')}.</p>
+        <div class="acts"><button type="button" id="x-run">Test ${z.n.toLocaleString('en')} guns again</button></div><div class="meter" id="x-bar" hidden><i></i></div><p class="say" id="x-say" role="status"></p></details>`;
     const go = () => {
       const y = scrollY;
       test();
@@ -165,44 +101,277 @@
     };
     seg('x-family', U.FAMS, at.family, (v) => ((at.family = v), go()), 'Family');
     seg('x-side', U.SIDES, at.side, (v) => ((at.side = v), go()), 'Side');
-    levels(z);
+    $('s-test').querySelector('.ptabs').onclick = (e) => {
+      const b = e.target.closest('[data-tab]');
+      if (!b) return;
+      open = b.dataset.tab;
+      for (const q of b.parentNode.children) q.setAttribute('aria-pressed', q === b);
+      list(z);
+      plot(z);
+    };
+    list(z);
+    plot(z);
     $('x-run').onclick = run;
   }
-  // the few lines that matter, written from the numbers
+  // what is wrong, as pictures
+  function list(z) {
+    const box = $('x-list'),
+      some = (a, n = 12) => a.slice(0, n),
+      rest = (a, n = 12) => (a.length > n ? `<p class="say">And ${(a.length - n).toLocaleString('en')} more: point at the marked dots.</p>` : ''),
+      none = '<p class="none">None here.</p>';
+    const V = {
+      above: () =>
+        `<div class="grid">${some(z.above)
+          .map((r) => tile(r[0], n2(r[1]) + '×'))
+          .join('')}</div>${rest(z.above)}`,
+      below: () =>
+        `<div class="grid">${some(z.below)
+          .map((r) => tile(r[0], n2(r[1]) + '×'))
+          .join('')}</div>${rest(z.below)}`,
+      bad: () =>
+        Object.entries(z.bad)
+          .map(
+            ([k, a]) =>
+              `<div class="rule"><h3><b>${a.length.toLocaleString('en')}</b>${esc(SHORT_RULE[k] || K.RULE[k])}</h3><div class="grid">${some(a, 6)
+                .map((r) => tile(r[0], esc(U.brokeText(k, r[1]))))
+                .join('')}</div></div>`,
+          )
+          .join(''),
+      strong: () =>
+        `<div class="grid wide">${z.strong
+          .map((p) => {
+            const c = withBoth(p.a, p.b);
+            return `<button type="button" class="pair"${c ? ` data-go="${esc(c)}"` : ''}>${part(p.a)}<em>+</em>${part(p.b)}<strong>${more(p.more)}</strong></button>`;
+          })
+          .join('')}</div>`,
+      better: () =>
+        `<div class="grid wide">${z.better.map((b) => `<div class="pair">${part(b.a)}<em>&gt;</em>${part(b.b)}<strong>${more(b.by)}</strong>${b.every > 0.95 ? '<small>in every kind of fight</small>' : ''}</div>`).join('')}</div>`,
+      never: () =>
+        `<div class="grid wide">${nv0(z)
+          .map(
+            ([id, p]) =>
+              `<div class="pair one">${part(id)}<strong>${pct(p[0])}</strong><small>take it when offered. ${esc(opinion(id))}</small></div>`,
+          )
+          .join('')}</div>`,
+      recipes: () => {
+        const l = P.list(at.family, 'recipe'),
+          top = Math.max(0.3, ...l.flatMap((p) => T.recipes[p.id]));
+        const bar = (n, v, c) => `<div><span>${n}</span><i class="${c}" style="--w:${Math.max(1, (v / top) * 100)}%"></i><b>${more(v)}</b></div>`;
+        return `<div class="grid wide">${l.map((p) => `<div class="pair one">${part(p.id)}<div class="bars">${bar('Counted', T.recipes[p.id][0], '')}${bar('On the range', T.recipes[p.id][1], 'two')}</div></div>`).join('')}</div>`;
+      },
+      cost: () => {
+        const c = z.cost,
+          rows = [[{ ...at, ids: [] }, c.plain], ...c.top.slice(0, 5).map((x) => [gunOf(x[0]), x[1]])];
+        return `<div class="costs"><div class="bars limit" style="--l:${(L.budget / 2.6) * 100}%">${rows
+          .map(
+            ([g, q]) =>
+              `<div><span>${esc(P.name(g))}</span><i class="${q.frame > L.budget ? 'bad' : ''}" style="--w:${(q.frame / 2.6) * 100}%"></i><b>${q.frame.toFixed(2)} ms</b></div>`,
+          )
+          .join(
+            '',
+          )}</div><p class="say">All 48 players firing this gun at once. The line is ${L.budget} ms, the proposed limit. An estimate from your two measurements.</p></div>`;
+      },
+    };
+    const n = { above: z.above, below: z.below, bad: Object.keys(z.bad), strong: z.strong, better: z.better, never: nv0(z) }[open];
+    box.innerHTML = n && !n.length ? none : V[open]();
+  }
+  const nv0 = (z) => never(z);
+  // every gun is a dot: how strong it is, in a row for its level. The dots of the open list light up
+  let dots = [];
+  function plot(z) {
+    const box = $('x-plot'),
+      c = box.querySelector('canvas'),
+      x = c.getContext('2d'),
+      W = box.clientWidth || 800,
+      k = Math.min(2, devicePixelRatio || 1),
+      all = K.every(at.family),
+      css = getComputedStyle(c),
+      col = (n) => ((c.style.color = `var(${n})`), css.color);
+    const lo = 0.6,
+      hi = 1.6,
+      L0 = 64,
+      R0 = 14,
+      size = W < 600 ? 4 : 6,
+      n = Math.floor((W - L0 - R0) / size),
+      X = (v) => L0 + ((v - lo) / (hi - lo)) * (W - L0 - R0);
+    const mark = new Set(
+      open === 'bad' ? Object.values(z.bad).flatMap((a) => a.map((r) => r[0])) : open === 'above' || open === 'below' ? z[open].map((r) => r[0]) : [],
+    );
+    const has = open === 'strong' ? z.strong.map((p) => [p.a, p.b]) : open === 'never' ? nv0(z).map(([i]) => [i]) : [];
+    // stacks
+    const lv = { 2: [], 3: [], 4: [], 5: [] };
+    all.forEach((ids, i) => {
+      const l = P.level(ids);
+      if (l < 2) return;
+      const b = Math.max(0, Math.min(n - 1, Math.floor(((z.all[i] / 1000 - lo) / (hi - lo)) * n)));
+      (lv[l][b] = lv[l][b] || []).push(ids);
+    });
+    const most = (l) => Math.max(1, ...lv[l].filter(Boolean).map((q) => q.length)),
+      cap = { 2: 26, 3: 34, 4: 90, 5: W < 600 ? 150 : 190 };
+    let y = 6;
+    const rows = [2, 3, 4, 5].map((l) => {
+      const st = Math.min(size, (cap[l] - 6) / most(l)),
+        h = Math.max(22, st * most(l) + 8);
+      y += h;
+      return { l, st, base: y - 3, h };
+    });
+    const H = y + 28;
+    c.width = W * k;
+    c.height = H * k;
+    c.style.height = H + 'px';
+    x.setTransform(k, 0, 0, k, 0, 0);
+    dots = [];
+    const pale = col('--dot'),
+      hot = col(open === 'below' ? '--s2' : '--s1'),
+      txt = col('--soft'),
+      rule = col('--rule');
+    x.font = '600 14px Barlow, sans-serif';
+    x.textBaseline = 'alphabetic';
+    for (const r of rows) {
+      // the grey zone is fair
+      const mid = z.levels[r.l].mid;
+      x.fillStyle = col('--zone');
+      x.fillRect(X(mid * (1 - L.away)), r.base - r.h + 5, X(mid * (1 + L.away)) - X(mid * (1 - L.away)), r.h - 4);
+      x.fillStyle = txt;
+      x.fillText('Level ' + r.l, 0, r.base - 2);
+      x.strokeStyle = rule;
+      x.beginPath();
+      x.moveTo(L0, r.base + 1.5);
+      x.lineTo(W - R0, r.base + 1.5);
+      x.stroke();
+      const d = Math.min(size - 1, Math.max(1.6, r.st - 0.4)) / 2;
+      lv[r.l].forEach((q, b) => {
+        const lit = (ids) => mark.has(P.code({ ...at, ids })) || has.some((h) => h.every((i) => ids.includes(i)));
+        const tag = q.map((ids) => [ids, lit(ids)]).sort((a, b) => b[1] - a[1]);
+        tag.forEach(([ids, on], i) => {
+          const px = L0 + (b + 0.5) * ((W - L0 - R0) / n),
+            py = r.base - (i + 0.5) * r.st;
+          x.fillStyle = on ? hot : pale;
+          x.beginPath();
+          x.arc(px, py, on ? Math.max(d, 1.8) : d, 0, 7);
+          x.fill();
+          dots.push([px, py, ids, on]);
+        });
+      });
+    }
+    x.strokeStyle = col('--ink');
+    x.lineWidth = 2;
+    x.setLineDash([5, 4]);
+    x.beginPath();
+    x.moveTo(X(1), 2);
+    x.lineTo(X(1), H - 22);
+    x.stroke();
+    x.setLineDash([]);
+    x.fillStyle = txt;
+    x.textAlign = 'center';
+    for (const v of W < 600 ? [0.8, 1.2, 1.4] : [0.7, 0.8, 0.9, 1.1, 1.2, 1.3, 1.4, 1.5]) x.fillText(v.toFixed(1) + '×', X(v), H - 5);
+    x.fillStyle = col('--ink');
+    x.fillText('plain gun', X(1), H - 5);
+    x.textAlign = 'left';
+    const tip = box.querySelector('.tip');
+    let near = null;
+    const find = (e) => {
+      const q = c.getBoundingClientRect(),
+        mx = e.clientX - q.left,
+        my = e.clientY - q.top;
+      let best = 196;
+      near = null;
+      for (const p of dots) {
+        const m = (p[0] - mx) ** 2 + (p[1] - my) ** 2 - (p[3] ? 14 : 0);
+        if (m < best) {
+          best = m;
+          near = p;
+        }
+      }
+      tip.hidden = !near;
+      c.style.cursor = near ? 'pointer' : '';
+      if (!near) return;
+      const g = { ...at, ids: near[2] };
+      tip.innerHTML = `${A.gun(g)}<b>${esc(P.name(g))}</b><span>${esc(
+        P.partsOf(g)
+          .map((p) => p.name)
+          .join(', '),
+      )}</span><span>${n2(U.strength(g))}× the plain gun</span>`;
+      tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, near[0] - tip.offsetWidth / 2)) + 'px';
+      tip.style.top = (near[1] > tip.offsetHeight + 10 ? near[1] - tip.offsetHeight - 10 : near[1] + 12) + 'px';
+    };
+    c.onpointermove = find;
+    c.onpointerleave = () => (tip.hidden = true);
+    c.onclick = (e) => {
+      find(e);
+      if (!near) return;
+      root.APP.use({ ...at, ids: near[2] });
+      location.hash = '#range';
+      scrollTo(0, 0);
+    };
+  }
+  addEventListener('resize', () => {
+    clearTimeout(plot.t);
+    plot.t = setTimeout(() => S.tab === 'test' && $('x-plot') && plot(T.sets[at.family + '-' + at.side]), 150);
+  });
+  // the few things that matter, as pictures with the numbers of the test
   function findings() {
     const q = (k, id) => (T.play[k + ':' + id] || [])[0],
-      z = T.sets['shotgun-none'],
-      gf = z.strong.find((p) => [p.a, p.b].includes('growing-fan') && [p.a, p.b].includes('three-balls')),
+      gf = Object.keys(T.sets)
+        .filter((k) => k.startsWith('shotgun'))
+        .map((k) => T.sets[k].strong.find((p) => [p.a, p.b].includes('growing-fan') && [p.a, p.b].includes('three-balls')))
+        .filter(Boolean),
       B = T.base,
-      come = (id) => (T.play['shotgun-none:' + id] || [])[3];
-    const low = P.list('shotgun', 'recipe').filter((p) => T.recipes[p.id][0] < 0.05);
-    return `<div class="find"><h2>What stands out</h2><ul>
-      <li><b>${nameOf('growing-fan')} with ${nameOf('three-balls')}</b> brings ${pct(gf.more)} more than the two alone, and almost as much on every side. It is the clearest pair to fix.</li>
-      <li><b>A shotgun variant costs you the close fight.</b> When enemies come at you, the plain SP-70 takes down ${n1(come(''))} a minute, the Slug gun ${n1(come('slug-gun'))} and the Four-barrel ${n1(come('four-barrel'))}. The rule "no variant kills with one pull" does that. Only the Drum (${n1(come('drum-automatic'))}) keeps up.</li>
-      <li><b>Lightning and prism on the Tier 2 rifle</b> count as ${n2(B['rifle-soviets'][0])} times the AMK-9, but on the range they reach ${n2(B['rifle-soviets'][1])} and ${n2(B['rifle-allies'][1])}: one shot hits three soldiers.</li>
-      <li><b>The plain TYPE-69 leads nowhere but around ${root.CHECK.homes('none').own.smg.join(', ') || 'no'} m.</b> The shotgun wins closer, the rifle further away, with half of the enemies already hurt. That comes from the game's own numbers, not from the cards.</li>
-      <li><b>Most shotgun recipes bring too little.</b> By counting, ${low.length} of 8 add less than 5%, and ${nameOf('pocket-cannon')} even costs strength (${more(T.recipes['pocket-cannon'][0])}). On the range only ${nameOf('hit-and-run')} stands out (${more(T.recipes['hit-and-run'][1])}). On the rifle ${nameOf('two-in-one-line')} is the opposite: ${more(T.recipes['two-in-one-line'][1])} on the range, because it skips the reload.</li>
-      <li><b>${nameOf('let-it-go')}</b> is worse than ${nameOf('keeps-its-charge')} in every kind of fight, counted and played.</li>
-    </ul></div>`;
-  }
-  function levels(z) {
-    const all = Object.values(z.levels),
-      lo = Math.min(...all.map((l) => l.min), 0.8),
-      hi = Math.max(...all.map((l) => l.max), 1.5),
-      a = Math.floor(lo * 10) / 10,
-      b = Math.ceil(hi * 10) / 10,
-      x = (v) => ((v - a) / (b - a)) * 100;
-    const marks = [];
-    for (let v = a; v <= b + 1e-9; v += 0.1) marks.push(Math.round(v * 10) / 10);
-    $('x-levels').innerHTML = `<div class="lv">${Object.entries(z.levels)
-      .filter(([l]) => l > 1)
-      .map(
-        ([l, q]) => `<div class="lr"><span>Level ${l}</span><div class="track" title="Lowest ${n2(q.min)}, middle ${n2(q.mid)}, highest ${n2(q.max)}">
-          <u style="left:${x(1)}%"></u><s style="left:${x(q.min)}%;right:${100 - x(q.max)}%"></s><i style="left:${x(q.low)}%;right:${100 - x(q.high)}%"></i><em style="left:${x(q.mid)}%"></em></div><span class="num">${n2(q.min)} · <b>${n2(q.mid)}</b> · ${n2(q.max)}</span></div>`,
-      )
-      .join(
-        '',
-      )}<div class="lr ax"><span></span><div class="track">${marks.map((v) => `<small style="left:${x(v)}%">${v.toFixed(1)}</small>`).join('')}</div><span class="num">lowest · middle · highest</span></div></div>`;
+      come = (id) => (T.play['shotgun-none:' + id] || [])[3],
+      low = P.list('shotgun', 'recipe').filter((p) => T.recipes[p.id][0] < 0.0475),
+      own = root.CHECK.homes('none').own,
+      mini = (family, ids = []) => A.gun({ family, side: 'none', ids });
+    const one = (h, body, cls = '') => `<li class="${cls}"><h3>${h}</h3>${body}</li>`;
+    return `<h2 class="first">Look at these first</h2><ul class="finds">
+      ${one('Growing fan with Three balls is too strong', `<div class="pair">${part('growing-fan')}<em>+</em>${part('three-balls')}<strong>${more(Math.min(...gf.map((p) => p.more)))} to ${more(Math.max(...gf.map((p) => p.more)))}</strong></div>`)}
+      ${one(
+        'Two shotgun variants lose up close',
+        bars(
+          [
+            ['SP-70', come('')],
+            ['Slug gun', come('slug-gun'), 'bad'],
+            ['Four-barrel', come('four-barrel'), 'bad'],
+            ['Drum', come('drum-automatic')],
+          ],
+          40,
+          n1,
+        ) + '<small>Rushing enemies taken down a minute</small>',
+      )}
+      ${one(
+        'Lightning and prism hit harder than counted',
+        bars(
+          [
+            ['Lightning, counted', B['rifle-soviets'][0]],
+            ['Lightning, fired', B['rifle-soviets'][1], 'bad'],
+            ['Prism, counted', B['rifle-allies'][0]],
+            ['Prism, fired', B['rifle-allies'][1], 'bad'],
+          ],
+          2,
+          (v) => n2(v) + '×',
+        ) + '<small>Tier 2 rifle next to the AMK-9</small>',
+      )}
+      ${one(
+        `The TYPE-69 only leads around ${own.smg.join(', ') || 'no'} m`,
+        `<div class="lead3">${[
+          ['shotgun', own.shotgun],
+          ['smg', own.smg],
+          ['rifle', own.rifle],
+        ]
+          .map(
+            ([f, o]) =>
+              `<div style="flex:${Math.max(2.4, o.length)}">${mini(f)}<span>${o.length > 1 ? o[0] + ' to ' + (f === 'rifle' ? '30' : o[o.length - 1]) : (o[0] ?? '')} m</span></div>`,
+          )
+          .join('')}</div><small>Quickest plain gun by distance, half of the enemies already hurt</small>`,
+      )}
+      ${one(
+        `${low.length} of 8 shotgun recipes add less than 5%`,
+        `<div class="row6">${low
+          .slice(0, 7)
+          .map((p) => A.pic(p.id))
+          .join('')}</div>`,
+      )}
+      ${one('Let it go early is never the better pick', `<div class="pair">${part('keeps-its-charge')}<em>&gt;</em>${part('let-it-go')}</div>`)}
+    </ul>`;
   }
   function run() {
     const b = $('x-run'),
@@ -211,7 +380,7 @@
     if (job) {
       job.terminate();
       job = null;
-      b.textContent = `Test ${z.n.toLocaleString('en')} guns`;
+      b.textContent = `Test ${z.n.toLocaleString('en')} guns again`;
       $('x-bar').hidden = true;
       $('x-say').textContent = 'Stopped.';
       return;
@@ -281,38 +450,37 @@
       ['WeaponStreamChecks', X.streams(), '', "The first numbers of five seeds, to check that Unreal's own random stream gives the same."],
     ];
     const num = ok ? X.numbers(P.build(g)) : {};
-    $('s-unreal').innerHTML = `<div class="lead"><h2>DT_Weapons keeps the base numbers. The parts stand next to it.</h2>
-      <p>The struct behind DT_Weapons is not touched, so no row can be overwritten. A pick is applied once, on the moment you pick it. Nothing runs every frame.</p></div>
-      ${
-        ok
-          ? `<section class="block send"><h2>${esc(P.name(g))} as the game sends it</h2><p class="bytes">${code
-              .map((c, i) => `<span><b>${esc(c)}</b><small>${i ? esc(P.byNo(+c).name) : 'base row'}</small></span>`)
-              .join(
-                '',
-              )}</p><p>${code.length} ${code.length === 1 ? 'byte' : 'bytes'}: one for the base row, one for each part. No gun needs more than seven, and that also fits on a dropped gun.</p>
-          <details><summary>Every number this gun ends up with</summary><div class="scroll"><table><thead><tr><th>Number</th><th>Value</th><th>What it is</th></tr></thead><tbody>${Object.entries(
-            num,
-          )
-            .filter(([k]) => k !== 'Barrels')
-            .map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="num">${esc(v)}</td><td>${esc(meaning(k))}</td></tr>`)
-            .join('')}</tbody></table></div></details></section>`
-          : ''
-      }
-      <section class="block"><h2>The files</h2>
+    $('s-unreal').innerHTML = `${
+      ok
+        ? `<div class="sendbox"><div class="hero" data-side="${g.side}"><div class="hh"><h2>${esc(P.name(g))}</h2><p>${code.length} ${code.length === 1 ? 'byte' : 'bytes'} to send</p></div><div class="stand">${A.gun(g)}</div></div>
+          <ol class="bytes">${code
+            .map(
+              (c, i) =>
+                `<li>${i ? A.pic(P.byNo(+c).id) : A.gun({ ...g, side: 'none', ids: [] })}<b>${esc(c)}</b><small>${i ? esc(P.byNo(+c).name) : 'base row'}</small></li>`,
+            )
+            .join('')}</ol></div>
+        <details><summary>Every number of this gun</summary><div class="scroll"><table><thead><tr><th>Number</th><th>Value</th><th>What it is</th></tr></thead><tbody>${Object.entries(
+          num,
+        )
+          .filter(([k]) => k !== 'Barrels')
+          .map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="num">${esc(v)}</td><td>${esc(meaning(k))}</td></tr>`)
+          .join('')}</tbody></table></div></details>`
+        : ''
+    }
+      <h2>Tables to import</h2>
       <ul class="files">${files
         .map(
           ([n, r, s, t], i) =>
-            `<li><div><b><code>${n}</code></b><small>${r.length} ${r.length === 1 ? 'row' : 'rows'}${s ? `, struct <code>${s}</code>` : ''}</small><p>${esc(t)}</p></div><div class="acts"><button type="button" data-f="${i}" data-k="json"${r.length ? '' : ' disabled'}>JSON</button>${s ? `<button type="button" data-f="${i}" data-k="csv"${r.length ? '' : ' disabled'}>CSV</button>` : ''}</div></li>`,
+            `<li><b><code>${n}</code></b><small>${r.length} ${r.length === 1 ? 'row' : 'rows'}</small><p>${esc(t)}</p><div class="acts"><button type="button" data-f="${i}" data-k="json"${r.length ? '' : ' disabled'}>JSON</button>${s ? `<button type="button" data-f="${i}" data-k="csv"${r.length ? '' : ' disabled'}>CSV</button>` : ''}</div></li>`,
         )
         .join('')}</ul>
-      ${lib.length ? '' : '<p class="say">DT_WeaponBuilds fills up when you approve guns or mark favourites.</p>'}</section>
-      <section class="block"><h2>How Unreal puts a gun together</h2><ol class="how">
-        <li>Read the base row from DT_Weapons once.</li>
+      <details><summary>How Unreal puts a gun together</summary><ol class="how">
+        <li>Read the base row from DT_Weapons once. Its struct stays as it is.</li>
         <li>Take the rows of its parts. If a part has rows for the variant on the gun (<code>OnVariantNumber</code>), use only those, else the rows with 0.</li>
         <li>Sort by kind: variant, amp, sub-variant, faction effect, recipe. Inside a kind by name.</li>
-        <li>Do all Set first, then Add, Multiply, AtMost and AtLeast. So the order you picked in never matters. On a Tier 2 gun a Set is multiplied by that gun's <code>SetScale</code>.</li>
-        <li>Round the pellets and the magazine to whole numbers. What rounding takes from the pellets goes back into the damage.</li>
-      </ol><p class="say">I rebuilt all ${T.guns.toLocaleString('en')} guns from the tables alone with these five steps, and every number matched. Not tested in Unreal yet: import one small table first, and compare WeaponStreamChecks before you trust the seeds.</p></section>`;
+        <li>Do all Set first, then Add, Multiply, AtMost and AtLeast, so the order of picking never matters. On a Tier 2 gun a Set is multiplied by that gun's <code>SetScale</code>.</li>
+        <li>Round the pellets and the magazine. What rounding takes from the pellets goes back into the damage.</li>
+      </ol><p>All ${T.guns.toLocaleString('en')} guns came out the same when built from the tables alone. Not tested in Unreal yet: compare <code>WeaponStreamChecks</code> first.</p></details>`;
     $('s-unreal').querySelector('.files').onclick = (e) => {
       const b = e.target.closest('[data-f]');
       if (!b) return;

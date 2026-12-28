@@ -1,6 +1,6 @@
 # The generator
 
-Last updated: 2026-12-28 01:30 (Amsterdam)
+Last updated: 2026-12-28 01:42 (Amsterdam)
 
 Stage 3 of the Shamble Generator. The page is [here](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) (private to Mustafa). It works from rules, data and a seed, with no AI inside: the same seed always gives the same gun. It is built on the mix, which he confirmed on 28 December. Nothing was tuned after the measurements below, because he wants to see them first.
 
@@ -13,10 +13,37 @@ Stage 3 of the Shamble Generator. The page is [here](https://claude.ai/artifact/
 | Firing range | The gun at your game camera's scale, in a street, a doorway and an alley, next to the same gun at level 1. Damage and time to kill by distance |
 | Tree | A whole family on one screen |
 | Library | Approve, reject or favourite with a note. Export and import as a file |
-| Self-test | Everything measured below, for each family and faction, with a button to see the gun fire |
+| Self-test | Everything measured below, for each family and faction. Every gun is a dot; tap one to see it fire |
 | Unreal | The tables, and how to build a gun from them |
 
 His choices sit in the page's database, collection `guns`, one entry per gun code (`code`, `status`, `note`, `at`). Read them before you change a card, and never renumber a part: the codes point to the numbers.
+
+## How it looks, and why
+
+On 28 December Mustafa asked for a visual and art check and a UX/UI pass: "there is too much text and its hard to read". The old page had 2,850 words on its seven screens and no picture of a gun. Now it has 917.
+
+| Screen | Words before | Words now |
+|---|---:|---:|
+| Roll | 558 | 181 |
+| Play a match | 216 | 92 |
+| Firing range | 145 | 68 |
+| Tree | 240 | 150 |
+| Library | 46 | 41 |
+| Self-test | 1,260 | 211 |
+| Unreal | 385 | 174 |
+
+The other tools were read about, not opened: this session cannot reach most of them. The rules the page follows:
+
+1. **The gun is the biggest thing on the screen, and every part on it shows.** One large picture with few choices around it reads faster than an even grid ([indieklem](https://indieklem.substack.com/p/make-your-games-interface-clearer)).
+2. **A picture on every card.** Players recognise a card by its picture long before its text. The same few signs come back everywhere: green ring is you, blue ring is an enemy, yellow is what the part adds.
+3. **Numbers, not sentences.** A card shows its name, at most one short rule, and two or three changes. The full gain and price come up when you point at it. Players of a big shooter [asked for exact numbers](https://techplugged.com/?p=10033576) when its weapon screen only showed vague pluses and minuses. In a [Nielsen Norman test](https://www.nngroup.com/articles/how-users-read-on-the-web/) short, scannable and neutral text together scored 124% better.
+4. **One meaning for each colour.** Yellow is chosen, green is better, red is worse, and red, blue and purple fields belong to the factions. The page's own bar is ink, because a red bar looked Soviet. A worse number also has a dashed edge, for whoever can't tell red from green. The makers of Hunt also [cut colours and double screens](https://huntshowdown.com/news/developer-insight-upcoming-ui-improvements) when they cleaned up theirs.
+5. **An icon always has its word next to it**, because [few icons are understood on their own](https://www.nngroup.com/articles/icon-usability/).
+6. **Every gun as a dot** instead of long tables in the self-test. You see at a glance which guns fall outside the fair zone.
+
+The drawings follow `docs/ART_DIRECTION.md`: warm ink instead of black, one thick outline with thin inner lines, two or three flat bands of colour. They are made by code (`generator/page/art.js`), so a new part needs a few lines there and no picture file. The muzzle points left, because the magazine of the TYPE-69 and the shells of the SP-70 sit on that side of the real models. The drawings are sketches for this page, not models for the game. Astra's parts in stage 4 can start from them.
+
+`generator/page/short.js` reads the short numbers from the gun before and after the card, so they are right on every variant. Damage there means one pull on the enemy right in front of you: the outer lines of an open fan do not count.
 
 ## What the self-test found
 
@@ -70,7 +97,7 @@ Three guns go over the limit on their own, all Empire shotguns. It is an estimat
 | `WeaponBuildChecks` | 60 | a finished gun with the numbers it must come out with |
 | `WeaponStreamChecks` | 5 | seeds with the numbers Unreal's random stream should give |
 
-A finished gun is its base row plus at most six part numbers, 7 bytes in all. All 60 guns were built again from the tables alone: 9,584 numbers compared, none different. **Not tried in Unreal yet.** The random stream follows Unreal's `FRandomStream` from memory, so compare `WeaponStreamChecks` in the editor before anything else.
+A finished gun is its base row plus at most six part numbers, 7 bytes in all. All 9,496 guns and 88 rolled ones were built again from the tables alone, and none came out different. **Not tried in Unreal yet.** The random stream follows Unreal's `FRandomStream` from memory, so compare `WeaponStreamChecks` in the editor before anything else.
 
 ## What is mine, not his
 

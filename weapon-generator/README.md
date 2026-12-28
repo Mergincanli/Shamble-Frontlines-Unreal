@@ -1,6 +1,6 @@
 # Shamble Generator
 
-Last updated: 2026-12-28 01:30 (Amsterdam)
+Last updated: 2026-12-28 01:42 (Amsterdam)
 
 A weapon generator for Shamble Frontlines: guns that grow during a match the way a build grows in a roguelike. Mustafa's brief has four stages, with a stop after each, because his picks steer the next.
 
@@ -8,7 +8,7 @@ A weapon generator for Shamble Frontlines: guns that grow during a match the way
 |---|---|---|
 | 1 | Research database and lessons | Done. No marks saved yet |
 | 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | Done, all four answers in |
-| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Done, waiting for his look.** Nothing tuned yet |
+| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Done, waiting for his look.** Redrawn on 28 December: a third of the words, every gun and part drawn. Nothing tuned yet |
 | 4 | Two prompts: Unreal Assistant and Astra | On his go |
 
 ## Start here

@@ -176,6 +176,8 @@
   function roll() {
     const r = S.roll,
       g = S.gun;
+    // a gun from the tree, a match or the library: the buttons follow it, so Roll gives more of the same kind
+    if (!r.steps) Object.assign(r, { family: g.family, side: g.side, level: Math.max(1, P.level(g.ids)), locks: {} });
     seg('r-family', U.FAMS, r.family, (v) => ((r.family = v), (r.locks = {}), doRoll()), 'Family');
     seg('r-side', U.SIDES, r.side, (v) => ((r.side = v), doRoll()), 'Side');
     seg(
@@ -186,33 +188,64 @@
       'Level',
     );
     if (document.activeElement !== $('seed')) $('seed').value = r.seed;
-    const locks = Object.entries(r.locks).filter(([l]) => +l <= r.level);
-    $('roll-say').textContent = locks.length
-      ? `Locked: ${locks.map(([, i]) => P.get(i).name).join(', ')}. The rest rolls again.`
-      : 'The same seed always gives the same gun. Lock what you like and roll the rest again.';
-    const levelOf = (p) => (r.steps ? (r.steps.find((s) => s.pick === p.id) || {}).level : 0);
-    $('r-gun').innerHTML = U.gunCard(g, {
-      saved,
-      lock: (p) => {
-        const l = levelOf(p);
-        return l
-          ? `<button type="button" class="lock" data-lock="${l}" data-id="${esc(p.id)}" aria-pressed="${r.locks[l] === p.id}">${r.locks[l] === p.id ? 'Locked' : 'Lock'}</button>`
-          : '';
-      },
-    });
+    $('r-gun').innerHTML = U.hero(g, { saved });
+    $('r-stats').innerHTML = U.statRows(g);
+    const HEAD = { 2: 'Amp', 3: 'Variant', 4: 'Amp', 5: 'Sub-variant' };
     $('path').innerHTML = r.steps
-      ? r.steps.length
-        ? r.steps
-            .map(
-              (s) =>
-                `<div class="step"><h3>Level ${s.level}</h3><div class="hand">${s.cards
-                  .map((c) => card(c, before(r.steps, s, g), `data-take="${esc(c)}" data-lv="${s.level}"`, c === s.pick ? 'on' : ''))
-                  .join('')}</div>${s.recipe ? recipeLine(s.recipe) : ''}</div>`,
-            )
-            .join('') + '<p class="say">Tap another card to take that one. It gets locked, and what comes after it is dealt again.</p>'
-        : '<p class="say">Level 1 has no picks yet. Choose a higher level.</p>'
-      : '<p class="say">This gun came from the tree, the library or a list, so there are no cards to show. Press Roll for a new one.</p>';
+      ? r.steps
+          .map((s) => {
+            const on = r.locks[s.level] === s.pick,
+              was = before(r.steps, s, g);
+            return `<div class="step"><h3><b>${s.level}</b>${HEAD[s.level]}<button type="button" class="lock" data-lock="${s.level}" data-id="${esc(s.pick)}" aria-pressed="${on}">${root.ART.icon(on ? 'lock' : 'open')}${on ? 'Locked' : 'Lock'}</button></h3>
+              ${s.cards.map((c) => U.card(c, was, { n: 2, on: c === s.pick, attr: `data-take="${esc(c)}" data-lv="${s.level}"` })).join('')}${s.recipe ? recipeCard(s.recipe, g) : ''}</div>`;
+          })
+          .join('')
+      : own(g, HEAD);
+    $('path').hidden = !g.ids.length;
+    read('');
     if (S.tab === 'roll') G.show(g);
+  }
+  // the parts of a gun that was not rolled, in the same four places
+  function own(g, HEAD) {
+    let lv = 1;
+    return P.partsOf(g)
+      .filter((p) => g.ids.includes(p.id))
+      .map((p, i) => {
+        const h = p.kind === 'recipe' ? '<h3>Recipe</h3>' : `<h3><b>${++lv}</b>${HEAD[lv]}</h3>`;
+        return `<div class="step">${h}${U.card(p.id, { ...g, ids: g.ids.slice(0, i) }, { tag: 'div', n: 2 })}</div>`;
+      })
+      .join('');
+  }
+  // one line under the cards: the full story of the card you point at
+  function read(id, g) {
+    const none = !S.roll.steps ? '' : S.roll.steps.length ? 'Point at a card to try it, tap to take it.' : 'Level 1 is the plain gun.';
+    $('r-read').innerHTML = id ? U.readout(id, g) : none;
+  }
+  // point at a card: it lights up on the gun, the numbers show what it would do, the line tells the whole story
+  function watch(box, gunOf, hero, stats, tell) {
+    let at = null,
+      t = 0;
+    const go = (id) => {
+      if (at === id) return;
+      at = id;
+      const g = gunOf();
+      U.light(hero(), g, id);
+      if (stats()) stats().innerHTML = U.statRows(g, id && !g.ids.includes(id) ? U.withPart(g, id) : null);
+      if (tell) tell(id, g);
+    };
+    const on = (e) => {
+      const c = e.target.closest('[data-part]');
+      clearTimeout(t);
+      if (c) t = setTimeout(go, 60, c.dataset.part);
+    };
+    const off = () => {
+      clearTimeout(t);
+      t = setTimeout(go, 120, null);
+    };
+    box.addEventListener('pointerover', on);
+    box.addEventListener('focusin', on);
+    box.addEventListener('pointerleave', off);
+    box.addEventListener('focusout', off);
   }
   // the gun as it was when the cards of this step lay on the table
   const before = (steps, s, g) => ({
@@ -220,26 +253,14 @@
     side: g.side,
     ids: steps.filter((x) => x.level < s.level).flatMap((x) => [x.pick, ...(x.recipe ? [x.recipe] : [])]),
   });
-  // attr empty: only to read, so no button
-  function card(id, gun, attr, cls = '') {
-    const p = P.get(id),
-      r = P.reads(id, gun),
-      tag = attr ? 'button' : 'div';
-    return `<${tag} class="card ${cls}" ${attr ? `type="button" ${attr} aria-pressed="${cls === 'on'}"` : ''}><b>${esc(p.name)}</b><small>${esc(P.KIND[p.kind])}${p.place ? ', ' + esc(root.CARDS.PLACES[p.place].toLowerCase()) : ''}${!attr && cls === 'on' ? ', your pick' : ''}</small>
-      <span class="plus">${esc(r.gain)}</span><span class="minus">${esc(r.price)}</span></${tag}>`;
-  }
-  const recipeLine = (id) => {
-    const p = P.get(id);
-    return `<p class="recipe"><b>Recipe: ${esc(p.name)}</b> ${esc(p.needs.map((n) => P.get(n).name).join(' and '))} are both on the gun. ${esc(p.gain)}, but ${esc(low(p.price))}.</p>`;
-  };
-  const low = (s) => (s ? s[0].toLowerCase() + s.slice(1) : '');
+  const recipeCard = (id, g) => `<div class="recipe"><small>Recipe</small>${U.card(id, g, { tag: 'div', n: 2 })}</div>`;
   $('roll').onclick = () => doRoll(fresh());
   $('seed').onchange = () => {
     const t = $('seed').value.trim(),
       n = Number(t);
     doRoll(t && Number.isInteger(n) && Math.abs(n) < 2 ** 31 ? n : root.RULES.hash(t || '1986') >>> 1 || 1);
   };
-  $('r-gun').addEventListener('click', (e) => {
+  $('path').addEventListener('click', (e) => {
     const b = e.target.closest('[data-lock]');
     if (!b) return;
     const l = b.dataset.lock,
@@ -266,6 +287,21 @@
     doRoll();
   });
 
+  watch(
+    $('path'),
+    () => S.gun,
+    () => $('r-gun'),
+    () => $('r-stats'),
+    read,
+  );
+  watch(
+    $('r-gun'),
+    () => S.gun,
+    () => $('r-gun'),
+    () => null,
+    read,
+  );
+
   // ---- Play a match
   const NEED = M.MODES.player.need;
   let pending = null;
@@ -286,7 +322,7 @@
       G.pause(true);
       G.over(
         `<div class="dealt"><h2>Level ${lv}: ${{ 2: 'pick an amp', 3: 'pick your variant', 4: 'pick another amp', 5: 'pick a sub-variant' }[lv]}</h2><div class="hand">${pending.cards
-          .map((c) => card(c, m, `data-pick="${esc(c)}"`))
+          .map((c) => U.card(c, m, { n: 3, cls: 'tall', attr: `data-pick="${esc(c)}"` }))
           .join('')}</div></div>`,
       );
       const b = G.el.querySelector('[data-pick]');
@@ -295,11 +331,10 @@
       pending = { side: true };
       G.pause(true);
       G.over(
-        `<div class="dealt"><h2>Tier 2: which side are you on?</h2><div class="hand">${['soviets', 'allies', 'empire']
-          .map((s) => {
-            const p = root.CARDS.FACTION_PARTS[m.family][s];
-            return `<button type="button" class="card" style="--c:${P.SIDES[s].color}" data-side="${s}"><b>${esc(P.SIDES[s].short)}: ${esc(p.name)}</b><small>your cards stay</small><span class="plus">${esc(p.gain)}</span><span class="minus">${esc(p.price)}</span></button>`;
-          })
+        `<div class="dealt"><h2>Tier 2: pick your side</h2><div class="hand">${['soviets', 'allies', 'empire']
+          .map((s) =>
+            U.card(root.CARDS.FACTION_PARTS[m.family][s].id, m, { n: 3, cls: 'tall', attr: `data-side="${s}" style="--c:${P.SIDES[s].color}"` }),
+          )
           .join('')}</div><button type="button" data-stay>Stay on Tier 1</button></div>`,
       );
     } else {
@@ -359,17 +394,14 @@
       have = P.level(m.ids),
       next = NEED[have + 1],
       prev = NEED[have],
-      AT = { 2: 1, 3: 4, 4: 11, 5: 21 }; // minutes for the average player of stage 2
-    $('m-ladder').innerHTML =
-      `<ol class="ladder">${[1, 2, 3, 4, 5]
-        .map(
-          (l) =>
-            `<li class="${l <= have ? 'got' : ''}"><b>${l}</b><span>${{ 1: 'plain', 2: 'amp', 3: 'variant', 4: 'amp', 5: 'sub-variant' }[l]}</span></li>`,
-        )
-        .join('')}</ol>` +
-      (have < 5
-        ? `<div class="meter"><i style="width:${Math.min(100, Math.max(0, ((m.xp - prev) / (next - prev)) * 100))}%"></i></div><p class="say">${Math.round(m.xp)} of ${next} points for level ${have + 1}, ${m.kills} down. In a real match the average player gets there around minute ${AT[have + 1]}.</p>`
-        : `<p class="say">${m.kills} down. ${m.side === 'none' ? 'This gun is finished.' : 'Tier 2, with everything you picked still on it.'}</p>`);
+      AT = { 2: 1, 3: 4, 4: 11, 5: 21 }, // minutes for the average player of stage 2
+      full = have < 5 ? Math.min(100, Math.max(0, ((m.xp - prev) / (next - prev)) * 100)) : 100;
+    $('m-ladder').innerHTML = `<ol class="ladder" aria-label="Level ${have}">${[1, 2, 3, 4, 5]
+      .map(
+        (l) =>
+          `<li class="${l <= have ? 'got' : ''}" style="--w:${l === have + 1 ? full : l <= have ? 100 : 0}%"${l > 1 ? ` title="Average player: minute ${AT[l]}"` : ''}><b>${l}</b>${{ 1: 'Plain', 2: 'Amp', 3: 'Variant', 4: 'Amp', 5: 'Sub' }[l]}</li>`,
+      )
+      .join('')}</ol>`;
   }
   function match() {
     const m = S.match;
@@ -385,19 +417,10 @@
     );
     ladder();
     $('m-up').disabled = P.level(m.ids) >= 5;
-    $('m-path').innerHTML = m.steps.length
-      ? `<h2>Your picks</h2>${m.steps
-          .slice()
-          .reverse()
-          .map(
-            (s) =>
-              `<div class="step"><h3>Level ${s.level}</h3><div class="hand">${s.cards
-                .map((c) => card(c, before(m.steps, s, m), '', c === s.pick ? 'on' : ''))
-                .join('')}</div>${s.recipe ? recipeLine(s.recipe) : ''}</div>`,
-          )
-          .join('')}`
-      : '<p class="say">Every soldier who goes down brings points. At each new level the fight stops and you get your cards.</p>';
-    $('m-gun').innerHTML = U.gunCard(m, { saved, marks: P.level(m.ids) > 1 });
+    const at = P.level(m.ids) + '|' + m.ids.join() + m.side;
+    if ($('m-gun').dataset.at === at) return marks();
+    $('m-gun').dataset.at = at;
+    $('m-gun').innerHTML = `<div class="deck">${U.hero(m, { saved })}<div class="stats">${U.statRows(m)}</div></div>`;
   }
   function again(seed) {
     Object.assign(S.match, { side: 'none', ids: [], xp: 0, seed, steps: [], kills: 0, done: false });
@@ -416,7 +439,7 @@
     S.match.xp = Math.max(S.match.xp, NEED[l + 1]);
     deal();
     match();
-    // on a phone the button stands below the range, the cards above it
+    // the cards may be out of sight
     if (G.el.getBoundingClientRect().top < 0) G.el.scrollIntoView({ block: 'start' });
   };
   $('m-again').onclick = () => again(S.match.seed);
@@ -425,14 +448,11 @@
   // ---- Firing range
   function range() {
     const g = S.gun;
-    $('g-head').innerHTML =
-      `<div class="headgun"><h2>${esc(P.name(g))}</h2><p>${esc(P.FAMILY[g.family])}, ${esc(P.SIDES[g.side].short)}, level ${P.level(g.ids)}. ${
-        P.partsOf(g)
-          .map((p) => esc(p.name))
-          .join(', ') || 'No parts yet'
-      }</p>
-      ${P.faults(g).length ? '' : `<div class="marks" data-code="${esc(P.code(g))}"><button type="button" class="m-approved" data-mark="approved">Approve</button><button type="button" class="m-favourite" data-mark="favourite">Favourite</button><button type="button" class="m-rejected" data-mark="rejected">Reject</button></div>`}
-      </div>`;
+    $('g-head').innerHTML = `<div class="strip" data-side="${g.side}">${root.ART.gun(g)}<div><h2>${esc(P.name(g))}</h2><p>${
+      P.partsOf(g)
+        .map((p) => `<span>${esc(p.name)}</span>`)
+        .join('') || 'Level 1, no parts yet'
+    }</p></div>${U.marksOf(g, saved)}</div>`;
     marks();
     G.show(g);
     charts();
@@ -442,6 +462,7 @@
       b = g.ids.length ? { ...g, ids: [] } : { ...g, side: 'none', ids: [] },
       x = U.byDistance(g),
       y = U.byDistance(b),
+      same = !g.ids.length && g.side === 'none', // nothing to compare the plain gun with
       ln = P.name(g),
       ln2 = P.name(b) + ' at level 1',
       top = Math.min(8, Math.max(2, Math.ceil(Math.max(...[...x.ttk, ...y.ttk].filter(isFinite)))));
@@ -450,9 +471,9 @@
       $('c-ttk'),
       x.d,
       [
-        { name: ln, y: x.ttk, c: 'var(--s1)', w: 3 },
-        { name: ln2, y: y.ttk, c: 'var(--s2)' },
-      ],
+        { name: ln, y: x.ttk, c: 'var(--l1)', w: 3.5 },
+        { name: ln2, y: y.ttk, c: 'var(--l2)' },
+      ].slice(0, same ? 1 : 2),
       {
         top,
         step: top > 4 ? 2 : 1,
@@ -467,9 +488,9 @@
       $('c-dmg'),
       x.d,
       [
-        { name: ln, y: x.dmg, c: 'var(--s1)', w: 3 },
-        { name: ln2, y: y.dmg, c: 'var(--s2)' },
-      ],
+        { name: ln, y: x.dmg, c: 'var(--l1)', w: 3.5 },
+        { name: ln2, y: y.dmg, c: 'var(--l2)' },
+      ].slice(0, same ? 1 : 2),
       {
         top: dt,
         step: 50,
@@ -538,76 +559,70 @@
     seg('t-side', U.SIDES, t.side, (v) => ((t.side = v), use(t), tree()), 'Side');
     const half = new Set();
     for (const r of P.list(t.family, 'recipe')) if (t.at === r.id || t.ids.includes(r.id)) r.needs.forEach((n) => half.add(n));
-    const node = (p) =>
-      `<button type="button" class="node k-${p.kind}${half.has(p.id) ? ' need' : ''}${t.at === p.id ? ' at' : ''}" data-node="${esc(p.id)}" aria-pressed="${t.ids.includes(p.id)}">${esc(p.name)}${p.kind === 'recipe' ? `<small>${esc(p.needs.map((n) => P.get(n).name).join(' + '))}</small>` : ''}</button>`;
+    const node = (p, attr = '') => {
+      const on = p.kind === 'faction' ? t.side === p.side : t.ids.includes(p.id);
+      return `<button type="button" class="node k-${p.kind}${half.has(p.id) ? ' need' : ''}${t.at === p.id ? ' at' : ''}" data-part="${esc(p.id)}" ${attr || `data-node="${esc(p.id)}"`} aria-pressed="${on}">${root.ART.pic(p.id)}<b>${esc(p.name)}</b></button>`;
+    };
     const places = [...new Set(P.list(t.family, 'amp').map((a) => a.place))];
-    $('tree').innerHTML = `<h3>Amps, levels 2 and 4 <span>two, from two different places</span></h3>
-      <div class="places" style="--n:${places.length}">${places
+    $('tree').innerHTML = `<div class="tier"><h3><b>2</b><b>4</b>Amps</h3>
+      <div class="places">${places
         .map(
           (q) =>
-            `<div><h4>${esc(C.PLACES[q])}</h4>${P.list(t.family, 'amp')
+            `<div><h4>${esc(C.PLACES[q])}</h4><div>${P.list(t.family, 'amp')
               .filter((a) => a.place === q)
-              .map(node)
-              .join('')}</div>`,
+              .map((p) => node(p))
+              .join('')}</div></div>`,
         )
-        .join('')}</div>
-      <h3>Variants, level 3 <span>and under each its sub-variants, level 5</span></h3>
+        .join('')}</div></div>
+      <div class="tier"><h3><b>3</b>Variants<b>5</b>Sub-variants</h3>
       <div class="branches">${P.list(t.family, 'variant')
         .map(
           (v) =>
             `<div class="branch">${node(v)}<div class="subs">${P.list(t.family, 'sub')
               .filter((s) => s.needs[0] === v.id)
-              .map(node)
+              .map((p) => node(p))
               .join('')}</div></div>`,
         )
-        .join('')}</div>
-      <h3>Faction effects, Tier 2 <span>they come with the side, you never pick them</span></h3>
-      <div class="recipes">${['soviets', 'allies', 'empire']
-        .map((k) => C.FACTION_PARTS[t.family][k])
-        .map((f, i) => {
-          const k = ['soviets', 'allies', 'empire'][i];
-          return `<button type="button" class="node${t.at === f.id ? ' at' : ''}" style="--c:${P.SIDES[k].color}" data-faction="${k}" aria-pressed="${t.side === k}">${esc(f.name)}<small>${esc(P.SIDES[k].short)}</small></button>`;
-        })
-        .join('')}</div>
-      <h3>Recipes <span>open by themselves when both parts are on the gun</span></h3>
-      <div class="recipes">${P.list(t.family, 'recipe').map(node).join('')}</div>`;
+        .join('')}</div></div>
+      <div class="pairs"><div class="tier"><h3>Tier 2</h3><div class="row">${['soviets', 'allies', 'empire']
+        .map((k) => node(C.FACTION_PARTS[t.family][k], `data-faction="${k}" style="--c:${P.SIDES[k].color}"`))
+        .join('')}</div></div>
+      <div class="tier"><h3>Recipes</h3><div class="row">${P.list(t.family, 'recipe')
+        .map((p) => node(p))
+        .join('')}</div></div></div>`;
     const p = t.at ? P.get(t.at) : null,
       pk = p && Z.picks[p.id],
       worth = p && (p.kind === 'faction' ? T.faction[p.id] : Z.worth[p.id]);
-    $('t-info').innerHTML =
-      (p
-        ? `<div class="panel about"><h2>${esc(p.name)}</h2><p class="sub">${esc(P.KIND[p.kind])}, part ${p.no}</p><p>${esc(p.play || '')}</p><ul class="parts">${U.partRow(p, t)}</ul>
-        <dl>${[
-          ['From above', p.see],
-          ['Sound', p.hear],
-          ['Tags', p.tags.map((x) => P.TAG[x]).join(', ')],
-          ['Needs', p.needs.map((n) => P.get(n).name).join(' and ')],
-          ['Not with', p.kind === 'amp' ? p.forbids.map((n) => P.get(n).name).join(', ') : ''],
-          [
-            'How often',
-            p.weight
-              ? `like every amp; three times as often when it completes a recipe`
-              : { variant: 'always on the table at level 3', sub: 'always on the table at level 5', recipe: 'opens by itself' }[p.kind],
-          ],
-          [
-            'Worth',
-            worth === undefined
-              ? ''
-              : `${more(worth)} strength on average` + (pk ? `, taken ${Math.round(pk[0] * 100)} of 100 times it is offered` : ''),
-          ],
-          ['To build', (p.build || []).join(', ')],
-        ]
-          .filter((x) => x[1])
-          .map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`)
-          .join('')}</dl></div>`
-        : '<div class="panel about"><p class="say">Tap a part to see its gain, its price and what it is worth.</p></div>') +
-      U.gunCard(t, { saved }) +
-      `<button type="button" class="big" id="t-go">See it fire</button>`;
-    $('t-go').onclick = () => {
-      location.hash = '#range';
-      scrollTo(0, 0);
-    };
+    $('t-info').innerHTML = `${U.hero(t, { saved, plain: true })}<div class="stats" id="t-stats">${U.statRows(t)}</div>${
+      p
+        ? `<div class="about">${U.card(p.id, t, { tag: 'div', n: 3 })}${p.kind === 'recipe' ? `<p class="say">Opens with ${p.needs.map((n) => `<b>${esc(P.get(n).name)}</b>`).join(' and ')}</p>` : ''}
+          <details><summary>More about this part</summary><p>${esc(p.play || '')}</p><p class="plus">${esc(U.long(p.id, t).gain)}</p><p class="minus">${esc(U.long(p.id, t).price)}</p><dl>${[
+            ['From above', p.see],
+            ['Sound', p.hear],
+            ['Not with', p.kind === 'amp' ? p.forbids.map((n) => P.get(n).name).join(', ') : ''],
+            ['Worth', worth === undefined ? '' : more(worth) + ' strength on average'],
+            ['Taken', pk ? `${Math.round(pk[0] * 100)} of 100 times it is offered` : ''],
+            ['To build', (p.build || []).join(', ')],
+            ['Tags', p.tags.map((x) => P.TAG[x]).join(', ')],
+            ['Part', p.no],
+          ]
+            .filter((x) => x[1])
+            .map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`)
+            .join('')}</dl></details></div>`
+        : '<p class="say">Tap parts to build a gun.</p>'
+    }`;
   }
+  $('t-go').onclick = () => {
+    location.hash = '#range';
+    scrollTo(0, 0);
+  };
+  watch(
+    $('tree'),
+    () => S.tree,
+    () => $('t-info'),
+    () => $('t-stats'),
+    null,
+  );
   $('tree').addEventListener('click', (e) => {
     const f = e.target.closest('[data-faction]');
     if (f) {
@@ -629,7 +644,6 @@
   });
 
   // ---- Library
-  const STATUS = { approved: 'Approved', favourite: 'Favourite', rejected: 'Rejected' };
   function library() {
     const all = [...LIB.all.values()].sort((a, b) => b.at - a.at),
       n = (k) => all.filter((d) => d.status === k).length;
@@ -650,23 +664,26 @@
     $('lib').innerHTML = list.length
       ? list
           .map((d) => {
-            const g = P.decode(d.code),
-              s = U.strength(g);
-            return `<article class="saved panel" style="--c:${P.SIDES[g.side].color || 'var(--sun)'}"><div class="sh"><h2>${esc(P.name(g))}</h2><p class="sub">${esc(P.FAMILY[g.family])}, ${esc(P.SIDES[g.side].short)}, level ${P.level(g.ids)}${s ? `, ${n2(s)} times the plain gun` : ''}</p></div>
-            <p class="names">${P.partsOf(g)
-              .map((p) => esc(p.name))
-              .join(', ')}</p>
-            <div class="marks" data-code="${esc(d.code)}">${Object.entries(STATUS)
+            const g = P.decode(d.code);
+            return `<article class="saved">${U.hero(g, { plain: true, foot: false })}
+            <div class="sb"><div class="marks" data-code="${esc(d.code)}">${[
+              ['approved', 'Approve', 'yes'],
+              ['favourite', 'Favourite', 'heart'],
+              ['rejected', 'Reject', 'no'],
+            ]
               .map(
-                ([k]) =>
-                  `<button type="button" class="m-${k}" data-mark="${k}" aria-pressed="${d.status === k}">${{ approved: 'Approve', favourite: 'Favourite', rejected: 'Reject' }[k]}</button>`,
+                ([k, w, i]) =>
+                  `<button type="button" class="m-${k}" data-mark="${k}" aria-pressed="${d.status === k}">${root.ART.icon(i)}${w}</button>`,
               )
               .join('')}</div>
-            <label for="n-${esc(d.code)}">Note<textarea id="n-${esc(d.code)}" data-note="${esc(d.code)}" rows="2" maxlength="2000"></textarea></label>
-            <div class="acts"><button type="button" data-go="${esc(d.code)}">See it fire</button><button type="button" data-gone="${esc(d.code)}">Take out</button></div></article>`;
+            <p class="names">${P.partsOf(g)
+              .map((p) => `<span>${esc(p.name)}</span>`)
+              .join('')}</p>
+            <textarea id="n-${esc(d.code)}" data-note="${esc(d.code)}" rows="2" maxlength="2000" placeholder="Your note" aria-label="Note for ${esc(P.name(g))}"></textarea>
+            <div class="acts"><button type="button" data-go="${esc(d.code)}">${root.ART.icon('aim')}See it fire</button><button type="button" data-gone="${esc(d.code)}">${root.ART.icon('bin')}Take out</button></div></div></article>`;
           })
           .join('')
-      : `<p class="say">${all.length ? 'Nothing here with this mark.' : 'Your library is empty. Press Approve, Favourite or Reject on any gun and it lands here.'}</p>`;
+      : `<div class="none">${root.ART.gun({ family: 'shotgun', side: 'none', ids: [] }, { ghost: true })}<h2>${all.length ? 'Nothing with this mark' : 'No guns yet'}</h2>${all.length ? '' : '<p>Approve, favourite or reject a gun and it lands here.</p><button type="button" class="big" onclick="location.hash=\'#roll\'">Roll a gun</button>'}</div>`;
     for (const t of $('lib').querySelectorAll('textarea')) t.value = LIB.all.get(t.dataset.note).note;
   }
   let noteT = {};
@@ -722,14 +739,14 @@
       write(c.code);
       n++;
     }
-    toast(n || bad ? `${n} guns added or changed${bad ? `, ${bad} could not be read` : ''}` : 'Nothing new in this file');
+    toast(n || bad ? `${n} ${n === 1 ? 'gun' : 'guns'} added or changed${bad ? `, ${bad} could not be read` : ''}` : 'Nothing new in this file');
     library();
   };
 
   const TABS = {
-    roll: () => (G.into($('slot-roll')), roll()),
+    roll: () => (G.into($('slot-roll'), { solo: true, quiet: true }), roll()),
     match: () => {
-      G.into($('slot-match'), { onKill, onTick });
+      G.into($('slot-match'), { onKill, onTick, solo: true });
       use(S.match);
       G.show(S.gun);
       lastDmg = G.world.sum.damage;

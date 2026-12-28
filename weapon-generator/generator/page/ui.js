@@ -3,7 +3,9 @@
   const P = root.PARTS,
     R = root.RULES,
     K = root.CHECK,
-    T = root.TESTED;
+    T = root.TESTED,
+    A = root.ART,
+    H = root.SHORT;
   const $ = (id) => document.getElementById(id),
     esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';'),
     n1 = (x) => (Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 10) / 10),
@@ -25,8 +27,8 @@
     if (label) el.setAttribute('aria-label', label);
     el.innerHTML = items
       .map(
-        ([v, t, c]) =>
-          `<button type="button" data-v="${esc(v)}" aria-pressed="${String(v) === String(value)}"${c ? ` style="--c:${c}"` : ''}>${esc(t)}</button>`,
+        ([v, t, c, icon]) =>
+          `<button type="button" data-v="${esc(v)}" aria-pressed="${String(v) === String(value)}"${c ? ` style="--c:${c}"` : ''}>${icon ? A.icon(icon) : ''}${esc(t)}</button>`,
       )
       .join('');
     el.onclick = (e) => {
@@ -37,7 +39,7 @@
     };
   }
   const FAMS = Object.entries(P.FAMILY),
-    SIDES = Object.entries(P.SIDES).map(([k, s]) => [k, s.short, s.color]);
+    SIDES = Object.entries(P.SIDES).map(([k, s]) => [k, s.short, s.color, k]);
   const set = (g) => T.sets[g.family + '-' + g.side];
 
   // how strong the counting says a gun is, from the finished self-test
@@ -81,69 +83,139 @@
   function brokeText(k, v) {
     if (k === 'home')
       return Object.entries(v)
-        .map(([f, m]) => `takes ${m} m from the ${P.FAMILY[f]}`)
+        .map(([f, m]) => `takes ${m} m from the ${f === 'smg' ? 'SMG' : f}`)
         .join(', ');
-    if (k === 'lost') return `gives up ${v} m of its own best distance to another kind of gun`;
-    if (k === 'far') return `quicker than the plain rifle at ${v} m`;
+    if (k === 'lost') return `loses ${v} m of its own best range`;
+    if (k === 'far') return `beats the plain rifle at ${v} m`;
     if (k === 'pull') return `one pull does ${v}`;
     if (k === 'lines') return `${v} lines in one pull`;
     if (k === 'range') return 'more range on an SMG';
     return K.RULE[k];
   }
-  const partRow = (p, g, extra = '') => {
-    const r = p.kind === 'faction' ? { gain: p.gain, price: p.price } : P.reads(p.id, g);
-    let gain = r.gain,
-      price = r.price;
-    if (p.kind === 'faction') {
-      const v = P.pick(g, 'variant')[0],
-        o = v && p.on && p.on[v.id];
-      if (o) {
-        gain = o.gain || gain;
-        price = o.price || price;
-      }
-    }
-    return `<li class="part k-${p.kind}"><div class="ph"><b>${esc(p.name)}</b><span>${esc(P.KIND[p.kind])}${p.place ? ', ' + esc(root.CARDS.PLACES[p.place].toLowerCase()) : ''}</span>${extra}</div>
-      <p class="plus">${esc(gain)}</p><p class="minus">${esc(price)}</p></li>`;
+  // the full sentences of a card, for whoever asks
+  function long(id, g) {
+    const p = P.get(id),
+      v = P.pick(g, 'variant')[0],
+      o = v && p.on && p.on[v.id];
+    return { gain: (o && o.gain) || p.gain, price: (o && o.price) || p.price };
+  }
+  const chip = (n) =>
+    `<span class="chip ${n.good > 0 ? 'good' : n.good < 0 ? 'bad' : ''}">${esc(n.name)}${n.text ? ` <b>${esc(n.text)}</b>` : ''}</span>`;
+  // a card: picture, name, one short rule, a few numbers. o.tag, o.attr, o.on, o.n = how many numbers
+  function card(id, g, o = {}) {
+    const p = P.get(id),
+      c = H.card(id, g),
+      tag = o.tag || 'button',
+      l = long(id, g);
+    let nums = c.nums;
+    if (o.n && nums.length > o.n) nums = [nums.find((q) => q.good > 0) || nums[0], nums.find((q) => q.good < 0) || nums[1]].slice(0, o.n);
+    return `<${tag} class="card k-${p.kind}${o.cls ? ' ' + o.cls : ''}" data-part="${esc(id)}" ${tag === 'button' ? `type="button" aria-pressed="${!!o.on}"` : ''} ${o.attr || ''} aria-label="${esc(p.name)}. ${esc(l.gain)}. ${esc(l.price)}">
+      ${A.pic(id)}<span class="ct"><b>${esc(p.name)}</b>${c.rule ? `<i>${esc(c.rule)}</i>` : ''}<span class="chips">${nums.map(chip).join('')}</span></span></${tag}>`;
+  }
+  const readout = (id, g) => {
+    const p = P.get(id),
+      l = long(id, g);
+    return `<b>${esc(p.name)}</b><span class="plus">${esc(l.gain)}</span><span class="minus">${esc(l.price)}</span>`;
   };
-  // the gun card: name, level, parts with gain and price, what the self-test says, and approve, favourite, reject
-  function gunCard(g, o = {}) {
+  const marksOf = (g, saved) => {
+    if (P.faults(g).length || P.level(g.ids) < 2) return '';
+    const lib = saved && saved(g);
+    return `<div class="marks" data-code="${esc(P.code(g))}">${[
+      ['approved', 'Approve', 'yes'],
+      ['favourite', 'Favourite', 'heart'],
+      ['rejected', 'Reject', 'no'],
+    ]
+      .map(
+        ([k, t, i]) => `<button type="button" class="m-${k}" data-mark="${k}" aria-pressed="${!!lib && lib.status === k}">${A.icon(i)}${t}</button>`,
+      )
+      .join('')}</div>`;
+  };
+  // where this gun stands among all guns of its level: the grey zone is fair
+  function balance(g) {
+    const pl = place(g);
+    if (!pl) return '';
+    const away = K.LIMIT.away,
+      r = pl.s / pl.mid,
+      x = (v) => Math.max(2, Math.min(98, 50 + ((v - 1) / 0.45) * 50)),
+      say = r > 1 + away ? 'Too strong' : r < 1 - away ? 'Too weak' : 'Fair';
+    return `<div class="balance${say === 'Fair' ? '' : ' off'}" role="img" aria-label="${say} for level ${P.level(g.ids)}: stronger than ${pl.of} of 100 guns"><span>Weak</span><div><u style="left:${x(1 - away)}%;right:${100 - x(1 + away)}%"></u><i style="left:${x(r)}%"></i></div><span>Strong</span><b>${say}</b></div>`;
+  }
+  // the gun, drawn big on the colour of its side, with its parts written around it
+  function hero(g, o = {}) {
     const lv = P.level(g.ids),
-      pl = place(g),
+      parts = P.partsOf(g),
       legal = !P.faults(g).length,
-      color = P.SIDES[g.side].color || 'var(--sun)';
-    const lib = o.saved && o.saved(g);
-    return `<article class="gun panel" style="--c:${color}">
-      <h2>${esc(P.name(g))}</h2>
-      <p class="sub">${esc(P.FAMILY[g.family])}, ${esc(P.SIDES[g.side].name.replace('every side', 'the same for every side'))}, level ${lv}</p>
-      ${
-        pl
-          ? `<div class="meter" role="img" aria-label="Stronger than ${pl.of} of 100 guns of level ${lv}"><i style="width:${pl.of}%"></i></div>
-        <p class="sub">Stronger than ${pl.of} of 100 guns of level ${lv}. That is ${n2(pl.s)} times the plain gun, the middle is ${n2(pl.mid)}.</p>`
-          : ''
-      }
-      ${
-        legal
-          ? flags(g)
-              .map((f) => `<p class="flag">${esc(f)}</p>`)
-              .join('')
-          : `<p class="flag">${esc(P.faults(g)[0])}</p>`
-      }
-      <ul class="parts">${P.partsOf(g)
-        .map((p) => partRow(p, g, o.lock ? o.lock(p) : ''))
-        .join('')}</ul>
-      ${
-        legal && o.marks !== false
-          ? `<div class="marks" data-code="${esc(P.code(g))}">${[
-              ['approved', 'Approve'],
-              ['favourite', 'Favourite'],
-              ['rejected', 'Reject'],
-            ]
-              .map(([k, t]) => `<button type="button" class="m-${k}" data-mark="${k}" aria-pressed="${!!lib && lib.status === k}">${t}</button>`)
-              .join('')}</div>`
-          : ''
-      }
-      ${legal ? `<p class="code">Code <code>${esc(P.code(g))}</code></p>` : ''}
+      S = A.sheet(g),
+      V = [4, 6, 482, 158],
+      put = parts
+        .map((p) => ({ p, at: S.at[p.id] || [200, 60] }))
+        .map((q) => ({ ...q, x: ((480 - q.at[0] - (480 - V[0] - V[2])) / V[2]) * 100, y: ((q.at[1] - V[1]) / V[3]) * 100 }));
+    // half of the labels above the gun, half below, in the order they stand on it
+    const top = [],
+      low = [];
+    put
+      .slice()
+      .sort((a, b) => a.y - b.y)
+      .forEach((q, i) => (i < Math.ceil(put.length / 2) ? top : low).push(q));
+    const line = (row, up) => row.sort((a, b) => a.x - b.x).map((q, i) => ({ ...q, up, lx: ((i + 0.5) / row.length) * 100 }));
+    const all = o.plain ? [] : [...line(top, true), ...line(low, false)],
+      lbl = (up) =>
+        `<div class="call">${all
+          .filter((q) => q.up === up)
+          .map((q) => `<span data-part="${esc(q.p.id)}">${esc(q.p.name)}</span>`)
+          .join('')}</div>`;
+    const bad = legal ? flags(g).filter((f) => f.startsWith('Breaks')) : [P.faults(g)[0]];
+    return `<article class="hero" data-side="${g.side}" data-gun>
+      <div class="hh"><h2>${esc(P.name(g))}</h2><p><span class="pips" role="img" aria-label="Level ${lv}">${[1, 2, 3, 4, 5].map((l) => `<i class="${l <= lv ? 'on' : ''}"></i>`).join('')}</span>${esc(P.FAMILY[g.family])}, level ${lv}</p>${o.side || ''}</div>
+      ${all.length ? lbl(true) : ''}
+      <div class="stand">${all.length ? `<svg class="leads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${all.map((q) => `<path d="M${q.lx} ${q.up ? 0 : 100}L${q.x} ${q.y}"/>`).join('')}</svg>` : ''}${A.gun(g, { label: `${P.name(g)}: ${parts.map((p) => p.name).join(', ') || 'no parts yet'}` })}${all.map((q) => `<em style="left:${q.x}%;top:${q.y}%"></em>`).join('')}</div>
+      ${all.length ? lbl(false) : ''}
+      ${o.foot === false ? '' : `<div class="hf">${balance(g)}${bad.map((f) => `<p class="flag">${esc(f)}</p>`).join('')}${marksOf(g, o.saved)}</div>`}
     </article>`;
+  }
+  // point at a card and that part lights up on the drawing
+  function light(box, g, id) {
+    const s = box.querySelector('[data-gun] .stand .art');
+    if (!s) return;
+    const t = document.createElement('div');
+    t.innerHTML = A.gun(id && g.ids.includes(id) ? g : id ? withPart(g, id) : g, id ? { hot: id } : {});
+    s.innerHTML = t.firstElementChild.innerHTML;
+  }
+  // the same gun with this card in place of the one it would replace
+  function withPart(g, id) {
+    const p = P.get(id);
+    if (p.kind === 'faction') return { ...g, side: p.side };
+    let ids = g.ids.filter((i) => {
+      const q = P.get(i);
+      return (
+        i !== id && q.kind !== 'recipe' && !(q.kind === p.kind && p.kind !== 'amp') && !(p.place && q.place === p.place) && !p.forbids.includes(i)
+      );
+    });
+    if (p.kind === 'variant') ids = ids.filter((i) => P.get(i).kind !== 'sub');
+    if (p.kind === 'amp' && ids.filter((i) => P.get(i).kind === 'amp').length > 1)
+      ids.splice(
+        ids.findIndex((i) => P.get(i).kind === 'amp'),
+        1,
+      );
+    return { ...g, ids: [...new Set([...ids, ...p.needs, id])] };
+  }
+  // the gun in eight numbers next to the plain gun of its tier. to = a gun to preview
+  const MOST = { damage: 260, rate: 12, spread: 10, mag: 40, reload: 5, range: 45, ready: 1.4, walk: 1.25 };
+  function statRows(g, to) {
+    const a = H.stats({ ...g, side: 'none', ids: [] }),
+      b = H.stats(g),
+      c = to && H.stats(to);
+    return b
+      .map((s, i) => {
+        const w = (v) => (s.k === 'mag' && !v ? 100 : Math.max(1.5, Math.min(100, (v / MOST[s.k]) * 100))),
+          p = a[i].v,
+          n = c ? c[i] : s,
+          up = Math.abs(n.v - p) < 1e-6 || !s.up ? 0 : s.k === 'mag' && !n.v ? 1 : s.up * Math.sign(n.v - p),
+          lo = Math.min(w(n.v), w(p)), // grey up to the smaller of the two, then the difference in colour
+          hi = Math.max(w(n.v), w(p));
+        return `<div class="stat" title="${esc(s.full)}">${A.icon(s.k)}<span>${esc(s.name)}</span><div class="track"><i style="width:${lo}%"></i>${hi > lo ? `<i class="${up > 0 ? 'good' : up < 0 ? 'bad' : 'other'}" style="left:${lo}%;width:${hi - lo}%"></i>` : ''}<u style="left:${w(p)}%"></u></div><b class="${up > 0 ? 'good' : up < 0 ? 'bad' : ''}">${esc(n.text)}</b></div>`;
+      })
+      .join('');
   }
 
   // ---- numbers by distance. A gun that changes when you stand or move gives two lists.
@@ -238,5 +310,32 @@
       hair.setAttribute('x2', -9);
     };
   }
-  root.UI = { $, esc, n1, n2, pct, more, toast, seg, FAMS, SIDES, set, strength, place, flags, brokeText, partRow, gunCard, byDistance, lineChart };
+  root.UI = {
+    $,
+    esc,
+    n1,
+    n2,
+    pct,
+    more,
+    toast,
+    seg,
+    FAMS,
+    SIDES,
+    set,
+    strength,
+    place,
+    flags,
+    brokeText,
+    long,
+    chip,
+    card,
+    readout,
+    marksOf,
+    hero,
+    light,
+    withPart,
+    statRows,
+    byDistance,
+    lineChart,
+  };
 })(self);

@@ -5,12 +5,15 @@
     <title>Shamble Generator</title>
     <meta
       name="claude:search"
-      content="A weapon generator for a top-down team shooter, like the gun rolls of a looter shooter but with fixed rules and a seed. You roll a gun by family, side and level, lock the cards you like, level it up in a short match, and watch it fire at soldiers in the street, a doorway and an alley next to the same gun at level 1. It also has a tree of every part, a library to approve or reject guns, a self-test and tables for a game engine. Hand-inked comic look."
+      content="A weapon generator for a top-down team shooter, like the gun rolls of a looter shooter but with fixed rules and a seed. You roll a gun by family, side and level, see it drawn with every part on it, swap its cards, level it up in a short match, and watch it fire at soldiers in the street, a doorway and an alley next to the same gun at level 1. It also has a tree of every part, a library to approve or reject guns, a self-test and tables for a game engine. Hand-inked comic look."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -18,62 +21,40 @@
       <h1>Shamble Generator</h1>
       <nav class="tabs" aria-label="Screens">
         <a href="#roll">Roll</a><a href="#match">Play a match</a><a href="#range">Firing range</a><a href="#tree">Tree</a
-        ><a href="#library">Library</a><a href="#test">Self-test</a><a href="#unreal">Unreal</a>
+        ><a href="#library">Library</a><a href="#test" class="back">Self-test</a><a href="#unreal" class="back">Unreal</a>
       </nav>
     </header>
     <main>
       <section id="s-roll" hidden>
-        <div class="cols">
-          <div class="side">
-            <div class="panel" id="roll-set">
-              <div class="field">
-                <span>Family</span>
-                <div class="seg" id="r-family"></div>
-              </div>
-              <div class="field">
-                <span>Side</span>
-                <div class="seg" id="r-side"></div>
-              </div>
-              <div class="field">
-                <span>Level</span>
-                <div class="seg" id="r-level"></div>
-              </div>
-              <div class="rollrow">
-                <button class="big" id="roll">Roll</button>
-                <label for="seed">Seed<input id="seed" inputmode="numeric" autocomplete="off" /></label>
-              </div>
-              <p class="say" id="roll-say"></p>
-            </div>
-            <div id="r-gun"></div>
-          </div>
-          <div class="wide">
+        <div class="bar">
+          <div class="seg" id="r-family"></div>
+          <div class="seg" id="r-side"></div>
+          <div class="seg nums" id="r-level"></div>
+          <label class="seed" for="seed"><span>Seed</span><input id="seed" inputmode="numeric" autocomplete="off" /></label>
+          <button class="big" id="roll" type="button">Roll</button>
+        </div>
+        <div class="deck">
+          <div id="r-gun"></div>
+          <div class="watch">
             <div class="slot" id="slot-roll"></div>
-            <h2>The picks that led to it</h2>
-            <div id="path"></div>
+            <div class="stats" id="r-stats"></div>
           </div>
         </div>
+        <div class="hands" id="path"></div>
+        <p class="read" id="r-read"></p>
       </section>
 
       <section id="s-match" hidden>
-        <div class="cols flip">
-          <div class="wide">
-            <div class="slot" id="slot-match"></div>
-            <div id="m-path"></div>
-          </div>
-          <div class="side">
-            <div class="panel" id="m-set">
-              <div class="field">
-                <span>Your gun</span>
-                <div class="seg" id="m-family"></div>
-              </div>
-              <div id="m-ladder"></div>
-              <div class="acts">
-                <button id="m-up">Level up now</button><button id="m-again">Same cards again</button><button id="m-new">New match</button>
-              </div>
-            </div>
-            <div id="m-gun"></div>
+        <div class="bar">
+          <div class="seg" id="m-family"></div>
+          <div id="m-ladder"></div>
+          <div class="acts">
+            <button type="button" id="m-again">Same cards again</button><button type="button" id="m-new">New match</button
+            ><button type="button" class="big" id="m-up">Level up</button>
           </div>
         </div>
+        <div class="slot" id="slot-match"></div>
+        <div id="m-gun"></div>
       </section>
 
       <section id="s-range" hidden>
@@ -81,31 +62,26 @@
         <div class="slot" id="slot-range"></div>
         <div class="charts">
           <figure class="chart">
-            <figcaption>
-              <h2>Seconds to kill</h2>
-              <p>100 health, every shot aimed right, counted from the first shot.</p>
-            </figcaption>
+            <figcaption><h2>Seconds to kill</h2></figcaption>
             <div id="c-ttk"></div>
           </figure>
           <figure class="chart">
-            <figcaption>
-              <h2>Damage of one pull</h2>
-              <p>On one soldier in the middle of the fan.</p>
-            </figcaption>
+            <figcaption><h2>Damage of one pull</h2></figcaption>
             <div id="c-dmg"></div>
           </figure>
         </div>
         <details>
-          <summary>The same as a table</summary>
+          <summary>As a table</summary>
+          <p class="say">Against 100 health, every shot aimed right, counted from the first shot.</p>
           <div class="scroll" id="c-table"></div>
         </details>
       </section>
 
       <section id="s-tree" hidden>
-        <div class="treebar">
+        <div class="bar">
           <div class="seg" id="t-family"></div>
           <div class="seg" id="t-side"></div>
-          <p class="say">Tap parts to build a gun. What no longer fits comes off by itself.</p>
+          <button type="button" class="big" id="t-go">See it fire</button>
         </div>
         <div class="treecols">
           <div id="tree"></div>
@@ -114,10 +90,10 @@
       </section>
 
       <section id="s-library" hidden>
-        <div class="treebar">
+        <div class="bar">
           <div class="seg" id="l-filter"></div>
           <div class="acts">
-            <button id="l-export">Export as a file</button><button id="l-import">Import a file</button
+            <button type="button" id="l-export">Export</button><button type="button" id="l-import">Import</button
             ><input type="file" id="l-file" accept=".json,application/json" hidden />
           </div>
         </div>
@@ -139,6 +115,8 @@
     <script src="check.js"></script>
     <script src="export.js"></script>
     <script src="results.js"></script>
+    <script src="art.js"></script>
+    <script src="short.js"></script>
     <script src="ui.js"></script>
     <script src="stage.js"></script>
     <script src="app.js"></script>

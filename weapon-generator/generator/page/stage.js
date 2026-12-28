@@ -38,30 +38,34 @@
     paused = false,
     still = matchMedia('(prefers-reduced-motion: reduce)').matches,
     onKill = null,
-    onTick = null;
+    onTick = null,
+    solo = false; // one screen, on Roll and in a match
   const input = { keys: new Set(), aim: null, down: false, hold: false };
   const el = document.createElement('div');
   el.className = 'range';
+  const I = root.ART.icon;
   el.innerHTML = `<div class="rbar">
       <div class="seg" id="v-scene"></div><div class="seg" id="v-mode"></div><div class="seg small" id="v-speed"></div>
-      <div class="acts"><button type="button" id="v-play"></button><button type="button" id="v-full">Full screen</button></div>
-      <details class="more"><summary>More</summary><div class="morebox">
+      <div class="acts"><button type="button" class="ib" id="v-play"></button><button type="button" class="ib" id="v-full"></button></div>
+      <details class="more"><summary class="ib">${I('more')}More</summary><div class="morebox">
         <div class="field"><span>Who shoots</span><div class="seg" id="v-who"></div></div>
         <label class="tick" for="v-split"><input type="checkbox" id="v-split" />Level 1 next to it</label>
         <label class="tick" for="v-words"><input type="checkbox" id="v-words" />Comic words</label>
         <label class="tick" for="v-numbers"><input type="checkbox" id="v-numbers" />Damage numbers</label>
-        <label class="tick" for="v-aim"><input type="checkbox" id="v-aim" />Line where it aims</label>
-        <button type="button" id="v-reset">Start the range again</button>
+        <label class="tick" for="v-aim"><input type="checkbox" id="v-aim" />Aim line</label>
+        <button type="button" id="v-reset">Start again</button>
       </div></details>
     </div>
     <div class="screens"><figure id="v-a"><canvas aria-label="Your gun on the firing range"></canvas><figcaption></figcaption></figure
-    ><figure id="v-b"><canvas aria-label="The same gun at level 1"></canvas><figcaption></figcaption></figure><div class="over" id="v-over" hidden></div></div>
-    <p class="say" id="v-say"></p>`;
+    ><figure id="v-b"><canvas aria-label="The same gun at level 1"></canvas><figcaption></figcaption></figure>
+    <p class="keys" id="v-say"><kbd>Mouse</kbd> aim and fire <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> hold steady</p>
+    <div class="over" id="v-over" hidden></div></div>`;
   const q = (s) => el.querySelector(s),
     ca = q('#v-a canvas'),
     cb = q('#v-b canvas'),
     va = new View(ca),
     vb = new View(cb);
+  const two = () => set.split && !solo && !!gun && (gun.ids.length > 0 || gun.side !== 'none'); // the plain gun has nothing to stand next to
   const save = () => root.APP && root.APP.keep(),
     keyOf = (g) => [g.family, g.side, ...g.ids].join();
 
@@ -116,7 +120,7 @@
         my = (k.has('w') || k.has('arrowup') ? 1 : 0) - (k.has('s') || k.has('arrowdown') ? 1 : 0);
       o = { move: [mx, my], fire: input.down, hold: input.hold };
     }
-    for (const [w, v] of set.split
+    for (const [w, v] of two()
       ? [
           [A, va],
           [B, vb],
@@ -137,7 +141,7 @@
   }
   function draw() {
     if (!A || !el.isConnected) return;
-    for (const [c, v, w] of set.split
+    for (const [c, v, w] of two()
       ? [
           [ca, va, A],
           [cb, vb, B],
@@ -156,15 +160,11 @@
       const s = w.sum,
         m = Math.max(1, w.t) / 60;
       f.querySelector('figcaption').innerHTML =
-        `<b>${esc(P.name(g))}</b><span>level ${P.level(g.ids)}</span><span class="num">${s.kills} down</span><span class="num">${w.t > 4 ? n1(s.kills / m) : '–'} a minute</span>`;
+        `<b>${esc(P.name(g))}</b><span>level ${P.level(g.ids)}</span><span class="num" title="Taken down a minute">${root.ART.icon('aim')}${w.t > 4 ? n1(s.kills / m) + ' a minute' : s.kills + ' down'}</span>`;
     };
     one(q('#v-a'), gun, A);
     one(q('#v-b'), base, B);
-    const px = Math.round((169 * va.k) / (va.d || 1));
-    q('#v-say').textContent =
-      set.who === 'you'
-        ? 'Point to aim, hold to fire, W A S D to walk, Shift to hold the gun steady. Both guns do the same.'
-        : `The gun aims and fires by itself. A soldier is ${px || '…'} px tall here and 169 px in your game: full screen shows the real size.`;
+    q('#v-say').hidden = set.who !== 'you' || solo;
   }
   function frame(t) {
     requestAnimationFrame(frame);
@@ -193,7 +193,7 @@
   function controls() {
     seg(
       q('#v-scene'),
-      Object.entries(SCENES).map(([k, s]) => [k, s.name]),
+      Object.entries(SCENES).map(([k, s]) => [k, { open: 'Street', door: 'Doorway', alley: 'Alley' }[k] || s.name, '', { open: 'street' }[k] || k]),
       set.scene,
       (v) => ((set.scene = v), start(), save()),
       'Where',
@@ -201,9 +201,9 @@
     seg(
       q('#v-mode'),
       [
-        ['stand', 'Stand'],
-        ['run', 'Run about'],
-        ['come', 'Come at you'],
+        ['stand', 'Stand', '', 'stand'],
+        ['run', 'Run', '', 'run'],
+        ['come', 'Rush you', '', 'come'],
       ],
       set.mode,
       (v) => ((set.mode = v), start(), save()),
@@ -241,7 +241,7 @@
       c.checked = set[k];
       c.onchange = () => {
         set[k] = c.checked;
-        el.classList.toggle('one', !set.split);
+        el.classList.toggle('one', !two());
         dress(va, gun);
         dress(vb, base);
         if (k === 'split') start();
@@ -249,10 +249,11 @@
         save();
       };
     }
-    el.classList.toggle('one', !set.split);
+    el.classList.toggle('one', !two());
     play();
   }
-  const play = () => (q('#v-play').textContent = still ? 'Play' : 'Pause');
+  const play = () => (q('#v-play').innerHTML = still ? I('play') + 'Play' : I('pause') + 'Pause'),
+    wide = (on) => (q('#v-full').innerHTML = I('full') + (on ? 'Back' : 'Full screen'));
   q('#v-play').onclick = () => {
     still = !still;
     last = 0;
@@ -268,18 +269,18 @@
     if (document.fullscreenElement) return document.exitFullscreen();
     if (el.classList.contains('full')) {
       el.classList.remove('full');
-      q('#v-full').textContent = 'Full screen';
+      wide(false);
       return;
     }
     try {
       await el.requestFullscreen();
     } catch {
       el.classList.add('full');
-      q('#v-full').textContent = 'Back';
+      wide(true);
     }
   };
   document.addEventListener('fullscreenchange', () => {
-    q('#v-full').textContent = full() ? 'Back' : 'Full screen';
+    wide(full());
     draw();
   });
   for (const c of [ca, cb]) {
@@ -322,10 +323,15 @@
     el,
     set,
     into(slot, o = {}) {
+      const was = solo;
+      solo = !!o.solo;
+      if (was !== solo && gun) start();
+      el.classList.toggle('quiet', !!o.quiet);
       if (el.parentNode !== slot) slot.append(el);
       onKill = o.onKill || null;
       onTick = o.onTick || null;
       paused = false;
+      wide(full());
       controls();
     },
     show(g, fresh = true) {
