@@ -8,6 +8,12 @@ Read this only when Mustafa asks for it.
 
 Newest on top.
 
+**Q111 (damage). What does the BreakRifle do per shot?** Answered 26 December 2026, by voice.
+- **Answer:** 80 damage. What that does to each kind of armour goes into the vehicle health brainstorm (Q114). Its tier and the aim line stay open under Q111.
+
+**Q35. Headshot panels, the details.** Answered 26 December 2026.
+- **Answer:** live from the fight, only for headshots that kill, for all three factions, with the faction's emblem and word (DANG!, BANG!, WHACK!); guns keep their own paint; eight places, Normal, Small or Off. Built the same day.
+
 **Q110. Should the cursor stop on the Leaper's legs?** Answered 25 December 2026.
 - **Answer:** yes. You aim exactly where you point, on soldiers and on the Leaper; its shot shapes follow the model since the evening of that day.
 

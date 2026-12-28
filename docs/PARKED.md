@@ -1,6 +1,6 @@
 # Parked
 
-Last updated: 2026-12-24 12:45 (Amsterdam)
+Last updated: 2026-12-28 02:30 (Amsterdam)
 
 Ideas and questions that wait for something else, each with what it waits for. They stay out of [`QUESTIONS.md`](QUESTIONS.md), which holds only what Mustafa can answer now. Bring a row up again once what it waits for exists, and delete it when it moves on. Mustafa asked for this list on 21 December 2026.
 
@@ -17,7 +17,9 @@ Ideas and questions that wait for something else, each with what it waits for. T
 | **Trenches,** run B's main moment | Trenches existing |
 | **From Astra's library:** the half-timbered kit; the damage set | Map 01 needing a second house type; a map needing ruins |
 | **The Tech Bunker,** the smaller Soviet HQ (`HQ_Bunker`, V2). Mustafa paused it for the bigger Headquarters, which is in the game | His word on what it could still be |
-| **The Babushka,** the Soviets' motorcycle with a sidecar | The Samovar in the game |
+| **The Soviets' motorcycle with a sidecar** (Samovar on Mustafa's newest board, Babushka before: Q119) | The first new Soviet vehicle in the game |
+| **Run-over comic panels:** in the style of the headshot panels when a vehicle kills somebody, one for driving backwards too. "Those are incredible, love how goofy it looks" (27 December). Six kinds are drawn on film and the build text is written | A talk about each vehicle's own joke |
+| **Unreal 6:** it drops Blueprints, so the advice is to finish the game on 5.9 (looked up 27 December) | A release worth moving for |
 | **Progression (Q82):** the loop's start is decided ([`GAME_LOOP.md`](GAME_LOOP.md)). Left: some weapons "unlockable or buyable" on top of the units ("I still have to like brainstorm that", 23 December); weapon levels, with the path from the double barrel to the SP-70; how a dropped gun shows (a Quake-style pickup, or an insignia when you walk over it) | A brainstorm of its own |
 | **What higher tiers add (Q100):** new tricks or more strength | Nothing named yet |
 | **Beasts and heroes (Q101)** | The core game working |

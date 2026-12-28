@@ -1,13 +1,13 @@
 # Notes for AI assistants working from this repo
 
-Last updated: 2026-12-24 00:35 (Amsterdam)
+Last updated: 2026-12-28 02:30 (Amsterdam)
 
 Cap: 450 words. This public repo is the text memory of Shamble Frontlines; the game is on Mustafa's PC.
 
 ## Start here
 
-1. Read [`docs/lateststatus.md`](docs/lateststatus.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/GAME_LOOP.md`](docs/GAME_LOOP.md), [`docs/STATE.md`](docs/STATE.md) and [`docs/OPEN.md`](docs/OPEN.md), in that order. They say where things stand and what Mustafa has decided.
-2. Open an on-demand reference only when the task touches it, to keep a start short: `docs/ART_DIRECTION.md`, `docs/LOOK.md`, `docs/KIT_SPEC.md`, `docs/PIPELINE.md`, `docs/LORE.md`, `docs/Namingconventions.md`, `docs/PARKED.md`, `docs/PERFORMANCE_AND_UE59_STANDARDS.md`, `docs/astra/` and `.agents/skills/`.
+1. Read [`docs/lateststatus.md`](docs/lateststatus.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/GAME_LOOP.md`](docs/GAME_LOOP.md), [`docs/STATE.md`](docs/STATE.md) and [`docs/OPEN.md`](docs/OPEN.md), in that order: where things stand and what Mustafa decided.
+2. Open an on-demand reference only when the task touches it, to keep a start short: `docs/VEHICLES.md`, `docs/ART_DIRECTION.md`, `docs/LOOK.md`, `docs/KIT_SPEC.md`, `docs/PIPELINE.md`, `docs/LORE.md`, `docs/Namingconventions.md`, `docs/PARKED.md`, `docs/PERFORMANCE_AND_UE59_STANDARDS.md`, `docs/astra/` and `.agents/skills/`.
 3. Leave `docs/archive/` closed unless Mustafa asks for it. It is history; the live files hold what counts.
 
 ## Working rules
