@@ -1,30 +1,31 @@
 # Latest status
 
-Last updated: 2026-12-28 02:30 (Amsterdam)
+Last updated: 2026-12-29 (Amsterdam)
 
-Cap: 1,000 words. A snapshot, rewritten at every update. Details: [`STATE.md`](STATE.md) (assets and settings), [`OPEN.md`](OPEN.md) (tasks), [`QUESTIONS.md`](QUESTIONS.md), [`DECISIONS.md`](DECISIONS.md), [`GAME_LOOP.md`](GAME_LOOP.md) (match, money, buying), [`VEHICLES.md`](VEHICLES.md), [`PARKED.md`](PARKED.md) (what waits on purpose). A chat taking over the advisor role starts with [`HANDOVER.md`](HANDOVER.md). Numbers come from tool reports and the project's change log; the advisor looked at pictures and films, not at a running game.
+Cap: 1,000 words. A snapshot, rewritten at every update. Details: [`STATE.md`](STATE.md) (assets and settings), [`OPEN.md`](OPEN.md) (tasks), [`QUESTIONS.md`](QUESTIONS.md), [`DECISIONS.md`](DECISIONS.md), [`PLACES.md`](PLACES.md) (maps, houses, trees), [`GAME_LOOP.md`](GAME_LOOP.md) (match, money, buying), [`VEHICLES.md`](VEHICLES.md), [`PARKED.md`](PARKED.md) (what waits on purpose). A chat taking over the advisor role starts with [`HANDOVER.md`](HANDOVER.md). Numbers come from tool reports and the project's change log; the advisor looked at pictures and films, not at a running game.
 
 ## Where the project stands today
 
-- **Gameplay:** a Blueprint-only Unreal Engine 5.9 project. Camera, vision cone, see-through walls inside and outside, aim, damage with headshots, teams and factions, and a working buy menu for guns. Not built yet: vehicle health, buying vehicles, earning money, the tech box, base buildings that can fall.
-- **First real level:** `L_MidtownMadness`, Allies against Soviets, as a grey version with both bases, hills, mountains and the floor of the casino. Base to base takes 24 s on foot.
-- **Weapons:** nine guns, each with its own comic gunfire, sounds and damage. Headshots count 1.5 times. The AMK-9 needs three shots, or two with one in the head.
-- **Headshot panels:** two comic pictures from the fight itself on every deadly headshot, for all three factions.
-- **Characters:** every faction's soldier is in. The Conscript has a second look since tonight, with 25,500 triangles instead of 41,700.
-- **Vehicles:** the Hornet, the Leaper and, since 27 December, the Allied Humvee (`AlliedIFV`) with a roof gun, tyre dust and one seat system for all. A fast Humvee kills, a Hornet only bumps.
-- **Two players:** on one PC, both see their own base, soldier and team. Only the host's shots, vehicles and purchases count so far.
+- **Gameplay:** a Blueprint-only Unreal Engine 5.9 project. Camera, vision cone, see-through walls, aim, damage with headshots, teams and factions, and a working buy menu for guns. Not built yet: vehicle health, buying vehicles, earning money, the tech box, base buildings that can fall.
+- **First real level:** `L_MidtownMadness`, Allies against Soviets: grey hills and the casino's floor, with both real bases since 28 December. It has no houses yet. A wider version is approved and queued: bases 24 m further out on each side, a 62 m wide hill.
+- **A street in the Gym:** twelve town houses you can walk through, doors, stairs and upper floors included, beside Houses A and B; four new trees; a quay with boats, café tables and luggage on a canal whose water moves.
+- **Sight works like real eyes:** a closed floor between two storeys hides an enemy. A trail or a hit mark shows even when its shooter doesn't.
+- **See-through:** one clean hole through every storey of a tall house, also in the leaves of the new trees.
+- **Weapons:** nine guns, each with its own comic gunfire, sounds and damage. Headshots count 1.5 times and show two comic panels.
+- **Characters:** every faction's soldier is in, the Conscript in his second look.
+- **Vehicles:** the Hornet, the Leaper and the Allied Humvee, with one seat system. A fast Humvee kills, a Hornet only bumps.
+- **Two players:** in Midtown both shoot, reload, die and buy, tested on one PC with up to 120 ms of delay. Vehicles only work for the host.
 - **A finished game build:** doesn't run yet. The cause is known and a fix worked in a copy (Q120).
-- **Performance:** with 48 soldiers the game thread was over the proposed 9 ms budget (13.94 ms at the 95th percentile, packaged, 20 December, before the ownership fix). Mustafa's line: 60 FPS at least on the floor machine, built first and optimized over time. Astra's budgets aren't signed.
-- **Version control:** Lore on Mustafa's PC; last check-in 27 December, 22:13, "Teams in MidtownMadness are in". The buy menu and the new Conscript are saved but not checked in.
+- **Performance** (29 December, 48 soldiers, 16 shooting, in the editor): 5.3–5.5 ms graphics card in Midtown and in the Gym's street, about 21 ms game thread, 6 of it the editor. The soldiers cost, not the houses: animation 2.9–4.8 ms, all 14 houses 0.16 ms. Mustafa's line: 60 FPS at least on the floor machine, built first and optimized over time. Astra's budgets aren't signed.
+- **Version control:** Lore on Mustafa's PC. Last check-in 29 December, 01:24; the work of 29 December is saved, not checked in.
 - **Rules for the AI tools:** a 48-player guardrail line opens every building chat ([`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and anything new is named by [`Namingconventions.md`](Namingconventions.md).
 
 ## Made outside Unreal, not in the game yet
 
-- **Allied base "Departures"** (Astra): she reports the kit finished and packed for Unreal; not checked by the advisor.
-- **Grand casino** (Astra): two finished slices of the front, the second one clean and worn, with both golds. The laurel ropes must be redone.
-- **Town houses** (Astra and Claude): one finished 8 m piece each, made to stand in one street.
-- **Four new trees** (Astra): plane, chestnut, willow, ginkgo. Mustafa: "It has MEGA cooked". Four study trees from the day before: poplar, birch, oak, pine.
-- **The Allied buy terminal** (Astra); in the game all terminals are still the Soviet model.
+- **Grand casino** (Astra): two finished 4 m slices of the front. The gold parts are in the game; the rest of the outside is the next prompt, the inside comes after it.
+- **Chair fights and vaults:** eighteen animations for the Conscript, made for this game; being built after the performance sweep.
+- **Plane tree** (Astra), liked, not imported. The golden chain is parked.
+- **The tech box's looks:** a prompt exists, nothing drawn yet.
 - **Older, still in her library:** the half-timbered kit (68 meshes), five corrected corner walls, the damage set (4 of 16 painted), the Allies' flag V01, a longer outdoor echo for the Garand, the smaller Tech Bunker (paused).
 
 ## Current possible weapon tiers
@@ -40,21 +41,21 @@ A snapshot Mustafa plays with, not a rule: "Everything is subject to change."
 
 ## Recent work (last ~48 h, Astra + Claude)
 
-- **28 Dec:** the Conscript's second look (02:00). The buy menu, one look per faction (01:30).
-- **27 Dec:** teams and factions (22:30). A calmer ink line on vehicles (20:05). `L_MidtownMadness` in grey (19:35). Vehicles bump, step on and run over soldiers, with three seconds of grace (18:25). Tyre dust (16:45). The Humvee drives (16:00). One seat part for all vehicles (14:00).
-- **26 Dec:** new blossom tree and six hedge shapes (22:50). Headshot panels (21:15). Own sounds for the Beretta and Makarov (19:15). Headshots, AMK-9 to 45 damage (17:35). Sharper outline on soldiers (17:02). The see-through circle outside (15:20). Comic gunfire finished on all nine guns (14:00).
+- **29 Dec:** stun stars over a knocked-down soldier (14:20). Speckled spots on the houses gone. Astra's street props and the moving canal (13:55). House A's walls drop inside. Cherry, willow, oak and horse chestnut (13:24). The casino's gold parts on a show wall (13:05). One clean see-through hole through every storey (13:00).
+- **28 Dec:** closed floors hide enemies, Astra's calm houses, stairs in all twelve houses (21:05). Bigger doors (19:50). Mustafa's own comic words (evening). Ten grand houses (18:10). Both bases in Midtown (15:45). The second player shoots, reloads, dies and buys. The Conscript's second look (02:00). The buy menu (01:30).
+- **27 Dec:** teams and factions. A calmer ink line on vehicles. `L_MidtownMadness` in grey. Vehicles bump, step on and run over soldiers. The Humvee drives.
 
 ## Up next
 
 From [`OPEN.md`](OPEN.md):
 
-1. **The second player can shoot** in Midtown; then his vehicles, gas and buying.
-2. **Mustafa's walk:** trees, houses and casino, so Astra can go on ([`QUESTIONS.md`](QUESTIONS.md)).
-3. **The Allied base** and **both house pieces** into an Unreal test level.
-4. **Vaulting,** then picking up and hitting with chairs and bottles.
+1. **Chair fights and vaults,** first one chair, one hit and one jump with two players.
+2. **The second player drives.**
+3. **Vehicle health,** after a talk with Mustafa (Q114).
+4. **Midtown wider,** then real houses in it.
 
 ## Active blockers/risks
 
-- **Second player:** shots, gun swaps, aiming, reloads, vehicles, gas and buying don't reach the other PC. Never tried over a real network.
-- **Not in Lore:** tonight's work, and the project's `docs` folder at all.
-- **Game thread with 48 players:** over the proposed 9 ms when last measured packaged.
+- **Vehicles** aren't replicated, and nothing was ever tried over a real network.
+- **The project's `docs` folder** isn't in Lore (Q127).
+- **The game thread with 48 soldiers:** about 15 ms without the editor, and 60 FPS allows 16.7. Not measured in a finished build or on the floor machine.
