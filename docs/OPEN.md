@@ -8,7 +8,7 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order. "Claude" is the Unrea
 
 ## Claude, in order
 
-1. **Chair fights, the rest** (Q115): windows, tables, bottles, plates; sounds (Q140); a real get-up instead of the plank. Keys: Q131. Motion Warping (a plugin) only with Mustafa's yes.
+1. **Chair fights, the rest** (Q115): windows, tables, bottles, plates; sounds (Q140); a real get-up instead of the plank; a shot or a car should break a standing chair, now it stops even the Humvee. Keys: Q131. Motion Warping (a plugin) only with Mustafa's yes.
 2. **The second player drives:** seats, steering and the vehicle guns over the server; what happens when two vehicles crash. Prompt written.
 3. **Savings on the processor,** on Mustafa's word (Q139): soldiers nobody sees rest, a lighter run part, a see-through tool that looks only when something changed. Then half-size textures, with pictures to compare first.
 4. **Real houses in Midtown,** day and evening. They cost little: 14 took 0.16 ms on the graphics card, but 350 draw calls.

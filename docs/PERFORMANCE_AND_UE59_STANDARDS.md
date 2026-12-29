@@ -1,4 +1,4 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 29 December 2026 at 23:00 (Amsterdam time). Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 29 December 2026 at 23:21 (Amsterdam time). Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
 > **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and copies on the same machine. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven (Q86, in [`PARKED.md`](PARKED.md)).
 >
@@ -813,6 +813,18 @@ Start the server first. Gate the run on 48 distinct connections, 16 per faction,
 
 Start at 30 Hz, the installed IP driver's default. Require server work ≤12 ms p95 excluding pacing waits. Trial 60 Hz separately via approved `NetServerMaxTickRate` settings. Keep 60 only if the same budget holds, tick deadlines hold and measured input-to-hit latency improves. Check actual cadence. A 60 FPS client does not require a 60 Hz server.
 
+
+### Chair fights, 8 at the same time · 29 December 2026
+
+Unreal 5.9 Play in the editor, Midtown, picture scaled to 1920 x 1080, the game held still at the moment of the hit. Eight sets of trail, star, splinters, words and broken pieces were shown and hidden by turns, 5 pairs per row, middle of 220 pictures each.
+
+| Picture | Without, ms | More with 8 fights, ms (all 5 pairs) |
+| --- | --- | --- |
+| 1920 x 1080 | 11.9 | 0.37, 0.33, 0.03, 0.53, 0.03 |
+| Twice as many pixels each way | 17.1 | -0.27, 0.15, -0.14, -0.12, -0.14 |
+| Tiny picture, only the processor | 13.1 | 0.64, 0.16, 0.69, 0.21, -0.98 |
+
+**The effects cost less than the measuring wobbles** (about 0.5 ms). Making one, once per blow: star and words 0.56 ms, pieces 0.29 ms (worst of 40: 0.72 and 0.41), with the editor's own overhead in it. No Tick, no light, no timer that repeats; the star goes after 0.9 s. Not measured: a packaged game, and 8 blows that land in the very same picture. Script: `docs/Core/tools/chair_1229/cost8.py`.
 
 ### Packaged frame rate, Gym street and Midtown · 29 December 2026
 
