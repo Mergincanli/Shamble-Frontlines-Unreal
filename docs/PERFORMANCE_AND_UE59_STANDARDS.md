@@ -1,8 +1,8 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 28 December 2026 at 02:00 (Amsterdam time). Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 29 December 2026 at 23:00 (Amsterdam time). Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
 > **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and copies on the same machine. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven (Q86, in [`PARKED.md`](PARKED.md)).
 >
-> **Word for word below this note, except three places** that say only "the laptop", where its exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
+> **Word for word below this note, except a few places** that say only "the test laptop", where its exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
 
 # Shamble Frontlines · UE 5.9 performance and engineering standards
 
@@ -10,7 +10,7 @@
 
 [Proof and method](VFX/COMIC_BLAST.md) · [One and five](VFX/tools/comic_blast/Normal/report.md) · [48 local shooters](VFX/tools/comic_blast/Crowd/report.md) · [Two forms](VFX/tools/comic_blast/TwoForms/report.md)
 
-Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. the laptop, D3D12, Epic 100%. CSV reports 1920 × 1080 and the floating viewport reports 1920 × 1082. The table shows whole-scene p95 baseline → effect. The right column is the median of the five within-pair changes in p95. GT means game thread.
+Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. The test laptop, its own graphics card, D3D12, Epic 100%. CSV reports 1920 × 1080 and the floating viewport reports 1920 × 1082. The table shows whole-scene p95 baseline → effect. The right column is the median of the five within-pair changes in p95. GT means game thread.
 
 | Case | GPU ms | GT ms | RHI draws | CustomDepth draws | Frame p99 ms on | Paired GPU ms / GT ms / draws |
 |---|---:|---:|---:|---:|---:|---:|
@@ -38,7 +38,7 @@ Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. the l
 
 **Decision.** Reject a 60 FPS sign-off. The ownership changes are installed. Profile the remaining cutaway cost separately. Movement and animation completion deserve separate experiments. The earlier PIE reading alone overstates what can be inferred about real player traffic. The packaged data also exposes GPU and frame-pacing pressure.
 
-**Sources.** Unreal 5.9.0, CL 61469031, Windows 11, the laptop Epic scalability groups at 3, 100% render scale, DX12 SM6, offscreen, no sound, no VSync. The original [GroundEdge audit](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Guides/Performance.md) measured **8.64 / 10.40 ms** solo GT and **14.77 / 17.68** stationary GT in PIE. This study uses the newer saved checkout including the Imperial soldier. It used the real player and map camera. Static pitch was −30.7267°, yaw −64°, horizontal FOV 22.90094° at 1920 × 1080 (13° vertical). Moving camera lag shifts the pitch by a fraction of a degree. No scripted fixed viewpoint was substituted.
+**Sources.** Unreal 5.9.0, CL 61469031, Windows 11, the test laptop, its own graphics card, current driver. Epic scalability groups at 3, 100% render scale, DX12 SM6, offscreen, no sound, no VSync. The original [GroundEdge audit](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Guides/Performance.md) measured **8.64 / 10.40 ms** solo GT and **14.77 / 17.68** stationary GT in PIE. This study uses the newer saved checkout including the Imperial soldier. It used the real player and map camera. Static pitch was −30.7267°, yaw −64°, horizontal FOV 22.90094° at 1920 × 1080 (13° vertical). Moving camera lag shifts the pitch by a fraction of a degree. No scripted fixed viewpoint was substituted.
 
 **Population.** One local human controller and 47 placed copies with AI controllers, all local authority. No behaviour tree, remote simulated proxies, 48 connections, real server, combat, latency or active vehicle fight. The two Lab maps are disposable variants of `L_GroundIntegration_Test`. The moving actor issues input to all 48 each frame and alternates direction. At the two packaged allocation-run samples all 48 were moving at 630 cm/s in opposite directions between samples. Nine fitted carries and 39 fallback bodies were visible to the animation readback at each sample. Still frames had 48 fitted bodies. Turning and strafing change the mesh mix. This is a mixed-direction test. It cannot certify 48 simultaneous forward carries.
 
@@ -77,6 +77,35 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 - [Project preservation record](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/protection.json) · [Measured breakdown and region exports](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Findings.md). The reference lives under the project’s Lore-managed docs. The multi-gigabyte local evidence stays outside `Saved` and the game Content folder.
 
 ## Root-Cause Findings Log
+
+### 29 December 2026 · Unreal Assistant · The performance sweep
+
+48 soldiers, 16 shooting, in the Gym's street of houses (7400, 12900) and at both Midtown bases with three vehicles. Editor numbers compare; they don't promise a frame rate. Five pairs by turns in one session, window 1600 x 900. Whole frame: 5.3 to 5.5 ms graphics card, about 21 ms game thread (6 of it the editor), 700 draw calls in Midtown, 1,440 in the Gym.
+
+| Switched off and on | Gym | Midtown |
+| --- | --- | --- |
+| Nothing | 0.00 ms card, 0.0 ms game thread | 0.00 card, -0.2 game thread |
+| Animation of all 48 | 4.8 ms game thread (2.9 to 7.9) | 2.9 (2.4 to 3.0) |
+| The run part (`BPC_ConscriptRun`) of all 48 | 2.4 ms (1.8 to 2.5) | 1.0 (0.8 to 2.7) |
+| Soldiers drawn, 21 in view | 0.45 card, 1.4 game thread | 0.38 card, 2.8 game thread |
+| The 27 soldiers nobody sees, everything | 2.3 ms game thread (0.9 to 4.3); their animation alone 0.6, their run part 0.06 | not measured |
+| Sight check | 2.1 ms (-0.4 to 3.9), not certain | 1.9 (-0.8 to 4.1), not certain |
+| See-through tool | 1.4 outside (-0.1 to 2.8), 2.0 in a house (1.1 to 2.1) | 0.6, not certain |
+| Shadows / Lumen / ink and grade | 0.43 / 0.40 / 0.31 card | 0.45 / 0.53 / 0.31 card |
+| Comic gunfire of 16 | 0.22 card, 40 draw calls | shooting 0.11 |
+| All 14 houses | 0.16 card, 350 draw calls | none there |
+| Four new trees / all vines | 0.12 / 0.01 card | none there |
+| Three vehicles drawn / driving | not measured | 0.16 card / 1.0 game thread |
+| Both bases / land and stones | not measured | 0.11 / 0.44 card |
+
+- **Stairs in a house:** 0.06 ms, 24 draw calls. **The canal place:** 0.14 ms more than plain floor of the same size, 163 draw calls. **Stun stars:** no difference found, also not with the words.
+- **Textures Midtown needs:** 346 MB, 269 of it in sheets of 4096 and more. Leaper 75, Atlantic Command 64, Quarter house 53 (one of 8192).
+- **First time in view:** no long frame for vehicles, bases, headshot, knock-down. One frame of 79 ms at the second Humvee.
+- **Checked again without the editor's limit of 60 frames,** six pairs in the Gym: animation 3.6 ms, run part 2.6, soldiers drawn 1.7. The numbers above hold.
+- **Nanite: leave it off for rocks, trees and houses.** Copies in the Gym, on and off by turns, six pairs each. It costs about 0.2 ms more on the graphics card with one piece as with forty (rock +0.17 to +0.19, linden +0.20 to +0.22, Quarter house +0.20, PoppyHouse +0.23 to +0.24), while the pieces themselves cost 0.11 to 0.29 ms without it. Only the PoppyHouse saves draw calls (111 with one, 184 with ten). Picture and ink line: no visible difference. Processor: no difference found. Not tested: 40 houses, the see-through circle, memory. Measure again for models with very many more triangles.
+- **Materials without "Used with Nanite" fall back to the default material** (log: "missing usage flag Nanite"): `M_Kit_Quarter`, `M_Kit_QuarterRoof`, `M_Linden_Bark`, `M_Flora_Linden_Foliage`.
+- **The editor holds Play at 60 frames** on this laptop, also when it is plugged in: its battery check says yes above 66 % charge. `r.DontLimitOnBattery 1` lifts it until the editor restarts. Lifting it changed nothing you can see, because the editor itself needs 17 to 18 ms with one soldier. A packaged game has no such limit.
+- Scripts: `LevelDesign/tools/sweep_1229`.
 
 ### 28 December 2026 · Unreal Assistant · The Conscript's new look
 
@@ -391,7 +420,7 @@ The former hover at the handoff and early foot release required transition-speci
 
 ### 20 December 2026 · Astra · Stage 1 original against original
 
-**3 dense and 3 spread repeats.** Historical Run 12 AMK-9, packaged Development Win64, fixed input, `-mimalloc`, 60 real seconds warm-up and 180 measured. Local authorities. The TYPE-69 merge and Run 16 were already on disk and were kept separate. The laptop was on mains with Balanced power and varying clocks. The laptop reported software thermal slowdown during the single 1440p control. A roughly 1 ms win remains unresolved. [Results with clock and temperature samples](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Report.md) · [Inspect the runs](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Review.html) · [Version and ownership guide](file:///D:/ChetGTP/outputs/Docs/Optimization/README.md)
+**3 dense and 3 spread repeats.** Historical Run 12 AMK-9, packaged Development Win64, fixed input, `-mimalloc`, 60 real seconds warm-up and 180 measured. Local authorities. The TYPE-69 merge and Run 16 were already on disk and were kept separate. The laptop was on mains with Balanced power and varying clocks. The graphics driver reported software thermal slowdown during the single 1440p control. A roughly 1 ms win remains unresolved. [Results with clock and temperature samples](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Report.md) · [Inspect the runs](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Review.html) · [Version and ownership guide](file:///D:/ChetGTP/outputs/Docs/Optimization/README.md)
 
 Milliseconds, median / p95 / p99. The central value of each percentile across original runs is followed by its full max−min range. These are measurements against the proposed budget.
 
@@ -573,7 +602,7 @@ The temporary intervention changed **48 body flags only** and restored them. RTA
 
 ## Hard 48-Player UE 5.9 Budgets
 
-**Proposed acceptance limits.** Use these as stop conditions for a candidate. Mustafa has not signed off the performance targets or accepted any visual loss. Times are milliseconds of frame work. Never add parallel lanes. Evaluate the worst required scenario on the minimum laptop, on mains with a recorded power mode, after thermal steady state. Log the CPU, GPU, driver, RAM, VRAM and build. The laptop is a reference until Mustafa specifies the floor.
+**Proposed acceptance limits.** Use these as stop conditions for a candidate. Mustafa has not signed off the performance targets or accepted any visual loss. Times are milliseconds of frame work. Never add parallel lanes. Evaluate the worst required scenario on the minimum laptop, on mains with a recorded power mode, after thermal steady state. Log the CPU, GPU, driver, RAM, VRAM and build. The test laptop's graphics card is a reference until Mustafa specifies the floor.
 
 | Area | Proposed limit | How to count |
 |---|---|---|
@@ -784,6 +813,23 @@ Start the server first. Gate the run on 48 distinct connections, 16 per faction,
 
 Start at 30 Hz, the installed IP driver's default. Require server work ≤12 ms p95 excluding pacing waits. Trial 60 Hz separately via approved `NetServerMaxTickRate` settings. Keep 60 only if the same budget holds, tick deadlines hold and measured input-to-hit latency improves. Check actual cadence. A 60 FPS client does not require a 60 Hz server.
 
+
+### Packaged frame rate, Gym street and Midtown · 29 December 2026
+
+Packaged Development build of a separate copy, real window, 1920 x 1080, quality 3, 100 % resolution, no frame limit, mains power, the editor open in the background. Two runs each, first 12 s and the end with the screenshot left out. Frames per second, run 1 and 2:
+
+| Scene | Middle | Slowest 5 % | Slowest 1 % |
+|---|---|---|---|
+| Gym street, player only | 122, 133 | 87, 104 | 78, 85 |
+| Gym street, 12 soldiers, 4 shooting | 133, 132 | 103, 104 | 89, 94 |
+| Gym street, 48 soldiers, 16 shooting | 130, 128 | 113, 98 | 98, 87 |
+| Midtown, player only | 141, 150 | 99, 94 | 86, 85 |
+| Midtown, 12 soldiers, 4 shooting | 139, 139 | 93, 93 | 83, 82 |
+| Midtown, 48 soldiers, 16 shooting | 97, 108 | 72, 70 | 64, 64 |
+
+- Midtown with 48 is held up by the game thread (8.5 to 9.9 ms; graphics card 6.2 to 6.5 ms).
+- Not covered: soldiers who walk, vehicles, a network game, other PCs. Not to be compared run by run with the 180 s runs of 19 December.
+- Scripts: `docs/tools/packaging_1229`. The copy: `D:\SFCook_1229`.
 
 ## How to Re-Verify & Update This File
 

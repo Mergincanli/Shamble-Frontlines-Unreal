@@ -2,13 +2,17 @@
 
 Last updated: 2026-12-29 (Amsterdam)
 
-Next question number: Q139
+Next question number: Q141
 
 Cap: 1,400 words. Open or part-open questions only; numbers are permanent. An answer goes into [`DECISIONS.md`](DECISIONS.md) with its reason, and the question moves to [`archive/answered-questions.md`](archive/answered-questions.md). "Lean" is the advisor's suggestion, not a decision. Before you add or ask one, check [`DECISIONS.md`](DECISIONS.md) and, for match, money and buying, [`GAME_LOOP.md`](GAME_LOOP.md); vehicles: [`VEHICLES.md`](VEHICLES.md); maps, buildings and trees: [`PLACES.md`](PLACES.md).
 
 ## Waiting now
 
-**Q122. `L_MidtownMadness`,** with both real bases since 28 December. After the wider version (queued): how does it feel to walk? And does a tech box go to a deposit at another spot or home to the own base? Lean: another spot, so the team has to cross the map.
+**Q122. `L_MidtownMadness`,** wider since 29 December: how does it feel to walk? And does a tech box go to a deposit at another spot or home to the own base? Lean: another spot, so the team has to cross the map.
+
+**Q139. May three savings on the processor go in?** Together about 2 ms with 48 soldiers, and nothing you would see: soldiers nobody sees stop animating (0.6 ms measured), the run part rests while a soldier stands (0.5 to 1 ms expected), the see-through tool looks again only when something changed (about 1 ms expected). Each gets a switch. Lean: yes.
+
+**Q140. Who makes the sounds for the chair fights?** Astra, with the prompt that is ready, or files of Mustafa's own. The project only has gun sounds.
 
 **Q130. The ground of `L_MidtownMadness` as a Landscape?** It is a Blender mesh today. The brush that paints mixed grass and flowers only works on a Landscape. A small test on a copy first: may it run? Lean: yes, and change the ground before anybody dresses it.
 
@@ -16,13 +20,13 @@ Cap: 1,400 words. Open or part-open questions only; numbers are permanent. An an
 
 **Q114. Vehicle health and damage.** Mustafa wants to talk and try before numbers go in. A start to talk about: soldier 100, Hornet 400, Humvee 550, Leaper 900. With today's table (AntiTank does half to soldiers, 1.5 times to vehicles) the BreakRifle at 80 needs 3 hits for a soldier, 4 for the Hornet, 5 for the Humvee, 8 for the Leaper; at two thirds it needs 2 for a soldier. Normal bullets do half to light vehicles and nothing to medium ones.
 
-**Q115 (rest). Chairs and bottles: the rules nobody has decided.** The fights themselves have Mustafa's yes. Built as the advisor's starting points, to change after playing: a chair lasts three hits; light things stun, heavy ones knock down; after a knock-down three seconds in which nobody can do it again; the gun hangs on the back while you carry; you can't vault with a chair.
+**Q115 (rest). Chairs and bottles: the rules nobody has decided.** The chair is in the Gym, built on the advisor's starting points, to change after playing: 25 damage for a swing or a throw, 45 over the head, 10 for the bonk; a chair lasts three hits; a block stops blows, not bullets; teammates aren't hit; light things stun, heavy ones knock down; after a knock-down three seconds in which nobody can do it again; the gun hangs on the back while you carry, and you can't shoot or vault; a chair that lies on the floor blocks nobody, a standing one does.
 
 **Q117. From which speed a vehicle kills.** Light 10 m/s follows Mustafa's "above like 10"; medium 4 and heavy 1 are the advisor's idea. The Humvee in the game kills from 8. Also open: a joke of its own in the comic panel for each vehicle ([`PARKED.md`](PARKED.md)).
 
 ## Quick yes or no
 
-**Q131. Keys for the new moves.** Free on foot today, so these were picked for the first try: Q throws what you hold, Space vaults when you run at a wall, window or table and jumps otherwise. Fine, or others? Lean: keep them.
+**Q131. Keys for the new moves.** In the game since 29 December, picked by the advisor: Q throws what you hold, Space vaults when you run at a wall, window or table and jumps otherwise. Fine, or others? Lean: keep them.
 
 **Q120. May the packaging fix go into the real project?** Without it no finished build runs. It leaves out one test sequence, saves the soldiers' animation file once with three plugins off, and limits Kimodo, AnimGenOffline and UnrealCanvas to the editor. Lean: yes, once somebody should get a build.
 

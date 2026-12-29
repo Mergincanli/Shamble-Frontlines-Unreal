@@ -8,10 +8,10 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order. "Claude" is the Unrea
 
 ## Claude, in order
 
-1. **Chair fights and vaults** (Q115): first one chair, one hit and one jump with two players, then every move of the films; Mustafa's words on the hits. Motion Warping (a plugin) only with Mustafa's yes. Keys: Q131.
+1. **Chair fights, the rest** (Q115): windows, tables, bottles, plates; sounds (Q140); a real get-up instead of the plank. Keys: Q131. Motion Warping (a plugin) only with Mustafa's yes.
 2. **The second player drives:** seats, steering and the vehicle guns over the server; what happens when two vehicles crash. Prompt written.
-3. **What the performance sweep found,** on Mustafa's word: soldiers nobody sees still cost 2.3 ms, the run part 2.4 ms, the see-through tool 2.0 ms inside a house; 350 draw calls for 14 houses; the Leaper's 75 MB of textures. Nanite on solid pieces still to test.
-4. **Midtown wider:** both sides 24 m further out, the hill 62 m wide, the same running time to the casino for both; pieces and scripts ready. After that real houses, day and evening. They cost little: 14 took 0.16 ms on the graphics card, but 350 draw calls.
+3. **Savings on the processor,** on Mustafa's word (Q139): soldiers nobody sees rest, a lighter run part, a see-through tool that looks only when something changed. Then half-size textures, with pictures to compare first.
+4. **Real houses in Midtown,** day and evening. They cost little: 14 took 0.16 ms on the graphics card, but 350 draw calls.
 5. **Vehicle health,** after the brainstorm (Q114): the BreakRifle as anti-tank with 80, the Leaper's damaged paint.
 6. **A finished build,** on Mustafa's word (Q120).
 7. **See-through, the rest:** the older trees, the green outline of teammates (Q125), an enemy you see behind a house, two players, Map 01.
@@ -22,6 +22,7 @@ Cap: 800 words. Unfinished tasks only, in Mustafa's order. "Claude" is the Unrea
 
 In no fixed order:
 
+- **Not tested with two players:** the wider Midtown, a Humvee running somebody over, E at a buy terminal for the guest.
 - **Midtown:** the beach's own dust and bullet look (Q128); the ground as a Landscape (Q130); gates and vehicles closed to enemies; random spawns later.
 - **Buy menu:** prices and names (Mustafa's), sounds, the Empire's pictures.
 - **Headshots:** soldiers without a crouching pose can't be hit in the head while crouching.
