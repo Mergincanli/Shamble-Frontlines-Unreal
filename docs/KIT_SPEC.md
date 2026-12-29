@@ -17,10 +17,12 @@ Paths sit under `/Game/Shamble/`; "lib" is `D:\ChetGTP\outputs\` on Mustafa's PC
 | Large viaduct arches | 6 curved meshes | Yes, 20 Dec | Pending | `ArchReview\index.html` |
 | Library only | lib `Half_Timbered` (48 meshes) with `Half_Timbered_Corner` (40); `Brick_Proof\Fidelity\Joint\FBX`; `Quarter_Damage` | No | — | Half-timbered kit (Q93); five corrected corner walls; damage set, 4 of 16 painted |
 | Allies flag and insignia V01 | lib `Insignia\Allies\V01` | No | Pending | — |
-| Allied base "Departures" | lib, Astra | No | Inside picked | Kit reported finished, packed for Unreal |
-| Grand casino | lib `Landmarks\Grand_Casino`, `Slice_2` | No | Style yes, ropes no | One 4 m bay, clean and worn, two golds; Unreal test project |
-| Neustadt town houses | lib `Neustadt_Houses` (Astra's calm set); Claude's grand set in the project's files | No | Both go on | One 8 m piece each; `T_Kit_Neustadt` for both |
-| New trees | lib `BoulevardStudies` (plane, chestnut, willow, ginkgo); TreeGen studies (poplar, birch, oak, pine) | No | Mustafa loves the four | About 4,500/2,200/1,000/450 triangles, two shared 2K sheets |
+| Allied base "Atlantic Command" (Astra) | `Environment/AlliedBase/AtlanticCommand`; lib `Environment\Allied_Base` | Yes, 28 Dec | Yes | 38.2×18.7 m, three rooms, own buy terminals; shares `BP_Headquarters` with the Soviet one; for Astra: ragged paint at two inner doorways, collision up to 45 cm off at round corners, the yellow and black ramp edge up to the corner |
+| Grand casino | `Level-Kit/Structures/GrandCasino`; lib `Landmarks\Grand_Casino` | Gold parts, 29 Dec | Gold yes | Eight gold parts on one 2048 sheet and one material, on a show wall in the Gym (`Casino/Gold`). The walls are one 4 m bay in the library, clean and worn; next: the rest of the outside |
+| Neustadt, the grand houses (Claude) | `Level-Kit/Structures/Neustadt` with `PoppyHouse`, `CarriageHouse`, `Shared` | Yes, 28 Dec | Yes | PoppyHouse, CarriageHouse, eight more sizes from 4.8 to 20.8 m wide and seven floors, all in the Gym; stairs to the third storey, three kinds; balcony doors 140×250 cm |
+| Neustadt, the calm houses (Astra) | `Level-Kit/Structures/NeustadtCalm`; lib `Neustadt_Houses` | Yes, 28 Dec | Yes | Working names CamberHouse and ScrollHouse; stairs like the grand ones |
+| New trees | `Level-Kit/Foliage/Trees`: cherry, weeping willow, chestnut-leaved oak, horse chestnut; lib `BoulevardStudies_2` | Yes, 29 Dec | Yes | About 4,500/2,200/1,000/450 triangles; Nanite off, because they are cut-out cards; the see-through circle opens in the leaves. Plane tree and TreeGen studies in the library only |
+| Street Life (Astra) | `Level-Kit/Props/StreetLife`, the clock in `Props/GruenderStreet`; lib `Environment\StreetLife` | Yes, 29 Dec | Yes | 80 meshes on three 4K sheets: boats, canal wall and rail, café tables, luggage, clock. The canal's water moves by one 2048×1024 picture (`T_CanalFlow`); water 134 cm below the street; 0.42 ms GPU with everything in view |
 | Vegetation catalogue | lib `Environment\Vegetation` | Shortcuts only | Q95 | 81 pieces, 57 in production |
 | Wooden chairs | `Level-Kit/Props/WoodenChairs` | Yes, 22 Dec | Yes | 7 meshes |
 | Linden trees | `Level-Kit/Foliage/Linden` | Yes, 22 Dec | Yes | Two trees, five finishes; shots pass crowns |
@@ -63,7 +65,7 @@ Decided 13 December 2026.
 - Ruins match their building type: the same brick and material. Every building type gets its own ruin pieces.
 - Loose rubble may share shapes across kits and swap materials per kit.
 - A break the player can climb reads as a rubble slope or as steps at vault height. Every other break is jagged and irregular.
-- Heights, decided 14 December (Q18): steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m, matched to the ground-floor window sill (usually 90 cm to 1 m), so every ground-floor window is a way in. Starting points; they can change when vaulting is built. Epic's vault clips are made for 1 m, so they fit (Q106).
+- Heights, decided 14 December (Q18): steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m, matched to the ground-floor window sill (usually 90 cm to 1 m), so every ground-floor window is a way in. Starting points; they can change when vaulting is built. The first own vaults need 100 cm of free height above the sill, the low window 75 cm, and an opening at least 95 cm wide.
 
 ## Naming
 - `SM_Kit_<Name>` for kit pieces, `SM_Fol_<Name>` for foliage, `SM_Kit_HT_<Name>` for the half-timbered kit.
@@ -76,13 +78,15 @@ Decided 13 December 2026.
 
 ## Town houses "Neustadt": two sets for one street (28 December 2026)
 
-Mustafa keeps both: Astra's calm houses with a plain back, and Claude's grand ones with "so much more soul", as long as they don't "look odd in the game world". The rule that holds them together is the advisor's: **same paint, same sizes, different shapes.** Not proven in Unreal yet.
+Mustafa keeps both: Astra's calm houses with a plain back, and Claude's grand ones with "so much more soul", as long as they don't "look odd in the game world". The rule that holds them together is the advisor's: **same paint, same sizes, different shapes.** The grand ones stand in the Gym beside the Quarter house.
 
 - Both read one paint sheet, `T_Kit_Neustadt`. The Quarter house keeps its own.
 - 12.8 × 8.8 m outside (4 m bays plus 40 cm walls), storeys of 3.5 m. Main roof ridge at most 4 m above the eaves, gables at most 5.5 m.
 - Calm houses fill the street; about one in four is a grand one, on corners and squares.
+- Any size: a small script lists the parts for any house or floor on a 2 m grid. A ground floor stands 4 to 10 cm above the street, or the two planes flicker. Every doorway needs 70 cm for the soldier, with its leaves open.
+- A house is loose parts under one parent, tagged `Storey 1` to `Storey 3` or `Roof`. What hangs on a wall (vines, flower boxes, lamps) is attached to its wall part and tagged `HangsOnWall`, so it leaves with it.
 - Names: `SM_Kit_Neustadt_…` (calm), `SM_Kit_NeustadtGrand_…` (grand), `SM_Kit_NeustadtLoose_…` (lantern, rain pipe, aerial, for both).
-- Colours: sandstone `#8E6656`, plaster `#E6DDC8`, stone `#D0C2A2`, quiet roof tile `#A98470` (Astra and the advisor lean to it). Shutters green `#638574` on the Quarter house; a second colour for the new ones is Q118.
+- Colours: sandstone `#8E6656`, plaster `#E6DDC8`, stone `#D0C2A2`, quiet roof tile `#A98470` (Astra and the advisor lean to it). Shutters green `#638574` on the Quarter house, dark chestnut `#603B29` on PoppyHouse, pale sage `#A9B48C` on CarriageHouse.
 
 ## Townhouse Quarter kit (done)
 - Location: `D:\ChetGTP\outputs\Quarter_UE` (`Audit.html`, the `.blend`, an FBX folder, a Textures folder).

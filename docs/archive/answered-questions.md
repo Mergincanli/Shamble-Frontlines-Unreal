@@ -8,6 +8,33 @@ Read this only when Mustafa asks for it.
 
 Newest on top.
 
+**Q106. Epic's animation set.** Answered 29 December 2026.
+- **Answer:** its page says "Allows usage with AI: No", so no AI tool opens, moves or shows those clips. Own moves instead: "Keep doing the tailored > Kimodo > tweak pipeline."
+
+**Q123 (rest). Which gold?** Answered 29 December 2026, with four pictures.
+- **Answer:** "I like both, but I do prefer your style of gold (so have both assets, but your styling of gold". The black gives the fine details more shape, but not "excessively so it doesnt look overdone". Own glow: "I like the first one (10)".
+
+**Q32 (rest). What hides an enemy?** Answered 28 December 2026.
+- **Answer:** "does the enemy come in directly into the players vision cone? yes > you see the enemy > no > you don't". "What I am trying to do is to somehow mimic our irl eyes". Closed floors hide since that evening.
+
+**Q129. Astra's calm town houses into the game?** Answered 28 December 2026.
+- **Answer:** "Yes, and the calm houses too", together with the repaired Quarter parts, each set in a folder of its own.
+
+**Q115. Chairs, bottles and other things in your hands.** Answered 28 December 2026, in writing by voice text, after nine example films.
+- **Answer:** "a big yes from me, together with my additional notes and tweaks. But I want it on the level that you propose." A chair has two modes: it swings, and with right click held "it should keep the chair in front of it, like it's blocking, but it's also a defensive stance. So it can bonk forward when needed", also while running. Over the head stuns and knocks down. Throws "amazing", above all the trail and "how the player falls backwards". E picks up on the run; standing, "a normal pickup". Vaults over a wall, through a window and across a table: "looks great". The rules in numbers stay open under Q115.
+
+**Q118. A second shutter colour.** Answered 28 December 2026.
+- **Answer:** "I like pale sage, do you also have a dark chestnut wood style one for them?" Then: chestnut on the cream house, sage on the brown one. The quiet roof tile and the grey shapes went on with the finished houses.
+
+**Q121. The four new trees.** Answered 28 December 2026, by voice and in writing.
+- **Answer:** plane stays, chestnut stays with uneven flowers, the first willow stays ("I really love the willow's look, it fits the game a lot") with its long leaves polished, ginkgo out ("flat. Like papers"). New: golden chain and cherry in full bloom, and an oak.
+
+**Q123. The casino's ropes and gold.** Answered 28 December 2026.
+- **Answer:** both golds stay. The third round of ropes, neat and mirrored: "this is better, lets continue to the next steps". Rule behind it: the story of a place decides how worn it is.
+
+**Q124. The whole Allied base.** Answered 28 December 2026.
+- **Answer:** yes: "add this to the list of things that needs to be implemented next (the atlantic command)". In the Gym and in `L_MidtownMadness` the same day.
+
 **Q111 (damage). What does the BreakRifle do per shot?** Answered 26 December 2026, by voice.
 - **Answer:** 80 damage. What that does to each kind of armour goes into the vehicle health brainstorm (Q114). Its tier and the aim line stay open under Q111.
 
