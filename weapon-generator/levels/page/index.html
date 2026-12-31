@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shamble gun levels</title>
+    <meta
+      name="claude:search"
+      content="How guns level up during one match of a top-down team shooter. You play a 35-minute match in three ways (fixed tree, draft of three cards, or a mix), pick cards and see the shotgun change from above. Below that: every shotgun card with gain and price, the SMG and rifle in outline, a test of fair luck, charts of a simulated match for a weak, average and strong player, and four design questions. Comic look in red, aqua and black ink."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="band hero">
+      <div>
+        <h1>Shamble gun levels</h1>
+        <p>
+          My pick is the mix. The two big choices always come at levels 3 and 5, so you can plan. The small steps between them are a draw of three, so
+          you still get surprised. What you picked stays with you when you fall.
+        </p>
+        <ol class="ladder" id="ladder"></ol>
+      </div>
+    </header>
+    <nav class="band tabs" aria-label="Sections">
+      <div class="scroll">
+        <a href="#match">Play a match</a><a href="#shotgun">The shotgun</a><a href="#others">SMG and rifle</a><a href="#luck">Fair luck</a
+        ><a href="#pace">35 minutes</a><a href="#questions">Four questions</a><a href="#words">Words</a><a href="#guesses">What I guessed</a>
+      </div>
+    </nav>
+    <main>
+      <section class="band" id="match">
+        <div>
+          <h2>Play one match in three ways</h2>
+          <p class="intro">The fights are the same every time. Only the way you get your cards changes. Try the same match in all three.</p>
+          <div class="bar">
+            <div class="seg" id="ways" role="group" aria-label="Way to level"></div>
+            <label for="faction"
+              >Your side<select id="faction">
+                <option value="soviets">Soviets</option>
+                <option value="allies">Allies</option>
+                <option value="empire">Empire</option>
+              </select></label
+            >
+          </div>
+          <p class="soft" id="way-say"></p>
+          <div class="play">
+            <div>
+              <div id="now" aria-live="polite"></div>
+              <div class="deal" id="deal"></div>
+              <div class="acts">
+                <button class="plain" id="redraw" hidden>Three other cards (once for each gun)</button
+                ><button class="plain" id="undo">Back one step</button><button class="plain" id="auto">Pick the rest for me</button
+                ><button class="plain" id="again">Start again</button><button class="plain" id="fresh">New match</button>
+              </div>
+            </div>
+            <aside id="gun"></aside>
+          </div>
+          <details class="log">
+            <summary>The match so far</summary>
+            <ol id="log"></ol>
+          </details>
+          <h3>What each way does</h3>
+          <table class="stack" id="three"></table>
+          <p class="soft">
+            Counted over 20,000 finished shotguns for each way, by a player who wants one certain variant and one certain sub-variant.
+          </p>
+        </div>
+      </section>
+
+      <section class="band aqua" id="shotgun">
+        <div>
+          <h2>The shotgun, every card</h2>
+          <p class="intro">
+            A gun has six places. An amp fills one place, so two amps never fight over the same spot. Red is your shot, blue is an enemy, and an enemy
+            with a red edge takes damage.
+          </p>
+          <h3>Level 3: the variant, always these three</h3>
+          <p class="note">
+            A variant makes the gun different, not stronger. It wins somewhere else, and it always gives up the kill with one shell up close. That is
+            its biggest price.
+          </p>
+          <div class="grid three" id="variants"></div>
+          <h3>Level 5: the sub-variant, always the three of your variant</h3>
+          <p class="note">
+            Guns that fire in more than one direction live here, under the four-barrel. One line always goes exactly where you point.
+          </p>
+          <div id="subs"></div>
+          <h3>Levels 2 and 4: the amps, three out of nineteen</h3>
+          <div class="bar"><div class="seg" id="on" role="group" aria-label="Read the amps on"></div></div>
+          <p class="note">
+            An amp you took at level 2 still works after the variant. It reads a little different then, so no card is ever lost. Switch above to see
+            it.
+          </p>
+          <div class="grid four-up" id="amps"></div>
+          <h3>Ammo</h3>
+          <p class="note">
+            Ammo is not a layer of its own any more. It is the Load place of the gun, so there is one kind of shell in the gun at a time.
+          </p>
+          <table class="stack" id="ammo"></table>
+          <h3>Eight recipes</h3>
+          <p class="note">
+            Two picks unlock a hidden third, and you may take it at once. A recipe is a new trick and hardly any stronger. If it were extra power, the
+            lucky player would win by luck.
+          </p>
+          <div class="grid four-up" id="recipes"></div>
+          <h3>Faction effects, from Tier 2</h3>
+          <p class="note">
+            The Tier 2 shotgun has one body and three versions. The effect is in the gun from level 1, so it is never a card, and whoever loots it
+            gets it too.
+          </p>
+          <div id="factions"></div>
+          <section class="fac empire" id="energy">
+            <h4>Energy<small>the Empire's own damage type</small></h4>
+            <p id="energy-lead"></p>
+            <div class="four" id="energy-pics"></div>
+            <div class="two">
+              <div>
+                <p class="lead">How much of the damage gets through</p>
+                <table class="stack" id="shares"></table>
+                <p class="soft">Bullet and anti-tank are the shares in your repo. The energy row is my proposal.</p>
+              </div>
+              <div>
+                <p class="lead">Rules I would give it</p>
+                <ul class="list" id="energy-rules"></ul>
+              </div>
+            </div>
+          </section>
+          <h3>Does it hold?</h3>
+          <div class="two">
+            <div>
+              <p class="lead" id="hold-a"></p>
+              <div id="hist"></div>
+            </div>
+            <div>
+              <p class="lead">Who kills first at which distance</p>
+              <div class="scroll"><table id="ttk"></table></div>
+              <p class="soft">
+                Seconds until a healthy enemy who stands still is down, with a plain gun and every shot aimed right. The shortest time in each column
+                is marked. Of the three plain guns the TYPE-69 is first only at 6 and 7 m. That comes from today's numbers, not from the cards, and
+                hitting while you both run is not in this table.
+              </p>
+            </div>
+          </div>
+          <ul class="checks" id="checks"></ul>
+        </div>
+      </section>
+
+      <section class="band" id="others">
+        <div>
+          <h2>The SMG and the rifle, in outline</h2>
+          <p class="intro">
+            The same six places and the same five levels carry them. No SMG card adds range. No rifle card kills a healthy soldier with one round.
+          </p>
+          <div id="fam"></div>
+        </div>
+      </section>
+
+      <section class="band aqua" id="luck">
+        <div>
+          <h2>Luck decides which cards you see</h2>
+          <p class="intro" id="luck-lead"></p>
+          <div class="two">
+            <div>
+              <p class="lead">Two equally good players duel 100 times. The one with the lucky cards wins:</p>
+              <div id="lucky"></div>
+              <p class="soft">Lucky means better cards than 95 in 100 players, unlucky means worse than 95 in 100.</p>
+            </div>
+            <div>
+              <p class="lead">What I would build in</p>
+              <ul class="list" id="luckrules"></ul>
+            </div>
+          </div>
+          <h3>What games between people do</h3>
+          <table class="stack" id="pvp"></table>
+        </div>
+      </section>
+
+      <section class="band" id="pace">
+        <div>
+          <h2>35 minutes, 48 players</h2>
+          <p class="intro" id="pace-lead"></p>
+          <div class="key" id="key"></div>
+          <div class="grid three" id="lines"></div>
+          <table class="stack" id="pacetable"></table>
+          <div class="two">
+            <div>
+              <h3>What earns a level</h3>
+              <table class="stack" id="xp"></table>
+              <p class="soft" id="need"></p>
+            </div>
+            <div>
+              <h3>What if I guessed wrong?</h3>
+              <ul class="list" id="sure"></ul>
+            </div>
+          </div>
+          <details>
+            <summary>The other two ways, next to yours</summary>
+            <table class="stack" id="waystable"></table>
+          </details>
+        </div>
+      </section>
+
+      <section class="band aqua" id="questions">
+        <div>
+          <h2>Four questions, answered</h2>
+          <p class="intro">Your rules pulled against each other here. These are the choices, and what you picked.</p>
+          <div id="qs"></div>
+        </div>
+      </section>
+
+      <section class="band" id="words">
+        <div>
+          <h2>Words</h2>
+          <div class="two">
+            <div>
+              <h3>The layers</h3>
+              <dl class="words" id="layers"></dl>
+            </div>
+            <div>
+              <h3>Is "amps" still a good name?</h3>
+              <div id="amp-name"></div>
+              <h3>Good ideas that break one of your rules</h3>
+              <ul class="list" id="breaks"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band aqua" id="guesses">
+        <div>
+          <h2>What I guessed</h2>
+          <div class="two">
+            <ul class="list" id="guess"></ul>
+            <ul class="list" id="guess2"></ul>
+          </div>
+          <p class="soft">
+            Ideas and sources: <a href="https://claude.ai/artifact/3wB6cuhRQp9i3RBFAzDRjS">Shamble weapon ideas</a>. You had no marks saved there yet,
+            so I used my own advice for every idea.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="rules.js"></script>
+    <script src="cards.js"></script>
+    <script src="draft.js"></script>
+    <script src="results.js"></script>
+    <script src="match.js"></script>
+    <script src="draw.js"></script>
+    <script src="page.js"></script>
+  </body>
+</html>

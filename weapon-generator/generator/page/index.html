@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shamble Generator</title>
+    <meta
+      name="claude:search"
+      content="A weapon generator for a top-down team shooter, like the gun rolls of a looter shooter but with fixed rules and a seed. You roll a gun by family, side and level, see it drawn with every part on it, swap its cards, level it up in a short match, and watch it fire at soldiers in the street, a doorway and an alley next to the same gun at level 1. It also has a tree of every part, a library to approve or reject guns, a self-test and tables for a game engine. Hand-inked comic look."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Shamble Generator</h1>
+      <nav class="tabs" aria-label="Screens">
+        <a href="#roll">Roll</a><a href="#match">Play a match</a><a href="#range">Firing range</a><a href="#tree">Tree</a
+        ><a href="#library">Library</a><a href="#test" class="back">Self-test</a><a href="#unreal" class="back">Unreal</a>
+      </nav>
+    </header>
+    <main>
+      <section id="s-roll" hidden>
+        <div class="bar">
+          <div class="seg" id="r-family"></div>
+          <div class="seg" id="r-side"></div>
+          <div class="seg nums" id="r-level"></div>
+          <label class="seed" for="seed"><span>Seed</span><input id="seed" inputmode="numeric" autocomplete="off" /></label>
+          <button class="big" id="roll" type="button">Roll</button>
+        </div>
+        <div class="deck">
+          <div id="r-gun"></div>
+          <div class="watch">
+            <div class="slot" id="slot-roll"></div>
+            <div class="stats" id="r-stats"></div>
+          </div>
+        </div>
+        <div class="hands" id="path"></div>
+        <p class="read" id="r-read"></p>
+      </section>
+
+      <section id="s-match" hidden>
+        <div class="bar">
+          <div class="seg" id="m-family"></div>
+          <div id="m-ladder"></div>
+          <div id="m-pack" class="packed" hidden></div>
+          <div class="acts">
+            <button type="button" id="m-again">Same cards again</button><button type="button" id="m-new">New match</button
+            ><button type="button" class="big" id="m-up">Level up</button>
+          </div>
+        </div>
+        <div class="slot" id="slot-match"></div>
+        <div id="m-gun"></div>
+      </section>
+
+      <section id="s-range" hidden>
+        <div id="g-head"></div>
+        <div class="slot" id="slot-range"></div>
+        <div class="charts">
+          <figure class="chart">
+            <figcaption>
+              <h2>Seconds to kill</h2>
+              <p class="say" id="c-ttk-say"></p>
+            </figcaption>
+            <div id="c-ttk"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption>
+              <h2>Damage of one pull</h2>
+              <p class="say" id="c-dmg-say"></p>
+            </figcaption>
+            <div id="c-dmg"></div>
+          </figure>
+        </div>
+        <details>
+          <summary>As a table</summary>
+          <p class="say">Against 100 health, every shot aimed right, counted from the first shot.</p>
+          <div class="scroll" id="c-table"></div>
+        </details>
+      </section>
+
+      <section id="s-tree" hidden>
+        <div class="bar">
+          <div class="seg" id="t-family"></div>
+          <div class="seg" id="t-side"></div>
+          <button type="button" class="big" id="t-go">See it fire</button>
+        </div>
+        <div class="treecols">
+          <div id="tree"></div>
+          <aside id="t-info"></aside>
+        </div>
+      </section>
+
+      <section id="s-library" hidden>
+        <div class="bar">
+          <div class="seg" id="l-filter"></div>
+          <div class="acts">
+            <button type="button" id="l-export">Export</button><button type="button" id="l-import">Import</button
+            ><input type="file" id="l-file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+        <p class="say" id="l-say" role="status"></p>
+        <div id="lib"></div>
+      </section>
+
+      <section id="s-test" hidden></section>
+      <section id="s-unreal" hidden></section>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../../levels/page/rules.js"></script>
+    <script src="../../levels/page/cards.js"></script>
+    <script src="../../levels/page/match.js"></script>
+    <script src="tricks.js"></script>
+    <script src="soft.js"></script>
+    <script src="more-cards.js"></script>
+    <script src="round3.js"></script>
+    <script src="set-his.js"></script>
+    <script src="set-smg.js"></script>
+    <script src="set-rifle.js"></script>
+    <script src="set-break.js"></script>
+    <script src="set-pistol.js"></script>
+    <script src="set-mix.js"></script>
+    <script src="set-better.js"></script>
+    <script src="parts.js"></script>
+    <script src="roll.js"></script>
+    <script src="range.js"></script>
+    <script src="view.js"></script>
+    <script src="draw.js"></script>
+    <script src="check.js"></script>
+    <script src="export.js"></script>
+    <script src="results.js"></script>
+    <script src="tested.js"></script>
+    <script src="art.js"></script>
+    <script src="art-more-a.js"></script>
+    <script src="art-more-b.js"></script>
+    <script src="art-his.js"></script>
+    <script src="art-smg.js"></script>
+    <script src="art-rifle.js"></script>
+    <script src="art-break.js"></script>
+    <script src="art-pistol.js"></script>
+    <script src="art-mix.js"></script>
+    <script src="art-better.js"></script>
+    <script src="short.js"></script>
+    <script src="ui.js"></script>
+    <script src="stage.js"></script>
+    <script src="app.js"></script>
+    <script src="report.js"></script>
+    <script src="start.js"></script>
+  </body>
+</html>

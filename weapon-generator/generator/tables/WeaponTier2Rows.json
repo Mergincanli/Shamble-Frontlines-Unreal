@@ -1,0 +1,211 @@
+[
+ {
+  "Name": "T2SHOT",
+  "DisplayName": "Tier 2 shotgun",
+  "Family": "Shotgun",
+  "PelletCount": 8,
+  "PelletDamage": 14,
+  "SpreadHalfAngleDeg": 4,
+  "ShotIntervalS": 0.8,
+  "MagazineSize": 8,
+  "ReloadStartS": 0.6,
+  "ReloadShellS": 0.5,
+  "FullDamageRangeCm": 900,
+  "FalloffEndCm": 2100,
+  "FalloffMinShare": 0.25,
+  "RangeCm": 2500,
+  "RaiseS": 0.3,
+  "SetScale": {
+   "PelletDamage": 1.07692,
+   "ShotIntervalS": 0.88889,
+   "MagazineSize": 1.33333
+  }
+ },
+ {
+  "Name": "T2SMG",
+  "DisplayName": "Tier 2 SMG",
+  "Family": "Smg",
+  "PelletCount": 1,
+  "PelletDamage": 14,
+  "SpreadHalfAngleDeg": 3.3,
+  "ShotIntervalS": 0.1,
+  "MagazineSize": 15,
+  "ReloadSwapS": 1.8,
+  "FullDamageRangeCm": 1500,
+  "FalloffEndCm": 3500,
+  "FalloffMinShare": 0.2,
+  "RangeCm": 5500,
+  "RaiseS": 0.3,
+  "SetScale": {
+   "PelletDamage": 1.07692,
+   "MagazineSize": 1.15385,
+   "ReloadSwapS": 0.94737
+  }
+ },
+ {
+  "Name": "T2RIFLE",
+  "DisplayName": "Tier 2 rifle",
+  "Family": "Rifle",
+  "PelletCount": 1,
+  "PelletDamage": 50,
+  "SpreadHalfAngleDeg": 0,
+  "ShotIntervalS": 1.95,
+  "MagazineSize": 99,
+  "FullDamageRangeCm": 20000,
+  "FalloffEndCm": 20100,
+  "FalloffMinShare": 1,
+  "RangeCm": 20000,
+  "RaiseS": 0.25,
+  "SetScale": {
+   "PelletDamage": 1.11111,
+   "ShotIntervalS": 0.78313,
+   "ReloadSwapS": 0.78313
+  }
+ },
+ {
+  "Name": "T2BREAK",
+  "DisplayName": "Tier 2 BreakRifle",
+  "Family": "BreakRifle",
+  "PelletCount": 1,
+  "PelletDamage": 45,
+  "LightVehicleShare": 3,
+  "SpreadHalfAngleDeg": 0,
+  "ShotIntervalS": 2.3,
+  "MagazineSize": 99,
+  "FullDamageRangeCm": 20000,
+  "FalloffEndCm": 20100,
+  "FalloffMinShare": 1,
+  "RangeCm": 20000,
+  "RaiseS": 0.3,
+  "SetScale": {
+   "PelletDamage": 1.125,
+   "ShotIntervalS": 0.89147,
+   "ReloadSwapS": 0.89147
+  }
+ },
+ {
+  "Name": "T2SEMI",
+  "DisplayName": "Tier 2 semi-automatic",
+  "Family": "SemiAuto",
+  "PelletCount": 1,
+  "PelletDamage": 28,
+  "SpreadHalfAngleDeg": 0,
+  "ShotIntervalS": 0.28,
+  "MagazineSize": 9,
+  "ReloadSwapS": 1.75,
+  "FullDamageRangeCm": 3200,
+  "FalloffEndCm": 7500,
+  "FalloffMinShare": 0.6,
+  "RangeCm": 13000,
+  "RaiseS": 0.3,
+  "SetScale": {
+   "PelletDamage": 1.07692,
+   "MagazineSize": 1.125,
+   "ReloadSwapS": 0.95109,
+   "ShotIntervalS": 0.93333
+  }
+ },
+ {
+  "Name": "T2ASSAULT",
+  "DisplayName": "Tier 2 assault rifle",
+  "Family": "AssaultRifle",
+  "PelletCount": 1,
+  "PelletDamage": 13,
+  "SpreadHalfAngleDeg": 2.8,
+  "ShotIntervalS": 0.135,
+  "MagazineSize": 27,
+  "ReloadSwapS": 2.2,
+  "FullDamageRangeCm": 1900,
+  "FalloffEndCm": 4000,
+  "FalloffMinShare": 0.4,
+  "RangeCm": 9500,
+  "RaiseS": 0.42,
+  "SetScale": {
+   "PelletDamage": 1.08333,
+   "MagazineSize": 1.125,
+   "ReloadSwapS": 0.95652,
+   "ShotIntervalS": 0.96429
+  }
+ },
+ {
+  "Name": "MAKAROVPM",
+  "DisplayName": "MAKAROV PM",
+  "Family": "Pistol",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 13,
+  "ReloadSwapS": 1.5,
+  "RangeCm": 4000,
+  "SpreadHalfAngleDeg": 2,
+  "ShotIntervalS": 0.17,
+  "MagazineSize": 8,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2800,
+  "SetScale": {
+   "PelletDamage": 1,
+   "MagazineSize": 1
+  }
+ },
+ {
+  "Name": "T2BERETTA",
+  "DisplayName": "Tier 2 BERETTA",
+  "Family": "Pistol",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "SpreadHalfAngleDeg": 2,
+  "ShotIntervalS": 0.17,
+  "MagazineSize": 9,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2800,
+  "PelletDamage": 14,
+  "ReloadSwapS": 1.5,
+  "RangeCm": 4500,
+  "SetScale": {
+   "PelletDamage": 1.07692,
+   "MagazineSize": 1.125
+  }
+ },
+ {
+  "Name": "NAMBU14",
+  "DisplayName": "NAMBU 14",
+  "Family": "Pistol",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 16,
+  "ReloadSwapS": 1.8,
+  "RangeCm": 4500,
+  "SpreadHalfAngleDeg": 2,
+  "ShotIntervalS": 0.2,
+  "MagazineSize": 8,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2800,
+  "SetScale": {
+   "PelletDamage": 1,
+   "MagazineSize": 1
+  }
+ },
+ {
+  "Name": "T2REVOLVER",
+  "DisplayName": "Tier 2 revolver",
+  "Family": "Revolver",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 41,
+  "SpreadHalfAngleDeg": 1.4,
+  "ShotIntervalS": 0.7,
+  "MagazineSize": 6,
+  "ReloadSwapS": 2.2,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2400,
+  "RangeCm": 5000,
+  "SetScale": {
+   "PelletDamage": 1.07895,
+   "MagazineSize": 1,
+   "ReloadSwapS": 0.91667
+  }
+ }
+]

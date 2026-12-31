@@ -1,0 +1,18 @@
+[
+ {
+  "Name": "VAR72",
+  "DisplayName": "VAR-72",
+  "Family": "AssaultRifle",
+  "PelletCount": 1,
+  "PelletDamage": 12,
+  "SpreadHalfAngleDeg": 3,
+  "ShotIntervalS": 0.14,
+  "MagazineSize": 24,
+  "ReloadSwapS": 2.3,
+  "FullDamageRangeCm": 1800,
+  "FalloffEndCm": 3800,
+  "FalloffMinShare": 0.4,
+  "RangeCm": 9000,
+  "RaiseS": 0.42
+ }
+]

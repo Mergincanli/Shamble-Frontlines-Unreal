@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shamble weapon ideas</title>
+<meta name="claude:search" content="A filterable library of ideas for guns that grow during a match, collected from 77 games and real guns for a top-down team shooter. Each idea has a small top-down picture, what it gives, what it costs and where it was seen. You mark ideas love, maybe or no, read twelve lessons with charts, and compare guns, card combinations and level systems. Comic look in red, aqua and black ink.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Shamble weapon ideas</h1>
+      <p id="lead">Every way we found to make a gun grow, drawn from above. Mark what you want in your guns.</p>
+      <div class="tally" aria-live="polite"><b id="n-love">0</b> love <b id="n-maybe">0</b> maybe <b id="n-no">0</b> no <span id="n-open"></span></div>
+      <p class="small" id="saved">Leave open what you don't care about. I follow my own advice there.</p>
+    </div>
+    <svg viewBox="0 0 520 250" class="scene" role="img" aria-label="A soldier seen from above fires a wide fan down a street at three others">
+      <path class="road" d="M0 40H520V210H0Z"/><path class="roof a" d="M0 0H214V52H0Z"/><path class="roof b" d="M252 0H520V44H252Z"/><path class="roof b" d="M0 206H300V250H0Z"/><path class="roof a" d="M338 198H520V250H338Z"/>
+      <path class="edge" d="M0 52H214V0M252 0V44H520M0 206H300V250M338 250V198H520"/>
+      <g class="fan"><path d="M126 118L470 40"/><path d="M126 120L500 74"/><path d="M126 122L510 104"/><path d="M126 125L512 134"/><path d="M126 128L500 164"/><path d="M126 130L470 196"/></g>
+      <path class="flash" d="M104 124l24-20-2 14 26-8-14 14 16 14-26-6 2 14z"/>
+      <g class="soldier"><ellipse class="shade" cx="70" cy="136" rx="30" ry="24"/><path class="gun" d="M66 116h50v14H66z"/><circle class="me" cx="62" cy="124" r="24"/><path class="cap" d="M46 124a16 16 0 0 1 32 0z"/></g>
+      <g class="foes"><ellipse class="shade" cx="388" cy="88" rx="26" ry="20"/><circle class="foe" cx="382" cy="78" r="21"/><ellipse class="shade" cx="450" cy="140" rx="26" ry="20"/><circle class="foe" cx="444" cy="130" r="21"/><ellipse class="shade" cx="364" cy="176" rx="26" ry="20"/><circle class="foe" cx="358" cy="166" r="21"/></g>
+      <g class="bang"><path d="M306 78l10 13 16-6-4 17 17 6-15 9 6 16-17-3-7 16-9-15-16 5 4-16-16-6 14-10-6-15 17 3z"/><text x="308" y="118" text-anchor="middle">BLAM</text></g>
+    </svg>
+  </div>
+</header>
+<nav class="band tabs" aria-label="Tables"><div class="scroll" role="tablist" id="tabs">
+  <button role="tab" id="t-ideas" aria-controls="p-ideas" aria-selected="true">Ideas</button>
+  <button role="tab" id="t-lessons" aria-controls="p-lessons" aria-selected="false">Lessons</button>
+  <button role="tab" id="t-guns" aria-controls="p-guns" aria-selected="false">Guns</button>
+  <button role="tab" id="t-combos" aria-controls="p-combos" aria-selected="false">Combinations</button>
+  <button role="tab" id="t-pacing" aria-controls="p-pacing" aria-selected="false">Levels and pacing</button>
+</div></nav>
+<main class="band">
+<section id="p-ideas" role="tabpanel" aria-labelledby="t-ideas">
+  <div class="chips scroll" id="topics" role="group" aria-label="Kind of idea"></div>
+  <div class="filters">
+    <label>Search<input id="q" type="search" placeholder="bounce, reload, drum" autocomplete="off"></label>
+    <label>Gun family<select id="f-fam"></select></label>
+    <label>Seen in<select id="f-game"></select></label>
+    <label>My advice<select id="f-fit"><option value="">All</option><option value="yes">Fits your game</option><option value="maybe">Maybe</option><option value="no">Does not fit</option></select></label>
+    <label>Work to build<select id="f-build"><option value="">All</option><option>numbers only</option><option>new behaviour</option><option>new art</option></select></label>
+    <label>Level in the gun<select id="f-layer"></select></label>
+    <label>Your mark<select id="f-mark"><option value="">All</option><option value="open">Still open</option><option value="love">Love</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>
+    <button id="clear" class="plain">Clear filters</button>
+  </div>
+  <p class="legend" aria-label="What the pictures show"><span><svg viewBox="0 0 24 18" class="g" aria-hidden="true"><circle class="me" cx="12" cy="9" r="7"/></svg>You or a teammate</span><span><svg viewBox="0 0 24 18" class="g" aria-hidden="true"><circle class="foe" cx="12" cy="9" r="7"/></svg>Enemy</span><span><svg viewBox="0 0 24 18" class="g" aria-hidden="true"><circle class="foe hurt" cx="12" cy="9" r="7"/></svg>Enemy who takes damage</span><span><svg viewBox="0 0 24 18" class="g" aria-hidden="true"><path class="shot mid" d="M3 9H21"/></svg>Shot</span><span><svg viewBox="0 0 24 18" class="g" aria-hidden="true"><rect class="shell full" x="4" y="3" width="4" height="12" rx="1.5"/><rect class="wall" x="13" y="2" width="7" height="14"/></svg>Shells and walls</span></p>
+  <p class="count" id="count">Loading the ideas</p>
+  <div id="ideas"></div>
+</section>
+<section id="p-lessons" role="tabpanel" aria-labelledby="t-lessons" hidden>
+  <h2>What the other games learned the hard way</h2>
+  <p class="intro">Twelve lessons for guns that grow while people fight people. Each one shows its evidence and what I would do with it in your game.</p>
+  <div id="lessons"></div>
+  <div class="sure"><h3>How sure is this?</h3><p>I opened 149 random rows again at their source: 15 were wrong. I fixed them, had 2,345 rows read a second time, and drew 120 new ones: 8 were wrong, mostly a wrong label or a half-true sentence. Those are fixed too. So trust the pattern, and open the source before you build on one single number.</p><p>The shooters where people fight people have the thinnest evidence. Several of their sites turn scripts away, so I read patch notes, guides and interviews there.</p></div>
+</section>
+<section id="p-guns" role="tabpanel" aria-labelledby="t-guns" hidden>
+  <h2>How far each gun moves away from the plain one</h2>
+  <p class="intro">Every bar is a comparison, never a raw number. The line in the middle is the plain gun. To the right means more of it, to the left means less. For reload, less is better.</p>
+  <div class="filters">
+    <label>Search<input id="gq" type="search" placeholder="slug, sawed-off, drum" autocomplete="off"></label>
+    <label>Game<select id="g-game"></select></label>
+    <label>Family<select id="g-fam"></select></label>
+    <label>Compare with<select id="g-cmp"><option value="x">That game's starter gun</option><option value="v">The gun it is a version of</option></select></label>
+  </div>
+  <p class="count" id="gcount"></p>
+  <div id="guns"></div><button id="gmore" class="plain">Show more guns</button>
+</section>
+<section id="p-combos" role="tabpanel" aria-labelledby="t-combos" hidden>
+  <h2>Two things that become a third</h2>
+  <p class="intro">The recipes for your own hidden recipes: what comes together, what appears, and how a player finds out.</p>
+  <div class="filters">
+    <label>Search<input id="cq" type="search" placeholder="slug, freeze, reload" autocomplete="off"></label>
+    <label>Kind<select id="c-kind"></select></label>
+    <label>Game<select id="c-game"></select></label>
+  </div>
+  <p class="count" id="ccount"></p>
+  <div id="combos"></div>
+</section>
+<section id="p-pacing" role="tabpanel" aria-labelledby="t-pacing" hidden>
+  <h2>How a gun or a build grows during one match</h2>
+  <p class="intro">How many levels, how many choices, what luck decides, and how somebody who is behind gets back.</p>
+  <div class="filters"><label>Game<select id="p-game"></select></label></div>
+  <div id="pacing"></div>
+</section>
+</main>
+<script src="glyphs.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
