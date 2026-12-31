@@ -8,7 +8,7 @@ A weapon generator for Shamble Frontlines: guns that grow during a match the way
 |---|---|---|
 | 1 | Research database and lessons | Done. No marks saved yet |
 | 2 | Upgrade system: three ways to level, the shotgun family in full, SMG and rifle in outline, 35 minutes simulated | Done, all four answers in |
-| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Round 3 done, waiting for his look.** Eight families now, with the BreakRifle and the revolver on their own and the Beretta as the plain pistol. His eleven ideas are in, next to 150 new cards and 12 dull older ones that got a trick |
+| 3 | Generator page: roll, play a match, firing range from above, tree, library, self-test, export | **Round 3 done, waiting for his look.** Eight families now, with the BreakRifle and the revolver on their own and the Beretta as the plain pistol. His twelve ideas are in, next to 150 new cards and 12 dull older ones that got a trick |
 | 4 | Two prompts: Unreal Assistant and Astra | On his go |
 
 ## Start here
@@ -67,7 +67,7 @@ For him to read; nothing here is in [`DECISIONS.md`](../docs/DECISIONS.md) yet.
 
 On 31 December 2026:
 
-- **His eleven ideas go into the generator**, as he wrote them: improved active reload, Swiftfingers, Thumb first (Garand only), Heavy round, Every fifth shot is fat, the bayonet charge (AMK-9), Piercing ammo and the Ballista (both BreakRifle), Second wind, the magnet grenade, Pocketful and Russian roulette (revolver). How each one works in detail is in [`generator.md`](generator.md).
+- **His twelve ideas go into the generator**, as he wrote them: improved active reload, Swiftfingers, Thumb first (Garand only), Heavy round, Every fifth shot is fat, the bayonet charge (AMK-9), Piercing ammo and the Ballista (both BreakRifle), Second wind, the magnet grenade, Pocketful and Russian roulette (revolver). How each one works in detail is in [`generator.md`](generator.md).
 - **The game gets a normal pistol**, like a Beretta. The revolver he already has is a kind of its own next to it.
 - **The older cards had too little variety.** More and better tricks, from roguelikes and from other shooters.
 

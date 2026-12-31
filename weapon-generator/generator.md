@@ -4,9 +4,9 @@ Last updated: 2026-12-31 18:45 (Amsterdam)
 
 Stage 3 of the Shamble Generator. The page is [here](https://claude.ai/artifact/XEGp6fxMmh3dGZ29niKJN8) (private to Mustafa). It works from rules, data and a seed, with no AI inside: the same seed always gives the same gun. It is built on the mix, which he confirmed on 28 December.
 
-## Round 3: his eleven ideas, a normal pistol, 150 new cards
+## Round 3: his twelve ideas, a normal pistol, 150 new cards
 
-On 31 December Mustafa brought eleven ideas from his own run, asked for a normal pistol "like beretta", and called the variety "pretty meh". So 124 more roguelikes, shooters, card games and real weapons were read (`tables/ideas_round3`, 211 rows). Every card in words: [`generator/cards.md`](generator/cards.md).
+On 31 December Mustafa brought twelve ideas from his own run, asked for a normal pistol "like beretta", and called the variety "pretty meh". So 124 more roguelikes, shooters, card games and real weapons were read (`tables/ideas_round3`, 211 rows). Every card in words: [`generator/cards.md`](generator/cards.md).
 
 | Family | Plain gun | Variants (new ones in bold) |
 |---|---|---|
@@ -155,7 +155,7 @@ A finished gun is its base row plus at most six part numbers: 13 bytes in all, o
 
 ## What is mine, not his
 
-- Every name and number of the new cards, except the ones he gave in his eleven ideas.
+- Every name and number of the new cards, except the ones he gave in his twelve ideas.
 - The Beretta as the plain pistol for everybody. In the game it is the Allied one, so from Tier 2 each side has its own.
 - The base numbers of the VAR-72, and of the Tier 2 SMG, rifle, BreakRifle, semi-automatic and assault rifle, with the display names of all Tier 2 guns.
 - The BreakRifle does 40 to a soldier here: his 80, halved by today's table for anti-tank rounds.
