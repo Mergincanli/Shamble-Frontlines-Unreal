@@ -1,8 +1,8 @@
-> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 25 December 2026 at 20:25 (Amsterdam time). The rows of that night, for the comic gunfire and the detail levels, follow with the next copy. Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
+> **Copy of the project's performance and UE 5.9 standards:** `docs\PERFORMANCE_AND_UE59_STANDARDS.md` in the Unreal project on Mustafa's PC, as it stood on 29 December 2026 at 23:21 (Amsterdam time). Astra wrote it on 19 December, after her profiling of 48 soldiers; her chats and the Unreal Assistant add rows as they build. The PC's file is the master: a chat that changes a cost updates it there (rule 4 of [`PERFORMANCE_GUARDRAIL.md`](PERFORMANCE_GUARDRAIL.md)), and this copy is refreshed from it, so go by the date here.
 >
 > **Before you use it.** The budgets are Astra's proposals: Mustafa has not signed them, as the file says itself. Every number comes from one high-end gaming laptop with one player and copies on the same machine. None of it is a 48-player network test, and stable 60 FPS with 48 players is still unproven (Q86, in [`PARKED.md`](PARKED.md)).
 >
-> **Word for word below this note, except three places** in square brackets, where the laptop's exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
+> **Word for word below this note, except a few places** that say only "the test laptop", where its exact CPU, GPU and driver are left out. Links that start with `file:///D:/`, and relative links such as `VISION.md`, `weapons/...`, `prompts/...` or `Astra/Placement_Guides/...`, lead to files on the PC and don't open here. Astra's guides for her performance pass are copied in [`astra/Optimization/`](astra/Optimization/README.md).
 
 # Shamble Frontlines · UE 5.9 performance and engineering standards
 
@@ -10,7 +10,7 @@
 
 [Proof and method](VFX/COMIC_BLAST.md) · [One and five](VFX/tools/comic_blast/Normal/report.md) · [48 local shooters](VFX/tools/comic_blast/Crowd/report.md) · [Two forms](VFX/tools/comic_blast/TwoForms/report.md)
 
-Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. [The same high-end gaming laptop], D3D12, Epic 100%. CSV reports 1920 × 1080 and the floating viewport reports 1920 × 1082. The table shows whole-scene p95 baseline → effect. The right column is the median of the five within-pair changes in p95. GT means game thread.
+Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. The test laptop, its own graphics card, D3D12, Epic 100%. CSV reports 1920 × 1080 and the floating viewport reports 1920 × 1082. The table shows whole-scene p95 baseline → effect. The right column is the median of the five within-pair changes in p95. GT means game thread.
 
 | Case | GPU ms | GT ms | RHI draws | CustomDepth draws | Frame p99 ms on | Paired GPU ms / GT ms / draws |
 |---|---:|---:|---:|---:|---:|---:|
@@ -38,7 +38,7 @@ Five alternating on/off pairs per row in UE 5.9.0-61469031 Play In Editor. [The 
 
 **Decision.** Reject a 60 FPS sign-off. The ownership changes are installed. Profile the remaining cutaway cost separately. Movement and animation completion deserve separate experiments. The earlier PIE reading alone overstates what can be inferred about real player traffic. The packaged data also exposes GPU and frame-pacing pressure.
 
-**Sources.** Unreal 5.9.0, CL 61469031, Windows 11, [a high-end gaming laptop; its CPU, GPU and driver are named in the file on the PC]. Epic scalability groups at 3, 100% render scale, DX12 SM6, offscreen, no sound, no VSync. The original [GroundEdge audit](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Guides/Performance.md) measured **8.64 / 10.40 ms** solo GT and **14.77 / 17.68** stationary GT in PIE. This study uses the newer saved checkout including the Imperial soldier. It used the real player and map camera. Static pitch was −30.7267°, yaw −64°, horizontal FOV 22.90094° at 1920 × 1080 (13° vertical). Moving camera lag shifts the pitch by a fraction of a degree. No scripted fixed viewpoint was substituted.
+**Sources.** Unreal 5.9.0, CL 61469031, Windows 11, the test laptop, its own graphics card, current driver. Epic scalability groups at 3, 100% render scale, DX12 SM6, offscreen, no sound, no VSync. The original [GroundEdge audit](file:///D:/ChetGTP/outputs/Environment/GroundEdge/Guides/Performance.md) measured **8.64 / 10.40 ms** solo GT and **14.77 / 17.68** stationary GT in PIE. This study uses the newer saved checkout including the Imperial soldier. It used the real player and map camera. Static pitch was −30.7267°, yaw −64°, horizontal FOV 22.90094° at 1920 × 1080 (13° vertical). Moving camera lag shifts the pitch by a fraction of a degree. No scripted fixed viewpoint was substituted.
 
 **Population.** One local human controller and 47 placed copies with AI controllers, all local authority. No behaviour tree, remote simulated proxies, 48 connections, real server, combat, latency or active vehicle fight. The two Lab maps are disposable variants of `L_GroundIntegration_Test`. The moving actor issues input to all 48 each frame and alternates direction. At the two packaged allocation-run samples all 48 were moving at 630 cm/s in opposite directions between samples. Nine fitted carries and 39 fallback bodies were visible to the animation readback at each sample. Still frames had 48 fitted bodies. Turning and strafing change the mesh mix. This is a mixed-direction test. It cannot certify 48 simultaneous forward carries.
 
@@ -77,6 +77,176 @@ Times are **median / p95 milliseconds**, except Frame adds p99. `>20` counts fra
 - [Project preservation record](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/data/protection.json) · [Measured breakdown and region exports](file:///D:/ChetGTP/outputs/Performance/UE59_48/2026-12-19/Findings.md). The reference lives under the project’s Lore-managed docs. The multi-gigabyte local evidence stays outside `Saved` and the game Content folder.
 
 ## Root-Cause Findings Log
+
+### 29 December 2026 · Unreal Assistant · The performance sweep
+
+48 soldiers, 16 shooting, in the Gym's street of houses (7400, 12900) and at both Midtown bases with three vehicles. Editor numbers compare; they don't promise a frame rate. Five pairs by turns in one session, window 1600 x 900. Whole frame: 5.3 to 5.5 ms graphics card, about 21 ms game thread (6 of it the editor), 700 draw calls in Midtown, 1,440 in the Gym.
+
+| Switched off and on | Gym | Midtown |
+| --- | --- | --- |
+| Nothing | 0.00 ms card, 0.0 ms game thread | 0.00 card, -0.2 game thread |
+| Animation of all 48 | 4.8 ms game thread (2.9 to 7.9) | 2.9 (2.4 to 3.0) |
+| The run part (`BPC_ConscriptRun`) of all 48 | 2.4 ms (1.8 to 2.5) | 1.0 (0.8 to 2.7) |
+| Soldiers drawn, 21 in view | 0.45 card, 1.4 game thread | 0.38 card, 2.8 game thread |
+| The 27 soldiers nobody sees, everything | 2.3 ms game thread (0.9 to 4.3); their animation alone 0.6, their run part 0.06 | not measured |
+| Sight check | 2.1 ms (-0.4 to 3.9), not certain | 1.9 (-0.8 to 4.1), not certain |
+| See-through tool | 1.4 outside (-0.1 to 2.8), 2.0 in a house (1.1 to 2.1) | 0.6, not certain |
+| Shadows / Lumen / ink and grade | 0.43 / 0.40 / 0.31 card | 0.45 / 0.53 / 0.31 card |
+| Comic gunfire of 16 | 0.22 card, 40 draw calls | shooting 0.11 |
+| All 14 houses | 0.16 card, 350 draw calls | none there |
+| Four new trees / all vines | 0.12 / 0.01 card | none there |
+| Three vehicles drawn / driving | not measured | 0.16 card / 1.0 game thread |
+| Both bases / land and stones | not measured | 0.11 / 0.44 card |
+
+- **Stairs in a house:** 0.06 ms, 24 draw calls. **The canal place:** 0.14 ms more than plain floor of the same size, 163 draw calls. **Stun stars:** no difference found, also not with the words.
+- **Textures Midtown needs:** 346 MB, 269 of it in sheets of 4096 and more. Leaper 75, Atlantic Command 64, Quarter house 53 (one of 8192).
+- **First time in view:** no long frame for vehicles, bases, headshot, knock-down. One frame of 79 ms at the second Humvee.
+- **Checked again without the editor's limit of 60 frames,** six pairs in the Gym: animation 3.6 ms, run part 2.6, soldiers drawn 1.7. The numbers above hold.
+- **Nanite: leave it off for rocks, trees and houses.** Copies in the Gym, on and off by turns, six pairs each. It costs about 0.2 ms more on the graphics card with one piece as with forty (rock +0.17 to +0.19, linden +0.20 to +0.22, Quarter house +0.20, PoppyHouse +0.23 to +0.24), while the pieces themselves cost 0.11 to 0.29 ms without it. Only the PoppyHouse saves draw calls (111 with one, 184 with ten). Picture and ink line: no visible difference. Processor: no difference found. Not tested: 40 houses, the see-through circle, memory. Measure again for models with very many more triangles.
+- **Materials without "Used with Nanite" fall back to the default material** (log: "missing usage flag Nanite"): `M_Kit_Quarter`, `M_Kit_QuarterRoof`, `M_Linden_Bark`, `M_Flora_Linden_Foliage`.
+- **The editor holds Play at 60 frames** on this laptop, also when it is plugged in: its battery check says yes above 66 % charge. `r.DontLimitOnBattery 1` lifts it until the editor restarts. Lifting it changed nothing you can see, because the editor itself needs 17 to 18 ms with one soldier. A packaged game has no such limit.
+- Scripts: `LevelDesign/tools/sweep_1229`.
+
+### 28 December 2026 · Unreal Assistant · The Conscript's new look
+
+`Lvl_Design_01`, editor Play, 58 Conscripts of whom about half are on screen, old and new body by turns in one session, 9 pairs of 1 s, poses held still.
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · no difference found | Whole picture 20.5 ms old, 20.4 ms new. Game thread 20.7 and 20.3 ms. | Single pairs swing by 1 to 3 ms, so less than about 0.5 ms would not show. |
+| Measured · no difference found | Graphics card 11.5 ms old, 11.1 ms new. With 10 Conscripts 9.1 and 9.5 ms. | The two results point in opposite directions, so neither is a gain or a loss. |
+| Counted | Triangles 25,521 (old 41,688), drawn vertices 41,262 (old 79,456). Still one detail level. | One body. |
+| Worked out from size and format, not measured | Pictures about 5 to 7 MB for all Conscripts together; the old one had a single 256 picture. The three helper pictures at 1024 instead of 2048 save about 8 to 12 MB. | No difference seen at the game camera, 1 m wide close-up and headshot panel. |
+
+### 28 December 2026 · Unreal Assistant · The buy menu
+
+`Lvl_Design_01`, editor Play. Details: [BUY_MENU.md](UI/BUY_MENU.md).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · no difference found | Menu closed: the same as without its layer. | Pairs in one session. |
+| Measured | Menu open: about 2 ms more per picture in the editor. | |
+| Measured · as smooth as any other key | Opening: longest frame 23 to 33 ms, before 73 to 123 ms. A key that does nothing gives 22 to 32 ms. | The menu is made when the look is loaded, not at the first E. |
+| Measured in a packaged Development build · as smooth as the frames around it | Opening and closing at a 60 fps limit: longest frame 18.7 ms. Only the Soviet look was in memory. | One run, 1920 x 1080, no window. |
+| Measured | Pictures in memory: 2.6 MB shared, plus 7.0 (Soviets) or 6.1 MB (Allies). Only one look at a time. | |
+
+### 27 December 2026 · Unreal Assistant · Tyre dust
+
+`Lvl_Design_01`, editor Play, Ultra, on and off by turns in one session, per picture at 60 fps. Details: [GROUND_DUST.md](VFX/GROUND_DUST.md#what-it-costs).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Added up from parts · **over the aims of 0.03, 0.06 and 0.25 ms** | Game thread: one driving about 0.08 ms, one braking 0.10, six braking 0.27. Of that 0.05 to 0.07 is Niagara's fixed cost for two awake systems, the same for one or six cars. | Niagara: five pairs. Blueprint: timed from inside, five runs. |
+| Added up from passes · within the aims | Graphics card: about 0.03, 0.07 to 0.09 and 0.12 ms. The whole picture swings by 0.5 ms and can't confirm it. | Six pairs, Ultra only. |
+| Measured · within the aims | Draw calls: 5 to 6, 8, 7 to 8. | Five pairs. |
+
+### 27 December 2026 · Unreal Assistant · The Allied IFV
+
+`Lvl_Design_01`, editor Play, game thread, by turns in one session. Details: [ALLIED_IFV.md](Vehicles/ALLIED_IFV.md#cost).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · **a little over the aim of 0.35 ms** | One driving: 0.35 to 0.39 ms with statistics off, 0.43 to 0.44 with them on. Four wheel lines 0.13 to 0.18, moving it 0.08, the rest Blueprint nodes. | One car, 60 fps. |
+| Measured · **over the aim of 2.2 ms** | Six driving and ten asleep: 2.4 to 3.0 ms on the world tick, 1.95 ms in the cars' own ticks. | 16 cars. |
+| Measured · within 0.01 ms each | Ten asleep: not to be told from none. | Same session. |
+| Solved · moved twice a frame | The new place is asked with one box first; the car is moved once. One car 0.485 to 0.43 ms, statistics on. | Before and after. |
+| Cause · mesh tick off | A sleeping skeletal mesh without a tick keeps its old detail level. A tick every 0.5 s is enough. | 40 to 340 m. |
+
+### 27 December 2026 · Unreal Assistant · One seat part for every vehicle
+
+Editor Play, `Lvl_Design_01`. Details: [SEATS.md](Vehicles/SEATS.md).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · no difference | One tick of the vehicle, old and new: Hornet parked 10.3 and 10.6 µs, driven 52.8 to 64.3 and 55.2 to 60.9; Leaper parked 20.4 and 21.7, driven 134.7 to 150.9 and 144.4 to 160.1. | Stats off, 300 calls in a row, 16 turns, old and new by turns in one session; the call from Python is part of it. The driven ranges are the middle values of two rounds. |
+| Measured | A held driving key: about 12 µs a frame, only for the player at this screen. Before, the vehicle read the keys in its own tick. | The same way. |
+| Ticks | No tick added: `BPC_VehicleSeats` has none. Keys only while he rides (`IMC_Vehicle`). | |
+| Method | `stat dumpave` adds its own time to each small Blueprint call: it showed the Leaper 0.02 ms dearer where the direct timing shows nothing beyond the spread. | |
+
+### 26 December 2026 · Unreal Assistant · The head that goes with a running soldier
+
+Editor Play, `Lvl_Design_01`. Details: [DAMAGE.md](weapons/DAMAGE.md#6-headshots-26-december-2026).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · no difference | One question "was this his head?": 28 µs by the ball, 30 µs by height; lowest 25 and 23. Asked once per bullet or pellet that hits. | Called from Python, 7 rounds of 1,500 each; the call itself is part of it. |
+| Measured · only online, on the server | Bones of 47 running soldiers nobody draws: animation on the game thread 2.12 to 3.69 ms (+1.6), whole frame 27.0 to 29.5 ms, worker threads 6.5 to 18.3 ms in all. | Setting switched every 1.5 s in one session. The worst case, a server without a picture. |
+| Measured | The same with most of them drawn: +0.3 ms. | A player who hosts. |
+
+### 26 December 2026 · Unreal Assistant · Headshot panels, the full build
+
+48 soldiers, `Lvl_Design_01`, editor Play, 30 headshots per setting, against the frames without a panel. Replaces the numbers of the two entries below. Details: [HEADSHOT_PANELS.md](VFX/HEADSHOT_PANELS.md#cost).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · within 0.8 ms | Game and draw thread together, a frame with a picture: 0.47 to 0.61 ms. | Ultra and Medium, 1080p and 1440p; good to about 0.1 ms. |
+| Measured | The dearest preparing frames, one each per headshot: 0.48 to 0.86 ms. | Single frames, good to 0.2 to 0.3 ms. |
+| Measured · within 0.4 ms | Graphics card 0.18 to 0.21 ms while the pair stands there, all layers in one material per picture. | Same runs. |
+| Measured | Memory 15.5 MB (calculated). The same after 200 headshots as after ten. | One run of 200. |
+| Solved · one frame of 300 to 600 ms | Garbage collection, once every 61 s: 352 of 384 ms in the traced frame. 206 ms reachability of all loaded objects, 143 ms the editor's Python (`PyUtil::CollectGarbage`). | Trace with cpu and frame, 75 s, no headshot. A packaged game was not traced. |
+
+### 26 December 2026 · Unreal Assistant · Headshot panels, cheaper
+
+48 soldiers, `Lvl_Design_01`, editor Play, 50 headshots per setting, against the frames without a panel. Replaces the numbers of the trial below. Details: [HEADSHOT_PANELS.md](VFX/HEADSHOT_PANELS.md#cost).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · **a little over the limit of 0.5 ms** | Game and draw thread together: camera frame 0.47 to 0.62 ms; the dearest dressing frames 0.48 to 0.78 ms, three per headshot. | Ultra and Medium, 1080p and 1440p; good to about 0.1 ms, single frames 0.2. |
+| Measured · within 0.3 ms | Graphics card 0.15 to 0.18 ms with both panels up, ink included. | Same runs. |
+| Solved · Draw Material to Render Target | The ink is worked out in the widget's own material. The ink frame (0.5 to 0.9 ms) is gone, the picture is the same. | 24 drawings compared. |
+| Cause · timer for the next tick | Set in the middle of a frame it still fires in that same frame, because the timers run after the actors. Test such code with a shot from inside a frame. | `BP_HeadshotBooth`, 4 shots. |
+| Solved above · one frame of 300 to 600 ms | Once or twice in 11 of 11 runs, also without any headshot. Game, draw and graphics times of that frame are normal. | 11 runs, one of them without headshots. |
+
+### 26 December 2026 · Unreal Assistant · Headshot panels, a trial
+
+48 soldiers, `Lvl_Design_01`, editor Play, 50 headshots per setting, frames with a picture against their neighbours. Only on the shooter's own PC, 12 pictures per deadly headshot. Details: [HEADSHOT_PANELS.md](VFX/HEADSHOT_PANELS.md#cost).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · **over the limit of 0.5 ms** | Game and draw thread together: camera frame 0.2 to 0.8 ms, ink frame 0.5 to 0.9 ms. | Ultra and Medium, 1080p and 1440p. |
+| Measured · within 1.0 ms | Graphics card 0.33 ms at most. | Same runs. |
+| Cause · draw thread | A fixed price per extra camera view (0.35 to 0.4 ms) and per Draw Material to Render Target (about 0.5 ms), whatever the size or content. | Parts switched off one by one; 330 × 400 and three drawings also measured. |
+| Measured · first headshot | 35 to 37 ms, neighbours 30 to 39; 74 ms before a silent rehearsal at level start. | One start. |
+| Measured · old soldier outline removed | Comic look pass, new against the version before: [CAMERA_BUILD.md](Camera/CAMERA_BUILD.md#the-soldiers-ink-line-26-december-2026). | 1440p, Ultra. |
+
+### 26 December 2026 · Unreal Assistant · The see-through circle outside
+
+One player, editor Play, `Lvl_Design_01`. Local player only: it doesn't grow with the number of soldiers. Details: [SEE_THROUGH.md, section 11](Camera/SEE_THROUGH.md#11-the-circle-outside-26-december-2026).
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · own time | Not covered 0.03 to 0.07 ms a frame. Open: House B 0.15 to 0.30, House A 0.11 to 0.21, Headquarters 0.06 to 0.14 ms. A frame with a look behind a house 0.5 to 0.9 ms, single ones to about 3 ms. | The Blueprint's Tick called from Python, 4 rounds; includes about 0.012 ms for the call. |
+| Measured · a run at 630 cm/s | Median and longest frames with the circle on lie within the spread of the runs without it. | 4 passes off, 4 on, in turn in one session. |
+| Measured · material changes | In one frame: up to 4 pieces +0.1 to 0.8 ms, 5 to 8 about +1.5 to 2.6 ms. Capped at 2 a frame, 4 while he is covered. | Same run, frames sorted by pieces changed; few frames in the second group. |
+| Measured · picture | Draw calls +29 at House B, +1 at the Headquarters. GPU +0.2 ms at House B, not settled at the Headquarters. | 2 samples off, 2 on. |
+| Cause · frame of about 100 ms | Unreal's clean-up of unused objects, about once a minute, also with the circle off (105 ms; started by hand 99 ms). | 66 seconds with the circle off. |
+
+### 25 December 2026 · Unreal Assistant · Comic gunfire
+
+Nine shared Niagara systems per machine (CPU), 3,505 particles made once. 48 shooters on screen without reloads, 217 shots a second; editor Play, `Lvl_Design_01`, off and on in turn in one session, medians of five pairs. "Off" makes the same calls and turns them back at once. Since 26 December the nine guns use it.
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · one shot | `PlayComicShot`: rifle 0.055 ms, AMK-9 0.063 ms, shotgun with 8 pellets 0.20 ms. | 1,000 calls in one frame inside a Blueprint, 7 rounds. |
+| Measured · 48 firing | +58 draws, 19 of them CustomDepth, +0.38 ms GPU, +0.8 ms render thread. `Effects`: 0.11 ms game thread, 0.73 ms workers. | 5 pairs of 160 frames. |
+| Measured · the same and 5 tank hits in 1 s | +116 draws, 38 CustomDepth, +0.44 ms GPU, +0.9 ms render thread. `Effects`: 0.14 and 1.13 ms. | 5 pairs of 90 frames. |
+| Measured · one rifle | +41 draws, +0.25 ms GPU. | 5 pairs of 160 frames. |
+| Worked out · game thread, 48 firing | 0.22 ms a frame at 60 Hz for the shots, plus 0.11 ms `Effects`: 0.33 ms. Aim was 0.3 ms. Whole-frame pairs −3.5 to +3.2 ms: noise. | Pistol and SMG counted as the rifle. |
+| Measured · a real gun's whole shot, before → now | AMK-9 0.13 → 0.23 ms, TYPE-69 0.14 → 0.22, SP-70 0.28 → 0.58, Nambu 0.17 → 0.25. | At a wall, without the word; timed from Python, 9 × 40 shots each, old and new gun by turns in one session. |
+| Measured · one TYPE-69 firing without a pause | +55 draws against no shot (the old line and mark: +3), +0.14 ms GPU. Game thread within the noise. | 6 rounds of 110 frames, by turns. |
+| At rest | Paused and hidden: no tick, no draw. | |
+| Textures | Five BC7 sheets, 9.2 MiB. | |
+| Lesson | Many small decals: a Niagara mesh renderer with a Deferred Decal material draws all of them at once (400 marks: +0.5 draws). Niagara's own decal renderer needs almost one draw each (96: +99). | |
+
+Not measured: packaged, network. Script: `VFX/tools/comic_gunfire/play_48.py`. More: [COMIC_GUNFIRE.md](VFX/COMIC_GUNFIRE.md#what-it-costs).
+
+### 25 December 2026 · Unreal Assistant · Best versions on Ultra
+
+| Status | Measurement | Scope |
+|---|---|---|
+| Measured · chairs, changed | Best version of six chairs: 0.00 ms GPU, 0 draws, +14,000 triangles. 48 in the picture: +0.02 ms, +69,000. | Editor Play, uncapped, turns of 80 frames in one session, no Blender and no second Unreal. |
+| Measured · trees, not changed | 20 lindens and courtyard trees, best instead of third version: +0.04 ms GPU (pairs -0.02 to +0.06), +86,000 triangles. | Same. |
+| Measured · soldiers, not changed | 31 Imperials and Peacekeepers on screen, 48 soldiers in all, best instead of third version: +0.18 ms GPU (0.18 to 0.20), +1.3 million triangles. | Same. |
 
 ### 25 December 2026 · Unreal Assistant · Damage, step 1
 
@@ -250,7 +420,7 @@ The former hover at the handoff and early foot release required transition-speci
 
 ### 20 December 2026 · Astra · Stage 1 original against original
 
-**3 dense and 3 spread repeats.** Historical Run 12 AMK-9, packaged Development Win64, fixed input, `-mimalloc`, 60 real seconds warm-up and 180 measured. Local authorities. The TYPE-69 merge and Run 16 were already on disk and were kept separate. The laptop was on mains with Balanced power and varying clocks. NVIDIA reported software thermal slowdown during the single 1440p control. A roughly 1 ms win remains unresolved. [Results with clock and temperature samples](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Report.md) · [Inspect the runs](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Review.html) · [Version and ownership guide](file:///D:/ChetGTP/outputs/Docs/Optimization/README.md)
+**3 dense and 3 spread repeats.** Historical Run 12 AMK-9, packaged Development Win64, fixed input, `-mimalloc`, 60 real seconds warm-up and 180 measured. Local authorities. The TYPE-69 merge and Run 16 were already on disk and were kept separate. The laptop was on mains with Balanced power and varying clocks. The graphics driver reported software thermal slowdown during the single 1440p control. A roughly 1 ms win remains unresolved. [Results with clock and temperature samples](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Report.md) · [Inspect the runs](file:///D:/ChetGTP/outputs/Performance/Stage1_2026-12-20/Review.html) · [Version and ownership guide](file:///D:/ChetGTP/outputs/Docs/Optimization/README.md)
 
 Milliseconds, median / p95 / p99. The central value of each percentile across original runs is followed by its full max−min range. These are measurements against the proposed budget.
 
@@ -432,7 +602,7 @@ The temporary intervention changed **48 body flags only** and restored them. RTA
 
 ## Hard 48-Player UE 5.9 Budgets
 
-**Proposed acceptance limits.** Use these as stop conditions for a candidate. Mustafa has not signed off the performance targets or accepted any visual loss. Times are milliseconds of frame work. Never add parallel lanes. Evaluate the worst required scenario on the minimum laptop, on mains with a recorded power mode, after thermal steady state. Log the CPU, GPU, driver, RAM, VRAM and build. [This laptop's GPU] is a reference until Mustafa specifies the floor.
+**Proposed acceptance limits.** Use these as stop conditions for a candidate. Mustafa has not signed off the performance targets or accepted any visual loss. Times are milliseconds of frame work. Never add parallel lanes. Evaluate the worst required scenario on the minimum laptop, on mains with a recorded power mode, after thermal steady state. Log the CPU, GPU, driver, RAM, VRAM and build. The test laptop's graphics card is a reference until Mustafa specifies the floor.
 
 | Area | Proposed limit | How to count |
 |---|---|---|
@@ -461,6 +631,7 @@ A/B success requires repeatable savings outside run-to-run variation, unchanged 
 5. **Treat visibility as authorisation.** Hidden actors still need gameplay collision and authoritative simulation. Filter state per connection, including dependent actors. Never use dormancy, distance or a render flag as proof of network secrecy. Test packet contents.
 6. **Keep diagnostic switches scoped.** Log and restore values. Preserve the renderer, character stencil, foliage stencil 3, grade, virtual shadows and installed plugins until approval. Validate both asset flags and actual GPU passes. Avoid global WPO or RT changes to solve one asset’s cost.
 7. **Preserve inspectability.** Keep tunables and gameplay events in named Blueprint categories for Mustafa. Any new C++, module, plugin, build target or project setting needs an explicit record. Keep disposable test assets outside live Content.
+8. **Set detail levels for the game camera.** Judge a model by the version the game camera shows, and set its switch distances for that camera: the best one holds to about 60 m plus the model's radius. [How to work it out and check it](LevelDesign/DETAIL_LEVELS.md)
 
 
 ## Approved Architectural Decisions Log
@@ -642,6 +813,35 @@ Start the server first. Gate the run on 48 distinct connections, 16 per faction,
 
 Start at 30 Hz, the installed IP driver's default. Require server work ≤12 ms p95 excluding pacing waits. Trial 60 Hz separately via approved `NetServerMaxTickRate` settings. Keep 60 only if the same budget holds, tick deadlines hold and measured input-to-hit latency improves. Check actual cadence. A 60 FPS client does not require a 60 Hz server.
 
+
+### Chair fights, 8 at the same time · 29 December 2026
+
+Unreal 5.9 Play in the editor, Midtown, picture scaled to 1920 x 1080, the game held still at the moment of the hit. Eight sets of trail, star, splinters, words and broken pieces were shown and hidden by turns, 5 pairs per row, middle of 220 pictures each.
+
+| Picture | Without, ms | More with 8 fights, ms (all 5 pairs) |
+| --- | --- | --- |
+| 1920 x 1080 | 11.9 | 0.37, 0.33, 0.03, 0.53, 0.03 |
+| Twice as many pixels each way | 17.1 | -0.27, 0.15, -0.14, -0.12, -0.14 |
+| Tiny picture, only the processor | 13.1 | 0.64, 0.16, 0.69, 0.21, -0.98 |
+
+**The effects cost less than the measuring wobbles** (about 0.5 ms). Making one, once per blow: star and words 0.56 ms, pieces 0.29 ms (worst of 40: 0.72 and 0.41), with the editor's own overhead in it. No Tick, no light, no timer that repeats; the star goes after 0.9 s. Not measured: a packaged game, and 8 blows that land in the very same picture. Script: `docs/Core/tools/chair_1229/cost8.py`.
+
+### Packaged frame rate, Gym street and Midtown · 29 December 2026
+
+Packaged Development build of a separate copy, real window, 1920 x 1080, quality 3, 100 % resolution, no frame limit, mains power, the editor open in the background. Two runs each, first 12 s and the end with the screenshot left out. Frames per second, run 1 and 2:
+
+| Scene | Middle | Slowest 5 % | Slowest 1 % |
+|---|---|---|---|
+| Gym street, player only | 122, 133 | 87, 104 | 78, 85 |
+| Gym street, 12 soldiers, 4 shooting | 133, 132 | 103, 104 | 89, 94 |
+| Gym street, 48 soldiers, 16 shooting | 130, 128 | 113, 98 | 98, 87 |
+| Midtown, player only | 141, 150 | 99, 94 | 86, 85 |
+| Midtown, 12 soldiers, 4 shooting | 139, 139 | 93, 93 | 83, 82 |
+| Midtown, 48 soldiers, 16 shooting | 97, 108 | 72, 70 | 64, 64 |
+
+- Midtown with 48 is held up by the game thread (8.5 to 9.9 ms; graphics card 6.2 to 6.5 ms).
+- Not covered: soldiers who walk, vehicles, a network game, other PCs. Not to be compared run by run with the 180 s runs of 19 December.
+- Scripts: `docs/tools/packaging_1229`. The copy: `D:\SFCook_1229`.
 
 ## How to Re-Verify & Update This File
 

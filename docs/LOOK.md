@@ -24,6 +24,7 @@ The target is the "living comic" look from the Shamble look brief: ink lines, fl
 - **Flower heads** (rolled out 2026-12-15 to all the urban flora): two or three bold petal lines per head in a dark shade of the flower's own colour, never near-black, an outline that shows as the head turns, and darker hearts, each on a slider. Flora keep stencil 3, so the engine adds no ink.
 - **Raised bricks** (proof): custom depth off, so they get no ink line. Inked, they flickered.
 - **The aim line** is translucent and unlit, so the post-process neither inks nor bands it.
+- **Highlights** (the buy terminal's light edge) are a plain shell, 3 cm bigger than the object, one see-through colour, no ink. It stands still (27 December 2026).
 - **Characters (stencil 2):** no hatching. Their textures already carry painted shading and ink, so engine shading on them should stay simple. Whether engine inner lines are switched off on painted units is the Shamble brief's open PAINT-TEST question, and the conscript is the live test for it.
 
 ## Tailored outlines (the current setup, not a rule)
@@ -33,6 +34,18 @@ Mustafa keeps the look as it is and tweaks it case by case (21 December 2026), s
 - Ink sits on a building's outer edges, wall tops, lanterns and corners.
 - Window frames and windows carry none: "it made it too cluttery".
 - The gun has a thinner outline, because it could barely be seen.
+- **Soldiers** (Mustafa's pick, 26 December): the outer line lies outside the body, 2.6 px around the body and 1.3 px on small parts such as horns and ear flaps; inner lines 1.4 px, only where there is a real step in depth. At 1080p.
+- **Vehicles** (stencil 5, 27 December): a calmer line, only around the whole vehicle, because the full one flickered while driving.
+- The two Gründer gyms keep the older ink for now.
+
+## Gold
+
+Decided 28 December 2026: painted, not real metal, in two kinds. Every gold surface looks its colour up in a painted ball by the way it faces the camera. Hades lends the idea of the "faked style of gold", not its designs. Tried in Blender and in Astra's Unreal test project, not in the game.
+
+| | Light | Gold | Dark | Darkest | From below | Line | Glint |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Soft | `#F3CF70` | `#D2942C` | `#9C5A1A` | `#4A2510` | `#7E4216` | `#2B150B` | `#FFF7D6` |
+| Strong (looks better in the evening) | `#F9DB7C` | `#DA9C2F` | `#A25C1C` | `#200D09`, one hard shape | `#B4682A` | `#200D09` | `#FFFBE0` |
 
 ## What we learned (pitfalls)
 

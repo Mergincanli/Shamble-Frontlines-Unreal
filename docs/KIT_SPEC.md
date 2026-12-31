@@ -1,5 +1,34 @@
 # Modular kit spec
 
+## What there is (Astra's kits, last checked 28 December 2026)
+
+Paths sit under `/Game/Shamble/`; "lib" is `D:\ChetGTP\outputs\` on Mustafa's PC.
+
+| Kit | Unreal path; lib | Installed? | Approved? | Status |
+|---|---|---|---|---|
+| Townhouse Quarter | `Level-Kit/Structures/Townhouse`; lib `Environment\Townhouse Quarter` | Yes, 12–14 Dec | Yes, for now; roof A applied (Q30) | Measures below; colour per building (Q25); brick proofs in `Proofs` |
+| Urban Flora V2, V3 | `Level-Kit/Foliage/UrbanFlora`; lib `Flower_Rollout`, `UrbanFlora_V3` | Yes, 15 and 26 Dec | Yes; V3's tree and hedges on Mustafa's ask | V3: new blossom tree, six 2 m hedge shapes, three colours |
+| Street Props | `Level-Kit/Props/StreetProps` | Yes, 15 Dec | Yes, for now | 14 meshes |
+| GroundEdge | `Level-Kit/Props/GroundEdge`; lib `Environment\GroundEdge` | Yes, 19 Dec | Yes, revision 02 | 114 assets; kerb 15 cm (Q80) |
+| Gründerzeit kit (Phase 1, V1.1) | `Level-Kit/Structures/Gruenderzeit`; lib `Environment\Gruenderzeit\Building` | Yes, 19–20 Dec | Yes | 26 meshes; Quarter (default) and darker Klinker brick |
+| GründerStreet (Phase 2) | `Level-Kit/Props/GruenderStreet`; lib `…\Street` | Yes | Yes, original lantern spike | 13 meshes |
+| Viaduct & Works (Phase 3) | `Level-Kit/Structures/Viaduct`; lib `…\Viaduct` | Yes | Yes, with the curved viaduct | 29 meshes |
+| Gründerzeit District | The two gyms; lib `…\District` | Yes, 20–21 Dec | Yes, both finishes | Own materials (Q96) |
+| Large viaduct arches | 6 curved meshes | Yes, 20 Dec | Pending | `ArchReview\index.html` |
+| Library only | lib `Half_Timbered` (48 meshes) with `Half_Timbered_Corner` (40); `Brick_Proof\Fidelity\Joint\FBX`; `Quarter_Damage` | No | — | Half-timbered kit (Q93); five corrected corner walls; damage set, 4 of 16 painted |
+| Allies flag and insignia V01 | lib `Insignia\Allies\V01` | No | Pending | — |
+| Allied base "Atlantic Command" (Astra) | `Environment/AlliedBase/AtlanticCommand`; lib `Environment\Allied_Base` | Yes, 28 Dec | Yes | 38.2×18.7 m, three rooms, own buy terminals; shares `BP_Headquarters` with the Soviet one; for Astra: ragged paint at two inner doorways, collision up to 45 cm off at round corners, the yellow and black ramp edge up to the corner |
+| Grand casino | `Level-Kit/Structures/GrandCasino`; lib `Landmarks\Grand_Casino` | Gold parts, 29 Dec | Gold yes | Eight gold parts on one 2048 sheet and one material, on a show wall in the Gym (`Casino/Gold`). The walls are one 4 m bay in the library, clean and worn; next: the rest of the outside |
+| Neustadt, the grand houses (Claude) | `Level-Kit/Structures/Neustadt` with `PoppyHouse`, `CarriageHouse`, `Shared` | Yes, 28 Dec | Yes | PoppyHouse, CarriageHouse, eight more sizes from 4.8 to 20.8 m wide and seven floors, all in the Gym; stairs to the third storey, three kinds; balcony doors 140×250 cm |
+| Neustadt, the calm houses (Astra) | `Level-Kit/Structures/NeustadtCalm`; lib `Neustadt_Houses` | Yes, 28 Dec | Yes | Working names CamberHouse and ScrollHouse; stairs like the grand ones |
+| New trees | `Level-Kit/Foliage/Trees`: cherry, weeping willow, chestnut-leaved oak, horse chestnut; lib `BoulevardStudies_2` | Yes, 29 Dec | Yes | About 4,500/2,200/1,000/450 triangles; Nanite off, because they are cut-out cards; the see-through circle opens in the leaves. Plane tree and TreeGen studies in the library only |
+| Street Life (Astra) | `Level-Kit/Props/StreetLife`, the clock in `Props/GruenderStreet`; lib `Environment\StreetLife` | Yes, 29 Dec | Yes | 80 meshes on three 4K sheets: boats, canal wall and rail, café tables, luggage, clock. The canal's water moves by one 2048×1024 picture (`T_CanalFlow`); water 134 cm below the street; 0.42 ms GPU with everything in view |
+| Vegetation catalogue | lib `Environment\Vegetation` | Shortcuts only | Q95 | 81 pieces, 57 in production |
+| Wooden chairs | `Level-Kit/Props/WoodenChairs` | Yes, 22 Dec | Yes | 7 meshes |
+| Linden trees | `Level-Kit/Foliage/Linden` | Yes, 22 Dec | Yes | Two trees, five finishes; shots pass crowns |
+| Conventional Fire (Comic Blast kit) | `VFX`; lib `VFX\ComicBlast_Kit` | Yes, 23 Dec | Yes | `NS_ComicBlast`: in the Gym, J one, K five; no weapon uses it |
+| Headquarters (Astra's Signal Station, infantry barracks) | `Environment/SovietBase/Headquarters` (`BP_Headquarters_Soviet`) and `/Signal_Station`; lib `Environment\Soviet_Base\Signal_Station` | Yes, 25 Dec | Yes | 22.3×13.0×9.9 m, hall 17.4×8.1 m, furnished; LODs 30,761/14,267/5,794/2,568; three gates. In it four working buy terminals (`Environment/SovietBase/Terminal`) |
+
 ## Grid and pivots
 - Bay width 400 cm, storey height 350 cm, wall thickness 40 cm.
 - Pivot at the bottom-left corner. Everything snaps to the grid.
@@ -36,7 +65,7 @@ Decided 13 December 2026.
 - Ruins match their building type: the same brick and material. Every building type gets its own ruin pieces.
 - Loose rubble may share shapes across kits and swap materials per kit.
 - A break the player can climb reads as a rubble slope or as steps at vault height. Every other break is jagged and irregular.
-- Heights, decided 14 December (Q18): steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m, matched to the ground-floor window sill (usually 90 cm to 1 m), so every ground-floor window is a way in. Starting points; they can change when vaulting is built.
+- Heights, decided 14 December (Q18): steps up to 45 cm, which Unreal walks up by default, and ledges up to about 1 m, matched to the ground-floor window sill (usually 90 cm to 1 m), so every ground-floor window is a way in. Starting points; they can change when vaulting is built. The first own vaults need 100 cm of free height above the sill, the low window 75 cm, and an opening at least 95 cm wide.
 
 ## Naming
 - `SM_Kit_<Name>` for kit pieces, `SM_Fol_<Name>` for foliage, `SM_Kit_HT_<Name>` for the half-timbered kit.
@@ -46,6 +75,18 @@ Decided 13 December 2026.
 - Colour varies per building, not per piece: one kit material with a material instance per colour, the same colour on every piece of a house, no recoloured meshes (decided 14 December, Q25). The hue shift per piece is off since 14 December; a small brightness shift per piece stays.
 - Mirror pieces, add vines, moss and decals, and mix building types.
 - Building types from the drafts: brick townhouse (done), half-timbered house (next), corner town shop with a mansard roof and arched ground floor, brick factory with a saw-tooth roof and chimneys. Later, a street props kit: concrete barriers, sandbags, lamp posts, steel gantry, billboard.
+
+## Town houses "Neustadt": two sets for one street (28 December 2026)
+
+Mustafa keeps both: Astra's calm houses with a plain back, and Claude's grand ones with "so much more soul", as long as they don't "look odd in the game world". The rule that holds them together is the advisor's: **same paint, same sizes, different shapes.** The grand ones stand in the Gym beside the Quarter house.
+
+- Both read one paint sheet, `T_Kit_Neustadt`. The Quarter house keeps its own.
+- 12.8 × 8.8 m outside (4 m bays plus 40 cm walls), storeys of 3.5 m. Main roof ridge at most 4 m above the eaves, gables at most 5.5 m.
+- Calm houses fill the street; about one in four is a grand one, on corners and squares.
+- Any size: a small script lists the parts for any house or floor on a 2 m grid. A ground floor stands 4 to 10 cm above the street, or the two planes flicker. Every doorway needs 70 cm for the soldier, with its leaves open.
+- A house is loose parts under one parent, tagged `Storey 1` to `Storey 3` or `Roof`. What hangs on a wall (vines, flower boxes, lamps) is attached to its wall part and tagged `HangsOnWall`, so it leaves with it.
+- Names: `SM_Kit_Neustadt_…` (calm), `SM_Kit_NeustadtGrand_…` (grand), `SM_Kit_NeustadtLoose_…` (lantern, rain pipe, aerial, for both).
+- Colours: sandstone `#8E6656`, plaster `#E6DDC8`, stone `#D0C2A2`, quiet roof tile `#A98470` (Astra and the advisor lean to it). Shutters green `#638574` on the Quarter house, dark chestnut `#603B29` on PoppyHouse, pale sage `#A9B48C` on CarriageHouse.
 
 ## Townhouse Quarter kit (done)
 - Location: `D:\ChetGTP\outputs\Quarter_UE` (`Audit.html`, the `.blend`, an FBX folder, a Textures folder).

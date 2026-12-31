@@ -1,5 +1,7 @@
 # Check wind data at the attachment
 
+For procedural plants, use [TreeGen](treegen.md) to choose the shape and freeze the attachment points before checking their wind data.
+
 Use the [Blender audit](../scripts/audit_environment.py) with the normal [inventory](../AUDIT.md). Choose `assets[].wind` from the way the plant is built. Check the original rig, masks or authoring layout before choosing endpoints. Deriving attachments from the smallest wind weights would hide reversed weights.
 
 | Construction | Mode | What the audit tests |
