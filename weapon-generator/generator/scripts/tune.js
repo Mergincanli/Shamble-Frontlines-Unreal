@@ -25,10 +25,10 @@ if (!isMainThread) {
     T = require('../page/tricks.js'),
     R = require('../../levels/page/rules.js'),
     seeds = +process.argv[2] || 6,
-    NEW = (p) => p.family === 'semi' || p.family === 'assault' || p.family === 'pistol' || (p.family === 'shotgun' && p.no >= 40 && p.no < 71),
+    NEW = (p) => !p.bench && (p.round === 3 || p.family === 'semi' || p.family === 'assault' || p.family === 'pistol' || p.family === 'revolver' || (p.family === 'shotgun' && p.no >= 40 && p.no < 71)),
     guns = [],
     add = (id, family, ...ids) => guns.push({ id, family, side: 'none', ids });
-  for (const f of ['shotgun', 'semi', 'assault', 'pistol']) add('plain', f);
+  for (const f in P.FAMILY) add('plain', f);
   for (const p of P.PARTS.filter(NEW)) {
     // an amp with only numbers the counting knows is counted, like in stage 2
     if (p.kind === 'variant' || (p.kind === 'amp' && p.ops.some((o) => o[0] in T.OWN))) add(p.id, p.family, p.id);

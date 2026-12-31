@@ -95,6 +95,12 @@
     stay: 0, // [share, times]: every pull in a row on the same enemy does this much more
     gold: 0, // one round of every fill does this much more, and luck says which
     mix: 0, // [[name, ops], ...]: every round is another kind, one after the other
+    // round 3 of the generator: a round that is thicker, and the reload you can finish early
+    fat: 0, // [every so many rounds, metres thicker, extra damage]
+    sweet: 0.05, // how much of the reload bar is the sweet spot; 70 to 75% in the project
+    sweetMiss: 1, // seconds a press beside it costs
+    sweetRate: 4, // how much faster the rest of the reload runs after a press inside it
+    toCar: 0.5, // the share of its damage a light vehicle takes
   };
   // a card may read differently once the gun has forked, so no card is ever wasted
   // a card can do something else on one variant, or on one sub-variant
@@ -169,6 +175,7 @@
     if (g.last && state.left <= g.eat * g.lastN) mult += g.last;
     if (g.nthHit && (state.run + 1) % g.nthHit[0] === 0) mult += g.nthHit[1];
     if (g.climb) mult += g.climb[0] + g.climb[1] * Math.max(0, g.mag - state.left);
+    const fat = g.fat && (Math.round((g.mag - state.left) / g.eat) + 1) % g.fat[0] === 0 ? g.fat : 0;
     if (g.gold) mult += state.gold === undefined ? (g.gold * g.eat) / g.mag : state.gold ? g.gold : 0;
     g.lines.forEach((ln, li) => {
       const turn = Math.abs(ln[0]) < 45 ? ln[0] * g.gap : ln[0],
@@ -188,7 +195,10 @@
           a: dir + off * RAD,
           li,
           np,
-          dmg: g.dmg * mult * (ln[3] || 1) * ((n * (ln[2] || 1)) / Math.max(1, Math.round(n * (ln[2] || 1)))),
+          dmg:
+            g.dmg * mult * (ln[3] || 1) * ((n * (ln[2] || 1)) / Math.max(1, Math.round(n * (ln[2] || 1)))) +
+            (fat ? fat[2] / (np * g.lines.length) : 0),
+          fat: fat ? fat[1] : 0,
         });
       }
     });
@@ -199,7 +209,8 @@
       got = new Map(),
       cnt = new Map(),
       add = (f, d) => got.set(f, (got.get(f) || 0) + d);
-    for (const { x: ox, y: oy, a, li, np, dmg } of pellets(g, aim, state, rand)) {
+    for (const { x: ox, y: oy, a, li, np, dmg, fat } of pellets(g, aim, state, rand)) {
+      const thick = BODY + fat;
       const cx = Math.cos(a),
         sy = Math.sin(a);
       let list = [];
@@ -210,7 +221,7 @@
           t = dx * cx + dy * sy;
         if (t <= 0) continue;
         const p = Math.abs(dx * sy - dy * cx);
-        if (p < BODY && t <= g.reach) list.push([t - Math.sqrt(BODY * BODY - p * p), f]);
+        if (p < thick && t <= g.reach) list.push([t - Math.sqrt(thick * thick - p * p), f]);
       }
       list.sort((p, q) => p[0] - q[0]);
       let k = 1,
@@ -298,6 +309,17 @@
     for (const [f, d] of got) f.hp -= Math.min(d, g.cap);
     return { rays: out, got };
   }
+  // ---- the reload you can finish early. A press inside the sweet spot and the rest runs four times as fast, beside it a second more.
+  // My guess about people, not a fact: a window of a quarter of a second is hit 19 times out of 20, a smaller one that much less often.
+  // Whoever knows his chances only presses when it pays, so with the plain 5% nobody gains anything on average and the plain numbers stay what they were.
+  const PRESS = { sure: 0.26, most: 0.95 },
+    pressed = (g, t) => Math.min(PRESS.most, (g.sweet * t) / PRESS.sure);
+  function loadShare(g, t) {
+    if (g.heat || g.sweet <= 0.05 || t <= 0) return 1;
+    const p = pressed(g, t),
+      s = 0.725;
+    return Math.min(1, p * (s + (1 - s) / g.sweetRate) + (1 - p) * (1 + g.sweetMiss / t));
+  }
   // ---- how long until `need` of the enemies are down, standing still and aiming right
   function clock(g, spots, need, hp, seed, still = true, queue = false, part = 1) {
     const rand = rng(seed),
@@ -342,7 +364,7 @@
         look = bestA;
       }
       pull(g.loads ? g.loads[shots % g.loads.length] : g, bestA, seen, { fresh, left, run, still }, rand);
-      const beat = beatOf(g, left, run);
+      const beat = beatOf(g, left, run) * (g.mag > 90 ? loadShare(g, g.beat) : 1); // one round a time: the wait is the reload
       shots++;
       run++;
       if (run >= g.firstN) fresh = false;
@@ -361,7 +383,8 @@
       }
       if (left < g.eat) {
         const back = g.swap ? g.mag : Math.min(g.mag, Math.max(g.loadBy, g.eat, 2));
-        t += g.beat * 0.5 + (g.swap || g.load0 + g.load1 * Math.ceil(back / g.loadBy));
+        const load = g.swap || g.load0 + g.load1 * Math.ceil(back / g.loadBy);
+        t += g.beat * 0.5 + load * loadShare(g, load);
         left = back;
         run = 0;
         fresh = back >= g.mag;
@@ -481,6 +504,6 @@
     for (let k = 0; k < 6; k++) s += clock(g, [[d, 0]], 1, hp, 5 + k * 13).t - g.raise;
     return s / 6;
   }
-  root.RULES = { DEF, rng, hash, build, beatOf, pellets, pull, clock, times, strength, kill, fall, SITES, WEIGHTS, BODY, RAD };
+  root.RULES = { DEF, rng, hash, build, beatOf, loadShare, pressed, pellets, pull, clock, times, strength, kill, fall, SITES, WEIGHTS, BODY, RAD };
   if (typeof module !== 'undefined') module.exports = root.RULES;
 })(typeof self !== 'undefined' ? self : globalThis);

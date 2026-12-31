@@ -8,11 +8,28 @@
     TURN = (1440 * Math.PI) / 180, // his turn while aiming (STATE.md)
     BODY = R.BODY,
     LOWER = 1.2; // after this long without a shot he lowers the gun and has to raise it again
+  // what the enemies can do. The last three came with round 3: some cards only mean something when somebody shoots back, hides behind a shield or drives
+  const MODES = {
+    stand: { max: 5 },
+    run: { max: 5 },
+    come: { max: 5 },
+    fight: { max: 4 },
+    shield: { max: 3 },
+    car: { max: 3 },
+  };
+  // my numbers, only for the range: what an enemy shoots at you, a riot shield and a light car
+  const THEIRS = { dmg: 9, speed: 24, beat: 1.1, more: 0.7, miss: 0.05, mag: 8, load: 2.4, look: 0.5 },
+    SHIELD = 150,
+    CAR = { hp: 400, r: 1.15, speed: 4.6 }; // 400 health is the Hornet's start value in the project (Q114)
   const wall = (x0, y0, x1, y1, o) => ({ x0, y0, x1, y1, h: 1.25, ...o });
   const SCENES = {
     open: {
       name: 'In the open',
       walls: [],
+      lane: [
+        [-6.4, 9],
+        [6.4, 9.6],
+      ],
       posts: [
         [-1.2, 5],
         [2.2, 7.5],
@@ -49,6 +66,10 @@
     },
     door: {
       name: 'Doorway',
+      lane: [
+        [-6.6, 4.1],
+        [6.6, 4.1],
+      ],
       walls: [
         wall(-8.4, 6, -0.75, 6.35),
         wall(0.75, 6, 8.4, 6.35),
@@ -87,6 +108,10 @@
     },
     alley: {
       name: 'Alley',
+      lane: [
+        [6.4, 12],
+        [0.2, 12],
+      ],
       walls: [wall(-2.15, -2.6, -1.8, 13.8), wall(1.8, -2.6, 2.15, 10.2), wall(-2.15, 13.8, 7.6, 14.15), wall(2.15, 9.85, 7.6, 10.2)],
       posts: [
         [-0.4, 5],
@@ -183,15 +208,16 @@
       this.place = R.rng(this.seed * 17 + 3); // where enemies turn up has its own luck, so two guns meet the same enemies
       this.hp = o.hp || 100;
       this.hurtAlready = !!o.hurt; // half of the enemies already took damage, like in the counting of rules.js
-      this.max = o.max || (this.scene === SCENES.open ? 5 : 4);
+      this.max = o.max || Math.min(MODES[this.mode].max, this.scene === SCENES.open ? 5 : 4);
+      this.nerve = R.rng(this.seed * 19 + 1); // whether he hits the sweet spot
       this.again = o.again !== false;
       this.fx = [];
       this.t = 0;
-      this.me = { x: 0, y: 0, vx: 0, vy: 0, aim: Math.PI / 2, walk: 0, px: 0, py: 0 };
+      this.me = { x: 0, y: 0, vx: 0, vy: 0, aim: Math.PI / 2, walk: 0, px: 0, py: 0, hp: 100 };
       this.point = [0, 8]; // the spot he aims at, not only the direction
       this.things = []; // whatever lies, hangs, flies or stands in the street
       this.foes = [];
-      this.sum = { shots: 0, hits: 0, damage: 0, kills: 0, extra: 0, first: null };
+      this.sum = { shots: 0, hits: 0, damage: 0, kills: 0, extra: 0, first: null, taken: 0, falls: 0 };
       this.setGun(gun);
       for (let i = 0; i < this.max; i++) this.spawn(i);
     }
@@ -235,7 +261,16 @@
           born: this.t,
           stop: 0,
         };
-      if (this.mode === 'stand') [f.x, f.y] = S.posts[(i + (late ? Math.floor(this.place() * n) : 0)) % n];
+      const post = this.mode === 'stand' || this.mode === 'fight' || (this.mode === 'car' && i > 0);
+      if (this.mode === 'car' && !i) {
+        Object.assign(f, { car: 1, hp: CAR.hp, r: CAR.r, big: CAR.r - BODY, path: S.lane, leg: late ? 0 : 1 });
+        [f.x, f.y] = late ? S.lane[1] : S.lane[0];
+        f.dir = Math.atan2(S.lane[f.leg][1] - f.y, S.lane[f.leg][0] - f.x);
+        f.slot = i;
+        this.foes.push(f);
+        return;
+      }
+      if (post) [f.x, f.y] = S.posts[(i + (late ? Math.floor(this.place() * n) : 0)) % n];
       else if (this.mode === 'run') {
         const p = S.paths[i % S.paths.length],
           k = this.place();
@@ -252,11 +287,120 @@
       for (let k = 0; k < 6; k++) {
         const o = this.foes.find((q) => q.hp > 0 && Math.hypot(q.x - f.x, q.y - f.y) < 0.8);
         if (!o) break;
-        if (this.mode === 'stand') [f.x, f.y] = S.posts[(S.posts.findIndex((p) => p[0] === f.x && p[1] === f.y) + 1) % n];
+        if (post) [f.x, f.y] = S.posts[(S.posts.findIndex((p) => p[0] === f.x && p[1] === f.y) + 1) % n];
         else f.x += o.x > f.x ? -0.9 : 0.9;
       }
       f.slot = i;
+      if (this.mode === 'shield') f.shield = SHIELD;
+      if (this.mode === 'fight') Object.assign(f, { post: [f.x, f.y], rounds: THEIRS.mag, next: this.t + THEIRS.look + this.place() * 1.2 });
       this.foes.push(f);
+    }
+    // ---- what can happen to an enemy besides damage. A car does not dance
+    free(f) {
+      const t = this.t;
+      return !(f.held > t || f.dance > t || f.air > t);
+    }
+    hold(f, s) {
+      if (!f.car) f.held = Math.max(f.held || 0, this.t + s);
+    }
+    dance(f, s) {
+      if (!f.car) f.dance = Math.max(f.dance || 0, this.t + s);
+    }
+    // up in the air like a balloon, bigger and slow, and then he comes down
+    float(f, s) {
+      if (f.car) return;
+      if (!(f.air > this.t)) f.airT = this.t;
+      f.air = Math.max(f.air || 0, this.t + s);
+      f.r = BODY + 0.18;
+    }
+    // his gun does nothing for a while
+    quiet(f, s) {
+      f.quiet = Math.max(f.quiet || 0, this.t + s);
+    }
+    // he shoots the other way
+    turned(f, s) {
+      if (!f.car) f.turned = Math.max(f.turned || 0, this.t + s);
+    }
+    fling(f, a, m) {
+      if (f.car) return;
+      f.px = Math.cos(a) * m;
+      f.py = Math.sin(a) * m;
+    }
+    // is he behind his shield for something that flies in direction a?
+    guards(f, a) {
+      return f.shield > 0 && f.hp > 0 && this.free(f) && Math.cos(a - f.dir) < -0.45;
+    }
+    clang(f, d, a) {
+      f.shield -= d;
+      f.clang = this.t;
+      this.fx.push({ kind: 'clang', t: this.t, x: f.x + Math.cos(f.dir) * 0.55, y: f.y + Math.sin(f.dir) * 0.55, a });
+      if (f.shield <= 0) this.fx.push({ kind: 'word', t: this.t, x: f.x, y: f.y, z: 0.2, word: 'KRACK!', tilt: 0.06, size: 44, own: 1 });
+    }
+    // one round out of an enemy's gun, at you or at whatever he takes for you
+    foeShot(f, at, a = Math.atan2(at.y - f.y, at.x - f.x)) {
+      const b = a + (this.place() - 0.5) * 2 * THEIRS.miss;
+      this.things.push({
+        kind: 'theirs',
+        x: f.x + Math.cos(b) * 0.75,
+        y: f.y + Math.sin(b) * 0.75,
+        a: b,
+        v: THEIRS.speed,
+        d: THEIRS.dmg,
+        from: f,
+        gone: 0,
+        mine: f.turned > this.t, // whoever is turned around hits his own people
+        t: this.t,
+      });
+      f.shotT = this.t;
+    }
+    // somebody hits you
+    ouch(d, f, a = 0) {
+      const me = this.me;
+      if (me.dead || me.safe > this.t) return;
+      d = T.ouch(this, d, f, a);
+      if (!(d > 0)) return;
+      me.hit = this.t;
+      this.sum.taken += Math.min(d, me.hp);
+      me.hp -= d;
+      if (me.hp > 0.01 || T.fell(this, f, a)) return;
+      me.hp = 0;
+      me.dead = this.t;
+      me.fall = a;
+      this.sum.falls++;
+      T.died(this, f, a);
+    }
+    // R a second time while the bar runs: inside the sweet spot the rest goes four times as fast, beside it a second is lost
+    tap(g) {
+      const u = this.gun,
+        s = 1 - u.load / u.loadAll,
+        off = Math.abs(s - 0.725);
+      u.tried = 1;
+      if (off <= g.sweet / 2 + 1e-9) {
+        const rest = u.load / g.sweetRate;
+        u.wait -= u.load - rest;
+        u.load = rest;
+        u.spot = this.t;
+        this.fx.push({ kind: 'spot', t: this.t, x: this.me.x, y: this.me.y });
+        T.perfect(this, g, off);
+        return true;
+      }
+      u.load += g.sweetMiss;
+      u.loadAll += g.sweetMiss;
+      u.wait += g.sweetMiss;
+      u.oops = this.t;
+      this.fx.push({ kind: 'oops', t: this.t, x: this.me.x, y: this.me.y });
+      T.fumble(this, g);
+      return false;
+    }
+    // does he try it? Only when it pays, or when a card is about it
+    plan(g) {
+      const u = this.gun;
+      u.tried = 0;
+      u.plan = null;
+      if (!this.auto || g.heat || (R.loadShare(g, u.loadAll) > 0.999 && !g.tries)) return;
+      const ok = this.nerve() < R.pressed(g, u.loadAll),
+        fine = this.nerve() < Math.min(0.5, ((g.sliver || 0) * u.loadAll) / 0.26); // the thin gold line is much harder
+      u.plan = ok ? (fine ? 0.725 : 0.725 + g.sweet * 0.3) : 0.725 + g.sweet / 2 + 0.05;
     }
     // the gun as it is right now: some cards change it when you stand, run or hold the trigger
     now(hold) {
@@ -296,18 +440,26 @@
           const dx = f.x - x,
             dy = f.y - y,
             t = dx * cx + dy * cy,
-            q = Math.abs(dx * cy - dy * cx);
-          if (t > 0 && q < BODY) {
-            const s = t - Math.sqrt(BODY * BODY - q * q);
+            q = Math.abs(dx * cy - dy * cx),
+            r = f.r + (p.fat || 0);
+          if (t > 0 && q < r) {
+            const s = t - Math.sqrt(r * r - q * q);
             if (s < far && !(part && s < 0 && hits.some((h) => h.f === f))) list.push([Math.max(0, s), f]);
           }
         }
         list.sort((m, n) => m[0] - n[0]);
         let stop = null;
         for (const [t, f] of list) {
-          hits.push({ f, d: p.dmg * k * R.fall(g, gone + t), x: x + cx * t, y: y + cy * t, a, part });
+          const wall = this.guards(f, a);
+          if (wall && !g.breach) {
+            // the shield takes it
+            hits.push({ f, d: 0, shut: p.dmg * k * R.fall(g, gone + t), x: x + cx * t, y: y + cy * t, a, part });
+            stop = t;
+            break;
+          }
+          hits.push({ f, d: p.dmg * k * R.fall(g, gone + t) * (wall ? g.breach : 1), x: x + cx * t, y: y + cy * t, a, part });
           if (!first) first = { f, x: x + cx * t, y: y + cy * t, a };
-          if (g.carry && hits.length === 1 && p.np === 1) {
+          if (g.carry && hits.length === 1 && p.np === 1 && g.carry.length) {
             const [n, d, fan] = g.carry;
             for (let c = 0; c < n; c++)
               more.push({ x: x + cx * t, y: y + cy * t, a: a + ((-fan + (2 * fan * (c + 0.5)) / n) * Math.PI) / 180, d, f });
@@ -382,7 +534,7 @@
           const dx = f.x - m.x,
             dy = f.y - m.y,
             q = dx * cx + dy * cy;
-          if (q > 0 && q < t && Math.abs(dx * cy - dy * cx) < BODY) {
+          if (q > 0 && q < t && Math.abs(dx * cy - dy * cx) < f.r) {
             t = q;
             b = f;
           }
@@ -390,7 +542,7 @@
         m.to = [m.x + cx * t, m.y + cy * t];
         if (b) hits.push({ f: b, d: m.d, x: m.to[0], y: m.to[1], a: m.a, part: 9 });
       }
-      return { pts, hits, more, end, first, a, dry, dmg: p.dmg };
+      return { pts, hits, more, end, first, a, dry, dmg: p.dmg, fat: p.fat || 0 };
     }
     // what one pull towards an angle would do, for the soldier who aims by himself
     worth(g, aim) {
@@ -401,7 +553,7 @@
       for (const p of ps) {
         p.x += this.me.x;
         p.y += this.me.y;
-        for (const h of this.trace(g, p, true).hits) got.set(h.f, (got.get(h.f) || 0) + h.d);
+        for (const h of this.trace(g, p, true).hits) got.set(h.f, (got.get(h.f) || 0) + (h.d || h.shut * 0.5 || 0) * (h.f.car ? g.toCar : 1));
       }
       for (const [f, d] of got) {
         const q = Math.min(d, g.cap, f.hp);
@@ -479,9 +631,10 @@
       this.point = at ? [at.x, at.y] : [this.me.x + Math.cos(a) * 8, this.me.y + Math.sin(a) * 8];
     }
     hurt(f, d, why, a) {
+      if (f.car) d *= why === 'blast' ? 1 : this.g.toCar;
       const q = Math.min(d * (f.mark > this.t ? 1 + (f.markBy || (this.g.mark ? this.g.mark[0] : 0)) : 1), f.hp);
       if (f.markBy && f.mark > this.t) d = q; // the marks of round 2 count for the shooter as well
-      if (why === 'trick') this.sum.trick = (this.sum.trick || 0) + q;
+      if (why !== 'shot' && why !== 'wall') this.sum.trick = (this.sum.trick || 0) + q;
       f.hp -= d;
       f.hit = this.t;
       this.sum.damage += q;
@@ -497,12 +650,13 @@
       }
     }
     // damage that did not come out of the barrel just now: a wire, a mine, a pellet on its way home
-    harm(f, d, a, more) {
+    harm(f, d, a, more, why = 'trick') {
       if (f.hp <= 0) return;
-      this.fx.push({ kind: 'hurt', t: this.t, x: f.x, y: f.y, n: Math.round(Math.min(d, f.hp)), id: f.id });
+      if (a !== undefined && this.guards(f, a) && !this.g.breach) return this.clang(f, d, a);
+      this.fx.push({ kind: 'hurt', t: this.t, x: f.x, y: f.y, n: Math.round(Math.min(d * (f.car ? (why === 'blast' ? 1 : this.g.toCar) : 1), f.hp)), id: f.id });
       if (more) this.touch(this.g, f, a);
       this.last = f;
-      this.hurt(f, d, 'trick', a);
+      this.hurt(f, d, why, a);
     }
     // what a hit does besides damage: cold, a shove, a mark
     touch(g, f, a) {
@@ -511,10 +665,7 @@
         f.coldT = this.t + g.slow[1];
         f.slow = (g.slow[0] * f.cold) / g.slow[2];
       }
-      if (g.push) {
-        f.px = Math.cos(a) * g.push;
-        f.py = Math.sin(a) * g.push;
-      }
+      if (g.push) this.fling(f, a, g.push);
     }
     shoot(hold) {
       let g = this.now(hold);
@@ -539,6 +690,10 @@
         rays.push(o);
         extra += o.pts.length - 2 + o.more.length;
         for (const h of o.hits) {
+          if (h.shut !== undefined) {
+            this.clang(h.f, h.shut, h.a);
+            continue;
+          }
           got.set(h.f, (got.get(h.f) || 0) + h.d);
           cnt.set(h.f, (cnt.get(h.f) || 0) + 1);
           h.f.from = h.a;
@@ -608,7 +763,7 @@
           a = f.from ?? Math.atan2(f.y - me.y, f.x - me.x);
         two++;
         f.took = [this.t, q];
-        this.fx.push({ kind: 'hurt', t: this.t, x: f.x, y: f.y, n: Math.round(Math.min(q, f.hp)), id: f.id });
+        this.fx.push({ kind: 'hurt', t: this.t, x: f.x, y: f.y, n: Math.round(Math.min(q * (f.car ? g.toCar : 1), f.hp)), id: f.id });
         if (g.mark && u.fresh) f.mark = this.t + g.mark[1];
         this.touch(g, f, a);
         this.last = f;
@@ -618,7 +773,7 @@
       this.fx.push({
         kind: 'shot',
         t: this.t,
-        rays: rays.map((o) => ({ pts: o.pts, end: o.end, more: o.more.map((m) => [m.x, m.y, m.to[0], m.to[1]]) })),
+        rays: rays.map((o) => ({ pts: o.pts, end: o.end, fat: o.fat, more: o.more.map((m) => [m.x, m.y, m.to[0], m.to[1]]) })),
         jump,
         a: me.aim,
         x: me.x,
@@ -662,6 +817,13 @@
       } else if (u.left < g.eat) this.reload(g, false);
       else if (g.burst > 1) u.wait = u.shots % g.burst ? g.burstBeat : g.burstRest;
       else u.wait = g.twoFree && two > 1 ? Math.min(0.15, beat) : beat;
+      if (g.mag > 90 && !g.heat) {
+        // one round a time: the wait is the reload, with the same bar
+        u.load = u.loadAll = u.wait;
+        u.single = 1;
+        this.plan(g);
+        T.reload(this, g, 0);
+      }
       T.clock(this, g);
       return two;
     }
@@ -675,6 +837,7 @@
       u.back = Math.max(0, u.left) + back;
       u.run = 0;
       u.hot = false;
+      this.plan(g);
       T.reload(this, g, Math.max(0, u.left));
     }
     step(dt, input = {}) {
@@ -682,6 +845,13 @@
       const me = this.me,
         u = this.gun,
         g = this.g;
+      if (me.dead) {
+        // down for a moment, and then he starts again where he began
+        if (this.t - me.dead > 1.4) {
+          Object.assign(me, { dead: 0, hp: 100, x: 0, y: 0, px: 0, py: 0, safe: this.t + 0.8 });
+          this.things = this.things.filter((o) => o.kind !== 'theirs');
+        } else input = { move: [0, 0], aim: me.aim, fire: false };
+      }
       // the shooter walks
       const want = input.move || [0, 0],
         len = Math.hypot(...want) || 1,
@@ -726,7 +896,11 @@
       if (input.point) this.point = input.point;
       this.auto = input.aim === undefined;
       this.trigger = !!fire;
-      if (input.reload && u.wait <= 0 && !g.heat && u.left < g.mag) T.press(this, g) || this.reload(g, true);
+      const edge = input.reload && !this.pressing;
+      this.pressing = !!input.reload;
+      if (edge && u.load > 0 && !u.tried && !g.heat && !u.noTap) this.tap(g);
+      else if (this.auto && u.plan && u.load > 0 && !u.tried && 1 - u.load / u.loadAll >= u.plan) this.tap(g);
+      if ((g.mag > 90 ? edge : input.reload) && u.wait <= 0 && !g.heat && u.left < (g.mag > 90 ? 1e9 : g.mag)) T.press(this, g) || (g.mag > 90 ? 0 : this.reload(g, true));
       if (!this.auto && fire && u.back && !g.swap && u.wait > 0) {
         // shell by shell: pull the trigger and you stop with what is already in it
         const n = Math.floor((u.loadAll - u.load - g.load0) / g.load1) * g.loadBy;
@@ -747,6 +921,10 @@
       if (u.wait > 0) {
         u.wait -= dt;
         u.load = Math.max(0, u.load - dt);
+        if (u.wait <= 0 && u.single) {
+          u.single = 0;
+          T.loaded(this, g);
+        }
         if (u.wait <= 0 && u.back) {
           u.left = u.back;
           u.fresh = u.left >= g.mag;
@@ -774,10 +952,17 @@
       // the enemies
       for (const f of this.foes) {
         if (f.dead) continue;
-        const k = f.held > this.t ? 0 : Math.min(f.coldT > this.t ? 1 - f.slow : 1, f.tripT > this.t ? 1 - f.trip : 1);
+        if (f.air && f.air <= this.t) {
+          f.air = 0;
+          f.z = 0;
+          f.r = BODY;
+          T.landed(this, f);
+          if (f.dead) continue;
+        }
+        const k = !this.free(f) ? 0 : Math.min(f.coldT > this.t ? 1 - f.slow : 1, f.tripT > this.t ? 1 - f.trip : 1);
         let vx = 0,
           vy = 0;
-        if (this.mode === 'run' && f.path) {
+        if ((this.mode === 'run' || f.car) && f.path) {
           if (f.stop > 0) f.stop -= dt;
           else {
             const p = f.path[f.leg],
@@ -788,11 +973,16 @@
               f.leg = 1 - f.leg;
               f.stop = 0.4 + this.place() * 0.5;
             } else {
-              vx = (dx / d) * RUN * k;
-              vy = (dy / d) * RUN * k;
+              const v = f.car ? CAR.speed : RUN;
+              vx = (dx / d) * v * k;
+              vy = (dy / d) * v * k;
             }
           }
-        } else if (this.mode === 'come') {
+        } else if (this.mode === 'fight' && f.post) {
+          // he stays near his spot and shifts from one leg to the other
+          vx = (f.post[0] + Math.sin(this.t * 1.7 + f.id) * 0.5 - f.x) * 2 * k;
+          vy = (f.post[1] - f.y) * 2 * k;
+        } else if (this.mode === 'come' || this.mode === 'shield') {
           // through the door or round the corner first, then straight at you, a bit slower than a sprint
           const S = this.scene,
             goal = S.gate && f.y > S.gate[1] - 0.6 ? S.gate : S.turn && f.x > 1.2 ? S.turn : null,
@@ -801,9 +991,10 @@
             dx = tx - f.x,
             dy = ty - f.y,
             d = Math.hypot(dx, dy);
+          const v = RUN * (this.mode === 'shield' ? (f.shield > 0 ? 0.3 : 0.6) : 0.6);
           if (d > 0.2) {
-            vx = (dx / d) * RUN * 0.6 * k;
-            vy = (dy / d) * RUN * 0.6 * k;
+            vx = (dx / d) * v * k;
+            vy = (dy / d) * v * k;
           }
           if (f.y < me.y + 1.9 && Math.abs(f.x - me.x) < 1.4 && !goal) {
             f.dead = this.t;
@@ -842,7 +1033,19 @@
         }
         f.v = Math.hypot(vx, vy);
         f.walk += f.v * dt;
-        f.dir = f.v > 0.2 ? Math.atan2(vy, vx) : Math.atan2(me.y - f.y, me.x - f.x);
+        if (f.dance > this.t) f.dir += dt * 11;
+        else if (f.air > this.t) {
+          f.dir += dt * 1.6;
+          f.z = Math.min(1.7, f.z ? f.z + dt * 2.6 : 0.05);
+        } else if (f.turned > this.t) f.dir = Math.atan2(f.y - me.y, f.x - me.x);
+        else if (f.shield > 0) {
+          // the man behind the shield turns slowly, so you can get around him
+          const d = Math.atan2(me.y - f.y, me.x - f.x) - f.dir,
+            z = Math.atan2(Math.sin(d), Math.cos(d));
+          f.dir += Math.sign(z) * Math.min(Math.abs(z), dt * 2.2);
+        } else if (f.car) f.dir = f.v > 0.2 ? Math.atan2(vy, vx) : f.dir;
+        else f.dir = f.v > 0.2 && this.mode !== 'fight' ? Math.atan2(vy, vx) : Math.atan2(me.y - f.y, me.x - f.x);
+        if (this.mode === 'fight') this.shootsBack(f, dt);
         this.push(f);
       }
       for (let i = this.foes.length - 1; i >= 0; i--) {
@@ -853,6 +1056,34 @@
         }
       }
       if (this.fx.length > 160) this.fx = this.fx.filter((e) => this.t - e.t < 4);
+    }
+    // the enemy's side of a fight: he looks, he shoots a round about once a second, and after eight he loads
+    shootsBack(f, dt) {
+      const me = this.me,
+        t = this.t;
+      if (me.dead || !this.free(f) || f.quiet > t || t - f.born < 0.4) return void (f.look = 0);
+      const bait = T.bait(this, f),
+        at = bait || (me.hidden > t ? null : me);
+      if (f.turned > t) {
+        const o = this.foes.filter((z) => z !== f && z.hp > 0 && sees(this.walls, f, z)).sort((a, b) => Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(b.x - f.x, b.y - f.y))[0];
+        if (t > f.next) {
+          f.next = t + THEIRS.beat * 0.6;
+          this.foeShot(f, o || f, o ? undefined : f.dir);
+        }
+        return;
+      }
+      if (!at || !sees(this.walls, f, at) || f.blind > t) return void (f.look = 0);
+      f.look = (f.look || 0) + dt;
+      if (f.look < THEIRS.look || t < f.next) return;
+      if (f.rounds <= 0) {
+        f.rounds = THEIRS.mag;
+        this.quiet(f, THEIRS.load);
+        this.fx.push({ kind: 'dry', t, x: f.x, y: f.y });
+        return;
+      }
+      f.rounds--;
+      f.next = t + THEIRS.beat + this.place() * THEIRS.more;
+      this.foeShot(f, at);
     }
     push(o) {
       let hit = false;
@@ -874,7 +1105,7 @@
     }
   }
   World.id = 0;
-  root.RANGE = { World, SCENES, RUN, meetWall, sees };
+  root.RANGE = { World, SCENES, MODES, THEIRS, SHIELD, CAR, RUN, meetWall, sees };
   T.use(root.RANGE);
   if (node) module.exports = root.RANGE;
 })(typeof self !== 'undefined' ? self : globalThis);

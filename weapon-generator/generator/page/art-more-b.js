@@ -740,8 +740,8 @@
       T.bar(by, 18, -6, 32, 7, 'dark', 2).bar(by, -24, -10, 46, 16, 'steel', 3).bar(by, 44, -8, 8, 11, 'dark', 2);
     });
 
-  A.DRAW.pistol = (S, has, side, F) => {
-    const G = PISTOL[side],
+  const sidearm = (S, has, side, F, look) => {
+    const G = PISTOL[look],
       long = has('pistol-long-barrel'),
       wheel = has('wild-wheel'),
       coin = has('coin-toss'),
@@ -759,12 +759,12 @@
     // the magazine has a wing. On the revolver it grows from the cylinder, so it lies on top of the gun
     const fly = () => {
       if (!has('pistol-load-on-the-run')) return;
-      const [x, y, a, k] = side === 'none' ? (wheel ? [178, 37, 6, 0.95] : [198, 50, 7, 1.02]) : [...G.wing, 1.05];
+      const [x, y, a, k] = look === 'none' ? (wheel ? [178, 37, 6, 0.95] : [198, 50, 7, 1.02]) : [...G.wing, 1.05];
       wing(S, 'pistol-load-on-the-run', x, y, k, a);
       S.mark('pistol-load-on-the-run', x - 42, y - 14);
     };
-    if (side !== 'none') fly();
-    BASE[side](S, { wheel, end, by: long ? 'pistol-long-barrel' : '', bolt: has('pistol-quick-draw') });
+    if (look !== 'none') fly();
+    BASE[look](S, { wheel, end, by: long ? 'pistol-long-barrel' : '', bolt: has('pistol-quick-draw') });
     if (long) {
       const { y, h } = G;
       S.put('pistol-long-barrel', poly([end - 24, y + 1], [end - 10, y - 14], [end - 3, y - 14], [end - 3, y + 1]), 'dark');
@@ -820,7 +820,7 @@
       );
     }
 
-    if (side === 'none') fly();
+    if (look === 'none') fly();
 
     // ---- variants
     const word = (x, y) => {
@@ -852,9 +852,9 @@
       if (has('turn-the-wheel')) S.put('turn-the-wheel', arrow(x, y, r + 11, -0.95, 0.85, 8), 'sun').mark('turn-the-wheel', ...at(0.4, r + 11));
       S.mark('wild-wheel', ...at(1.9, r));
       S.ball('wild-wheel', x, y, 7, 'brass');
-      if (has('pistol-last-word') && side === 'none') word(151, 64);
-    } else if (has('pistol-last-word') && side === 'none') word(...G.mag);
-    if (has('pistol-last-word') && side !== 'none') word(...G.mag);
+      if (has('pistol-last-word') && look === 'none') word(151, 64);
+    } else if (has('pistol-last-word') && look === 'none') word(...G.mag);
+    if (has('pistol-last-word') && look !== 'none') word(...G.mag);
 
     // ---- the other hand: the variant says what it does, an amp for the hand adds to it
     if (coin) {
@@ -916,7 +916,7 @@
     }
     if (pocket) {
       const both = has('left-and-right'),
-        k = side === 'empire' ? 0.42 : both ? 0.5 : 0.47,
+        k = look === 'empire' ? 0.42 : both ? 0.5 : 0.47,
         deg = both ? 0 : 8,
         x = has('keeps-firing') || has('comes-back-loaded') ? 306 : 318,
         y = both ? 124 : 126;
@@ -928,7 +928,7 @@
           -2,
           k / 0.95,
           deg * 0.3,
-          (U) => BASE[side](U, { end: G.end, by: '' }),
+          (U) => BASE[look](U, { end: G.end, by: '' }),
           (o) => (o.by = 'pocketful'),
           G.grip,
         ),
@@ -985,7 +985,7 @@
     if (list) {
       // a list of names on a clip, and a red cross for everybody you called
       const x = 266,
-        y = side === 'empire' ? 70 : 76,
+        y = look === 'empire' ? 70 : 76,
         id = 'roll-call';
       stamp(S, x, y, 1, 3, (T) => {
         T.put(id, 'M-29 0L29 0L29 66Q20 60 10 68Q0 76 -10 70Q-20 64 -29 72z', PAPER, {
@@ -1033,7 +1033,7 @@
         62,
         0.27,
         -20,
-        (U) => BASE[side](U, { end: G.end - 30, by: '' }),
+        (U) => BASE[look](U, { end: G.end - 30, by: '' }),
         (o) => (o.by = 'juggler'),
         G.grip,
       );
@@ -1041,6 +1041,10 @@
     }
     return { x: end };
   };
+  // the magazine pistol of everybody is the Beretta; the revolver is a gun of its own since round 3
+  A.DRAW.pistol = (S, has, side, F) => sidearm(S, has, side, F, side === 'none' ? 'allies' : side);
+  A.DRAW.revolver = (S, has, side, F) => sidearm(S, has, side, F, 'none');
+  A.STAR.revolver = [146, 68];
   A.STAR.pistol = [146, 68];
 
   // where the page looks when a card has no picture of its own
@@ -1054,7 +1058,7 @@
     stock: [298, 46, 190, 114],
     port: [84, 4, 130, 78],
   };
-  A.ZOOM.pistol = {
+  A.ZOOM.revolver = A.ZOOM.pistol = {
     barrel: [262, 0, 214, 128],
     magazine: [140, 16, 150, 90],
     reload: [110, 0, 170, 102],

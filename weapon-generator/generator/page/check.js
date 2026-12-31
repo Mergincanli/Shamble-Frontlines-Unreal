@@ -3,7 +3,8 @@
   const node = typeof require !== 'undefined' && typeof module !== 'undefined',
     R = root.RULES || (node && require('../../levels/page/rules.js')),
     P = root.PARTS || (node && require('./parts.js')),
-    SOFT = root.SOFT || (node && require('./soft.js'));
+    SOFT = root.SOFT || (node && require('./soft.js')),
+    T = root.TRICKS || (node && require('./tricks.js'));
   const LIMIT = {
     lines: 20, // more lines in one pull and nobody can read the street
     far: 18, // from here on the rifle wins
@@ -79,7 +80,8 @@
       (g.toss ? (1 + g.tossSpin) / shots : 0) +
       (g.call ? (g.callCorner ? 2 : 1) : 0) +
       (g.under ? g.under[0] / shots : 0) +
-      (g.scout ? 1 : 0)
+      (g.scout ? 1 : 0) +
+      (T.COST || []).reduce((s, c) => s + (c.lines ? c.lines(g, n, shots) : 0), 0)
     );
   };
   // the most things of one player that lie, hang or fly in the street at the same time
@@ -98,7 +100,8 @@
     (g.echo ? Math.ceil(g.echo[0] / g.beat) * g.echo[2] : 0) +
     (g.coin ? (g.coinTwo ? 2 : 1) : 0) +
     (g.toss ? 2 : 0) +
-    (g.brass ? 40 : 0);
+    (g.brass ? 40 : 0) +
+    (T.COST || []).reduce((s, c) => s + (c.things ? c.things(g) : 0), 0);
   // pulls a second when you keep firing, reload included, and without the reload
   function pace(g) {
     if (g.heat) {

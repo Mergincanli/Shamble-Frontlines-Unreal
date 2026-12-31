@@ -57,7 +57,7 @@
     snakeHeads: 0, // share of the damage of the round that splits off
     snakeGrow: 0, // how many times a round that hits joins the tail again
     snakeCoil: 0, // seconds it curls up where you let go
-    swarm: 0, // [seconds, damage for each caught round, metres it reaches, radius of the burst]
+    swarm: 0, // [seconds until it goes off, damage of each caught round on its way out, metres it reaches, radius of the blast]
     swarmMan: 0,
     swarmWalk: 0, // metres a second after your pointer
     swarmSaw: 0, // share of the damage four times a second, and it never bursts
@@ -74,8 +74,7 @@
     coinSplit: 0,
     coinFlip: 0, // heads: this much more, tails: plain
     coinAll: 0, // the last round off a coin hits everybody the coin sees
-    toss: 0, // [damage of the thrown pistol, seconds he staggers, pistols in your coat, seconds to fill the coat]
-    tossBack: 0,
+    toss: 0, // [damage of the thrown pistol, seconds he staggers]. A hit and the same gun is back in your hand, full; a miss and you have to load it
     tossSpin: 0, // rounds it still fires while it spins on the ground
     wheelPick: 0,
     wheelSame: 0,
@@ -104,7 +103,7 @@
   };
   Object.assign(R.DEF, OWN);
   const HOLD = new Set(['hold-tight', 'pistol-all-at-once']), // cards that ask for a held trigger
-    near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
+    near = (a, b) => Math.max(0, Math.hypot(a.x - b.x, a.y - b.y) - (a.big || 0) - (b.big || 0)), // a car is a big circle
     to = (a, b) => Math.atan2(b.y - a.y, b.x - a.x),
     turn = (a) => Math.atan2(Math.sin(a), Math.cos(a)),
     P2 = (p) => ({ x: p[0], y: p[1] }),
@@ -116,7 +115,7 @@
       dy = by - ay,
       l = dx * dx + dy * dy,
       t = l ? Math.max(0, Math.min(1, ((f.x - ax) * dx + (f.y - ay) * dy) / l)) : 0;
-    return Math.hypot(f.x - ax - dx * t, f.y - ay - dy * t);
+    return Math.max(0, Math.hypot(f.x - ax - dx * t, f.y - ay - dy * t) - (f.big || 0));
   }
   const say = (W, word, x, y, size = 40) => W.fx.push({ kind: 'word', t: W.t, x, y, z: 0.2, word, tilt: 0.06, size, own: 1 });
 
@@ -157,13 +156,15 @@
     let n = 0,
       first = null;
     for (const f of live(W)) {
-      const q = Math.max(0, Math.hypot(f.x - x, f.y - y) - BODY);
+      const q = Math.max(0, Math.hypot(f.x - x, f.y - y) - f.r);
+      if (o.not === f) continue;
       if (q >= o.r || (!o.any && !sees(W, { x, y }, f))) continue;
       const a = Math.atan2(f.y - y, f.x - x);
       n++;
       if (!first) first = [f, a];
-      W.harm(f, Math.min(o.cap || 99, o.d * (1 - (0.5 * q) / o.r)), a, o.touch);
-      if (o.pull) {
+      W.harm(f, Math.min(f.car ? 1e9 : o.cap || 99, o.d * (1 - (0.5 * q) / o.r)), a, o.touch, 'blast');
+      if (o.fling) W.fling(f, a, o.fling * (1 - (0.6 * q) / o.r));
+      if (o.pull && !f.car) {
         const m = Math.min(o.pull, Math.hypot(f.x - x, f.y - y));
         f.px = -Math.cos(a) * m;
         f.py = -Math.sin(a) * m;
@@ -610,6 +611,19 @@
     // rounds circle around a magnet, and then it lets go
     magnet(W, m, dt) {
       const [life, per, , r] = m.g.swarm;
+      if (m.to) {
+        // it is still on its way to the spot
+        const l = Math.hypot(m.to[0] - m.x, m.to[1] - m.y),
+          k = Math.min(l, 24 * dt);
+        if (l > 0.05) {
+          m.x += ((m.to[0] - m.x) / l) * k;
+          m.y += ((m.to[1] - m.y) / l) * k;
+          m.t = W.t;
+          return true;
+        }
+        m.to = null;
+        say(W, 'POP!', m.x, m.y, 40);
+      }
       if (m.f) {
         if (m.f.hp > 0 || m.f.dead) {
           m.x = m.f.x;
@@ -634,9 +648,14 @@
         return m.n > 0.5;
       }
       if (W.t - m.t < life) return true;
-      if (m.n >= 1) {
-        boom(W, m.g, m.x, m.y, { r, d: m.n * per, cap: 92, touch: 1, ring: Math.round(m.n) });
-        say(W, 'FWROOSH!', m.x, m.y, 56);
+      const n = Math.round(m.n),
+        [d, more] = m.g.swarmBlast;
+      boom(W, m.g, m.x, m.y, { r, d: d + more * n, cap: 95, touch: 1, ring: Math.max(6, n), fling: 1.6 });
+      say(W, n > 12 ? 'FWROOOSH!' : 'FWUMP!', m.x, m.y, 50 + Math.min(16, n));
+      // and everything it caught flies out again, in all directions
+      for (let i = 0; i < n; i++) {
+        const a = (i * 2 * PI) / n + m.t;
+        W.things.push({ kind: 'dart', x: m.x, y: m.y, a, v: 26, d: per, g: { ...m.g, pierce: 0, full: 99, end: 100 }, gone: 0, far: 8, had: new Set(), small: 1, t: W.t });
       }
       return false;
     },
@@ -700,29 +719,31 @@
     tossed(W, p, dt) {
       const g = W.g,
         m = 17 * dt;
-      if (p.back) {
-        const a = to(p, W.me);
-        p.x += Math.cos(a) * m;
-        p.y += Math.sin(a) * m;
-        if (near(p, W.me) > 0.7) return true;
-        W.trick.coat = Math.min(g.toss[2], (W.trick.coat || 0) + 1);
-        return false;
-      }
       const w = G.meetWall(W.walls, p.x, p.y, Math.cos(p.a), Math.sin(p.a), m),
         l = w ? w.t : m,
         x = p.x + Math.cos(p.a) * l,
         y = p.y + Math.sin(p.a) * l,
-        f = live(W).find((q) => off(q, p.x, p.y, x, y) < BODY + 0.15);
+        f = live(W).find((q) => !(p.had && p.had.has(q)) && off(q, p.x, p.y, x, y) < BODY + 0.15);
       p.x = x;
       p.y = y;
       p.gone += l;
       if (f) {
         W.harm(f, g.toss[0], p.a);
-        f.held = W.t + g.toss[1];
+        W.hold(f, g.toss[1]);
         say(W, 'BONK!', f.x, f.y, 44);
         W.trick.bonk = (W.trick.bonk || 0) + 1;
-        if (g.tossBack) {
-          p.back = 1;
+        caught(W, g);
+        (p.had = p.had || new Set()).add(f);
+        const next =
+          p.jumps > 0 &&
+          live(W)
+            .filter((q) => !p.had.has(q) && near(q, p) < 7 && sees(W, f, q))
+            .sort((a, b) => near(a, p) - near(b, p))[0];
+        if (next) {
+          // from head to head
+          p.jumps--;
+          p.a = to(p, next);
+          p.gone = 0;
           return true;
         }
       }
@@ -734,7 +755,7 @@
       }
       return true;
     },
-    junk: (W, j) => W.t - j.t < 2.5,
+    junk: (W, j) => W.t - j.t < 2.5, // what is left of it
     spinner(W, s, dt) {
       s.a += dt * 9;
       if (s.n <= 0) return W.t - s.last < 0.8;
@@ -748,6 +769,33 @@
       fire(W, { ...s.g, fan: 14, lines: [[0, 0]] }, { x: s.x, y: s.y, a: f ? to(s, f) : s.a, k: 0.5 });
       return true;
     },
+    // a round out of an enemy's gun
+    theirs(W, b, dt) {
+      const m = b.v * dt,
+        cx = Math.cos(b.a),
+        cy = Math.sin(b.a),
+        w = G.meetWall(W.walls, b.x, b.y, cx, cy, m),
+        l = w ? w.t : m,
+        x = b.x + cx * l,
+        y = b.y + cy * l;
+      // a trick may catch it, stop it or send it back
+      if (T.block(W, b, x, y)) return false;
+      if (b.mine) {
+        const f = live(W).find((z) => z !== b.from && off(z, b.x, b.y, x, y) < BODY);
+        if (f) {
+          W.harm(f, b.k || b.d * 2, b.a);
+          return false;
+        }
+      } else if (!W.me.dead && off(W.me, b.x, b.y, x, y) < BODY) {
+        W.ouch(b.d, b.from, b.a);
+        return false;
+      }
+      b.x = x;
+      b.y = y;
+      b.gone += l;
+      if (w) W.fx.push({ kind: 'tick', t: W.t, x, y });
+      return !w && b.gone < 30;
+    },
     brass(W, b) {
       const o = W.g.brass;
       if (!o || W.t - b.t > b.life) return false;
@@ -759,6 +807,20 @@
       return false;
     },
   };
+  // the thrown pistol hit somebody: the same gun is back in his hand, full
+  function caught(W, g) {
+    const u = W.gun,
+      q = W.trick;
+    if (!q.throw) return;
+    q.throw = 0;
+    u.left = g.mag;
+    u.back = 0;
+    u.load = 0;
+    u.wait = 0.12;
+    u.noTap = 0;
+    u.fresh = true;
+    T.loaded(W, g);
+  }
   // where on its trail a round is: [x, y, direction]
   function along(s, at) {
     const p = s.path;
@@ -939,6 +1001,8 @@
   const T = {
     HOLD,
     OWN,
+    LIVE,
+    MORE: [], // the hooks of the later card sets, see T.add
     use: (range) => (G = range),
     start(W) {
       const g = W.g,
@@ -946,7 +1010,7 @@
       W.back = new Map();
       for (const f of W.foes || []) f.pins = null;
       if (g.gold) u.gold = Math.floor(W.luck() * (g.mag / g.eat));
-      if (g.toss) W.trick.coat = g.toss[2];
+      
       if (g.loads) W.trick.wheel = shuffle(W, g);
     },
     // does this gun want the trigger held right now? Only for the soldier who shoots by himself
@@ -1063,6 +1127,23 @@
         const e = { on: 1, born: s.L - (s.head ? 0 : 0), n: 0 };
         s.seg.push(e);
         if (s.seg.length === 1) s.head = e;
+        flash(W, g);
+        T.after(W, g, [], new Map());
+        return true;
+      }
+      if (g.swarm && u.fill === 0 && !W.things.some((t) => t.kind === 'magnet')) {
+        // the first round of a magazine is the magnet grenade
+        const d = Math.min(16, Math.hypot(W.point[0] - me.x, W.point[1] - me.y)),
+          a = me.aim,
+          w = G.meetWall(W.walls, me.x, me.y, Math.cos(a), Math.sin(a), d),
+          l = Math.max(0.8, w ? w.t - 0.3 : d),
+          to2 = [me.x + Math.cos(a) * l, me.y + Math.sin(a) * l],
+          f =
+            g.swarmMan &&
+            live(W)
+              .filter((z) => near(z, P2(to2)) < 1.6)
+              .sort((x, y) => near(x, P2(to2)) - near(y, P2(to2)))[0];
+        W.things.push({ kind: 'magnet', x: me.x + Math.cos(a) * 0.8, y: me.y + Math.sin(a) * 0.8, to: f ? null : to2, g, n: 0, t: W.t, tick: W.t, fed: W.t, f: f || null });
         flash(W, g);
         T.after(W, g, [], new Map());
         return true;
@@ -1307,23 +1388,7 @@
             const e = o.pts[o.pts.length - 1];
             W.things.push({ kind: 'stuck', x: e[0] - Math.cos(o.a) * 0.15, y: e[1] - Math.sin(o.a) * 0.15, d: o.dmg, t: W.t });
           }
-      if (g.swarm) {
-        let m = W.things.find((t) => t.kind === 'magnet');
-        const hit = [...got.keys()][0];
-        if (!m) {
-          const p = hit || P2(W.point);
-          m = { kind: 'magnet', x: p.x, y: p.y, g, n: 0, t: W.t, tick: W.t, fed: W.t, f: g.swarmMan ? hit : null };
-          W.things.push(m);
-        }
-        // every round that passes close enough is caught, also the ones that went through somebody
-        for (const o of rays) {
-          const e = o.pts[o.pts.length - 1];
-          if (off(m, o.pts[0][0], o.pts[0][1], e[0], e[1]) < g.swarm[2]) {
-            m.n = Math.min(m.n + 1, 30);
-            m.fed = W.t;
-          }
-        }
-      }
+      // (the magnet grenade catches its rounds in round3.js)
       if (g.echo) {
         const [late, k, n] = g.echo;
         for (let i = 1; i <= n; i++) W.things.push({ kind: 'ghost', x: me.x, y: me.y, a: me.aim, at: W.t + late * i, k, t: W.t, no: u.shots });
@@ -1463,14 +1528,26 @@
       }
       if (g.snakeCoil && q.snake) curl(W, g, q.snake);
       if (q.snake) q.snake.free = 1;
-      if (g.toss) {
-        W.things.push({ kind: 'tossed', x: me.x, y: me.y, a: me.aim, gone: 0, far: 14, t: W.t });
-        q.coat = (q.coat ?? g.toss[2]) - 1;
-        if (q.coat <= 0) {
-          u.wait = g.toss[3];
-          u.load = u.loadAll = g.toss[3];
-          q.empty = 1;
+      if (g.toss && left < g.eat) {
+        // empty: he throws the gun itself. What happens next hangs on whether it hits, see `caught` and the end of T.step
+        let a = me.aim;
+        if (W.auto) {
+          const f = live(W)
+            .filter((z) => near(z, me) < 13 && sees(W, me, z))
+            .sort((x, y) => near(x, me) - near(y, me))[0];
+          if (f) {
+            const lead = near(f, me) / 17;
+            a = Math.atan2(f.y + Math.sin(f.dir) * (f.v || 0) * lead - me.y, f.x + Math.cos(f.dir) * (f.v || 0) * lead - me.x);
+          }
         }
+        const n = g.lines.length;
+        for (let i = 0; i < n; i++)
+          W.things.push({ kind: 'tossed', x: me.x, y: me.y, a: a + (i - (n - 1) / 2) * 0.12, gone: 0, far: 14, jumps: g.tossOn || 0, t: W.t });
+        q.throw = u.loadAll;
+        u.wait = u.load = u.loadAll = 1.4;
+        u.back = 0;
+        u.noTap = 1;
+        u.plan = null;
       }
       q.tag = null;
       W.running = 0;
@@ -1483,10 +1560,7 @@
       q.bluff = 0;
       if (g.gold) u.gold = Math.floor(W.luck() * (g.mag / g.eat));
       if (g.loads && u.left >= g.mag) q.wheel = shuffle(W, g);
-      if (q.empty) {
-        q.empty = 0;
-        q.coat = g.toss[2];
-      }
+      
       if (g.loadDash) {
         W.me.fast = W.t + g.loadDash[1];
         W.me.fastBy = g.loadDash[0];
@@ -1724,7 +1798,11 @@
           }
           say(W, g.stab[3] ? 'WHAP!' : 'SHUNK!', f.x, f.y, 44);
           if (g.stabFuse) sparks(W, g);
-          if (g.stabPistol) q.coat = Math.min(g.toss[2], (q.coat || 0) + 1);
+          if (g.stabPistol) {
+            q.throw = 1;
+            caught(W, g);
+            W.fx.push({ kind: 'click', t: W.t, x: me.x, y: me.y });
+          }
         }
       }
       // a reload on the run
@@ -1771,6 +1849,14 @@
             m.k = g.leftShot;
             W.fx.push({ kind: 'line', t: W.t, a: [me.x, me.y], b: [m.x, m.y] });
           }
+      if (q.throw && !W.things.some((t) => t.kind === 'tossed')) {
+        // it hit nobody: he pulls out the same gun, and it is empty
+        u.wait = u.load = u.loadAll = q.throw;
+        u.back = g.mag;
+        u.noTap = 0;
+        q.throw = 0;
+        W.plan(g);
+      }
       if (!W.things.length) return;
       W.back.clear();
       const now = W.things;
@@ -1959,6 +2045,53 @@
       return;
     }
   }
+  // ---- the later card sets bring their own numbers, things and hooks: T.add({ own, hold, live, hooks })
+  // A hook gets the same arguments as the one above. Where one answer counts, the first set that gives one wins.
+  T.add = (o) => {
+    for (const k in o.own || {}) if (k in OWN || k in R.DEF) throw new Error('This number exists already: ' + k);
+    for (const k in o.live || {}) if (k in LIVE) throw new Error('This thing exists already: ' + k);
+    Object.assign(OWN, o.own);
+    Object.assign(R.DEF, o.own);
+    Object.assign(LIVE, o.live);
+    for (const id of o.hold || []) HOLD.add(id);
+    if (o.hooks) T.MORE.push(o.hooks);
+  };
+  const all = ['start', 'pellet', 'rays', 'got', 'after', 'clock', 'reload', 'loaded', 'kill', 'shoved', 'step', 'perfect', 'fumble', 'landed', 'died'],
+    first = ['shoot', 'press', 'waits', 'must', 'fell', 'block', 'bait'];
+  for (const k of all) {
+    const own = T[k];
+    T[k] = (...a) => {
+      if (own) own(...a);
+      for (const h of T.MORE) if (h[k]) h[k](...a);
+    };
+  }
+  for (const k of first) {
+    const own = T[k];
+    T[k] = (...a) => {
+      for (const h of T.MORE) {
+        const r = h[k] && h[k](...a);
+        if (r) return r;
+      }
+      return own ? own(...a) : false;
+    };
+  }
+  // where he aims: a set may say so, else the tricks above, else straight at somebody
+  const chooseOwn = T.choose;
+  T.choose = (W) => {
+    for (const h of T.MORE) {
+      const r = h.choose && h.choose(W);
+      if (r !== undefined) return r;
+    }
+    return chooseOwn(W);
+  };
+  const speedOwn = T.speed;
+  T.speed = (W) => T.MORE.reduce((s, h) => s * (h.speed ? h.speed(W) : 1), speedOwn(W));
+  // what is left of the damage before it reaches you
+  T.ouch = (W, d, f, a) => T.MORE.reduce((s, h) => (h.ouch && s > 0 ? h.ouch(W, s, f, a) : s), d);
+
+
+
+  T.kit = { near, to, turn, P2, live, sees, off, say, side, boom, fire, open, strong, flash, bendAround, along, cross, meet: (...a) => G.meetWall(...a), BODY, PI, R };
   root.TRICKS = T;
   if (node) module.exports = T;
 })(typeof self !== 'undefined' ? self : globalThis);

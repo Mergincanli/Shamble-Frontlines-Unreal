@@ -21,6 +21,18 @@
     through: { shot: '#7fd8ff', glow: '#eafcff' },
     burst: { shot: '#ff8a2a', glow: '#ffe2b0' },
     gold: { shot: '#ffcf3a', glow: '#fff3b8' },
+    // the twelve of the roulette
+    boom: { shot: '#ff8a2a', glow: '#ffe2b0' },
+    glove: { shot: '#e0301e', glow: '#ffd9c9' },
+    flag: { shot: '#f4eddb', glow: '#ffffff' },
+    swap: { shot: '#4f8df5', glow: '#dbe8ff' },
+    balloon: { shot: '#ff8fc0', glow: '#ffe6f1' },
+    split: { shot: '#ffcf3a', glow: '#fff3b8' },
+    dance: { shot: '#7bd35c', glow: '#e6ffd9' },
+    boomerang: { shot: '#c9803a', glow: '#ffe0b8' },
+    rubber: { shot: '#c566b2', glow: '#ffe3fa' },
+    kick: { shot: '#ff5a3c', glow: '#ffd9b0' },
+    glue: { shot: '#7fd8ff', glow: '#eafcff' },
   };
   Object.assign(V, {
     // a round thing, `r` in metres but never smaller than a few points
@@ -95,6 +107,7 @@
 
     // ---- on the street, before the people
     low(W, o, T) {
+      for (const m of root.VIEW.MORE) if (m.low) m.low.call(this, W, o, T);
       const age = W.t - o.t,
         t = W.t;
       switch (o.kind) {
@@ -209,6 +222,7 @@
     },
     // ---- things that stand between the people: [how far away, draw]
     stand(W, o, T, all) {
+      for (const m of root.VIEW.MORE) if (m.stand) m.stand.call(this, W, o, T, all);
       if (o.kind === 'barrel')
         all.push([
           o.y,
@@ -270,6 +284,7 @@
 
     // ---- in the air, over everybody
     high(W, o, T) {
+      for (const m of root.VIEW.MORE) if (m.high) m.high.call(this, W, o, T);
       const age = W.t - o.t,
         t = W.t,
         C = Math.cos(o.a || 0),
@@ -294,6 +309,11 @@
         case 'hung':
           this.dot(o.x, o.y, 1.25 + Math.sin(t * 6 + o.turn) * 0.04, 0.09, W.trick.golden ? GOLD : T.glow, 3);
           break;
+        case 'theirs': {
+          const S = o.mine ? T : TEAM[W.foeSide || 'allies'];
+          this.streak([o.x - C * 0.7, o.y - Y * 0.7], [o.x, o.y], 1.2, S.light || S.shot, 7, '#fff');
+          break;
+        }
         case 'dart':
           this.streak([o.x - C * 0.8, o.y - Y * 0.8], [o.x, o.y], 1.2, T.shot, o.small ? 5 : 7, T.glow);
           break;
@@ -384,6 +404,7 @@
 
     // ---- what somebody carries because of a trick: pins, a name, stars, a rope to a peg
     onFoe(W, f) {
+      for (const m of root.VIEW.MORE) if (m.foe) m.foe.call(this, W, f);
       if (f.dead) return;
       const t = W.t;
       if (f.peg && f.peg[3] > t) {
@@ -437,6 +458,7 @@
 
     // ---- short things: a rope, a spark, a wire that snaps
     trickFx(W, e, T) {
+      for (const m of root.VIEW.MORE) if (m.fx) m.fx.call(this, W, e, T);
       const age = W.t - e.t,
         q = this.x;
       switch (e.kind) {

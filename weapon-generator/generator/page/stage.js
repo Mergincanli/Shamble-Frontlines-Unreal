@@ -12,7 +12,9 @@
       rifle: ['KRAK!'],
       semi: ['KLAK!', 'KRAK!'],
       assault: ['TAK-TAK!', 'TATATA!'],
-      pistol: ['BANG!'],
+      pistol: ['POW!', 'TAK!'],
+      revolver: ['BANG!'],
+      break: ['BAM!', 'THOOM!'],
       firecracker: ['PHOOMP!'],
       'hang-fire': ['FSHH!'],
       'planted-barrel': ['BLA-BLAM!'],
@@ -39,7 +41,7 @@
       energy: ['VMMM!'],
     },
     wordsOf = (g) => [
-      ...(WORDS[(P.pick(g, 'variant')[0] || {}).id] || WORDS[g.family]),
+      ...((P.pick(g, 'variant')[0] || {}).word || WORDS[(P.pick(g, 'variant')[0] || {}).id] || WORDS[g.family]),
       ...(g.side === 'none' ? [] : g.side === 'empire' && g.family === 'smg' ? WORDS.energy : WORDS[g.side]),
     ];
   const set = { scene: 'open', mode: 'stand', speed: 1, split: true, who: 'auto', words: true, numbers: true, aim: false };
@@ -81,6 +83,22 @@
     va = new View(ca),
     vb = new View(cb);
   const two = () => set.split && !solo && !!gun && (gun.ids.length > 0 || gun.side !== 'none'); // the plain gun has nothing to stand next to
+  // a card that is about a car, a shield or a bullet of theirs brings them along: show 'car', or 'car:alley'
+  let shows = '',
+    was = null; // what stood there before the card, until somebody picks a street himself
+  function bring() {
+    const want = gun.ids.map((i) => P.get(i).show).filter(Boolean).pop() || '';
+    if (want === shows) return false;
+    const before = shows ? was : { mode: set.mode, scene: set.scene };
+    shows = want;
+    if (want) {
+      const [mode, scene] = want.split(':');
+      was = before;
+      Object.assign(set, { mode, scene: scene || set.scene });
+    } else if (before) Object.assign(set, before);
+    controls();
+    return true;
+  }
   const save = () => root.APP && root.APP.keep(),
     keyOf = (g) => [g.family, g.side, ...g.ids].join();
 
@@ -213,7 +231,7 @@
       q('#v-scene'),
       Object.entries(SCENES).map(([k, s]) => [k, { open: 'Street', door: 'Doorway', alley: 'Alley' }[k] || s.name, '', { open: 'street' }[k] || k]),
       set.scene,
-      (v) => ((set.scene = v), start(), save()),
+      (v) => ((set.scene = v), (was = null), start(), save()),
       'Where',
     );
     seg(
@@ -222,9 +240,12 @@
         ['stand', 'Stand', '', 'stand'],
         ['run', 'Run', '', 'run'],
         ['come', 'Rush you', '', 'come'],
+        ['fight', 'Shoot back', '', 'fight'],
+        ['shield', 'Shields', '', 'shield'],
+        ['car', 'Car', '', 'car'],
       ],
       set.mode,
-      (v) => ((set.mode = v), start(), save()),
+      (v) => ((set.mode = v), (was = null), start(), save()),
       'What the enemies do',
     );
     seg(
@@ -356,11 +377,13 @@
     show(g, fresh = true) {
       const same = gun && keyOf(gun) === keyOf(g) && base && (!fresh || keyOf(base) === keyOf(plainOf(g)));
       gun = g;
-      if (fresh || !A) {
-        if (!same || !A) start();
+      const other = bring();
+      if (fresh || !A || other) {
+        if (!same || !A || other) start();
       } else swap(g);
     },
     restart: start,
+    dress,
     pause: (v) => (paused = v),
     over(html) {
       const o = q('#v-over');

@@ -623,7 +623,7 @@
     tree();
   }
   // the shotgun parts of round 2 carry a mark, so you find them between the older ones
-  const isNew = (p) => p.family === 'shotgun' && p.no >= 40 && p.no <= 70;
+  const isNew = (p) => p.round === 3;
   function tree() {
     const t = S.tree,
       Z = U.set(t),

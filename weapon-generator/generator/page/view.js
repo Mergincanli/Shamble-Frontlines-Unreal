@@ -106,12 +106,16 @@
       const all = [];
       for (const w of W.walls) this.wall(w, all);
       for (const f of W.foes) {
+        if (f.car) {
+          this.car(W, f, all);
+          continue;
+        }
         this.shadow(this.body(f, W, f));
         all.push([f.y, () => this.soldier(f, W, W.foeSide || 'allies')]);
       }
       const mine = this.body(me, W);
       this.shadow(mine);
-      all.push([me.y, () => this.soldier(me, W, this.o.side, true)]);
+      if (!(me.hidden > W.t && W.things.some((o) => o.kind === 'crate'))) all.push([me.y, () => this.soldier(me, W, this.o.side, true)]);
       for (const o of W.things) this.stand(W, o, T, all);
       all.sort((a, b) => b[0] - a[0]).forEach((q) => q[1]());
       for (const o of W.things) this.high(W, o, T);
@@ -222,11 +226,12 @@
         ph = (o.walk / 1.35) * Math.PI,
         sw = run ? Math.sin(ph) * 0.42 : 0,
         up = run ? Math.abs(Math.cos(ph)) * 0.05 : 0;
-      const hurt = foe && o.hit !== undefined && t - o.hit < 0.09 ? 0.08 : 0,
-        P = (f, q, z) => [o.x + d[0] * f + s[0] * q - d[0] * hurt * z, o.y + d[1] * f + s[1] * q - d[1] * hurt * z, z],
+      const hurt = o.hit !== undefined && t - o.hit < 0.09 ? 0.08 : 0,
+        up0 = o.z || 0, // how high he floats
+        P = (f, q, z) => [o.x + d[0] * f + s[0] * q - d[0] * hurt * z, o.y + d[1] * f + s[1] * q - d[1] * hurt * z, z + up0],
         leg = (q, k) => {
           const lift = run ? Math.max(0, Math.cos(ph) * k) * 0.22 : 0;
-          return [o.x + s[0] * q + go[0] * sw * k, o.y + s[1] * q + go[1] * sw * k, 0.06 + lift];
+          return [o.x + s[0] * q + go[0] * sw * k, o.y + s[1] * q + go[1] * sw * k, 0.06 + lift + up0];
         };
       const recoil = !foe && W.gun.idle < 0.09 ? 0.07 : 0,
         low = !foe && W.gun.idle > 1.2 && !run ? 0.18 : 0,
@@ -234,7 +239,7 @@
         sh = 1.32 + up;
       const L1 = leg(0.13, 1),
         L2 = leg(-0.13, -1),
-        kn = (p, q) => [(p[0] + o.x + s[0] * q) / 2 + go[0] * 0.09, (p[1] + o.y + s[1] * q) / 2 + go[1] * 0.09, 0.5 + p[2] * 0.6];
+        kn = (p, q) => [(p[0] + o.x + s[0] * q) / 2 + go[0] * 0.09, (p[1] + o.y + s[1] * q) / 2 + go[1] * 0.09, 0.5 + up0 + (p[2] - up0) * 0.6];
       let B = [
         ['boot', L1, [L1[0] + go[0] * 0.12, L1[1] + go[1] * 0.12, L1[2]], 0.13],
         ['boot', L2, [L2[0] + go[0] * 0.12, L2[1] + go[1] * 0.12, L2[2]], 0.13],
@@ -252,8 +257,23 @@
         ['hat', P(0, 0, sh + 0.28), P(-0.01, 0, sh + 0.33), 0.33],
         ['hat', P(-0.02, 0, sh + 0.22), P(0.1, 0, sh + 0.235), 0.36],
       ];
-      if (!foe) B = B.concat(this.guns(W, P, recoil, low));
-      else B.push(['steel', P(-0.02, 0, GUN - 0.1), P(0.72, 0.03, GUN - 0.1), 0.06]);
+      if (foe && (o.dance > t || o.air > t || o.handsUp)) {
+        // both arms in the air, and they wave
+        const w = Math.sin(t * 14 + (o.id || 0)) * 0.12;
+        B[8] = ['coat', P(0, 0.2, sh), P(0.05, 0.36, sh + 0.2), 0.15];
+        B[9] = ['coat', P(0.05, 0.36, sh + 0.2), P(0.05 + w, 0.34 + w, sh + 0.52), 0.13];
+        B[10] = ['coat', P(0, -0.2, sh), P(0.05, -0.36, sh + 0.2), 0.15];
+        B[11] = ['coat', P(0.05, -0.36, sh + 0.2), P(0.05 - w, -0.34 + w, sh + 0.52), 0.13];
+      } else if (!foe) B = B.concat(this.guns(W, P, recoil, low));
+      else if (!o.bare) {
+        B.push(['steel', P(-0.02, 0, GUN - 0.1), P(0.72, 0.03, GUN - 0.1), 0.06]);
+        if (o.blade) B.push(['drum', P(0.72, 0.03, GUN - 0.1), P(1.2, 0.03, GUN - 0.1), 0.045]);
+      }
+      if (o.air > t || o.puff) {
+        // blown up: the round belly takes over
+        const k = o.puff || Math.min(1, (t - (o.airT || 0)) * 2.4);
+        B.push(['coat', P(-0.02, 0, hip + 0.1), P(0.02, 0, sh - 0.12), 0.42 + 0.5 * k]);
+      }
       if (dead) {
         // he tips over in the direction of the shot
         const f = [Math.cos(o.fall), Math.sin(o.fall)],
@@ -279,14 +299,15 @@
         out = [],
         fam = o.family || 'shotgun',
         len =
-          { shotgun: 0.95, smg: 0.78, rifle: 1.2, semi: 1.08, assault: 0.92, pistol: 0.62 }[fam] *
+          { shotgun: 0.95, smg: 0.78, rifle: 1.2, break: 1.02, semi: 1.08, assault: 0.92, pistol: 0.6, revolver: 0.64 }[fam] *
           (ids.includes('short-barrel') || ids.includes('smg-short-barrel')
             ? 0.72
             : ids.includes('long-barrel') || ids.includes('pistol-long-barrel')
               ? 1.22
               : 1),
         z = GUN - low;
-      out.push(['wood', P((fam === 'pistol' ? 0.22 : -0.02) - back, -0.02, z - 0.02), P((fam === 'semi' ? 0.62 : 0.36) - back, 0, z - 0.01), 0.1]);
+      const small = fam === 'pistol' || fam === 'revolver';
+      out.push([fam === 'pistol' ? 'steel' : 'wood', P((small ? 0.22 : -0.02) - back, -0.02, z - 0.02), P((fam === 'semi' ? 0.62 : 0.36) - back, 0, z - 0.01), 0.1]);
       for (const l of g.lines) {
         const turn = (Math.abs(l[0]) < 45 ? l[0] * g.gap : l[0]) * (Math.PI / 180),
           q = l[1] * g.gap * 0.42,
@@ -297,7 +318,7 @@
           'steel',
           P(0.25 - back + c * st, q + s * st, z),
           P(0.25 - back + c * (len - 0.25), q + s * (len - 0.25), z - low),
-          fam === 'rifle' ? 0.055 : g.lines.length > 1 ? 0.06 : fam === 'shotgun' ? 0.085 : 0.065,
+          fam === 'rifle' ? 0.055 : g.lines.length > 1 ? 0.06 : fam === 'shotgun' || fam === 'break' ? 0.085 : 0.065,
         ]);
       }
       if (ids.includes('drum-automatic') || ids.includes('long-drum'))
@@ -305,11 +326,12 @@
       else if (fam === 'smg')
         out.push(['steel', P(0.32 - back, 0, z - 0.05), P(0.34 - back, 0, z - (ids.includes('smg-long-magazine') ? 0.36 : 0.26)), 0.07]);
       if (fam === 'assault') out.push(['drum', P(0.36 - back, 0, z - 0.06), P(0.44 - back, 0, z - 0.3), 0.08]);
-      if (ids.includes('semi-bayonet')) out.push(['steel', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
+      if (ids.includes('semi-bayonet') || ids.includes('bayonet-charge')) out.push(['steel', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
       if (ids.includes('firecracker')) out.push(['drum', P(0.55 - back, 0, z), P(0.78 - back, 0, z - low * 0.6), 0.2]);
       if (ids.includes('swarm') || ids.includes('come-home'))
         out.push(['red', P(len - 0.12 - back, 0, z - low), P(len - 0.06 - back, 0, z - low), 0.2]);
       if (ids.includes('rifle-spotter')) out.push(['steel', P(0.2 - back, 0, z + 0.09), P(0.42 - back, 0, z + 0.09), 0.07]);
+      for (const more of root.VIEW.GUNS) more({ W, P, back, low, z, len, fam, ids, out });
       return out;
     }
     shadow(B) {
@@ -331,7 +353,7 @@
         foe = !me,
         B = this.body(o, W, foe ? o : null),
         fade = o.dead ? Math.max(0, Math.min(1, (1.3 - (W.t - o.dead)) * 4)) : 1,
-        flash = foe && o.hit !== undefined && W.t - o.hit < 0.07,
+        flash = o.hit !== undefined && W.t - o.hit < 0.07,
         cold = foe && o.coldT > W.t;
       const C = {
           red: '#e0301e',
@@ -355,6 +377,8 @@
         return { k: q[0], a, b, w: Math.max(1.2, q[3] * a[2]), depth };
       }).sort((p, q) => q.depth - p.depth);
       if (foe && o.mark > W.t) this.ring(o.x, o.y, 0.55, '#e5261f', 5);
+      if (me && W.t < (o.safe || 0)) x.globalAlpha = fade * (Math.floor(W.t * 12) % 2 ? 0.45 : 0.9);
+      if (o.see !== undefined) x.globalAlpha = fade * o.see;
       // one thick outline round everybody, then the colours with thin lines between the parts
       const ink = 5.2 * this.k;
       for (const q of S) this.line(q.a, [q.b[0] + 0.01, q.b[1]], cold ? '#7fd8ff' : INK, q.w + ink * (cold ? 1.5 : 1));
@@ -365,7 +389,106 @@
         if (H[q.k] && !flash)
           this.line([q.a[0] - q.w * 0.2, q.a[1] - q.w * 0.14], [q.b[0] - q.w * 0.2 + 0.01, q.b[1] - q.w * 0.14], H[q.k], q.w * 0.36);
       }
+      if (foe && o.shield > 0 && !o.dead) this.shieldOf(W, o, T);
       x.globalAlpha = 1;
+    }
+    // a tall riot shield in front of him, seen from above and behind: a bent plate that he looks over
+    shieldOf(W, o, T) {
+      const d = [Math.cos(o.dir), Math.sin(o.dir)],
+        s = [-d[1], d[0]],
+        shake = W.t - (o.clang ?? -9) < 0.09 ? 0.07 : 0,
+        at = (q, z) => {
+          const f = 0.5 - Math.abs(q) * 0.45 - shake;
+          return this.see(o.x + d[0] * f + s[0] * q, o.y + d[1] * f + s[1] * q, z);
+        },
+        plate = [at(-0.42, 0.12), at(0, 0.12), at(0.42, 0.12), at(0.42, 1.42), at(0, 1.5), at(-0.42, 1.42)];
+      this.poly(plate, shake ? '#ffffff' : '#a9b7c2', INK, 5.5);
+      this.poly([at(-0.3, 1.02), at(0.3, 1.02), at(0.3, 1.26), at(-0.3, 1.26)], '#dff4fb', INK, 2.6);
+      this.line(at(-0.34, 0.6), at(0.34, 0.6), T.coat, 9 * this.k);
+      if (o.shield < 100) this.line(at(-0.2, 0.95), at(0.1, 0.5), INK, 3 * this.k);
+      if (o.shield < 50) {
+        this.line(at(0.1, 0.5), at(0.3, 0.72), INK, 3 * this.k);
+        this.line(at(0.1, 0.5), at(-0.05, 0.2), INK, 3 * this.k);
+      }
+    }
+    // a small open car: a box on four wheels, with its nose where it drives
+    car(W, f, all) {
+      const T = TEAM[W.foeSide || 'allies'],
+        c = Math.cos(f.dir),
+        s = Math.sin(f.dir),
+        dead = f.dead ? Math.min(1, (W.t - f.dead) / 0.3) : 0,
+        at = (l, q, z) => this.see(f.x + c * l - s * q, f.y + s * l + c * q, z),
+        flash = f.hit !== undefined && W.t - f.hit < 0.07;
+      this.poly([at(-1.75, -0.9, 0), at(1.75, -0.9, 0), at(1.75, 0.9, 0), at(-1.75, 0.9, 0)].map((p) => [p[0] + 26 * this.k, p[1] - 8 * this.k]), LOOK.shade);
+      all.push([
+        f.y,
+        () => {
+          const col = flash ? '#fff' : dead ? '#4a443e' : T.coat,
+            dark = flash ? '#fff' : dead ? '#2f2a26' : T.dark,
+            sides = [
+              [-1, 'q'],
+              [1, 'q'],
+            ];
+          for (const [l, q] of [
+            [1.1, 0.86],
+            [-1.1, 0.86],
+            [1.1, -0.86],
+            [-1.1, -0.86],
+          ]) {
+            const p = at(l, q, 0.32);
+            this.line([p[0] - 1, p[1]], [p[0] + 1, p[1]], INK, 0.78 * p[2]);
+            this.line([p[0] - 1, p[1]], [p[0] + 1, p[1]], '#3b3630', 0.62 * p[2]);
+            this.line([p[0] - 0.5, p[1]], [p[0] + 0.5, p[1]], '#8d949e', 0.24 * p[2]);
+          }
+          // the four sides from far to near, then what lies on top
+          const box = (l0, l1, w, z0, z1, a, b) => {
+            const P = [
+              [l0, -w],
+              [l1, -w],
+              [l1, w],
+              [l0, w],
+            ];
+            for (let i = 0; i < 4; i++) {
+              const j = (i + 1) % 4,
+                n = [(P[i][0] + P[j][0]) / 2 - (l0 + l1) / 2, (P[i][1] + P[j][1]) / 2],
+                look = s * n[0] + c * n[1]; // towards the camera is towards -y
+              if (look < 0) this.poly([at(...P[i], z0), at(...P[j], z0), at(...P[j], z1), at(...P[i], z1)], b, INK, 4.4);
+            }
+            this.poly(
+              P.map((p) => at(...p, z1)),
+              a,
+              INK,
+              4.4,
+            );
+          };
+          box(-1.75, 1.75, 0.82, 0.4, 0.92, col, dark);
+          if (!dead) box(-0.75, 0.55, 0.7, 0.92, 0.98, '#5a4636', '#3b2c1c');
+          this.line(at(0.62, -0.72, 1.32), at(0.62, 0.72, 1.32), INK, 9 * this.k);
+          this.line(at(0.62, -0.72, 1.32), at(0.62, 0.72, 1.32), '#8fd0e6', 5 * this.k);
+          if (!dead) {
+            const d = at(0.1, 0.3, 1.38);
+            this.line([d[0] - 1, d[1]], [d[0] + 1, d[1]], INK, 0.5 * d[2]);
+            this.line([d[0] - 1, d[1]], [d[0] + 1, d[1]], T.dark, 0.38 * d[2]);
+          } else if (W.t - f.dead < 1.3) {
+            const p = at(0, 0, 1.2);
+            this.star(p[0], p[1], (46 + 30 * dead) * this.k, 9, '#ff8a2a', INK, W.t * 3, 0.55, 5);
+            this.star(p[0], p[1], 26 * this.k, 7, '#ffd23f', null, W.t * 5, 0.5);
+          }
+          // how much it can still take
+          if (!f.dead) {
+            const p = at(0, 0, 2.1),
+              w = 96 * this.k,
+              h = 9 * this.k;
+            this.x.fillStyle = INK;
+            this.x.fillRect(p[0] - w / 2 - 3 * this.k, p[1] - 3 * this.k, w + 6 * this.k, h + 6 * this.k);
+            this.x.fillStyle = '#5a5148';
+            this.x.fillRect(p[0] - w / 2, p[1], w, h);
+            this.x.fillStyle = T.light;
+            this.x.fillRect(p[0] - w / 2, p[1], (w * Math.max(0, f.hp)) / root.RANGE.CAR.hp, h);
+          }
+          void sides;
+        },
+      ]);
     }
     ring(px, py, r, color, w) {
       const x = this.x,
@@ -428,7 +551,7 @@
             const [p, q] = this.seg(a, b);
             if (energy) this.beam(a, b, p, q, k, T, age);
             else {
-              const w = base * this.k * (0.35 + 0.65 * k) * (i ? 0.8 : 1);
+              const w = base * this.k * (0.35 + 0.65 * k) * (i ? 0.8 : 1) * (r.fat ? 1.6 : 1) + (r.fat ? 2 * r.fat * p[2] * k * 0.8 : 0);
               this.line(p, q, INK, w + 3.4 * this.k);
               this.line(p, q, T.shot, w);
               if (w > 4 * this.k) this.line(p, q, T.glow, w * 0.36);
@@ -526,6 +649,21 @@
       const age = W.t - e.t;
       if (e.kind === 'burst') this.burst(W, e);
       this.trickFx(W, e, T);
+      if (e.kind === 'clang' && age < 0.16) {
+        const c = this.see(e.x, e.y, 0.9);
+        this.star(c[0], c[1], 22 * this.k * (1 - age * 4), 6, '#fff', INK, e.t * 9, 0.4, 2.6);
+      }
+      if ((e.kind === 'spot' || e.kind === 'oops') && age < 0.5) {
+        const c = this.see(e.x, e.y, 0),
+          s = age < 0.05 ? age / 0.05 : 1;
+        this.x.globalAlpha = Math.min(1, (0.5 - age) * 6);
+        this.text(e.kind === 'spot' ? 'CLICK!' : 'OOPS', c[0], c[1] + 84 * this.k, (e.kind === 'spot' ? 34 : 27) * s + 1, e.kind === 'spot' ? '#8fe070' : '#ff9a80', INK, 'center', 'Bangers, Impact, sans-serif', 400);
+        this.x.globalAlpha = 1;
+      }
+      if (e.kind === 'dry' && age < 0.5) {
+        const c = this.see(e.x, e.y, 2.1);
+        this.text('click', c[0], c[1], 24, '#fff', INK, 'center', 'Bangers, Impact, sans-serif', 400);
+      }
       if (e.kind === 'pop' && age < 0.2) {
         const c = this.see(e.x, e.y, 1.1);
         this.star(c[0], c[1], 40 * this.k * (1 - age * 2), 7, '#fff', INK, e.t * 9, 0.4);
@@ -581,7 +719,7 @@
         z: r * 0.4,
         word: w[e.no % w.length],
         tilt: ((r - 0.5) * 20 * Math.PI) / 180,
-        size: { smg: 40, shotgun: 58, rifle: 66, semi: 54, assault: 40, pistol: 46 }[this.o.family || 'shotgun'] * (0.86 + this.o.level * 0.05),
+        size: { smg: 40, shotgun: 58, rifle: 66, break: 70, semi: 54, assault: 40, pistol: 42, revolver: 50 }[this.o.family || 'shotgun'] * (0.86 + this.o.level * 0.05),
       });
     }
     aimLine(W) {
@@ -612,24 +750,42 @@
       box(px - 3 * this.k, py - 3 * this.k, w + 6 * this.k, h + 6 * this.k, INK);
       if (u.load > 0) {
         box(px, py, w, h, '#5a5148');
-        box(px, py, w * (1 - u.load / u.loadAll), h, u.hot ? '#ff6b3d' : '#fff');
+        // the sweet spot: press R there and the rest goes four times as fast
+        const spot = !g.heat && !u.tried && !u.noTap;
+        if (spot) box(px + w * (0.725 - g.sweet / 2), py, w * g.sweet, h, '#8fe070');
+        box(px, py, w * (1 - u.load / u.loadAll), h, u.hot ? '#ff6b3d' : u.spot > u.oops || (u.spot && !u.oops) ? (W.t - u.spot < 0.6 ? '#8fe070' : '#fff') : W.t - (u.oops ?? -9) < 1 ? '#ff9a80' : '#fff');
+        if (spot) {
+          box(px + w * (0.725 - g.sweet / 2), py, w * g.sweet, h * 0.34, '#8fe070');
+          if (g.sliver) box(px + w * (0.725 - g.sliver / 2), py - 2 * this.k, Math.max(3 * this.k, w * g.sliver), h + 4 * this.k, '#ffcf3a');
+        }
       } else if (g.heat) {
         box(px, py, w, h, '#5a5148');
         box(px, py, w * Math.min(1, u.heat), h, '#ff6b3d');
       } else {
-        const n = Math.max(1, Math.round(g.mag / g.eat)),
+        const n = Math.max(1, Math.round(Math.max(g.mag, u.left) / g.eat)),
           left = Math.round(u.left / g.eat),
           s = w / n,
-          wheel = g.loads && (W.trick.wheel || []),
+          hide = g.drawn && !g.wheelPick, // the roulette: nobody knows what comes next
+          wheel = g.loads && !hide && (W.trick.wheel || []),
           gold = u.gold === undefined ? -1 : n - 1 - u.gold;
         // the wild wheel shows which rounds are still in it, the golden shell where it sits
         for (let i = 0; i < n; i++) {
           const c =
             wheel && wheel[left - 1 - i] !== undefined ? root.VIEW.LOAD[g.loads[wheel[left - 1 - i]].load].shot : i === gold ? '#fff3b8' : T.shot;
-          box(px + i * s, py, Math.max(1, s - (n > 20 ? 1 : 2.4) * this.k), h, i < left ? c : '#5a5148');
+          box(px + i * s, py, Math.max(1, s - (n > 20 ? 1 : 2.4) * this.k), h, i < left ? (i >= g.mag / g.eat ? '#fff3b8' : hide ? '#f4eddb' : c) : '#5a5148');
+          if (hide && i < left) this.text('?', px + (i + 0.5) * s, py + h * 0.95, 15, INK, null);
         }
+      }
+      if (W.mode === 'fight' || W.mode === 'shield' || W.me.hp < 100) {
+        // your own health, only where somebody can hurt you
+        const y2 = py + h + 7 * this.k,
+          h2 = 9 * this.k,
+          hp = Math.max(0, W.me.hp) / 100;
+        box(px - 3 * this.k, y2 - 3 * this.k, w + 6 * this.k, h2 + 6 * this.k, INK);
+        box(px, y2, w, h2, '#5a5148');
+        box(px, y2, w * hp, h2, hp > 0.35 ? '#7bd35c' : '#ff6b3d');
       }
     }
   }
-  root.VIEW = { View, CAM, TEAM, F, hex };
+  root.VIEW = { View, CAM, TEAM, F, hex, GUNS: [], MORE: [] }; // GUNS: what later card sets add to the gun in his hands. MORE: their drawing hooks {low, stand, high, fx, foe}
 })(self);

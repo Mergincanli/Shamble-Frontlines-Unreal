@@ -4,10 +4,12 @@
   const node = typeof require !== 'undefined' && typeof module !== 'undefined',
     R = root.RULES || (node && require('../../levels/page/rules.js')),
     C = root.CARDS || (node && require('../../levels/page/cards.js'));
-  if (node) require('./more-cards.js'); // round 2 puts its cards into CARDS
+  if (node) for (const f of ['more-cards', 'round3', 'set-his', 'set-smg', 'set-rifle', 'set-break', 'set-pistol', 'set-mix']) require('./' + f + '.js'); // rounds 2 and 3 put their cards into CARDS
 
   // A number belongs to one part for good. A dropped part keeps its number, a new part gets the next free one of its block, so old guns never change.
-  // Blocks: 1-70 shotgun, 71-99 SMG, 100-130 pistols, 131-159 rifle, 160-190 semi-automatic, 191-208 factions, 209-240 assault rifle. 0 means "no part". One byte is enough.
+  // Blocks: 1-70 shotgun, 71-99 SMG, 100-130 pistols, 131-159 rifle, 160-190 semi-automatic, 191-208 factions, 209-240 assault rifle. Round 3 starts at 256
+  // and keeps its numbers on the cards: 256-299 its own cards, 300-435 the amps every kind of gun shares, 440-479 SMG, 480-529 rifles, 530-579 pistols, 580-629 the rest.
+  // 0 means "no part". Two bytes.
   const NUMBER = {
     'tight-barrel': 1,
     'wide-barrel': 2,
@@ -457,9 +459,20 @@
     rifle: { 1: C.BASE.AMK9, 2: C.BASE.T2RIFLE },
     semi: { 1: C.BASE.GARAND, 2: C.BASE.T2SEMI },
     assault: { 1: C.BASE.VAR72, 2: C.BASE.T2ASSAULT },
-    pistol: { 1: C.BASE.SWM29, soviets: C.BASE.MAKAROV, allies: C.BASE.BERETTA, empire: C.BASE.NAMBU }, // every side has its own
+    break: { 1: C.BASE.BREAK, 2: C.BASE.T2BREAK },
+    pistol: { 1: C.BASE.BERETTA, soviets: C.BASE.MAKAROV, allies: C.BASE.T2BERETTA, empire: C.BASE.NAMBU }, // at Tier 2 every side has its own
+    revolver: { 1: C.BASE.SWM29, 2: C.BASE.T2REVOLVER },
   };
-  const FAMILY = { shotgun: 'Shotgun', smg: 'SMG', rifle: 'Rifle', semi: 'Semi-auto', assault: 'Assault rifle', pistol: 'Pistol' };
+  const FAMILY = {
+    shotgun: 'Shotgun',
+    smg: 'SMG',
+    rifle: 'Rifle',
+    break: 'BreakRifle',
+    semi: 'Semi-auto',
+    assault: 'Assault rifle',
+    pistol: 'Pistol',
+    revolver: 'Revolver',
+  };
   const KIND = { amp: 'Amp', variant: 'Variant', sub: 'Sub-variant', recipe: 'Recipe', faction: 'Faction effect' };
 
   const PARTS = [],
@@ -467,19 +480,20 @@
     NO = new Map();
   const put = (c, family, more) => {
     const p = Object.assign(Object.create(c), {
-      no: NUMBER[c.id],
+      no: c.no ?? NUMBER[c.id], // the later sets carry their number, tags and nickname on the card itself
       family,
-      tags: (TAGS[c.id] || '').split(' ').filter(Boolean),
+      tags: (c.tags || TAGS[c.id] || '').split(' ').filter(Boolean),
       needs: [],
       forbids: [],
       weight: 0,
       ...more,
     });
+    if (!p.no || NO.has(p.no) || BY.has(p.id)) throw new Error('Two parts with one number or name: ' + p.id + ' ' + p.no);
     PARTS.push(p);
     BY.set(c.id, p);
     NO.set(p.no, p);
   };
-  for (const f in C.FAMILY) {
+  for (const f in FAMILY) {
     const F = C.FAMILY[f];
     for (const a of F.amps)
       put(a, f, { weight: WEIGHT, level: [2, 4], forbids: F.amps.filter((b) => b !== a && b.place === a.place).map((b) => b.id) });
@@ -490,12 +504,24 @@
     for (const s in C.FACTION_PARTS[f]) put(C.FACTION_PARTS[f][s], f, { side: s, tier: 2 });
   }
   const get = (id) => BY.get(id);
-  const list = (family, kind) => PARTS.filter((p) => p.family === family && (!kind || p.kind === kind));
+  // a benched card keeps its number and still works on a saved gun, but luck never offers it again
+  const list = (family, kind, bench) => PARTS.filter((p) => p.family === family && (!kind || p.kind === kind) && (bench || !p.bench));
 
   // ---- a gun = { family, side, ids }. ids holds the picks and the recipe; the faction part follows from the side.
   const RANK = { faction: 0, amp: 1, variant: 2, sub: 3, recipe: 4 };
   const baseOf = (gun) => BASES[gun.family][gun.side] || BASES[gun.family][SIDES[gun.side].tier];
-  const partsOf = (gun) => [...(gun.side === 'none' ? [] : [C.FACTION_PARTS[gun.family][gun.side]]), ...gun.ids.map(get)];
+  // the Joker stands in for an amp a recipe misses: that amp then works as if you had picked it
+  const joker = (ids) => ids.find((id) => get(id) && get(id).joker),
+    missing = (r, ids) => r.needs.filter((n) => !ids.includes(n)),
+    opens = (r, ids) => {
+      const m = missing(r, ids);
+      return !m.length || (m.length === 1 && get(m[0]).kind === 'amp' && !!joker(ids) && !ids.some((id) => get(id).place === get(m[0]).place));
+    };
+  const partsOf = (gun) => {
+    const own = gun.ids.map(get),
+      r = joker(gun.ids) && own.find((p) => p.kind === 'recipe');
+    return [...(gun.side === 'none' ? [] : [C.FACTION_PARTS[gun.family][gun.side]]), ...own, ...(r ? missing(r, gun.ids).map(get) : [])];
+  };
   const build = (gun) => R.build(baseOf(gun), partsOf(gun));
   const level = (ids) => 1 + ids.filter((id) => get(id).kind !== 'recipe').length;
   const pick = (gun, kind) => gun.ids.map(get).filter((p) => p.kind === kind);
@@ -507,7 +533,7 @@
     return o ? { gain: o.gain || p.gain, price: o.price || p.price, ops: o.ops, other: v.id } : { gain: p.gain, price: p.price, ops: p.ops };
   };
   const recipes = (family, ids) =>
-    ids.some((id) => get(id).kind === 'recipe') ? [] : list(family, 'recipe').filter((r) => r.needs.every((n) => ids.includes(n)));
+    ids.some((id) => get(id).kind === 'recipe') ? [] : list(family, 'recipe').filter((r) => opens(r, ids));
 
   // everything that is wrong with a list of parts, in words. An empty list means the gun is legal.
   function faults(gun) {
@@ -524,7 +550,7 @@
       if (seen.has(id)) out.push(p.name + ' is on it twice.');
       seen.add(id);
       n[p.kind]++;
-      for (const q of p.needs) if (!gun.ids.includes(q)) out.push(p.name + ' needs ' + get(q).name + '.');
+      for (const q of p.needs) if (!gun.ids.includes(q) && !(p.kind === 'recipe' && opens(p, gun.ids))) out.push(p.name + ' needs ' + get(q).name + '.');
       for (const q of p.forbids) if (gun.ids.includes(q) && id < q) out.push(p.name + ' and ' + get(q).name + ' do not go together.');
     }
     // the mix: amp at 2, variant at 3, amp at 4, sub-variant at 5
@@ -535,12 +561,12 @@
     return out;
   }
 
-  // ---- the short form: the base row and at most six part numbers, seven bytes in all
+  // ---- the short form: the base row and at most six part numbers, thirteen bytes in all (one for the row, two for a part)
   const code = (gun) => {
     const faction = gun.side === 'none' ? [] : [C.FACTION_PARTS[gun.family][gun.side].id];
     return [
       baseOf(gun).id,
-      ...[...faction, ...gun.ids].sort((a, b) => RANK[get(a).kind] - RANK[get(b).kind] || NUMBER[a] - NUMBER[b]).map((id) => NUMBER[id]),
+      ...[...faction, ...gun.ids].sort((a, b) => RANK[get(a).kind] - RANK[get(b).kind] || get(a).no - get(b).no).map((id) => get(id).no),
     ].join('-');
   };
   function decode(text) {
@@ -567,10 +593,10 @@
 
   // ---- names: a prefix and a year like SP-70 and TYPE-69, and from the variant on a nickname in one word like BreakRifle. All of them are proposals.
   const PREFIX = {
-    none: { shotgun: ['SP', 70], smg: ['TYPE', 69], rifle: ['AMK', 9], semi: ['GARAND', 36], assault: ['VAR', 72], pistol: ['SW', 29] },
-    soviets: { shotgun: ['GRM', 75], smg: ['ISK', 75], rifle: ['MLN', 75], semi: ['ZVN', 75], assault: ['VLK', 75], pistol: ['MKR', 75] },
-    allies: { shotgun: ['FRS', 75], smg: ['SLT', 75], rifle: ['PRS', 75], semi: ['GLD', 75], assault: ['RMR', 75], pistol: ['BRT', 75] },
-    empire: { shotgun: ['YUM', 75], smg: ['NEN', 75], rifle: ['KYU', 75], semi: ['HIB', 75], assault: ['TOR', 75], pistol: ['NMB', 75] },
+    none: { shotgun: ['SP', 70], smg: ['TYPE', 69], rifle: ['AMK', 9], semi: ['GARAND', 36], assault: ['VAR', 72], pistol: ['PST', 70], break: ['BR', 40], revolver: ['SW', 29] },
+    soviets: { shotgun: ['GRM', 75], smg: ['ISK', 75], rifle: ['MLN', 75], semi: ['ZVN', 75], assault: ['VLK', 75], pistol: ['MKR', 75], break: ['LOM', 75], revolver: ['GRZ', 75] },
+    allies: { shotgun: ['FRS', 75], smg: ['SLT', 75], rifle: ['PRS', 75], semi: ['GLD', 75], assault: ['RMR', 75], pistol: ['BRT', 75], break: ['ANV', 75], revolver: ['NRD', 75] },
+    empire: { shotgun: ['YUM', 75], smg: ['NEN', 75], rifle: ['KYU', 75], semi: ['HIB', 75], assault: ['TOR', 75], pistol: ['NMB', 75], break: ['ONI', 75], revolver: ['TEN', 75] },
   };
   const NICK = {
     'slug-gun': 'Slug',
@@ -712,6 +738,7 @@
     const top = pick(gun, 'recipe')[0] || pick(gun, 'sub')[0] || pick(gun, 'variant')[0];
     return p + '-' + year + (top ? ' ' + NICK[top.id] : '');
   }
+  for (const p of PARTS) if (p.nick) NICK[p.id] = p.nick;
   root.PARTS = {
     PARTS,
     NUMBER,

@@ -158,7 +158,7 @@
     'hot-shells': (b) => `Empty shells burn: ${b.brass[0]} damage`,
     'load-and-go': (b) => `Reload, then run +${p0(b.loadDash[0])}`,
     'golden-shell': (b) => `One shell is gold: +${p0(b.gold)}`,
-    'knock-knock': (b) => `Hit a wall: see behind it, ${b.scout[0]} m`,
+    'knock-knock': (b) => `Hit a wall: they shout HUH?, ${b.scout[0]} m`,
     'come-home': (b) => `Misses fly back, ${b.home[0]} each`,
     firecracker: (b) => `Bursts where you point, ${f1(b.splashR * 2)} m wide`,
     'hang-fire': (b) => `${b.hang[1]} shells wait, then go at once`,
@@ -191,7 +191,7 @@
     'semi-on-the-beat': (b) => `Tap in rhythm: up to ${p0(b.tempo[0] * b.tempo[1])} sooner`,
     'semi-tracer-first': () => 'The next rounds bend to that man',
     'semi-second-wind': (b) => `Kill, then run +${p0(b.killRun[0])}`,
-    'semi-knock': (b) => `Hit a wall: see behind it, ${b.scout[0]} m`,
+    'semi-knock': (b) => `Hit a wall: they shout HUH?, ${b.scout[0]} m`,
     'loud-ping': (b) => `The empty clip flies out: ${b.clip[0]}`,
     mole: () => 'Digs, and comes up under them',
     'spider-wire': (b) => `Wires from hit to hit: ${b.web[1]} to cross`,
@@ -301,7 +301,8 @@
     }
     if (!rule && ahead(b) > ahead(a) && p.kind === 'amp') rule = `${ahead(b)} lines side by side`;
     if (id in OWN && (OWN[id] || !rule)) rule = OWN[id];
-    if (id in TRICK) rule = TRICK[id](b);
+    if (p.short) rule = typeof p.short === 'function' ? p.short(b) : p.short;
+    else if (id in TRICK) rule = TRICK[id](b);
     // cards that only work while you hold, stand or run
     if (id in MODE) {
       const m = b.modes.find((q) => q.id === id);

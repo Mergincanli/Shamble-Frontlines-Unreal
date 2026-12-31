@@ -224,11 +224,10 @@
     coinFlip: ['CoinHeadsBonusShare', 1, 'On heads this much more, on tails nothing'],
     coinAll: ['CoinLastHitsAll', 1, '1: the last round off a coin hits everybody the coin can see'],
     toss: [
-      ['ThrowDamage', 'ThrowStunS', 'ThrowCount', 'ThrowRefillS'],
+      ['ThrowDamage', 'ThrowStunS'],
       1,
-      ['You throw the empty pistol and it does this', 'and stops him for so long', 'so many pistols in your coat', 'seconds to fill the coat'],
+      ['Empty: you throw the pistol and it does this. A hit and it is back in your hand, full; a miss and you have to load it', 'and stops him for so long'],
     ],
-    tossBack: ['ThrowReturns', 1, '1: a throw that hits comes back'],
     tossSpin: ['ThrowSpinShotCount', 1, 'It spins on the ground and fires so many rounds'],
     wheelPick: ['ChamberTurn', 1, '1: you can send the next chamber to the back'],
     wheelSame: ['ChamberAgainOnKill', 1, '1: a kill gives the same chamber again'],
@@ -257,7 +256,7 @@
       ['Without a trigger you hit whoever stands next to you for this', 'how close', 'seconds between them', 'how far it pushes him'],
     ],
     stabFuse: ['StabSetsOffFuse', 1, '1: a stab sets off every round that is stuck in somebody'],
-    stabPistol: ['StabReturnsPistol', 1, '1: a punch puts a pistol back in your coat'],
+    stabPistol: ['StabFillsMagazine', 1, '1: a punch fills your pistol'],
     runSwap: ['RunReloadShare', 1, 'While you run a reload takes this share of the time'],
     under: [
       ['UnderPelletCount', 'UnderPelletDamage', 'UnderHalfAngleDeg'],
@@ -278,7 +277,8 @@
   const SKIP = new Set(['soft', 'lines', 'mix']); // `soft` is only for the counting, `lines` has a table of its own, `mix` is ChamberCount and ChamberIndex
   const HOW = { set: 'Set', add: 'Add', mul: 'Multiply', min: 'AtMost', max: 'AtLeast' };
   const KIND = { amp: 'Amp', variant: 'Variant', sub: 'SubVariant', recipe: 'Recipe', faction: 'FactionEffect' };
-  const FAM = { shotgun: 'Shotgun', smg: 'Smg', rifle: 'Rifle', semi: 'SemiAuto', assault: 'AssaultRifle', pistol: 'Pistol' };
+  const FAM = { shotgun: 'Shotgun', smg: 'Smg', rifle: 'Rifle', semi: 'SemiAuto', assault: 'AssaultRifle', pistol: 'Pistol', break: 'BreakRifle', revolver: 'Revolver' };
+  Object.assign(NUM, (root.TRICKS || (node && require('./tricks.js'))).UNITS); // what the sets of round 3 added
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const pascal = (id) => id.split('-').map(cap).join('');
   const round = (x) => (typeof x === 'number' ? Math.round(x * 1e5) / 1e5 : x);

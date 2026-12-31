@@ -544,6 +544,16 @@
     );
   }
 
+  const ADD = {}, // what the later sets put on a gun: ADD[family] = [(S, has, {x: where the muzzle ends, side, F}) => ...]
+    BADGE = {}, // where the badge of a shared card sits: [x, y, step x, step y]
+    SIGN = {}; // what is on it: a path in 24 x 24, its middle at 0, 0
+  function badge(S, id, of, [x, y, dx, dy], n) {
+    const px = x + dx * n,
+      py = y + dy * n;
+    S.put(id, disc(px, py, 14), 'sun', { low: `M${px - 14} ${py}a14 14 0 0 0 28 0a14 7 0 0 1 -28 0z` });
+    if (SIGN[of]) S.ink(id, SIGN[of](px, py), 2.8);
+    S.mark(id, px, py);
+  }
   const memo = new Map();
   function sheet(g) {
     const key = g.family + g.side + g.ids.join();
@@ -551,6 +561,10 @@
     const S = new Sheet(),
       F = g.side === 'none' ? '' : root.CARDS.FACTION_PARTS[g.family][g.side].id;
     const o = DRAW[g.family](S, (id) => g.ids.includes(id), g.side, F);
+    for (const add of ADD[g.family] || []) add(S, (id) => g.ids.includes(id), { ...o, side: g.side, F });
+    // a card that every gun shares and that has no place of its own on this one: a yellow badge on the stock
+    let n = 0;
+    for (const id of g.ids) if (P.get(id).of2 && !S.at[id] && BADGE[g.family]) badge(S, id, P.get(id).of2, BADGE[g.family], n++);
     const rec = g.ids.find((i) => P.get(i).kind === 'recipe'),
       at = STAR[g.family];
     if (rec) S.put(rec, star(at[0], at[1], 11, 4.8, 5), 'brass').mark(rec, at[0], at[1]);
@@ -930,6 +944,9 @@
   }
   function inner(id) {
     if (DRAWN[id]) return drawn(id);
+    // a shared card has one picture for all guns
+    const of = P.get(id).of2;
+    if (of && DRAWN[of]) return drawn(of);
     const p = P.get(id),
       v = id === 'short-barrel' ? [214, 4, 186, 112] : (ZOOM[p.family] || {})[p.place] || [4, 6, 482, 158],
       saw = id === 'short-barrel' ? '<path d="M160 48H76v14h84" fill="none" stroke="var(--gh2)" stroke-width="3" stroke-dasharray="7 6"/>' : '';
@@ -974,6 +991,9 @@
     stand: '<circle cx="10" cy="4" r="2.400"/><path d="M10 6.400v6M10 12.400L7 18M10 12.400L13 18M6 9.400h8"/>',
     run: '<circle cx="12.600" cy="3.600" r="2.200"/><path d="M11.400 6.200L8.600 12l3.800 2-1.400 4.200M8.600 12l-2.400 2.800-3.600-.4M10.600 7.400L6.400 8.600M11 7.600l3.200 2.600 2.600-1.600"/>',
     come: '<path d="M10 2v13M4.600 10L10 15.400 15.400 10M3 18.400h14"/>',
+    fight: '<path d="M2 6h9M13 6l5 0M15 3l3 3-3 3M18 14H9M7 14H2M5 11l-3 3 3 3"/>',
+    shield: '<path d="M10 1.800l7 2.400v6q0 5.400 -7 8q-7 -2.600 -7 -8v-6zM6 9h8"/>',
+    car: '<path d="M2 13V9.600l3-1 2.400-4h6l2.600 4 2 1V13zM2 13h16"/><circle cx="6" cy="14.400" r="2.200"/><circle cx="14" cy="14.400" r="2.200"/>',
     // sides
     none: '<circle cx="10" cy="10" r="6.600"/><circle cx="10" cy="10" r="1.600"/>',
     soviets: '<path d="M11.600 1.600L4 11.400h5L7.800 18.400 16 8.400h-5.200z" fill="currentColor"/>',
@@ -984,6 +1004,6 @@
 
   const KIT = { C, Y, INK, PALE, PALE2, r1, box, disc, poly, star, bolt, guard, strap, faction, crown, wire };
   Object.assign(KIT, { ln, fill, me, foe, fan, wall, zig, dots, pause, chev, hull, row, man, cone, clock, cut, bullet, rnd });
-  root.ART = { gun, sheet, pic, icon, C, DRAW, DRAWN, STILL, ZOOM, STAR, MORE, KIT };
+  root.ART = { gun, sheet, pic, icon, I, C, DRAW, DRAWN, STILL, ZOOM, STAR, MORE, ADD, BADGE, SIGN, KIT };
   if (typeof module !== 'undefined') module.exports = root.ART;
 })(typeof self !== 'undefined' ? self : globalThis);
