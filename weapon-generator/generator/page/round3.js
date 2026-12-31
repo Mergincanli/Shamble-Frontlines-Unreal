@@ -941,6 +941,21 @@
     },
   };
 
+  // ---- the older AMK-9 variants, now that the plain gun does 45
+  const op = (fam, id, k, v) => (find(fam, id).ops.find((o) => o[0] === k)[2] = v);
+  op('rifle', 'piercing-rifle', 'beat', 1.18);
+  op('rifle', 'two-round-rifle', 'dmg', 36);
+  op('rifle', 'two-round-rifle', 'swap', 3);
+  op('rifle', 'charged-rifle', 'beat', 1.6);
+  op('rifle', 'three-in-a-row', 'dmg', 28);
+  op('rifle', 'three-in-a-row', 'swap', 3);
+  // two shells at a time saved more than the counting saw
+  op('shotgun', 'two-at-a-time', 'load1', 0.9);
+  op('shotgun', 'two-at-a-time', 'load0', 0.8);
+  // two in one line made the gun three times as good in a full street
+  op('rifle', 'two-in-one-line', 'twoFree', 0.65);
+  find('rifle', 'two-in-one-line').gain = 'Two enemies with one round: a third less wait';
+
   // ---- benched: plain numbers that a shared card or a better idea replaces. The parts still exist, luck just never offers them
   for (const [f, ids] of Object.entries({
     shotgun: ['tight-barrel', 'wide-barrel', 'hard-shells', 'nearly-empty', 'last-shell', 'light-stock'],
@@ -952,6 +967,7 @@
   // ---- the amps every kind of gun shares. One idea, one row for each kind of gun, so each can have its own number
   const PRE = { shotgun: 'shotgun', smg: 'smg', rifle: 'rifle', break: 'break', semi: 'semi', assault: 'ar', pistol: 'pistol', revolver: 'revolver' },
     ORDER = Object.keys(PRE),
+    TIGHT = ['semi', 'revolver'], // a sixth more damage saves them a whole round, so they pay more for it
     LONG = ['rifle', 'break']; // one round a time: their reload is the wait between two shots
   // parts that existed already and become the shared card of their gun
   const HAD = {
@@ -976,7 +992,7 @@
       see: 'A broad green piece on the bar',
       hear: 'click, CLACK',
       short: () => 'Sweet spot twice as wide',
-      ops: (f) => [['sweet', 'set', LONG.includes(f) ? 0.1 : 0.12]],
+      ops: (f) => [['sweet', 'set', LONG.includes(f) ? 0.09 : 0.12]],
       build: [N],
     },
     {
@@ -1004,11 +1020,11 @@
       on: ORDER,
       play: 'Every hit counts more. Every reload does too.',
       gain: (f) => (f === 'rifle' ? 'A fifth more damage: two hits instead of three' : f === 'break' ? 'A quarter more damage: two hits instead of three' : 'A sixth more damage'),
-      price: (f) => (LONG.includes(f) ? 'The next round takes 15% longer' : 'A reload takes a quarter longer'),
+      price: (f) => (LONG.includes(f) ? 'The next round takes a fifth longer' : TIGHT.includes(f) ? 'A reload takes 40% longer' : 'A reload takes a quarter longer'),
       see: 'A fatter flash',
       hear: 'A deeper bang',
       short: () => '',
-      ops: (f) => [['dmg', 'mul', f === 'rifle' ? 1.2 : f === 'break' ? 1.25 : 1.17], ...quicker(f, LONG.includes(f) ? 1.15 : 1.25)],
+      ops: (f) => [['dmg', 'mul', f === 'rifle' ? 1.2 : f === 'break' ? 1.25 : 1.17], ...quicker(f, LONG.includes(f) ? 1.2 : TIGHT.includes(f) ? 1.4 : 1.25)],
       build: [N],
     },
     {
@@ -1163,7 +1179,7 @@
       price: 'With nobody behind him it only buys you time',
       see: 'A little spiral over his head',
       hear: 'HUH?',
-      short: (b) => `First hit turns him around, ${b.aboutTurn} s`,
+      short: (b) => `First hit turns him around, ${Math.round(b.aboutTurn * 10) / 10} s`,
       ops: (f) => [['aboutTurn', 'set', f === 'rifle' ? 1.5 : 2]],
       build: [B],
     },
@@ -1222,12 +1238,12 @@
       tags: 'magazine one',
       on: ['smg', 'semi', 'revolver', 'assault'],
       play: 'You hold your last rounds for the man who is almost down.',
-      gain: (f) => `A kill with ${f === 'revolver' ? 'your last round' : 'one of your last ' + (f === 'semi' ? 'two' : 'five') + ' rounds'} fills the magazine at once`,
+      gain: (f) => `A kill with ${f === 'revolver' || f === 'semi' ? 'your last round' : 'one of your last ' + (f === 'smg' ? 'three' : 'four') + ' rounds'} fills the magazine at once`,
       price: 'A kill with any other round gives you nothing',
       see: 'A gold ring around the counter',
       hear: 'KA-CHING',
       short: (b) => `Kill with the last ${b.wireKill > 1 ? b.wireKill : 'round'}: full again`,
-      ops: (f) => [['wireKill', 'set', f === 'revolver' ? 1 : f === 'semi' ? 2 : 5]],
+      ops: (f) => [['wireKill', 'set', { revolver: 1, semi: 1, smg: 3, assault: 4 }[f]]],
       build: [B],
     },
     {

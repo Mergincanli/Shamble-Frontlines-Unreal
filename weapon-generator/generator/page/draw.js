@@ -330,10 +330,10 @@
             z = 1.15,
             c = this.see(o.x, o.y, o.f ? 2 : z),
             q = this.x,
-            r = 0.2 * c[2];
+            r = 0.3 * c[2];
           for (let i = 0; i < n; i++) {
             const a = t * (7 + (i % 3)) + (i * 2 * PI) / n,
-              R = 0.55 + (i % 4) * 0.13,
+              R = 0.7 + (i % 4) * 0.15,
               x = o.x + Math.cos(a) * R,
               y = o.y + Math.sin(a) * R;
             this.streak([x + Math.sin(a) * 0.2, y - Math.cos(a) * 0.2], [x, y], z + ((i % 3) - 1) * 0.12, T.shot, 5);
@@ -407,7 +407,7 @@
       for (const m of root.VIEW.MORE) if (m.foe) m.foe.call(this, W, f);
       if (f.dead) return;
       const t = W.t;
-      if (f.peg && f.peg[3] > t) {
+      if (f.peg && f.peg[3] > t && !f.peg[4]) {
         this.path(
           [
             [f.peg[0], f.peg[1]],
@@ -453,7 +453,7 @@
             c = this.see(f.x + Math.cos(a) * 0.34, f.y + Math.sin(a) * 0.34, 1.95);
           this.star(c[0], c[1], 11 * this.k, 5, GOLD, INK, a, 0.45, 2);
         }
-      if (f.seen > t) this.lie(f.x, f.y, 0.62, '#fff', 4, [8, 7]);
+      if (f.seen > t && root.TRICKS.kit.sees(W, W.me, f)) this.lie(f.x, f.y, 0.62, '#fff', 4, [8, 7]);
     },
 
     // ---- short things: a rope, a spark, a wire that snaps

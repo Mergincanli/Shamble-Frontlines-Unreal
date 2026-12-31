@@ -924,6 +924,8 @@
   for (const id of ['shotgun-whoopee', 'hiccup', 'spotlights', 'ar-toaster', 'ar-cover-me', 'disco-ball', 'bald-is-beautiful', 'slow-dance', 'conga'])
     A.STILL.add(id);
 
+  A.KIT.mix = { at, shape, oval, tube, heart, ink, bold, dash, puff, lid, lying, note, dancer, words, slug, WHITE, BLUE, SKIN };
+
   // ================================================================ on the range
   const View = V.View.prototype,
     TEAM = V.TEAM,

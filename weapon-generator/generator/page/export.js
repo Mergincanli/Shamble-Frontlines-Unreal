@@ -75,7 +75,7 @@
     mark: [['MarkBonusShare', 'MarkS'], 1, ['The first hit marks the enemy: everybody does this much more to him', 'for how long']],
     settle: [['SettleBonusShare', 'SettleS'], 1, ['Extra damage after standing still', 'for this long']],
     runLoad: ['RunReloadPerS', 1, 'Shells a second that go in while you run'],
-    twoFree: ['TwoHitsNoReload', 1, '1: a pull that hits two enemies needs no reload'],
+    twoFree: ['TwoHitsWaitShare', 1, 'A pull that hits two enemies leaves this share of the wait'],
     // round 2: a rhythm inside the magazine
     climb: [
       ['ClimbStartShare', 'ClimbPerRoundShare'],

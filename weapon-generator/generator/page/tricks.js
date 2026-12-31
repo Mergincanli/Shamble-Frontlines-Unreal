@@ -728,7 +728,7 @@
       p.y = y;
       p.gone += l;
       if (f) {
-        W.harm(f, g.toss[0], p.a);
+        W.harm(f, g.toss[0] * (p.had && p.had.size ? 0.6 : 1), p.a); // the next heads get a softer knock
         W.hold(f, g.toss[1]);
         say(W, 'BONK!', f.x, f.y, 44);
         W.trick.bonk = (W.trick.bonk || 0) + 1;
@@ -1542,7 +1542,7 @@
         }
         const n = g.lines.length;
         for (let i = 0; i < n; i++)
-          W.things.push({ kind: 'tossed', x: me.x, y: me.y, a: a + (i - (n - 1) / 2) * 0.12, gone: 0, far: 14, jumps: g.tossOn || 0, t: W.t });
+          W.things.push({ kind: 'tossed', x: me.x, y: me.y, a: a + (i - (n - 1) / 2) * 0.12, gone: 0, far: 9, jumps: g.tossOn || 0, t: W.t });
         q.throw = u.loadAll;
         u.wait = u.load = u.loadAll = 1.4;
         u.back = 0;

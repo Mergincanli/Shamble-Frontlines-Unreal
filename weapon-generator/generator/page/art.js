@@ -502,13 +502,7 @@
       if (has('gathers-force')) for (let i = 0; i < 3; i++) S.bar('gathers-force', 262 + i * 34, 45 - i * 2, 9 + i * 3, 24 + i * 4, 'sun', 2);
       S.mark('gathers-force', 300, 44);
       // sights
-      if (has('rifle-spotter')) {
-        S.bar('rifle-spotter', 158, 36, 8, 12, 'dark', 2).bar('rifle-spotter', 206, 36, 8, 12, 'dark', 2);
-        S.bar('rifle-spotter', 142, 22, 90, 16, 'dark', 5)
-          .bar('rifle-spotter', 224, 18, 20, 24, 'dark', 4)
-          .put('rifle-spotter', box(240, 20, 6, 20, 2), 'glass')
-          .mark('rifle-spotter', 190, 22);
-      } else S.bar('', 212, 38, 13, 9, 'dark', 2);
+      S.bar('', 212, 38, 13, 9, 'dark', 2);
       guard(S, 146, 84);
       S.mark('rifle-hit-pays', 166, 100).mark('rifle-wide-sweet-spot', 184, 56).mark('rifle-heavy-round', 186, 52).mark('rifle-push', 186, 52);
       const ld = ['rifle-heavy-round', 'rifle-push'].find(has);
@@ -551,7 +545,7 @@
     const px = x + dx * n,
       py = y + dy * n;
     S.put(id, disc(px, py, 14), 'sun', { low: `M${px - 14} ${py}a14 14 0 0 0 28 0a14 7 0 0 1 -28 0z` });
-    if (SIGN[of]) S.ink(id, SIGN[of](px, py), 2.8);
+    if (SIGN[of]) S.s.push({ by: id, line: SIGN[of](px, py), w: 2.8, sign: 1 });
     S.mark(id, px, py);
   }
   const memo = new Map();
@@ -594,7 +588,7 @@
         c = paint(s);
       if (s.line)
         out.push(
-          `<path d="${s.line}" fill="none" stroke="${pale ? 'var(--gh2)' : hot && s.by === hot ? C.sun[1] : 'currentColor'}" stroke-width="${s.w}" stroke-linecap="round"/>`,
+          `<path d="${s.line}" fill="none" stroke="${pale ? 'var(--gh2)' : hot && s.by === hot && !s.sign ? C.sun[1] : 'currentColor'}" stroke-width="${s.w}" stroke-linecap="round"/>`,
         );
       else {
         const rule = s.even ? ' fill-rule="evenodd"' : '';

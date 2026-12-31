@@ -125,7 +125,7 @@
     ['mark', (b) => `Marks: team +${p0(b.mark[0])}`],
     ['settle', (b) => `Stand still: next +${p0(b.settle[0])}`],
     ['runLoad', () => 'Reloads while you run'],
-    ['twoFree', () => 'Two hits: no wait'],
+    ['twoFree', () => 'Two hits: ⅓ less wait'],
     ['wallPierce', () => 'Goes through a thin wall'],
   ];
   // only these need words of their own, because the numbers of the gun don't hold them

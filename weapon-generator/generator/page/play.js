@@ -6,6 +6,8 @@
     P = root.PARTS || (node && require('./parts.js')),
     T = root.TRICKS || (node && require('./tricks.js'));
   const PLAN = { scenes: ['open', 'door', 'alley'], modes: ['stand', 'run', 'come', 'fight'], seeds: 4, time: 40, dt: 1 / 60, hurt: true };
+  // the gun against tanks also meets one
+  const modesOf = (S, g) => (g.toCar > 1 && S.modes === PLAN.modes ? [...S.modes, 'car'] : S.modes);
   // half of the time you stand, half of the time you step left and right
   function play(gun, o = {}) {
     const S = { ...PLAN, ...o },
@@ -13,13 +15,13 @@
       side = { kills: 0, damage: 0, time: 0 }, // the street where they shoot back
       out = { falls: 0, kills: 0, damage: 0, shots: 0, hits: 0, extra: 0, trick: 0, reached: 0, time: 0, by: {} };
     for (const scene of S.scenes)
-      for (const mode of S.modes) {
+      for (const mode of modesOf(S, g)) {
         let k = 0;
         for (let s = 0; s < S.seeds; s++) {
           const w = new W.World(g, { scene, mode, seed: 11 + s * 7, hurt: S.hurt }),
             walk = s % 2;
           for (let t = 0; t < S.time; t += S.dt) {
-            const move = walk ? [Math.floor(t / 0.35) % 2 ? 1 : -1, 0] : [0, 0];
+            const move = walk ? [Math.sin(t * 9 + 2.2 * Math.sin(t * 1.7 + s)) > 0 ? 1 : -1, 0] : [0, 0]; // no fixed beat, or a reload could fall in step with it
             w.step(S.dt, { move, hold: T.hold(w) });
           }
           k += w.sum.kills;

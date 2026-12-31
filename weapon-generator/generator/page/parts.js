@@ -4,7 +4,7 @@
   const node = typeof require !== 'undefined' && typeof module !== 'undefined',
     R = root.RULES || (node && require('../../levels/page/rules.js')),
     C = root.CARDS || (node && require('../../levels/page/cards.js'));
-  if (node) for (const f of ['more-cards', 'round3', 'set-his', 'set-smg', 'set-rifle', 'set-break', 'set-pistol', 'set-mix']) require('./' + f + '.js'); // rounds 2 and 3 put their cards into CARDS
+  if (node) for (const f of ['more-cards', 'round3', 'set-his', 'set-smg', 'set-rifle', 'set-break', 'set-pistol', 'set-mix', 'set-better']) require('./' + f + '.js'); // rounds 2 and 3 put their cards into CARDS
 
   // A number belongs to one part for good. A dropped part keeps its number, a new part gets the next free one of its block, so old guns never change.
   // Blocks: 1-70 shotgun, 71-99 SMG, 100-130 pistols, 131-159 rifle, 160-190 semi-automatic, 191-208 factions, 209-240 assault rifle. Round 3 starts at 256

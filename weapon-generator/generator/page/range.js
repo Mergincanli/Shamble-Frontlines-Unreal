@@ -816,7 +816,7 @@
         u.left = g.mag;
       } else if (u.left < g.eat) this.reload(g, false);
       else if (g.burst > 1) u.wait = u.shots % g.burst ? g.burstBeat : g.burstRest;
-      else u.wait = g.twoFree && two > 1 ? Math.min(0.15, beat) : beat;
+      else u.wait = g.twoFree && two > 1 ? Math.max(0.15, beat * (g.twoFree % 1)) : beat;
       if (g.mag > 90 && !g.heat) {
         // one round a time: the wait is the reload, with the same bar
         u.load = u.loadAll = u.wait;
@@ -888,7 +888,7 @@
         this.think = (this.think || 0) - dt;
         if (this.think <= 0) {
           this.goal = this.choose();
-          this.think = u.wait > 0.1 ? 0.1 : 0; // with a round ready he looks again every step
+          this.think = u.wait > 0.1 ? Math.min(0.1, u.wait - 0.1) : 0; // with a round (nearly) ready he looks again every step
         }
         to = this.goal;
         fire = to !== null && to !== undefined;
@@ -945,7 +945,7 @@
         if (u.idle > 0.35) u.run = 0;
         if (u.idle > LOWER) {
           u.up = Math.max(0, u.up - dt * 2);
-          if (u.wait <= 0 && u.left < g.mag && !g.heat && !u.back) this.reload(g, true);
+          if (g.mag <= 90 && u.wait <= 0 && u.left < g.mag && !g.heat && !u.back) this.reload(g, true);
         }
         if (g.heat && u.idle > 1) u.heat = Math.max(0, u.heat - dt * 0.4);
       }
@@ -996,7 +996,7 @@
             vx = (dx / d) * v * k;
             vy = (dy / d) * v * k;
           }
-          if (f.y < me.y + 1.9 && Math.abs(f.x - me.x) < 1.4 && !goal) {
+          if (f.y < me.y + 1.9 && f.y > me.y - 0.5 && Math.abs(f.x - me.x) < 1.4 && !goal && this.free(f)) {
             f.dead = this.t;
             f.away = true;
             this.sum.reached = (this.sum.reached || 0) + 1;

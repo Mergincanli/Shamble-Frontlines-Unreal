@@ -267,7 +267,7 @@
       } else if (!foe) B = B.concat(this.guns(W, P, recoil, low));
       else if (!o.bare) {
         B.push(['steel', P(-0.02, 0, GUN - 0.1), P(0.72, 0.03, GUN - 0.1), 0.06]);
-        if (o.blade) B.push(['drum', P(0.72, 0.03, GUN - 0.1), P(1.2, 0.03, GUN - 0.1), 0.045]);
+        if (o.blade) B.push(['blade', P(0.72, 0.03, GUN - 0.1), P(1.25, 0.03, GUN - 0.1), 0.06]);
       }
       if (o.air > t || o.puff) {
         // blown up: the round belly takes over
@@ -326,11 +326,10 @@
       else if (fam === 'smg')
         out.push(['steel', P(0.32 - back, 0, z - 0.05), P(0.34 - back, 0, z - (ids.includes('smg-long-magazine') ? 0.36 : 0.26)), 0.07]);
       if (fam === 'assault') out.push(['drum', P(0.36 - back, 0, z - 0.06), P(0.44 - back, 0, z - 0.3), 0.08]);
-      if (ids.includes('semi-bayonet') || ids.includes('bayonet-charge')) out.push(['steel', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
+      if (ids.includes('semi-bayonet') || ids.includes('bayonet-charge')) out.push(['blade', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
       if (ids.includes('firecracker')) out.push(['drum', P(0.55 - back, 0, z), P(0.78 - back, 0, z - low * 0.6), 0.2]);
       if (ids.includes('swarm') || ids.includes('come-home'))
         out.push(['red', P(len - 0.12 - back, 0, z - low), P(len - 0.06 - back, 0, z - low), 0.2]);
-      if (ids.includes('rifle-spotter')) out.push(['steel', P(0.2 - back, 0, z + 0.09), P(0.42 - back, 0, z + 0.09), 0.07]);
       for (const more of root.VIEW.GUNS) more({ W, P, back, low, z, len, fam, ids, out });
       return out;
     }
@@ -366,8 +365,12 @@
           steel: '#4a4e55',
           wood: '#7a4a28',
           drum: '#3b3f45',
+          blade: '#dfe6ec',
+          nose: '#e0a45c',
+          leaf: '#5a9b57',
+          paper: '#fff6df',
         },
-        H = { coat: T.light, dark: T.coat, hat: T.coat, steel: '#8d949e', drum: '#7c838d', wood: '#a86c3e' };
+        H = { coat: T.light, dark: T.coat, hat: T.coat, steel: '#8d949e', drum: '#7c838d', wood: '#a86c3e', nose: '#f6cf92' };
       const x = this.x;
       x.globalAlpha = fade;
       const S = B.map((q) => {

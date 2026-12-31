@@ -1457,7 +1457,7 @@
         place: 'legs',
         tags: 'reload control',
         play: 'You break the gun open and the empty shell drops in front of your boot. It is as big as a beer can. You know what to do.',
-        gain: 'Hit the sweet spot and you kick the shell: 10 damage, dizzy for a second, and on to the next man',
+        gain: 'Hit the sweet spot and you kick the shell: 6 damage, dizzy for a second, and on to the next man',
         price: 'Miss the sweet spot and you still lose a second',
         see: 'A brass can that hops from helmet to helmet',
         hear: 'PUNT! toink, tonk',
@@ -1465,9 +1465,8 @@
         build: [B, A],
         from: [],
         ops: [
-          ['canKick', 'set', [10, 14, 1, 2]],
+          ['canKick', 'set', [6, 14, 1, 2]], // more, and two kicks save a whole round
           ['tries', 'set', 1],
-          ['sweet', 'max', 0.07],
         ],
       },
       {

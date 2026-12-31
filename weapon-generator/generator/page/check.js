@@ -20,7 +20,8 @@
     fps: 60,
   };
   // the three kinds of the project's own rules, each with its own best distance. The kinds of round 2 stand between them
-  const MAIN = ['shotgun', 'smg', 'rifle'];
+  const MAIN = ['shotgun', 'smg', 'rifle'],
+    LONG = ['rifle', 'break', 'semi']; // made for the long duel themselves
   // every legal list of parts of a family, level 1 to 5
   function every(family) {
     const A = P.list(family, 'amp'),
@@ -188,7 +189,7 @@
     legal: 'Its parts fit together, and its short code leads back to the same gun',
     pull: 'With a variant on it, one pull never kills a healthy soldier',
     lines: 'One pull never draws more than ' + LIMIT.lines + ' lines',
-    far: 'From ' + LIMIT.far + ' m on the plain rifle of the same tier is quicker',
+    far: 'From ' + LIMIT.far + ' m on no card lets a short gun beat the bolt rifle of the same level',
     range: 'An SMG never gets more range',
     type: 'No part changes the kind of damage',
     home: 'It takes at most ' + LIMIT.border + ' m from another kind of gun of the same level',
@@ -218,13 +219,14 @@
     if (lv >= 3) {
       const H = homes(side),
         best = (d) => Math.min(...forms(g).map((q) => quick(q, d)));
-      if (family !== 'rifle' && family !== 'semi') {
-        // (the plain semi-automatic already wins there with the numbers of the project, so the rule says nothing about its parts)
-        const far = [18, 20, 24].filter((d) => best(d) < H.t.rifle[d - 2]);
+      // against plain guns of the other kinds, made as strong as the middle gun of this level, because you meet guns of your own level
+      const same = (o, d) => (H.t[o][d - 2] + 0.4) / LIMIT.level[lv] - 0.4;
+      if (!LONG.includes(family)) {
+        // only where the plain gun of this kind loses too: a distance the numbers of the project already give away is nothing a card did
+        const far = [18, 20, 24, 28].filter((d) => H.t[family][d - 2] > H.t.rifle[d - 2] * 1.03 && best(d) * 1.03 < same('rifle', d));
         if (far.length) bad.far = far[0];
       }
-      // against plain guns of the other kinds, made as strong as the middle gun of this level, because you meet guns of your own level
-      const same = (o, d) => (H.t[o][d - 2] + 0.4) / LIMIT.level[lv] - 0.4,
+      const
         others = MAIN.filter((o) => o !== family),
         mine = DIST.map((d) => quick(g, d)),
         taken = {},

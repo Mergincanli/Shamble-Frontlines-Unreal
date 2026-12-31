@@ -143,7 +143,7 @@
         from: [],
         ops: [
           ['tether', 'set', [2.5, 6, 3]],
-          ['dmg', 'mul', 0.8],
+          ['dmg', 'mul', 0.95],
         ],
       },
     ],
@@ -227,8 +227,8 @@
     short: (b) => `Catches all bullets, bursts after ${b.swarm[0]} s`,
     tags: 'group hold',
     ops: [
-      ['swarm', 'set', [4, 9, 2.6, 3.6]],
-      ['swarmBlast', 'set', [45, 1.6]],
+      ['swarm', 'set', [4, 13, 2.8, 4]],
+      ['swarmBlast', 'set', [50, 2.5]],
     ],
   });
   again('assault', 'on-his-back', {
@@ -245,7 +245,7 @@
     short: () => 'It rolls to where you point',
     ops: [
       ['swarmWalk', 'set', 3.5],
-      ['swarm', 'set', [4, 9, 2.2, 3.6]],
+      ['swarm', 'set', [4, 13, 2.4, 4]],
     ],
   });
   again('assault', 'never-lets-go', {
@@ -261,7 +261,7 @@
     gain: 'Goes off after 2.4 seconds, 4.2 m around',
     price: 'Less time to feed it',
     short: (b) => `Goes off after ${b.swarm[0]} s, ${b.swarm[3]} m around`,
-    ops: [['swarm', 'set', [2.4, 9, 2.6, 4.2]]],
+    ops: [['swarm', 'set', [2.4, 13, 2.8, 4.6]]],
   });
 
   // ================================================================ pistol: Pocketful, his rule
@@ -269,13 +269,16 @@
     his: 1,
     name: 'Pocketful',
     play: 'Empty? You throw it at his head. If it hits, the next one is already in your hand. If it doesn’t, you look silly.',
-    gain: 'Empty: you throw the pistol, 30 damage. Hit, and you pull out the same gun, full, at once',
-    price: 'Miss, and you pull out the same gun, empty, and have to load it first',
+    gain: 'Empty: you throw the pistol, 9 m far, 15 damage. Hit, and you pull out the same gun, full, at once',
+    price: 'Miss, and you pull out the same gun, empty, and have to load it first. Each round does a quarter less',
     see: 'A pistol that turns over in the air',
     hear: 'click… whoosh… BONK!',
     short: (b) => `Empty? Throw it: hit = full gun, miss = empty`,
     tags: 'reload close',
-    ops: [['toss', 'set', [30, 0.45]]],
+    ops: [
+      ['toss', 'set', [15, 0.45]],
+      ['dmg', 'mul', 0.74],
+    ],
   });
   again('pistol', 'comes-back-loaded', {
     name: 'Bonk, bonk, bonk',
@@ -290,10 +293,10 @@
   });
   again('pistol', 'keeps-firing', {
     play: 'The gun you threw lands, spins and goes on. You come in from the other side.',
-    gain: 'It lands, spins, and still fires four rounds at whoever is near it',
+    gain: 'It lands, spins, and still fires three rounds at whoever is near it',
     price: 'It doesn’t care much where it aims',
     short: (b) => `It lands, spins and fires ${b.tossSpin} more`,
-    ops: [['tossSpin', 'set', 4]],
+    ops: [['tossSpin', 'set', 3]],
   });
   again('pistol', 'left-and-right', {
     play: 'One in each hand. You empty both and throw both.',
@@ -390,7 +393,7 @@
     ops: [
       ['mix', 'set', BAG],
       ['drawn', 'set', 6],
-      ['dmg', 'mul', 0.9],
+      ['dmg', 'mul', 0.82],
     ],
   });
   again('revolver', 'turn-the-wheel', {
