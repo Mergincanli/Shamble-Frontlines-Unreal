@@ -655,7 +655,20 @@
       // and everything it caught flies out again, in all directions
       for (let i = 0; i < n; i++) {
         const a = (i * 2 * PI) / n + m.t;
-        W.things.push({ kind: 'dart', x: m.x, y: m.y, a, v: 26, d: per, g: { ...m.g, pierce: 0, full: 99, end: 100 }, gone: 0, far: 8, had: new Set(), small: 1, t: W.t });
+        W.things.push({
+          kind: 'dart',
+          x: m.x,
+          y: m.y,
+          a,
+          v: 26,
+          d: per,
+          g: { ...m.g, pierce: 0, full: 99, end: 100 },
+          gone: 0,
+          far: 8,
+          had: new Set(),
+          small: 1,
+          t: W.t,
+        });
       }
       return false;
     },
@@ -1010,7 +1023,7 @@
       W.back = new Map();
       for (const f of W.foes || []) f.pins = null;
       if (g.gold) u.gold = Math.floor(W.luck() * (g.mag / g.eat));
-      
+
       if (g.loads) W.trick.wheel = shuffle(W, g);
     },
     // does this gun want the trigger held right now? Only for the soldier who shoots by himself
@@ -1143,7 +1156,18 @@
             live(W)
               .filter((z) => near(z, P2(to2)) < 1.6)
               .sort((x, y) => near(x, P2(to2)) - near(y, P2(to2)))[0];
-        W.things.push({ kind: 'magnet', x: me.x + Math.cos(a) * 0.8, y: me.y + Math.sin(a) * 0.8, to: f ? null : to2, g, n: 0, t: W.t, tick: W.t, fed: W.t, f: f || null });
+        W.things.push({
+          kind: 'magnet',
+          x: me.x + Math.cos(a) * 0.8,
+          y: me.y + Math.sin(a) * 0.8,
+          to: f ? null : to2,
+          g,
+          n: 0,
+          t: W.t,
+          tick: W.t,
+          fed: W.t,
+          f: f || null,
+        });
         flash(W, g);
         T.after(W, g, [], new Map());
         return true;
@@ -1560,7 +1584,7 @@
       q.bluff = 0;
       if (g.gold) u.gold = Math.floor(W.luck() * (g.mag / g.eat));
       if (g.loads && u.left >= g.mag) q.wheel = shuffle(W, g);
-      
+
       if (g.loadDash) {
         W.me.fast = W.t + g.loadDash[1];
         W.me.fastBy = g.loadDash[0];
@@ -2056,7 +2080,23 @@
     for (const id of o.hold || []) HOLD.add(id);
     if (o.hooks) T.MORE.push(o.hooks);
   };
-  const all = ['start', 'pellet', 'rays', 'got', 'after', 'clock', 'reload', 'loaded', 'kill', 'shoved', 'step', 'perfect', 'fumble', 'landed', 'died'],
+  const all = [
+      'start',
+      'pellet',
+      'rays',
+      'got',
+      'after',
+      'clock',
+      'reload',
+      'loaded',
+      'kill',
+      'shoved',
+      'step',
+      'perfect',
+      'fumble',
+      'landed',
+      'died',
+    ],
     first = ['shoot', 'press', 'waits', 'must', 'fell', 'block', 'bait'];
   for (const k of all) {
     const own = T[k];
@@ -2089,9 +2129,29 @@
   // what is left of the damage before it reaches you
   T.ouch = (W, d, f, a) => T.MORE.reduce((s, h) => (h.ouch && s > 0 ? h.ouch(W, s, f, a) : s), d);
 
-
-
-  T.kit = { near, to, turn, P2, live, sees, off, say, side, boom, fire, open, strong, flash, bendAround, along, cross, meet: (...a) => G.meetWall(...a), BODY, PI, R };
+  T.kit = {
+    near,
+    to,
+    turn,
+    P2,
+    live,
+    sees,
+    off,
+    say,
+    side,
+    boom,
+    fire,
+    open,
+    strong,
+    flash,
+    bendAround,
+    along,
+    cross,
+    meet: (...a) => G.meetWall(...a),
+    BODY,
+    PI,
+    R,
+  };
   root.TRICKS = T;
   if (node) module.exports = T;
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -87,7 +87,11 @@
   let shows = '',
     was = null; // what stood there before the card, until somebody picks a street himself
   function bring() {
-    const want = gun.ids.map((i) => P.get(i).show).filter(Boolean).pop() || '';
+    const want =
+      gun.ids
+        .map((i) => P.get(i).show)
+        .filter(Boolean)
+        .pop() || '';
     if (want === shows) return false;
     const before = shows ? was : { mode: set.mode, scene: set.scene };
     shows = want;

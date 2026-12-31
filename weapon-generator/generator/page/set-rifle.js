@@ -1336,7 +1336,7 @@
           name: 'Pocket hole',
           play: 'You pull a hole out of your pocket, drop it on the street and jump in. Peekaboo.',
           gain: 'R with a round in: you come out of your other hole. They look the wrong way for a second, and your first round does 80% more',
-          price: 'You need a hole over there first. Once in five seconds, and then you stand between them with an empty gun',
+          price: 'You need a hole over there first. Once in 3.5 seconds, and then you stand between them with an empty gun',
           see: 'You sink into a puddle and pop up behind them',
           hear: 'HOP… PEEKABOO!',
           short: (b) => `R: jump through it. First shot +${Math.round(b.holeSelf[1] * 100)}%`,
@@ -1394,7 +1394,7 @@
           build: [B],
           from: [],
           ops: [
-            ['park', 'set', [5, 0.7, 0.55, 0.9, 12]],
+            ['park', 'set', [5, 0.66, 0.55, 0.9, 12]],
             ['parkJam', 'set', [30, 2, 0.1]],
           ],
         },

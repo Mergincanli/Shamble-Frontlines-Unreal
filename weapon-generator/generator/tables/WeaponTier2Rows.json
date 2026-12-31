@@ -47,7 +47,7 @@
   "DisplayName": "Tier 2 rifle",
   "Family": "Rifle",
   "PelletCount": 1,
-  "PelletDamage": 54,
+  "PelletDamage": 50,
   "SpreadHalfAngleDeg": 0,
   "ShotIntervalS": 1.95,
   "MagazineSize": 99,
@@ -57,9 +57,30 @@
   "RangeCm": 20000,
   "RaiseS": 0.25,
   "SetScale": {
-   "PelletDamage": 1.08,
+   "PelletDamage": 1.11111,
    "ShotIntervalS": 0.78313,
    "ReloadSwapS": 0.78313
+  }
+ },
+ {
+  "Name": "T2BREAK",
+  "DisplayName": "Tier 2 BreakRifle",
+  "Family": "BreakRifle",
+  "PelletCount": 1,
+  "PelletDamage": 45,
+  "LightVehicleShare": 3,
+  "SpreadHalfAngleDeg": 0,
+  "ShotIntervalS": 2.3,
+  "MagazineSize": 99,
+  "FullDamageRangeCm": 20000,
+  "FalloffEndCm": 20100,
+  "FalloffMinShare": 1,
+  "RangeCm": 20000,
+  "RaiseS": 0.3,
+  "SetScale": {
+   "PelletDamage": 1.125,
+   "ShotIntervalS": 0.89147,
+   "ReloadSwapS": 0.89147
   }
  },
  {
@@ -127,23 +148,23 @@
   }
  },
  {
-  "Name": "BERETTA92F",
-  "DisplayName": "BERETTA 92F",
+  "Name": "T2BERETTA",
+  "DisplayName": "Tier 2 BERETTA",
   "Family": "Pistol",
   "PelletCount": 1,
   "FalloffMinShare": 0.35,
   "RaiseS": 0.33,
-  "PelletDamage": 13,
-  "ReloadSwapS": 1.6,
-  "RangeCm": 4500,
   "SpreadHalfAngleDeg": 2,
   "ShotIntervalS": 0.17,
-  "MagazineSize": 8,
+  "MagazineSize": 9,
   "FullDamageRangeCm": 1100,
   "FalloffEndCm": 2800,
+  "PelletDamage": 14,
+  "ReloadSwapS": 1.5,
+  "RangeCm": 4500,
   "SetScale": {
-   "PelletDamage": 1,
-   "MagazineSize": 1
+   "PelletDamage": 1.07692,
+   "MagazineSize": 1.125
   }
  },
  {
@@ -164,6 +185,27 @@
   "SetScale": {
    "PelletDamage": 1,
    "MagazineSize": 1
+  }
+ },
+ {
+  "Name": "T2REVOLVER",
+  "DisplayName": "Tier 2 revolver",
+  "Family": "Revolver",
+  "PelletCount": 1,
+  "FalloffMinShare": 0.35,
+  "RaiseS": 0.33,
+  "PelletDamage": 41,
+  "SpreadHalfAngleDeg": 1.4,
+  "ShotIntervalS": 0.7,
+  "MagazineSize": 6,
+  "ReloadSwapS": 2.2,
+  "FullDamageRangeCm": 1100,
+  "FalloffEndCm": 2400,
+  "RangeCm": 5000,
+  "SetScale": {
+   "PelletDamage": 1.07895,
+   "MagazineSize": 1,
+   "ReloadSwapS": 0.91667
   }
  }
 ]

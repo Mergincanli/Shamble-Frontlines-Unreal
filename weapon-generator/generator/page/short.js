@@ -6,17 +6,19 @@
   const front = (l) => Math.abs(l[0]) < 5;
   const sum = (b) => b.lines.reduce((s, l) => s + (front(l) ? (l[2] || 1) * (l[3] || 1) : 0), 0) * b.pellets * b.dmg,
     ahead = (b) => b.lines.filter(front).length,
+    // one round in the gun at a time: the bolt rifle and the BreakRifle
+    single = (f) => f === 'rifle' || f === 'break',
     whole = (b) => (b.heat ? 0 : b.mag > 90 ? 1 : b.mag),
     // seconds between shots, averaged over a burst
     beat = (b) =>
       b.burst > 1
         ? ((b.burst - 1) * b.burstBeat + b.burstRest) / b.burst
-        : b.family === 'rifle' && b.mag < 90
+        : single(b.family) && b.mag < 90
           ? ((b.mag - 1) * b.beat + b.swap) / b.mag
           : b.beat,
-    // the rifle reloads after every round, and that is already in its beat
+    // these reload after every round, and that is already in its beat
     reload = (b) =>
-      b.heat ? b.cool : b.family === 'rifle' ? (b.swap && b.mag < 90 ? b.swap : b.beat) : b.swap || b.load0 + (b.load1 * b.mag) / b.loadBy;
+      b.heat ? b.cool : single(b.family) ? (b.swap && b.mag < 90 ? b.swap : b.beat) : b.swap || b.load0 + (b.load1 * b.mag) / b.loadBy;
   const f1 = (x) => String(Math.round(x * 10) / 10),
     f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
   // up: 1 = more is better, -1 = less is better, 0 = neither
@@ -57,7 +59,7 @@
   // what changes in the plain numbers between two builds, biggest first: [{k, name, text, good: 1 | 0 | -1, by}]
   function diff(a, b) {
     const out = [],
-      rifle = a.family === 'rifle';
+      rifle = single(a.family);
     for (const s of STATS) {
       const x = s.of(a),
         y = s.of(b);
@@ -309,7 +311,7 @@
       if (m) {
         const S = (x) =>
           STATS.map((s) => [s, s.of(b), s.of(x)]).filter(
-            ([s, x0, y0]) => x0 !== y0 && Math.abs(y0 / (x0 || 1) - 1) > 0.015 && s.k !== 'ready' && !(s.k === 'rate' && gun.family === 'rifle'),
+            ([s, x0, y0]) => x0 !== y0 && Math.abs(y0 / (x0 || 1) - 1) > 0.015 && s.k !== 'ready' && !(s.k === 'rate' && single(gun.family)),
           );
         const best = S(m.a).sort((q, r) => Math.abs(Math.log(r[2] / r[1])) - Math.abs(Math.log(q[2] / q[1])))[0];
         rule = `${MODE[id]}:`;

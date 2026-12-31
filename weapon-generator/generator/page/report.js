@@ -61,7 +61,7 @@
   const SHORT_RULE = {
     home: 'Works too far into the range of another kind of gun',
     lost: 'Gives up too much of its own range',
-    far: 'Beats the plain rifle from 18 m on',
+    far: 'Beats a bolt rifle of its own level from 18 m on',
     pull: 'Kills a healthy soldier in one pull',
     lines: 'Draws too many lines in one pull',
     range: 'More range on an SMG',
@@ -87,10 +87,10 @@
       <div class="ptabs" role="group" aria-label="What to look at">${TABS.map(([k, n, c]) => `<button type="button" data-tab="${k}" aria-pressed="${open === k}"><b>${c.toLocaleString('en')}</b>${n}</button>`).join('')}</div>
       <div id="x-list"></div>
       <details class="how"><summary>How this was counted</summary>
-        <p>Every legal gun is built and counted against the plain gun of its tier, in six kinds of fights. ${Object.keys(T.play).length} guns also fired on the range, as a second opinion. Nothing was tuned afterwards.</p>
+        <p>Every legal gun is built and counted against the plain gun of its tier, in six kinds of fights. ${Object.keys(T.play).length.toLocaleString('en')} guns also fired on the range, as a second opinion. Nothing was tuned afterwards.</p>
         <p>Too strong or too weak means ${pct(L.away)} away from the middle gun of the same level. Those limits are mine.</p>
         <p>These rules hold for every gun: ${Object.keys(K.RULE)
-          .filter((k) => !Object.values(T.sets).some((q) => q.bad[k]))
+          .filter((k) => !Object.values(T.sets).some((q) => q.kinds.some((s) => s.split(' ').includes(k))))
           .map((k) => esc(K.RULE[k]))
           .join('. ')}.</p>
         <div class="acts"><button type="button" id="x-run">Test ${z.n.toLocaleString('en')} guns again</button></div><div class="meter" id="x-bar" hidden><i></i></div><p class="say" id="x-say" role="status"></p></details>`;
@@ -133,7 +133,7 @@
           .map(
             ([k, a]) =>
               `<div class="rule"><h3><b>${a.length.toLocaleString('en')}</b>${esc(SHORT_RULE[k] || K.RULE[k])}</h3><div class="grid">${some(a, 6)
-                .map((r) => tile(r[0], esc(U.brokeText(k, r[1]))))
+                .map((r) => tile(r[0], esc(U.brokeText(k, r[1]()))))
                 .join('')}</div></div>`,
           )
           .join(''),
@@ -309,24 +309,37 @@
     clearTimeout(plot.t);
     plot.t = setTimeout(() => S.tab === 'test' && $('x-plot') && plot(T.sets[at.family + '-' + at.side]), 150);
   });
-  // the few things that matter, as pictures with the numbers of the test
+  // the few things that matter, as pictures with the numbers of the test. Everything here is read from the results, so a new run can never leave an old claim behind
   function findings() {
-    const gf = Object.keys(T.sets)
-        .filter((k) => k.startsWith('shotgun'))
-        .map((k) => T.sets[k].strong.find((p) => [p.a, p.b].includes('growing-fan') && [p.a, p.b].includes('three-balls')))
-        .filter(Boolean),
-      H = K.homes('none'),
+    const H = K.homes('none'),
       fams = Object.keys(P.FAMILY),
       gun = (family, ids = []) => ({ family, side: 'none', ids }),
       mini = (family, ids) => A.gun(gun(family, ids)),
-      variant = (code) => (P.partsOf(gunOf(code)).find((p) => p.kind === 'variant') || {}).id;
+      set = (f) => T.sets[f + '-none'],
+      bad = (f, k) => set(f).bad[k] || [],
+      name = (f) => (f === 'rifle' ? 'Bolt rifle' : P.FAMILY[f]);
     // the plain guns at 18 m, the quickest first
-    const at18 = fams.map((f) => [f === 'rifle' ? 'Bolt rifle' : P.FAMILY[f], H.t[f][16], f === 'semi' ? 'bad' : '']).sort((x, y) => x[1] - y[1]),
-      far = (f) => pct(T.sets[f + '-none'].bad.far.length / K.every(f).filter((ids) => P.level(ids) > 2).length);
-    const top = ['shotgun', 'semi', 'pistol'].map((f) => T.sets[f + '-none'].above[0]);
-    const fire = T.sets['shotgun-none'].bad.home.filter((r) => variant(r[0]) === 'firecracker').length,
-      fires = K.every('shotgun').filter((ids) => ids.includes('firecracker')).length;
-    const skip = fams.flatMap((f) => never(T.sets[f + '-none']).map(([id]) => P.get(id))).filter((p) => p.kind === 'variant');
+    const at18 = fams.map((f) => [name(f), H.t[f][16], f === 'semi' ? 'bad' : '', f]).sort((x, y) => x[1] - y[1]),
+      times = H.t.rifle[16] / at18[0][1];
+    const top = fams
+      .map((f) => [set(f).above[0], set(f).levels[5].mid])
+      .filter((r) => r[0])
+      .sort((x, y) => y[0][1] - x[0][1])
+      .slice(0, 3);
+    // which variant takes the most ground from other kinds of guns
+    const ground = fams
+      .flatMap((f) => {
+        const n = {},
+          all = {};
+        for (const [code] of bad(f, 'home')) for (const id of gunOf(code).ids) n[id] = (n[id] || 0) + 1;
+        for (const ids of K.every(f)) for (const id of ids) all[id] = (all[id] || 0) + 1;
+        return P.list(f, 'variant').map((p) => [p.id, (n[p.id] || 0) / all[p.id]]);
+      })
+      .sort((x, y) => y[1] - x[1])
+      .filter((r) => r[1] > 0.25)
+      .slice(0, 4);
+    const pairs = fams.flatMap((f) => set(f).strong).sort((x, y) => y.more - x.more);
+    const skip = fams.flatMap((f) => never(set(f)).map(([id]) => P.get(id))).filter((p) => p.kind === 'variant');
     const come = (id) => (T.play['shotgun-none:' + id] || [])[3],
       close = P.list('shotgun', 'variant')
         .map((v) => [v.name, come(v.id), 'bad'])
@@ -335,52 +348,72 @@
     const rec = fams.flatMap((f) => P.list(f, 'recipe')),
       low = rec.filter((p) => T.recipes[p.id][0] < 0.0475),
       most = K.things(P.build(gun('shotgun', ['hot-shells', 'come-home']))),
-      word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+      word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'],
+      w = (n) => word[n] || n;
     const one = (h, body) => `<li><h3>${h}</h3>${body}</li>`;
+    const own = (f) => H.own[f],
+      span = (f) => (own(f).length > 1 ? own(f)[0] + ' to ' + own(f)[own(f).length - 1] : (own(f)[0] ?? ''));
     return `<h2 class="first">Look at these first</h2><ul class="finds">
       ${one(
-        'The bolt rifle falls behind the semi-auto',
-        bars(at18.slice(0, 5), at18[4][1], (v) => n1(v) + ' s') +
-          '<small>Seconds to kill at 18 m, plain guns. With a variant, ' +
-          far('assault') +
-          ' of the assault rifles and ' +
-          far('pistol') +
-          ' of the pistols beat the bolt rifle there too.</small>',
+        `The ${esc(P.name(gun(at18[0][3])))} kills ${Math.floor(times)} times as fast as the bolt rifle`,
+        bars(at18, at18[at18.length - 1][1], (v) => n1(v) + ' s') + '<small>Seconds to kill at 18 m, plain guns, on average</small>',
       )}
       ${one(
-        'The strongest builds run away',
-        `<div class="three">${top.map((r) => tile(r[0], n2(r[1]) + '×')).join('')}</div><small>1× is the plain gun, a fair level 5 gun is about ${n1(T.sets['shotgun-none'].levels[5].mid)}×</small>`,
-      )}
-      ${one(
-        'Firecracker works too far out',
-        `<div class="pair one">${part('firecracker')}<strong>${pct(fire / fires)}</strong><small>of its guns take ground from the SMG or the rifle</small></div>`,
-      )}
-      ${one(
-        `${word[skip.length] || skip.length} variants lose on strength alone`,
-        `<div class="row6 five">${skip.map((p) => part(p.id)).join('')}</div><small>They live from their trick, so try them yourself.</small>`,
-      )}
-      ${one(
-        `${word[close.length]} shotgun variants lose up close`,
-        bars([['Plain', come('')], ...close], 40, n1) + '<small>Rushing enemies taken down a minute</small>',
-      )}
-      ${one('Growing fan with Three balls is too strong', `<div class="pair">${part('growing-fan')}<em>+</em>${part('three-balls')}<strong>${more(Math.min(...gf.map((p) => p.more)))} to ${more(Math.max(...gf.map((p) => p.more)))}</strong></div>`)}
-      ${one(
-        `The TYPE-69 only leads around ${H.own.smg.join(', ') || 'no'} m`,
+        `The ${esc(P.name(gun('smg')))} only leads from ${span('smg')} m`,
         `<div class="lead3">${['shotgun', 'smg', 'rifle']
-          .map((f) => [f, H.own[f]])
-          .map(
-            ([f, o]) =>
-              `<div style="flex:${Math.max(2.4, o.length)}">${mini(f)}<span>${o.length > 1 ? o[0] + ' to ' + (f === 'rifle' ? '30' : o[o.length - 1]) : (o[0] ?? '')} m</span></div>`,
-          )
+          .map((f) => `<div style="flex:${Math.max(2.4, own(f).length)}">${mini(f)}<span>${span(f)} m</span></div>`)
           .join('')}</div><small>Shotgun, SMG and bolt rifle: the quickest by distance</small>`,
       )}
       ${one(
-        `${low.length} of ${rec.length} recipes add less than 5%`,
-        `<div class="row6">${low
-          .slice(0, 8)
-          .map((p) => A.pic(p.id))
-          .join('')}</div>`,
+        'The strongest builds run away',
+        `<div class="three">${top.map(([r]) => tile(r[0], n2(r[1]) + '×')).join('')}</div><small>1× is the plain gun. A fair level 5 gun is about ${n1(Math.min(...fams.map((f) => set(f).levels[5].mid)))} to ${n1(Math.max(...fams.map((f) => set(f).levels[5].mid)))}×</small>`,
       )}
+      ${
+        ground.length
+          ? one(
+              `${esc(P.get(ground[0][0]).name)} works too far out`,
+              bars(
+                ground.map(([id, v]) => [nameOf(id), v, 'bad']),
+                1,
+                pct,
+              ) + '<small>Share of its guns that take ground from the shotgun, the SMG or the bolt rifle</small>',
+            )
+          : ''
+      }
+      ${
+        pairs.length
+          ? one(
+              `${nameOf(pairs[0].a)} with ${nameOf(pairs[0].b)} is too strong`,
+              `<div class="pair">${part(pairs[0].a)}<em>+</em>${part(pairs[0].b)}<strong>${more(pairs[0].more)}</strong></div>`,
+            )
+          : ''
+      }
+      ${one(
+        `${w(skip.length)} variants lose on strength alone`,
+        `<div class="row6 five">${skip
+          .slice(0, 8)
+          .map((p) => part(p.id))
+          .join('')}</div><small>They live from their trick, so try them yourself.</small>`,
+      )}
+      ${
+        close.length
+          ? one(
+              `${w(close.length)} shotgun variant${close.length === 1 ? ' loses' : 's lose'} up close`,
+              bars([['Plain', come('')], ...close], Math.max(40, come('')), n1) + '<small>Rushing enemies taken down a minute</small>',
+            )
+          : ''
+      }
+      ${
+        low.length
+          ? one(
+              `${low.length} of ${rec.length} recipes add less than 5%`,
+              `<div class="row6">${low
+                .slice(0, 8)
+                .map((p) => A.pic(p.id))
+                .join('')}</div>`,
+            )
+          : ''
+      }
       ${one(
         `${P.get('come-home').name} fills the street`,
         `<div class="pair one">${part('come-home')}<strong>${most}</strong><small>pellets of one player can wait in the street. Measure this one in the editor first.</small></div>`,
@@ -472,11 +505,11 @@
     const num = ok ? X.numbers(P.build(g)) : {};
     $('s-unreal').innerHTML = `${
       ok
-        ? `<div class="sendbox"><div class="hero" data-side="${g.side}"><div class="hh"><h2>${esc(P.name(g))}</h2><p>${code.length} ${code.length === 1 ? 'byte' : 'bytes'} to send</p></div><div class="stand">${A.gun(g)}</div></div>
+        ? `<div class="sendbox"><div class="hero" data-side="${g.side}"><div class="hh"><h2>${esc(P.name(g))}</h2><p>${code.length * 2 - 1} ${code.length === 1 ? 'byte' : 'bytes'} to send</p></div><div class="stand">${A.gun(g)}</div></div>
           <ol class="bytes">${code
             .map(
               (c, i) =>
-                `<li>${i ? A.pic(P.byNo(+c).id) : A.gun({ ...g, side: 'none', ids: [] })}<b>${esc(c)}</b><small>${i ? esc(P.byNo(+c).name) : 'base row'}</small></li>`,
+                `<li>${i ? A.pic(P.byNo(+c).id) : A.gun({ ...g, side: 'none', ids: [] })}<b>${esc(c)}</b><small>${i ? esc(P.byNo(+c).name) + ', 2 bytes' : 'base row, 1 byte'}</small></li>`,
             )
             .join('')}</ol></div>
         <details><summary>Every number of this gun</summary><div class="scroll"><table><thead><tr><th>Number</th><th>Value</th><th>What it is</th></tr></thead><tbody>${Object.entries(
@@ -496,6 +529,7 @@
         .join('')}</ul>
       <details><summary>How Unreal puts a gun together</summary><ol class="how">
         <li>Read the base row from DT_Weapons once. Its struct stays as it is.</li>
+        <li>If a part has <code>StandsInForAmp</code> (the Joker), the amp its recipe misses counts as a part of the gun too.</li>
         <li>Take the rows of its parts. If a part has rows for the sub-variant on the gun (<code>OnVariantNumber</code>), use only those. Else the rows for its variant, else the rows with 0.</li>
         <li>Sort by kind: variant, amp, sub-variant, faction effect, recipe. Inside a kind by name.</li>
         <li>Do all Set first, then Add, Multiply, AtMost and AtLeast, so the order of picking never matters. On a Tier 2 gun a Set is multiplied by that gun's <code>SetScale</code>.</li>

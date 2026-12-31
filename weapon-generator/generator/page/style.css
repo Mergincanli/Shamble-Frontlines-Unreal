@@ -1605,7 +1605,7 @@ textarea {
   gap: 5px;
 }
 .row6.five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px 6px;
 }
 .three {
@@ -1872,10 +1872,12 @@ button.pair:hover {
   transform: translate(-50%, 0);
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1500px) {
   .branches.n4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@media (max-width: 1240px) {
   .hands {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

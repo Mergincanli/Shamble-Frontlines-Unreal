@@ -653,7 +653,14 @@
     harm(f, d, a, more, why = 'trick') {
       if (f.hp <= 0) return;
       if (a !== undefined && this.guards(f, a) && !this.g.breach) return this.clang(f, d, a);
-      this.fx.push({ kind: 'hurt', t: this.t, x: f.x, y: f.y, n: Math.round(Math.min(d * (f.car ? (why === 'blast' ? 1 : this.g.toCar) : 1), f.hp)), id: f.id });
+      this.fx.push({
+        kind: 'hurt',
+        t: this.t,
+        x: f.x,
+        y: f.y,
+        n: Math.round(Math.min(d * (f.car ? (why === 'blast' ? 1 : this.g.toCar) : 1), f.hp)),
+        id: f.id,
+      });
       if (more) this.touch(this.g, f, a);
       this.last = f;
       this.hurt(f, d, why, a);
@@ -900,7 +907,8 @@
       this.pressing = !!input.reload;
       if (edge && u.load > 0 && !u.tried && !g.heat && !u.noTap) this.tap(g);
       else if (this.auto && u.plan && u.load > 0 && !u.tried && 1 - u.load / u.loadAll >= u.plan) this.tap(g);
-      if ((g.mag > 90 ? edge : input.reload) && u.wait <= 0 && !g.heat && u.left < (g.mag > 90 ? 1e9 : g.mag)) T.press(this, g) || (g.mag > 90 ? 0 : this.reload(g, true));
+      if ((g.mag > 90 ? edge : input.reload) && u.wait <= 0 && !g.heat && u.left < (g.mag > 90 ? 1e9 : g.mag))
+        T.press(this, g) || (g.mag > 90 ? 0 : this.reload(g, true));
       if (!this.auto && fire && u.back && !g.swap && u.wait > 0) {
         // shell by shell: pull the trigger and you stop with what is already in it
         const n = Math.floor((u.loadAll - u.load - g.load0) / g.load1) * g.loadBy;
@@ -1065,7 +1073,9 @@
       const bait = T.bait(this, f),
         at = bait || (me.hidden > t ? null : me);
       if (f.turned > t) {
-        const o = this.foes.filter((z) => z !== f && z.hp > 0 && sees(this.walls, f, z)).sort((a, b) => Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(b.x - f.x, b.y - f.y))[0];
+        const o = this.foes
+          .filter((z) => z !== f && z.hp > 0 && sees(this.walls, f, z))
+          .sort((a, b) => Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(b.x - f.x, b.y - f.y))[0];
         if (t > f.next) {
           f.next = t + THEIRS.beat * 0.6;
           this.foeShot(f, o || f, o ? undefined : f.dir);

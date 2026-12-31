@@ -308,28 +308,6 @@
   "DamageShare": 1
  },
  {
-  "Name": "WildWheel_01",
-  "PartNumber": 110,
-  "OnVariantNumber": 0,
-  "ChamberIndex": 3,
-  "BarrelIndex": 0,
-  "TurnDeg": 0,
-  "OffsetCm": -18,
-  "PelletShare": 1,
-  "DamageShare": 0.75
- },
- {
-  "Name": "WildWheel_02",
-  "PartNumber": 110,
-  "OnVariantNumber": 0,
-  "ChamberIndex": 3,
-  "BarrelIndex": 1,
-  "TurnDeg": 0,
-  "OffsetCm": 18,
-  "PelletShare": 1,
-  "DamageShare": 0.75
- },
- {
   "Name": "LeftAndRight_01",
   "PartNumber": 117,
   "OnVariantNumber": 0,

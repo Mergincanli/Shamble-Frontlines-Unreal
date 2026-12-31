@@ -87,7 +87,11 @@
       goldS: ['FreeFireS', 1, 'Hit the gold line and your rounds cost nothing for so long, counted from the first shot'],
       tries: ['ShowsSweetSpot', 1, '1: this card is about the sweet spot'],
       fumble: ['FumbleShotShare', 1, 'A missed sweet spot fires one wild round at the closest enemy, this many times as strong'],
-      slap: [['SlapWindowS', 'SlapDamage'], 1, ['A round that hits you this soon after you start to reload is slapped back', 'and does this to whoever fired it']],
+      slap: [
+        ['SlapWindowS', 'SlapDamage'],
+        1,
+        ['A round that hits you this soon after you start to reload is slapped back', 'and does this to whoever fired it'],
+      ],
       nose: [
         ['CloseReloadCm', 'CloseReloadShare'],
         [100, 1],
@@ -105,7 +109,11 @@
         [1, 1, 100],
         ['Where you die a stone comes up and stays so long', 'it does this to whoever stands there', 'within this distance'],
       ],
-      notToday: [['LastRoundHealth', 'LastRoundDamage'], 1, ['Once a life the round that would kill you stops, and you keep this much health', 'it flies back and does this']],
+      notToday: [
+        ['LastRoundHealth', 'LastRoundDamage'],
+        1,
+        ['Once a life the round that would kill you stops, and you keep this much health', 'it flies back and does this'],
+      ],
       wireKill: ['WireRoundCount', 1, 'A kill with one of the last so many rounds fills the magazine at once'],
       helmet: [
         ['HelmetCm', 'HelmetMarkShare', 'HelmetMarkS'],
@@ -115,7 +123,12 @@
       charge: [
         ['ChargeCm', 'ChargeSpeedCmS', 'ChargeStumbleS', 'ChargeCooldownS'],
         [100, 100, 1, 1],
-        ['The reload key with a round in: you storm this far, and the blade kills', 'how fast', 'hit nobody and you stumble so long', 'until you can do it again'],
+        [
+          'The reload key with a round in: you storm this far, and the blade kills',
+          'how fast',
+          'hit nobody and you stumble so long',
+          'until you can do it again',
+        ],
       ],
       chargeMates: [['ChargeMateCount', 'ChargeMateDamage'], 1, ['So many friends near you storm along', 'and each stab does this']],
       chargeOn: [['ChargeNextCount', 'ChargeNextDamage'], 1, ['The blade goes on to so many more men', 'and does this to each']],
@@ -135,14 +148,22 @@
         [100, 1],
         ['The next man you hit is tied to the first with a rope this long', 'and each feels this share of what the other takes'],
       ],
-      zip: [['ZipDamage', 'ZipCooldownS'], 1, ['The reload key with a round in: you fly along the rope, and your boots do this', 'until you can do it again']],
+      zip: [
+        ['ZipDamage', 'ZipCooldownS'],
+        1,
+        ['The reload key with a round in: you fly along the rope, and your boots do this', 'until you can do it again'],
+      ],
       winch: [
         ['WinchCm', 'WinchDamage'],
         [100, 1],
         ['Every reload pulls the rope in by this much', 'and at the anchor he takes this'],
       ],
       breach: ['ShieldPierceShare', 1, 'The share of the damage that goes through a riot shield'],
-      swarmBlast: [['MagnetDamage', 'MagnetPerRound'], 1, ['The magnet itself does this when it goes off', 'and this much more for every round it caught']],
+      swarmBlast: [
+        ['MagnetDamage', 'MagnetPerRound'],
+        1,
+        ['The magnet itself does this when it goes off', 'and this much more for every round it caught'],
+      ],
       tossOn: ['ThrownNextCount', 1, 'The thrown pistol jumps on to so many more heads'],
       surprise: ['SurpriseKind', 1, 'What this chamber does: see the list in generator.md'],
       drawn: ['ChamberDrawCount', 1, 'So many chambers are drawn from the list at every reload, and nobody sees which'],
@@ -150,7 +171,13 @@
     cost: {
       lines: (g) => (g.swarmBlast ? 2 : 0) + (g.tossOn || 0) / Math.max(1, g.mag) + (g.chargeBoom ? 0.2 : 0) + (g.fumble ? 0.1 : 0),
       things: (g) =>
-        (g.crate ? 1 : 0) + (g.smoke ? 1 : 0) + (g.headstone ? 1 : 0) + (g.helmet ? 1 : 0) + (g.tether ? 2 : 0) + (g.chargeMates ? 0 : 0) + (g.tie ? 1 : 0),
+        (g.crate ? 1 : 0) +
+        (g.smoke ? 1 : 0) +
+        (g.headstone ? 1 : 0) +
+        (g.helmet ? 1 : 0) +
+        (g.tether ? 2 : 0) +
+        (g.chargeMates ? 0 : 0) +
+        (g.tie ? 1 : 0),
     },
     live: {
       // a friend who runs along with the bayonet charge
@@ -243,8 +270,7 @@
             a = me.aim + (PI / 2) * s;
           W.things.push({ kind: 'helmet', x: me.x + Math.cos(a) * g.helmet[0], y: me.y + Math.sin(a) * g.helmet[0], t: W.t, no: u.shots });
         }
-        if (g.winch)
-          for (const o of W.things) if (o.kind === 'anchor' && !o.done) o.pull = (o.pull || 0) + g.winch[0];
+        if (g.winch) for (const o of W.things) if (o.kind === 'anchor' && !o.done) o.pull = (o.pull || 0) + g.winch[0];
       },
       loaded(W, g) {
         const u = W.gun,
@@ -296,7 +322,19 @@
         W.me.hp = g.notToday[0];
         W.me.safe = W.t + 0.9;
         word(W, 'NOT TODAY!', W.me.x, W.me.y + 0.9, 56);
-        W.things.push({ kind: 'theirs', x: W.me.x, y: W.me.y, a: a + PI, v: 26, d: g.notToday[1], k: g.notToday[1], mine: 1, from: null, gone: 0, t: W.t });
+        W.things.push({
+          kind: 'theirs',
+          x: W.me.x,
+          y: W.me.y,
+          a: a + PI,
+          v: 26,
+          d: g.notToday[1],
+          k: g.notToday[1],
+          mine: 1,
+          from: null,
+          gone: 0,
+          t: W.t,
+        });
         return true;
       },
       died(W) {
@@ -381,7 +419,18 @@
           for (const f of got.keys()) {
             if (f.hp <= 0) continue;
             if (g.tie && q.tied && q.tied !== f && q.tied.hp > 0 && W.t < q.tiedT) {
-              W.things.push({ kind: 'pair', two: [q.tied, f], len: g.tie[0], share: g.tie[1], until: W.t + g.tether[1], hp: new Map([[q.tied, q.tied.hp], [f, f.hp - got.get(f)]]), t: W.t });
+              W.things.push({
+                kind: 'pair',
+                two: [q.tied, f],
+                len: g.tie[0],
+                share: g.tie[1],
+                until: W.t + g.tether[1],
+                hp: new Map([
+                  [q.tied, q.tied.hp],
+                  [f, f.hp - got.get(f)],
+                ]),
+                t: W.t,
+              });
               q.tied.peg = null;
               for (const o of W.things) if (o.kind === 'anchor' && o.f === q.tied) o.until = 0;
               word(W, 'TIED!', f.x, f.y, 44);
@@ -391,7 +440,15 @@
             const a = to(me, f) + (W.luck() < 0.5 ? 1 : -1) * (0.7 + W.luck() * 0.7),
               w = T.kit.meet(W.walls, f.x, f.y, Math.cos(a), Math.sin(a), g.tether[2] + 0.2),
               l = Math.max(0.5, (w ? w.t : g.tether[2] + 0.2) - 0.2),
-              o = { kind: 'anchor', x: f.x + Math.cos(a) * l, y: f.y + Math.sin(a) * l, f, len: Math.max(g.tether[0], l), until: W.t + g.tether[1], t: W.t };
+              o = {
+                kind: 'anchor',
+                x: f.x + Math.cos(a) * l,
+                y: f.y + Math.sin(a) * l,
+                f,
+                len: Math.max(g.tether[0], l),
+                until: W.t + g.tether[1],
+                t: W.t,
+              };
             for (const z of W.things) if (z.kind === 'anchor' && z.f === f) z.until = 0;
             W.things.push(o);
             f.peg = [o.x, o.y, o.len, o.until, o];
@@ -949,6 +1006,10 @@
   op('rifle', 'charged-rifle', 'beat', 1.6);
   op('rifle', 'three-in-a-row', 'dmg', 28);
   op('rifle', 'three-in-a-row', 'swap', 3);
+  find('rifle', 'piercing-rifle').price = 'Ready 18% later';
+  find('rifle', 'two-round-rifle').price = 'Each round does 36, and then you wait 3 seconds';
+  find('rifle', 'charged-rifle').price = 'It glows while you charge, never kills a healthy soldier in one shot, and is ready 60% later';
+  find('rifle', 'three-in-a-row').price = 'Each does 28, so all three leave a healthy soldier just alive';
   // two shells at a time saved more than the counting saw
   op('shotgun', 'two-at-a-time', 'load1', 0.9);
   op('shotgun', 'two-at-a-time', 'load0', 0.8);
@@ -977,7 +1038,15 @@
     'fat-fifth': { assault: 'ar-fat-fifth' },
     'second-wind': { semi: 'semi-second-wind' },
   };
-  const quicker = (f, k) => (LONG.includes(f) ? [['beat', 'mul', k]] : f === 'shotgun' ? [['load0', 'mul', k], ['load1', 'mul', k]] : [['swap', 'mul', k]]);
+  const quicker = (f, k) =>
+    LONG.includes(f)
+      ? [['beat', 'mul', k]]
+      : f === 'shotgun'
+        ? [
+            ['load0', 'mul', k],
+            ['load1', 'mul', k],
+          ]
+        : [['swap', 'mul', k]];
   const SHARED = [
     {
       of: 'sweet-spot',
@@ -1019,12 +1088,25 @@
       tags: 'one',
       on: ORDER,
       play: 'Every hit counts more. Every reload does too.',
-      gain: (f) => (f === 'rifle' ? 'A fifth more damage: two hits instead of three' : f === 'break' ? 'A quarter more damage: two hits instead of three' : 'A sixth more damage'),
-      price: (f) => (LONG.includes(f) ? 'The next round takes a fifth longer' : TIGHT.includes(f) ? 'A reload takes 40% longer' : 'A reload takes a quarter longer'),
+      gain: (f) =>
+        f === 'rifle'
+          ? 'A fifth more damage: two hits instead of three'
+          : f === 'break'
+            ? 'A quarter more damage: two hits instead of three'
+            : 'A sixth more damage',
+      price: (f) =>
+        LONG.includes(f)
+          ? 'The next round takes a fifth longer'
+          : TIGHT.includes(f)
+            ? 'A reload takes 40% longer'
+            : 'A reload takes a quarter longer',
       see: 'A fatter flash',
       hear: 'A deeper bang',
       short: () => '',
-      ops: (f) => [['dmg', 'mul', f === 'rifle' ? 1.2 : f === 'break' ? 1.25 : 1.17], ...quicker(f, LONG.includes(f) ? 1.2 : TIGHT.includes(f) ? 1.4 : 1.25)],
+      ops: (f) => [
+        ['dmg', 'mul', f === 'rifle' ? 1.2 : f === 'break' ? 1.25 : 1.17],
+        ...quicker(f, LONG.includes(f) ? 1.2 : TIGHT.includes(f) ? 1.4 : 1.25),
+      ],
       build: [N],
     },
     {
@@ -1175,7 +1257,8 @@
       show: 'fight',
       on: ['rifle', 'revolver', 'semi'],
       play: 'The first round of a full gun hits his shoulder and spins him around. Now he looks at his own friends.',
-      gain: (f) => `The first hit of a ${f === 'rifle' ? 'fresh round' : 'full magazine'} turns him around for ${f === 'rifle' ? 'a second and a half' : 'two seconds'}, and he keeps shooting`,
+      gain: (f) =>
+        `The first hit of a ${f === 'rifle' ? 'fresh round' : 'full magazine'} turns him around for ${f === 'rifle' ? 'a second and a half' : 'two seconds'}, and he keeps shooting`,
       price: 'With nobody behind him it only buys you time',
       see: 'A little spiral over his head',
       hear: 'HUH?',
@@ -1238,7 +1321,8 @@
       tags: 'magazine one',
       on: ['smg', 'semi', 'revolver', 'assault'],
       play: 'You hold your last rounds for the man who is almost down.',
-      gain: (f) => `A kill with ${f === 'revolver' || f === 'semi' ? 'your last round' : 'one of your last ' + (f === 'smg' ? 'three' : 'four') + ' rounds'} fills the magazine at once`,
+      gain: (f) =>
+        `A kill with ${f === 'revolver' || f === 'semi' ? 'your last round' : 'one of your last ' + (f === 'smg' ? 'three' : 'four') + ' rounds'} fills the magazine at once`,
       price: 'A kill with any other round gives you nothing',
       see: 'A gold ring around the counter',
       hear: 'KA-CHING',
@@ -1296,8 +1380,22 @@
     (c.on = c.on || {})[v] = o;
   };
   on('rifle', 'rifle-quick-hands', 'two-round-rifle', { gain: 'The pause after two rounds is 15% shorter', ops: [['swap', 'mul', 0.85]] });
-  on('rifle', 'rifle-heavy-round', 'two-round-rifle', { gain: 'Each round does 42 instead of 38', price: 'The pause takes 10% longer', ops: [['dmg', 'mul', 1.1], ['swap', 'mul', 1.1]] });
-  on('rifle', 'rifle-heavy-round', 'charged-rifle', { gain: '96 damage instead of 90', price: 'The charge takes a tenth of a second longer', ops: [['dmg', 'mul', 1.07], ['raise', 'add', 0.1]] });
+  on('rifle', 'rifle-heavy-round', 'two-round-rifle', {
+    gain: 'Each round does 40 instead of 36',
+    price: 'The pause takes 10% longer',
+    ops: [
+      ['dmg', 'mul', 1.1],
+      ['swap', 'mul', 1.1],
+    ],
+  });
+  on('rifle', 'rifle-heavy-round', 'charged-rifle', {
+    gain: '96 damage instead of 90',
+    price: 'The charge takes a tenth of a second longer',
+    ops: [
+      ['dmg', 'mul', 1.07],
+      ['raise', 'add', 0.1],
+    ],
+  });
 
   // ---- his Garand card: faster, and your thumb pays for a miss
   again('semi', 'semi-thumb-first', {

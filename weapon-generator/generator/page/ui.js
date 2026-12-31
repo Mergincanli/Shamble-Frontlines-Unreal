@@ -69,7 +69,7 @@
         out = [];
       for (const k in Z.bad) {
         const b = Z.bad[k].find((x) => x[0] === c);
-        if (b) out.push('Breaks a rule: ' + brokeText(k, b[1]));
+        if (b) out.push('Breaks a rule: ' + brokeText(k, b[1]()));
       }
       if (Z.above.some((x) => x[0] === c)) out.push('Far above its level');
       if (Z.below.some((x) => x[0] === c)) out.push('Far below its level');
@@ -83,7 +83,7 @@
         .map(([f, m]) => `takes ${m} m from the ${f === 'smg' ? 'SMG' : P.FAMILY[f].toLowerCase()}`)
         .join(', ');
     if (k === 'lost') return `loses ${v} m of its own best range`;
-    if (k === 'far') return `beats the plain rifle at ${v} m`;
+    if (k === 'far') return `beats the bolt rifle at ${v} m`;
     if (k === 'pull') return `one pull does ${v}`;
     if (k === 'lines') return `${v} lines in one pull`;
     if (k === 'range') return 'more range on an SMG';

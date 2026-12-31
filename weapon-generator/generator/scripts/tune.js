@@ -25,7 +25,14 @@ if (!isMainThread) {
     T = require('../page/tricks.js'),
     R = require('../../levels/page/rules.js'),
     seeds = +process.argv[2] || 6,
-    NEW = (p) => !p.bench && (p.round === 3 || p.family === 'semi' || p.family === 'assault' || p.family === 'pistol' || p.family === 'revolver' || (p.family === 'shotgun' && p.no >= 40 && p.no < 71)),
+    NEW = (p) =>
+      !p.bench &&
+      (p.round === 3 ||
+        p.family === 'semi' ||
+        p.family === 'assault' ||
+        p.family === 'pistol' ||
+        p.family === 'revolver' ||
+        (p.family === 'shotgun' && p.no >= 40 && p.no < 71)),
     guns = [],
     add = (id, family, ...ids) => guns.push({ id, family, side: 'none', ids });
   for (const f in P.FAMILY) add('plain', f);

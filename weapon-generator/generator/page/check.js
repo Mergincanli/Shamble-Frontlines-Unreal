@@ -226,8 +226,7 @@
         const far = [18, 20, 24, 28].filter((d) => H.t[family][d - 2] > H.t.rifle[d - 2] * 1.03 && best(d) * 1.03 < same('rifle', d));
         if (far.length) bad.far = far[0];
       }
-      const
-        others = MAIN.filter((o) => o !== family),
+      const others = MAIN.filter((o) => o !== family),
         mine = DIST.map((d) => quick(g, d)),
         taken = {},
         takes = (t, o, l) => H.own[o].filter((d) => others.every((q) => t[d - 2] * 1.03 < (l ? same(q, d) : H.t[q][d - 2]))).length;
@@ -378,12 +377,10 @@
               h.map((x) => x.id),
               1,
             );
+    // at level 3 you see the three you packed, so every possible pack is a hand
     for (const a of amps)
-      hand(
-        [a.id],
-        vs.map((v) => v.id),
-        1,
-      );
+      for (let i = 0; i < vs.length; i++)
+        for (let j = i + 1; j < vs.length; j++) for (let k = j + 1; k < vs.length; k++) hand([a.id], [vs[i].id, vs[j].id, vs[k].id], 1);
     for (const v of vs)
       for (let i = 0; i < amps.length; i++)
         for (let j = i + 1; j < amps.length; j++)

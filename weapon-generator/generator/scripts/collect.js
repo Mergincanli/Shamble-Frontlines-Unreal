@@ -3,7 +3,8 @@ const fs = require('fs'),
   path = require('path');
 const K = require('../page/check.js'),
   P = require('../page/parts.js'),
-  R = require('../../levels/page/rules.js');
+  R = require('../../levels/page/rules.js'),
+  { pack, unpack } = require('../page/tested.js');
 const [dir, file] = process.argv.slice(2),
   played = JSON.parse(fs.readFileSync(file)),
   r3 = (x) => Math.round(x * 1000) / 1000,
@@ -16,26 +17,23 @@ for (const p of played) {
     group = (q, m) => Object.entries(q.by).reduce((s, [k, v]) => s + (k.endsWith(m) ? v / 3 : 0), 0);
   play[key(p)] = [r3(p.score / b.score), ...['stand', 'run', 'come'].map((m) => r3(group(p, m)))];
 }
+const count = { above: 0, below: 0, broke: 0 };
 const out = { guns: 0, sets: {}, play, base: {} };
 for (const family in P.FAMILY)
   for (const side in P.SIDES) {
     const rows = JSON.parse(fs.readFileSync(path.join(dir, family + '-' + side + '.json'))),
       z = K.sum(family, side, rows),
-      code = (r) => P.code({ family, side, ids: r.ids }),
-      gun = (r) => [code(r), r3(r.all), r.lv];
+      code = (r) => P.code({ family, side, ids: r.ids });
     out.guns += rows.length;
     const byCost = rows.slice().sort((a, b) => b.cost.frame - a.cost.frame);
     out.sets[family + '-' + side] = {
       n: rows.length,
-      all: rows.map((r) => Math.round(r.all * 1000)), // in the order of CHECK.every(family)
+      ...pack(rows), // tested.js unpacks it again
       levels: Object.fromEntries(Object.entries(z.levels).map(([l, q]) => [l, Object.fromEntries(Object.entries(q).map(([k, v]) => [k, r3(v)]))])),
-      above: z.above.sort((a, b) => b.all - a.all).map(gun),
-      below: z.below.sort((a, b) => a.all - b.all).map(gun),
       better: z.better.map((b) => ({ ...b, wins: r3(b.wins), every: r3(b.every), by: r3(b.by) })),
       picks: Object.fromEntries(Object.entries(z.picks).map(([k, p]) => [k, [r3(p.mean), r3(p.best), p.for]])),
       strong: z.strong.map((p) => ({ a: p.a, b: p.b, n: p.n, more: r3(p.more), over: r3(p.over) })),
       worth: Object.fromEntries(Object.entries(z.worth).map(([k, v]) => [k, r3(v)])),
-      bad: Object.fromEntries(Object.entries(z.bad).map(([k, a]) => [k, a.map((r) => [code(r), r.bad[k]])])),
       cost: {
         plain: rows[0].cost,
         mid: K.mid(rows.map((r) => r.cost.frame)),
@@ -46,6 +44,17 @@ for (const family in P.FAMILY)
     const S = out.sets[family + '-' + side];
     for (const c of [S.cost.plain, ...S.cost.top.map((t) => t[1])]) for (const k in c) c[k] = r3(c[k]);
     S.cost.mid = r3(S.cost.mid);
+    // is what comes out the same as what went in?
+    const back = JSON.parse(JSON.stringify(S));
+    unpack(back, family, side);
+    if (!rows.every((r, i) => Math.min(4095, Math.round(r.all * 1000)) === back.all[i])) throw new Error('strength of ' + family + ' ' + side);
+    for (const k of new Set([...Object.keys(z.bad), ...Object.keys(back.bad)]))
+      if ((z.bad[k] || []).map(code).join() !== (back.bad[k] || []).map((r) => r[0]).join())
+        throw new Error('rule ' + k + ' of ' + family + ' ' + side);
+    count.above += back.above.length;
+    count.below += back.below.length;
+    count.broke += rows.filter((r) => r.bad).length;
+    for (const k in z.bad) count[k] = (count[k] || 0) + z.bad[k].length;
   }
 // how strong a fresh Tier 2 gun is next to the plain Tier 1 gun, counted and played
 for (const family in P.FAMILY)
@@ -81,3 +90,4 @@ fs.writeFileSync(
   '// Made by scripts/collect.js\n(typeof self !== "undefined" ? self : globalThis).TESTED = ' + JSON.stringify(out) + ';\n',
 );
 console.log(out.guns, 'guns,', Object.keys(play).length, 'played,', fs.statSync(path.join(__dirname, '../page/results.js')).size, 'bytes');
+console.log(JSON.stringify(count));

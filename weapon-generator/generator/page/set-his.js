@@ -135,7 +135,7 @@
         name: 'Ballista',
         play: 'The bolt hits the car, the rope flies off it and bites into the street. Now the driver gets three metres to play with.',
         gain: 'A hit ties a car or a man to an anchor in the street: 2.5 m of rope for six seconds',
-        price: 'Each bolt does a fifth less damage',
+        price: 'Each bolt does a twentieth less damage',
         see: 'A brown rope from the car to an iron hook in the ground',
         hear: 'THOOM-zzzip-THWUNK',
         short: (b) => `Ties cars and men down: ${b.tether[0]} m for ${b.tether[1]} s`,
@@ -220,7 +220,7 @@
     his: 1,
     name: 'Magnet grenade',
     play: 'The first round of a magazine is the grenade. A magnet pops out, and every bullet near it, yours or theirs, starts to circle. You feed it, and you count to four.',
-    gain: 'The magnet catches everything shot within 2.6 m of it. After 4 seconds it goes off like a grenade, and every caught bullet flies out again',
+    gain: 'The magnet catches everything shot within 2.8 m of it. After 4 seconds it goes off like a grenade, and every caught bullet flies out again',
     price: 'Four seconds is long enough to run away. What it catches hits nobody on the way in',
     see: 'A red and white magnet with a ring of bullets around it',
     hear: 'POP… vwip-vwip-vwip… FWROOOSH',
@@ -241,7 +241,7 @@
   again('assault', 'walking-swarm', {
     play: 'You lead the magnet by your pointer, like a dog.',
     gain: 'It rolls 3.5 m a second to where you point',
-    price: 'It reaches 2.2 m, not 2.6',
+    price: 'It reaches 2.4 m, not 2.8',
     short: () => 'It rolls to where you point',
     ops: [
       ['swarmWalk', 'set', 3.5],
@@ -258,7 +258,7 @@
   again('assault', 'angry-swarm', {
     name: 'Short fuse',
     play: 'It is full in half the time, and it doesn’t like waiting.',
-    gain: 'Goes off after 2.4 seconds, 4.2 m around',
+    gain: 'Goes off after 2.4 seconds, 4.6 m around',
     price: 'Less time to feed it',
     short: (b) => `Goes off after ${b.swarm[0]} s, ${b.swarm[3]} m around`,
     ops: [['swarm', 'set', [2.4, 13, 2.8, 4.6]]],
@@ -417,7 +417,24 @@
     price: 'The other five are plain, no surprises',
     short: () => 'One golden round, somewhere',
     ops: [
-      ['mix', 'set', [['plain', []], ['plain', []], ['plain', []], ['plain', []], ['plain', []], ['gold', [['dmg', 'mul', 2.5], ['pierce', 'set', 1]]]]],
+      [
+        'mix',
+        'set',
+        [
+          ['plain', []],
+          ['plain', []],
+          ['plain', []],
+          ['plain', []],
+          ['plain', []],
+          [
+            'gold',
+            [
+              ['dmg', 'mul', 2.5],
+              ['pierce', 'set', 1],
+            ],
+          ],
+        ],
+      ],
       ['dmg', 'mul', 1.15],
     ],
   });

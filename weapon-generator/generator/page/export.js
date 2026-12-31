@@ -226,7 +226,10 @@
     toss: [
       ['ThrowDamage', 'ThrowStunS'],
       1,
-      ['Empty: you throw the pistol and it does this. A hit and it is back in your hand, full; a miss and you have to load it', 'and stops him for so long'],
+      [
+        'Empty: you throw the pistol and it does this. A hit and it is back in your hand, full; a miss and you have to load it',
+        'and stops him for so long',
+      ],
     ],
     tossSpin: ['ThrowSpinShotCount', 1, 'It spins on the ground and fires so many rounds'],
     wheelPick: ['ChamberTurn', 1, '1: you can send the next chamber to the back'],
@@ -277,7 +280,16 @@
   const SKIP = new Set(['soft', 'lines', 'mix']); // `soft` is only for the counting, `lines` has a table of its own, `mix` is ChamberCount and ChamberIndex
   const HOW = { set: 'Set', add: 'Add', mul: 'Multiply', min: 'AtMost', max: 'AtLeast' };
   const KIND = { amp: 'Amp', variant: 'Variant', sub: 'SubVariant', recipe: 'Recipe', faction: 'FactionEffect' };
-  const FAM = { shotgun: 'Shotgun', smg: 'Smg', rifle: 'Rifle', semi: 'SemiAuto', assault: 'AssaultRifle', pistol: 'Pistol', break: 'BreakRifle', revolver: 'Revolver' };
+  const FAM = {
+    shotgun: 'Shotgun',
+    smg: 'Smg',
+    rifle: 'Rifle',
+    semi: 'SemiAuto',
+    assault: 'AssaultRifle',
+    pistol: 'Pistol',
+    break: 'BreakRifle',
+    revolver: 'Revolver',
+  };
   Object.assign(NUM, (root.TRICKS || (node && require('./tricks.js'))).UNITS); // what the sets of round 3 added
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const pascal = (id) => id.split('-').map(cap).join('');
@@ -308,6 +320,7 @@
       PickLevels: p.level || [],
       NeedsPartNumbers: p.needs.map((i) => P.get(i).no),
       ForbidsPartNumbers: p.forbids.map((i) => P.get(i).no),
+      StandsInForAmp: !!p.joker,
       DrawWeight: p.weight || 0,
       WorthShare: worth(p),
       Tags: p.tags.map((t) => cap(t)),

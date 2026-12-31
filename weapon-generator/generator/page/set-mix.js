@@ -105,7 +105,7 @@
         ['Whoever you hit makes a noise with every step for so long', 'when he falls his friends this close laugh', 'for so long'],
       ],
       judo: [
-        ['ThrowCm', 'ThrowDamage', 'ThrowDownS', 'ThrowCooldownS'],
+        ['JudoCm', 'JudoDamage', 'JudoDownS', 'JudoCooldownS'],
         [100, 1, 1, 1],
         [
           'Whoever comes this close while you pump or load is thrown over your shoulder',

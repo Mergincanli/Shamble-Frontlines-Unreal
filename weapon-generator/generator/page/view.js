@@ -307,7 +307,12 @@
               : 1),
         z = GUN - low;
       const small = fam === 'pistol' || fam === 'revolver';
-      out.push([fam === 'pistol' ? 'steel' : 'wood', P((small ? 0.22 : -0.02) - back, -0.02, z - 0.02), P((fam === 'semi' ? 0.62 : 0.36) - back, 0, z - 0.01), 0.1]);
+      out.push([
+        fam === 'pistol' ? 'steel' : 'wood',
+        P((small ? 0.22 : -0.02) - back, -0.02, z - 0.02),
+        P((fam === 'semi' ? 0.62 : 0.36) - back, 0, z - 0.01),
+        0.1,
+      ]);
       for (const l of g.lines) {
         const turn = (Math.abs(l[0]) < 45 ? l[0] * g.gap : l[0]) * (Math.PI / 180),
           q = l[1] * g.gap * 0.42,
@@ -326,7 +331,8 @@
       else if (fam === 'smg')
         out.push(['steel', P(0.32 - back, 0, z - 0.05), P(0.34 - back, 0, z - (ids.includes('smg-long-magazine') ? 0.36 : 0.26)), 0.07]);
       if (fam === 'assault') out.push(['drum', P(0.36 - back, 0, z - 0.06), P(0.44 - back, 0, z - 0.3), 0.08]);
-      if (ids.includes('semi-bayonet') || ids.includes('bayonet-charge')) out.push(['blade', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
+      if (ids.includes('semi-bayonet') || ids.includes('bayonet-charge'))
+        out.push(['blade', P(len - back, 0, z - low), P(len + 0.32 - back, 0, z - low), 0.035]);
       if (ids.includes('firecracker')) out.push(['drum', P(0.55 - back, 0, z), P(0.78 - back, 0, z - low * 0.6), 0.2]);
       if (ids.includes('swarm') || ids.includes('come-home'))
         out.push(['red', P(len - 0.12 - back, 0, z - low), P(len - 0.06 - back, 0, z - low), 0.2]);
@@ -422,7 +428,10 @@
         dead = f.dead ? Math.min(1, (W.t - f.dead) / 0.3) : 0,
         at = (l, q, z) => this.see(f.x + c * l - s * q, f.y + s * l + c * q, z),
         flash = f.hit !== undefined && W.t - f.hit < 0.07;
-      this.poly([at(-1.75, -0.9, 0), at(1.75, -0.9, 0), at(1.75, 0.9, 0), at(-1.75, 0.9, 0)].map((p) => [p[0] + 26 * this.k, p[1] - 8 * this.k]), LOOK.shade);
+      this.poly(
+        [at(-1.75, -0.9, 0), at(1.75, -0.9, 0), at(1.75, 0.9, 0), at(-1.75, 0.9, 0)].map((p) => [p[0] + 26 * this.k, p[1] - 8 * this.k]),
+        LOOK.shade,
+      );
       all.push([
         f.y,
         () => {
@@ -660,7 +669,17 @@
         const c = this.see(e.x, e.y, 0),
           s = age < 0.05 ? age / 0.05 : 1;
         this.x.globalAlpha = Math.min(1, (0.5 - age) * 6);
-        this.text(e.kind === 'spot' ? 'CLICK!' : 'OOPS', c[0], c[1] + 84 * this.k, (e.kind === 'spot' ? 34 : 27) * s + 1, e.kind === 'spot' ? '#8fe070' : '#ff9a80', INK, 'center', 'Bangers, Impact, sans-serif', 400);
+        this.text(
+          e.kind === 'spot' ? 'CLICK!' : 'OOPS',
+          c[0],
+          c[1] + 84 * this.k,
+          (e.kind === 'spot' ? 34 : 27) * s + 1,
+          e.kind === 'spot' ? '#8fe070' : '#ff9a80',
+          INK,
+          'center',
+          'Bangers, Impact, sans-serif',
+          400,
+        );
         this.x.globalAlpha = 1;
       }
       if (e.kind === 'dry' && age < 0.5) {
@@ -722,7 +741,9 @@
         z: r * 0.4,
         word: w[e.no % w.length],
         tilt: ((r - 0.5) * 20 * Math.PI) / 180,
-        size: { smg: 40, shotgun: 58, rifle: 66, break: 70, semi: 54, assault: 40, pistol: 42, revolver: 50 }[this.o.family || 'shotgun'] * (0.86 + this.o.level * 0.05),
+        size:
+          { smg: 40, shotgun: 58, rifle: 66, break: 70, semi: 54, assault: 40, pistol: 42, revolver: 50 }[this.o.family || 'shotgun'] *
+          (0.86 + this.o.level * 0.05),
       });
     }
     aimLine(W) {
@@ -756,7 +777,21 @@
         // the sweet spot: press R there and the rest goes four times as fast
         const spot = !g.heat && !u.tried && !u.noTap;
         if (spot) box(px + w * (0.725 - g.sweet / 2), py, w * g.sweet, h, '#8fe070');
-        box(px, py, w * (1 - u.load / u.loadAll), h, u.hot ? '#ff6b3d' : u.spot > u.oops || (u.spot && !u.oops) ? (W.t - u.spot < 0.6 ? '#8fe070' : '#fff') : W.t - (u.oops ?? -9) < 1 ? '#ff9a80' : '#fff');
+        box(
+          px,
+          py,
+          w * (1 - u.load / u.loadAll),
+          h,
+          u.hot
+            ? '#ff6b3d'
+            : u.spot > u.oops || (u.spot && !u.oops)
+              ? W.t - u.spot < 0.6
+                ? '#8fe070'
+                : '#fff'
+              : W.t - (u.oops ?? -9) < 1
+                ? '#ff9a80'
+                : '#fff',
+        );
         if (spot) {
           box(px + w * (0.725 - g.sweet / 2), py, w * g.sweet, h * 0.34, '#8fe070');
           if (g.sliver) box(px + w * (0.725 - g.sliver / 2), py - 2 * this.k, Math.max(3 * this.k, w * g.sliver), h + 4 * this.k, '#ffcf3a');
@@ -775,7 +810,13 @@
         for (let i = 0; i < n; i++) {
           const c =
             wheel && wheel[left - 1 - i] !== undefined ? root.VIEW.LOAD[g.loads[wheel[left - 1 - i]].load].shot : i === gold ? '#fff3b8' : T.shot;
-          box(px + i * s, py, Math.max(1, s - (n > 20 ? 1 : 2.4) * this.k), h, i < left ? (i >= g.mag / g.eat ? '#fff3b8' : hide ? '#f4eddb' : c) : '#5a5148');
+          box(
+            px + i * s,
+            py,
+            Math.max(1, s - (n > 20 ? 1 : 2.4) * this.k),
+            h,
+            i < left ? (i >= g.mag / g.eat ? '#fff3b8' : hide ? '#f4eddb' : c) : '#5a5148',
+          );
           if (hide && i < left) this.text('?', px + (i + 0.5) * s, py + h * 0.95, 15, INK, null);
         }
       }

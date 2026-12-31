@@ -1,4 +1,5 @@
-// Writes the tables for Unreal to tables/, then builds 60 guns again from nothing but those tables and compares them with the generator.
+// Writes the tables for Unreal to tables/, then builds every gun again from nothing but those tables and compares them with the generator.
+// Usage: node export.js [write | family …]. Nothing = both. With families it only checks those, so four can run side by side.
 const fs = require('fs'),
   path = require('path');
 require('../page/results.js');
@@ -6,12 +7,21 @@ const X = require('../page/export.js'),
   P = require('../page/parts.js'),
   Q = require('../page/roll.js'),
   K = require('../page/check.js');
+const only = process.argv.slice(2),
+  writes = !only.length || only.includes('write');
 const dir = path.join(__dirname, '../tables'),
   put = (n, rows, both = true) => {
+    if (!writes) return;
     fs.writeFileSync(path.join(dir, n + '.json'), JSON.stringify(rows, null, 1) + '\n');
     if (both) fs.writeFileSync(path.join(dir, n + '.csv'), X.csv(rows));
     console.log(n, rows.length);
   };
+{
+  // two numbers with one name would overwrite each other in Unreal
+  const seen = Object.values(X.NUM).flatMap((n) => n[0]),
+    twice = seen.filter((n, i) => seen.indexOf(n) !== i);
+  if (twice.length) throw new Error('two numbers with the same name: ' + twice);
+}
 fs.mkdirSync(dir, { recursive: true });
 const { changes, barrels } = X.changes();
 put('DT_WeaponParts', X.parts());
@@ -40,7 +50,11 @@ function finish(baseRow, nos, when, chamber = 0) {
       .flatMap((b) => Object.values(b))
       .find((b) => b.id === baseRow),
     n = { ...START, ...X.numbers({ lines: [[0, 0]], ...base }) },
-    ps = nos.map((x) => T.parts.find((p) => p.PartNumber === x)).sort((a, b) => RANK[a.Kind] - RANK[b.Kind] || (a.Name < b.Name ? -1 : 1)),
+    // the Joker: the amp its recipe misses counts as a part too
+    part = (x) => T.parts.find((p) => p.PartNumber === x),
+    recipe = nos.map(part).find((p) => p.Kind === 'Recipe'),
+    all = recipe && nos.some((x) => part(x).StandsInForAmp) ? [...new Set([...nos, ...recipe.NeedsPartNumbers])] : nos,
+    ps = all.map(part).sort((a, b) => RANK[a.Kind] - RANK[b.Kind] || (a.Name < b.Name ? -1 : 1)),
     v = (ps.find((p) => p.Kind === 'Variant') || {}).PartNumber || 0,
     sub = (ps.find((p) => p.Kind === 'SubVariant') || {}).PartNumber || 0;
   const rows = [];
@@ -87,17 +101,18 @@ const same = (code, a, b) => {
 for (const c of read('WeaponBuildChecks'))
   for (const w of ['Always', 'Standing', 'Moving', 'Holding'])
     if (c[w]) same(c.BaseRow + '-' + c.PartNumbers.join('-'), finish(c.BaseRow, c.PartNumbers, w), { ...ZERO, ...c[w] });
-// and every legal gun, not only the 60
+// and every legal gun, not only those
 for (const family in P.FAMILY)
-  for (const side in P.SIDES)
-    for (const ids of K.every(family)) {
-      const code = P.code({ family, side, ids }).split('-'),
-        g = P.build({ family, side, ids });
-      same(code.join('-'), finish(code[0], code.slice(1).map(Number), 'Always'), X.numbers(g));
-      if (g.loads)
-        g.loads.forEach((q, i) =>
-          same(code.join('-') + ' chamber ' + (i + 1), finish(code[0], code.slice(1).map(Number), 'Always', i + 1), X.numbers(q)),
-        );
-    }
+  if (!only.length || only.includes(family))
+    for (const side in P.SIDES)
+      for (const ids of K.every(family)) {
+        const code = P.code({ family, side, ids }).split('-'),
+          g = P.build({ family, side, ids });
+        same(code.join('-'), finish(code[0], code.slice(1).map(Number), 'Always'), X.numbers(g));
+        if (g.loads)
+          g.loads.forEach((q, i) =>
+            same(code.join('-') + ' chamber ' + (i + 1), finish(code[0], code.slice(1).map(Number), 'Always', i + 1), X.numbers(q)),
+          );
+      }
 console.log(done, 'guns built from the tables alone,', wrong, 'different');
 process.exitCode = wrong ? 1 : 0;

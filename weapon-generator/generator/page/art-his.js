@@ -13,7 +13,8 @@
     WOOD = C.wood[0];
 
   // ================================================================ small helpers for the pictures (120 x 72, you on the left, yellow = what the card does)
-  const stroke = (d, w = 3, c = INK) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  const stroke = (d, w = 3, c = INK) =>
+      `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
     line = (d, w = 3, c = Y) => stroke(d, w + 2.8) + stroke(d, w, c),
     dash = (d, c = PALE2, w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="5 5" stroke-linecap="round"/>`,
     blast = (x, y, r, c = Y, n = 11) => fill(star(x, y, r, r * 0.58, n), c, 2.2),
@@ -25,10 +26,15 @@
       ) + fill(box(x - w / 2 - 1, y - h * 0.2, w + 2, h * 0.24, 1), on ? C.brass[0] : PALE, on ? 2 : 1.6),
     // the reload bar with its sweet spot
     bar = (x, y, w, h, from, to, c = GREEN) =>
-      fill(box(x, y, w, h, h / 2), PALE, 2.4) + fill(box(x + w * from, y - 2, w * (to - from), h + 4, 2.5), c, 2) + fill(box(x + w * 0.725 - 1.6, y - 6, 3.2, h + 12, 1.4), '#ffffff', 1.8),
-    
+      fill(box(x, y, w, h, h / 2), PALE, 2.4) +
+      fill(box(x + w * from, y - 2, w * (to - from), h + 4, 2.5), c, 2) +
+      fill(box(x + w * 0.725 - 1.6, y - 6, 3.2, h + 12, 1.4), '#ffffff', 1.8),
     helm = (x, y, k = 1, c = '#7d8a4e') =>
-      fill(`M${r1(x - 12 * k)} ${y}Q${r1(x - 11 * k)} ${r1(y - 13 * k)} ${x} ${r1(y - 13 * k)}Q${r1(x + 11 * k)} ${r1(y - 13 * k)} ${r1(x + 12 * k)} ${y}L${r1(x + 16 * k)} ${r1(y + 4 * k)}L${r1(x - 13 * k)} ${r1(y + 4 * k)}z`, c, 2.2),
+      fill(
+        `M${r1(x - 12 * k)} ${y}Q${r1(x - 11 * k)} ${r1(y - 13 * k)} ${x} ${r1(y - 13 * k)}Q${r1(x + 11 * k)} ${r1(y - 13 * k)} ${r1(x + 12 * k)} ${y}L${r1(x + 16 * k)} ${r1(y + 4 * k)}L${r1(x - 13 * k)} ${r1(y + 4 * k)}z`,
+        c,
+        2.2,
+      ),
     puff = (x, y, k, c = '#ffffff') =>
       fill(
         [
@@ -56,8 +62,11 @@
       fill(box(x, y, w, h, 2), Y, 2.4) +
       stroke(`M${x + 1} ${y + 7}h${w - 2}M${x + 1} ${y + h - 7}h${w - 2}M${x + 7} ${y + 8}L${x + w - 7} ${y + h - 8}`, 2),
     stoneAt = (x, y, k = 1, c = Y) =>
-      fill(`M${x - 13 * k} ${y}V${r1(y - 22 * k)}Q${x - 13 * k} ${r1(y - 36 * k)} ${x} ${r1(y - 36 * k)}Q${x + 13 * k} ${r1(y - 36 * k)} ${x + 13 * k} ${r1(y - 22 * k)}V${y}z`, c, 2.4) +
-      stroke(`M${x} ${r1(y - 30 * k)}v${r1(14 * k)}M${r1(x - 5 * k)} ${r1(y - 25 * k)}h${r1(10 * k)}`, 2.6);
+      fill(
+        `M${x - 13 * k} ${y}V${r1(y - 22 * k)}Q${x - 13 * k} ${r1(y - 36 * k)} ${x} ${r1(y - 36 * k)}Q${x + 13 * k} ${r1(y - 36 * k)} ${x + 13 * k} ${r1(y - 22 * k)}V${y}z`,
+        c,
+        2.4,
+      ) + stroke(`M${x} ${r1(y - 30 * k)}v${r1(14 * k)}M${r1(x - 5 * k)} ${r1(y - 25 * k)}h${r1(10 * k)}`, 2.6);
 
   // ================================================================ one picture for each shared idea
   Object.assign(D, {
@@ -81,7 +90,8 @@
       foe(104, 56, 2) +
       stroke('M96 40l-4 -5M108 39l3 -6', 2.4),
     // one in five is a ball
-    'fat-fifth': () => rnd(4, (i) => fill(disc(14 + i * 14, 36, 4.6), PALE, 1.8)) + fill(disc(88, 36, 21), Y, 2.6) + fill(disc(81, 28, 5), C.sun[2], 0.1),
+    'fat-fifth': () =>
+      rnd(4, (i) => fill(disc(14 + i * 14, 36, 4.6), PALE, 1.8)) + fill(disc(88, 36, 21), Y, 2.6) + fill(disc(81, 28, 5), C.sun[2], 0.1),
     'gold-sliver': () =>
       fill(box(8, 28, 104, 18, 9), PALE, 2.4) +
       fill(box(60, 26, 42, 22, 3), GREEN, 2) +
@@ -235,7 +245,20 @@
       return ln(62 + Math.cos(a) * 24, 36 + Math.sin(a) * 20, 62 + Math.cos(a) * 36, 36 + Math.sin(a) * 30, 3);
     }) +
     fill('M54 43V34A8 8 0 0 1 70 34V43H65V34A3 3 0 0 0 59 34V43z', RED, 2);
-  for (const id of ['sweet-spot', 'gold-sliver', 'just-a-crate', 'joker', 'headstone', 'wild-wheel', 'one-is-gold', 'swarm', 'fat-fifth', 'swiftfingers', 'down-to-the-wire', 'heavy-round'])
+  for (const id of [
+    'sweet-spot',
+    'gold-sliver',
+    'just-a-crate',
+    'joker',
+    'headstone',
+    'wild-wheel',
+    'one-is-gold',
+    'swarm',
+    'fat-fifth',
+    'swiftfingers',
+    'down-to-the-wire',
+    'heavy-round',
+  ])
     A.STILL.add(id);
   const again = (id) => {
     for (const p of root.PARTS.PARTS) if (p.of2 === id) A.STILL.add(p.id);
@@ -247,7 +270,9 @@
   Object.assign(A.SIGN, {
     'sweet-spot': P2((p) => `M${p(-8, 3)}h16M${p(1, -3)}v11M${p(6, -3)}v11`),
     swiftfingers: P2((p) => `M${p(-7, 5)}L${p(0, -7)}L${p(-1, 0)}L${p(7, -1)}`),
-    'heavy-round': P2((p) => `M${p(-4, 7)}V${r1(+p(0, -1).split(' ')[1])}Q${p(-3, -7)} ${p(0, -8)}Q${p(3, -7)} ${p(4, -1)}L${p(4, 7)}zM${p(-5, 3)}h10`),
+    'heavy-round': P2(
+      (p) => `M${p(-4, 7)}V${r1(+p(0, -1).split(' ')[1])}Q${p(-3, -7)} ${p(0, -8)}Q${p(3, -7)} ${p(4, -1)}L${p(4, 7)}zM${p(-5, 3)}h10`,
+    ),
     'second-wind': P2((p) => `M${p(-8, -4)}h9q5 -1 3 -4M${p(-8, 1)}h14M${p(-6, 6)}h8`),
     'fat-fifth': P2((p) => `M${p(-8, 5)}v-9M${p(-5, 5)}v-9M${p(-2, 5)}v-9M${p(1, 5)}v-9M${p(6, -4)}a5 5 0 1 0 .1 0`),
     'gold-sliver': P2((p) => `M${p(0, -9)}v18M${p(-6, 0)}h2M${p(4, 0)}h2`),

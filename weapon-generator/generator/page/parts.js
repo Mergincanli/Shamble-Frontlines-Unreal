@@ -4,7 +4,9 @@
   const node = typeof require !== 'undefined' && typeof module !== 'undefined',
     R = root.RULES || (node && require('../../levels/page/rules.js')),
     C = root.CARDS || (node && require('../../levels/page/cards.js'));
-  if (node) for (const f of ['more-cards', 'round3', 'set-his', 'set-smg', 'set-rifle', 'set-break', 'set-pistol', 'set-mix', 'set-better']) require('./' + f + '.js'); // rounds 2 and 3 put their cards into CARDS
+  if (node)
+    for (const f of ['more-cards', 'round3', 'set-his', 'set-smg', 'set-rifle', 'set-break', 'set-pistol', 'set-mix', 'set-better'])
+      require('./' + f + '.js'); // rounds 2 and 3 put their cards into CARDS
 
   // A number belongs to one part for good. A dropped part keeps its number, a new part gets the next free one of its block, so old guns never change.
   // Blocks: 1-70 shotgun, 71-99 SMG, 100-130 pistols, 131-159 rifle, 160-190 semi-automatic, 191-208 factions, 209-240 assault rifle. Round 3 starts at 256
@@ -532,8 +534,7 @@
       o = v && p.on[v.id];
     return o ? { gain: o.gain || p.gain, price: o.price || p.price, ops: o.ops, other: v.id } : { gain: p.gain, price: p.price, ops: p.ops };
   };
-  const recipes = (family, ids) =>
-    ids.some((id) => get(id).kind === 'recipe') ? [] : list(family, 'recipe').filter((r) => opens(r, ids));
+  const recipes = (family, ids) => (ids.some((id) => get(id).kind === 'recipe') ? [] : list(family, 'recipe').filter((r) => opens(r, ids)));
 
   // everything that is wrong with a list of parts, in words. An empty list means the gun is legal.
   function faults(gun) {
@@ -550,7 +551,8 @@
       if (seen.has(id)) out.push(p.name + ' is on it twice.');
       seen.add(id);
       n[p.kind]++;
-      for (const q of p.needs) if (!gun.ids.includes(q) && !(p.kind === 'recipe' && opens(p, gun.ids))) out.push(p.name + ' needs ' + get(q).name + '.');
+      for (const q of p.needs)
+        if (!gun.ids.includes(q) && !(p.kind === 'recipe' && opens(p, gun.ids))) out.push(p.name + ' needs ' + get(q).name + '.');
       for (const q of p.forbids) if (gun.ids.includes(q) && id < q) out.push(p.name + ' and ' + get(q).name + ' do not go together.');
     }
     // the mix: amp at 2, variant at 3, amp at 4, sub-variant at 5
@@ -593,10 +595,46 @@
 
   // ---- names: a prefix and a year like SP-70 and TYPE-69, and from the variant on a nickname in one word like BreakRifle. All of them are proposals.
   const PREFIX = {
-    none: { shotgun: ['SP', 70], smg: ['TYPE', 69], rifle: ['AMK', 9], semi: ['GARAND', 36], assault: ['VAR', 72], pistol: ['PST', 70], break: ['BR', 40], revolver: ['SW', 29] },
-    soviets: { shotgun: ['GRM', 75], smg: ['ISK', 75], rifle: ['MLN', 75], semi: ['ZVN', 75], assault: ['VLK', 75], pistol: ['MKR', 75], break: ['LOM', 75], revolver: ['GRZ', 75] },
-    allies: { shotgun: ['FRS', 75], smg: ['SLT', 75], rifle: ['PRS', 75], semi: ['GLD', 75], assault: ['RMR', 75], pistol: ['BRT', 75], break: ['ANV', 75], revolver: ['NRD', 75] },
-    empire: { shotgun: ['YUM', 75], smg: ['NEN', 75], rifle: ['KYU', 75], semi: ['HIB', 75], assault: ['TOR', 75], pistol: ['NMB', 75], break: ['ONI', 75], revolver: ['TEN', 75] },
+    none: {
+      shotgun: ['SP', 70],
+      smg: ['TYPE', 69],
+      rifle: ['AMK', 9],
+      semi: ['GARAND', 36],
+      assault: ['VAR', 72],
+      pistol: ['PST', 70],
+      break: ['BR', 40],
+      revolver: ['SW', 29],
+    },
+    soviets: {
+      shotgun: ['GRM', 75],
+      smg: ['ISK', 75],
+      rifle: ['MLN', 75],
+      semi: ['ZVN', 75],
+      assault: ['VLK', 75],
+      pistol: ['MKR', 75],
+      break: ['LOM', 75],
+      revolver: ['GRZ', 75],
+    },
+    allies: {
+      shotgun: ['FRS', 75],
+      smg: ['SLT', 75],
+      rifle: ['PRS', 75],
+      semi: ['GLD', 75],
+      assault: ['RMR', 75],
+      pistol: ['BRT', 75],
+      break: ['ANV', 75],
+      revolver: ['NRD', 75],
+    },
+    empire: {
+      shotgun: ['YUM', 75],
+      smg: ['NEN', 75],
+      rifle: ['KYU', 75],
+      semi: ['HIB', 75],
+      assault: ['TOR', 75],
+      pistol: ['NMB', 75],
+      break: ['ONI', 75],
+      revolver: ['TEN', 75],
+    },
   };
   const NICK = {
     'slug-gun': 'Slug',
